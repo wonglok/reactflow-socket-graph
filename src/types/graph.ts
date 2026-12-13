@@ -1,0 +1,159 @@
+import type { Node, Edge, Viewport } from "@xyflow/react";
+
+export type BuiltinSocketKind =
+  | "string"
+  | "number"
+  | "boolean"
+  | "json"
+  | "record[]"
+  | "any";
+
+export interface SocketDefinition {
+  id: string;
+  label?: string;
+  kind: BuiltinSocketKind | (string & {});
+  multi?: boolean;
+  required?: boolean;
+  defaultValue?: unknown;
+}
+
+export type NodeExecutionStatus = "idle" | "running" | "success" | "error";
+
+export interface SocketNodeData extends Record<string, unknown> {
+  handlerType: string;
+  label: string;
+  /** Free-form editable body. Supports @input.socketId, @output and @nodeId tokens. */
+  text?: string;
+  config?: Record<string, unknown>;
+  inputs: SocketDefinition[];
+  outputs: SocketDefinition[];
+  status?: NodeExecutionStatus;
+  lastOutputs?: Record<string, unknown>;
+  error?: string;
+}
+
+export type GraphNode = Node<SocketNodeData, "socketNode">;
+
+/**
+ * A checker that runs on the value flowing along an edge before the target
+ * node receives it. Edges reference a guardrail by name.
+ */
+export interface GuardrailDefinition {
+  name: string;
+  label?: string;
+  description?: string;
+  /** Agent instructions: reply ALLOW or "BLOCK: reason". */
+  agent: string;
+}
+
+export type GraphEdge = Edge<{
+  coercedFrom?: string;
+  /** Name of the guardrail checking this edge, if any. */
+  guardrail?: string;
+  /** Presentation-only: the guardrail is currently running. */
+  guardrailRunning?: boolean;
+}>;
+
+/** A field in an object-typed memory value. */
+export interface MemoryFieldDefinition {
+  id: string;
+  kind: string;
+  /** Defaults to true. */
+  required?: boolean;
+}
+
+/** Either a scalar kind (`string`, `number`, `json`, …) or an object schema. */
+export interface MemoryTypeDefinition {
+  kind?: string;
+  fields?: MemoryFieldDefinition[];
+}
+
+export interface CollectionMemoryDefinition {
+  name: string;
+  label?: string;
+  description?: string;
+  /** Schema for each object inserted into the collection. */
+  item: MemoryTypeDefinition;
+}
+
+export interface KeyValueMemoryDefinition {
+  name: string;
+  label?: string;
+  description?: string;
+  key: MemoryTypeDefinition;
+  value: MemoryTypeDefinition;
+}
+
+export interface ManifestMemoryDefinition {
+  collections: CollectionMemoryDefinition[];
+  keyValues: KeyValueMemoryDefinition[];
+}
+
+/** Per-run typed collection memory exposed to node handlers. */
+export interface RuntimeMemoryCollection {
+  readonly name: string;
+  readonly size: number;
+  insert(value: unknown): unknown;
+  insertMany(values: unknown[]): unknown[];
+  all(): unknown[];
+  find(predicate: (value: unknown) => boolean): unknown[];
+  clear(): void;
+}
+
+/** Per-run typed key-value memory exposed to node handlers. */
+export interface RuntimeMemoryKeyValue {
+  readonly name: string;
+  readonly size: number;
+  get(key: unknown): unknown;
+  set(key: unknown, value: unknown): void;
+  has(key: unknown): boolean;
+  delete(key: unknown): boolean;
+  entries(): Array<[unknown, unknown]>;
+  clear(): void;
+}
+
+/** Serializable shape stored in the JSON database between runs. */
+export interface RuntimeMemorySnapshot {
+  collections: Record<string, unknown[]>;
+  keyValues: Record<string, Array<[unknown, unknown]>>;
+}
+
+export interface RuntimeMemory {
+  readonly collections: Map<string, RuntimeMemoryCollection>;
+  readonly keyValues: Map<string, RuntimeMemoryKeyValue>;
+  collection(name: string): RuntimeMemoryCollection;
+  keyValue(name: string): RuntimeMemoryKeyValue;
+  /** Serialize the current stores for persistence. */
+  snapshot(): RuntimeMemorySnapshot;
+}
+
+export interface ReactFlowGraphManifest {
+  version?: string;
+  id?: string;
+  title?: string;
+  nodes: GraphNode[];
+  edges: GraphEdge[];
+  guardrails?: GuardrailDefinition[];
+  memory?: ManifestMemoryDefinition;
+  viewport?: Viewport;
+}
+
+export type SocketValues = Record<string, unknown>;
+
+export interface NodeContext {
+  nodeId: string;
+  /** Project id from /editor/:id; harness nodes run in its workspace. */
+  projectId: string;
+  /** Editable node body (agent instructions). */
+  text: string;
+  config: Record<string, unknown>;
+  outputs: SocketDefinition[];
+  /** Typed memory declared in the manifest and shared for this run. */
+  memory: RuntimeMemory;
+  signal: AbortSignal;
+}
+
+export type NodeHandler = (
+  inputs: SocketValues,
+  context: NodeContext
+) => Promise<SocketValues> | SocketValues;

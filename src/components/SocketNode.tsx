@@ -1,0 +1,239 @@
+import React from "react";
+import { Handle, Position, type NodeProps } from "@xyflow/react";
+import { Play, Volume2 } from "lucide-react";
+import type { GraphNode, SocketDefinition } from "../types/graph";
+import { useGraphStore } from "../store/useGraphStore";
+import { TextNodeEditor } from "./TextNodeEditor";
+
+const KIND_STYLES: Record<string, { dot: string; badge: string }> = {
+  string: {
+    dot: "!bg-emerald-500 !border-white",
+    badge: "text-emerald-700 bg-emerald-50 border-emerald-200",
+  },
+  number: {
+    dot: "!bg-sky-500 !border-white",
+    badge: "text-sky-700 bg-sky-50 border-sky-200",
+  },
+  boolean: {
+    dot: "!bg-amber-500 !border-white",
+    badge: "text-amber-700 bg-amber-50 border-amber-200",
+  },
+  json: {
+    dot: "!bg-violet-500 !border-white",
+    badge: "text-violet-700 bg-violet-50 border-violet-200",
+  },
+  any: {
+    dot: "!bg-slate-400 !border-white",
+    badge: "text-slate-600 bg-slate-100 border-slate-200",
+  },
+};
+
+function defaultText(inputs: SocketDefinition[]) {
+  const refs = inputs.map((socket) => `@input.${socket.id}`).join(" ");
+  return refs ? `${refs} -> @output` : "@output";
+}
+
+export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
+  const updateNodeLogic = useGraphStore((state) => state.updateNodeLogic);
+  const nodes = useGraphStore((state) => state.nodes);
+  const runGraph = useGraphStore((state) => state.runGraph);
+  const isRunning = useGraphStore((state) => state.isRunning);
+
+  const text = data.text ?? "";
+  const isStart = data.handlerType === "start";
+  const isEnd = data.handlerType === "end";
+  const ended = isEnd && data.status === "success";
+
+  const nodeSuggestions = nodes
+    .filter((node) => node.id !== id)
+    .map((node) => ({
+      id: node.id,
+      label: node.data.label,
+      handlerType: node.data.handlerType,
+    }));
+
+  const statusRing =
+    data.status === "running"
+      ? "border-sky-400 shadow-[0_0_0_3px_rgba(14,165,233,0.16)]"
+      : data.status === "success"
+      ? "border-emerald-300"
+      : data.status === "error"
+      ? "border-rose-400 shadow-[0_0_0_3px_rgba(244,63,94,0.12)]"
+      : selected
+      ? "border-indigo-400 shadow-[0_0_0_3px_rgba(99,102,241,0.14)]"
+      : "border-slate-200";
+
+  return (
+    <div
+      className={`w-[320px] rounded-xl border-2 bg-white text-slate-900 shadow-[0_8px_30px_rgba(15,23,42,0.10)] transition-all ${statusRing}`}
+    >
+      {/* Header */}
+      <div className="flex items-center justify-between gap-2 border-b border-slate-100 px-3.5 py-2">
+        <div className="min-w-0">
+          <div className="truncate text-xs font-semibold tracking-wide text-slate-900">
+            {data.label}
+          </div>
+          <div className="truncate font-mono text-[10px] text-slate-400">
+            {isStart
+              ? "run trigger"
+              : isEnd
+              ? "run sink"
+              : data.handlerType}
+          </div>
+        </div>
+        <StatusPill status={data.status} />
+      </div>
+
+      {/* Editable text body, or a run control for start/end nodes */}
+      {isStart || isEnd ? (
+        <div className="px-3.5 py-3">
+          <p className="text-[11px] leading-relaxed text-slate-500">
+            {isStart
+              ? "Every run begins here. Start once to execute the whole graph."
+              : ended
+              ? "The graph completed successfully."
+              : "Every run finishes here and plays a chime."}
+          </p>
+
+          {isStart ? (
+            <button
+              type="button"
+              onClick={runGraph}
+              disabled={isRunning}
+              className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white shadow-md shadow-emerald-600/20 transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <Play className="h-3.5 w-3.5 fill-current" />
+              {isRunning ? "Running..." : "Start"}
+            </button>
+          ) : (
+            <div
+              className={`mt-2.5 flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium ${
+                ended
+                  ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                  : "border-slate-200 bg-slate-50 text-slate-500"
+              }`}
+            >
+              <Volume2
+                className={`h-3.5 w-3.5 ${
+                  ended ? "animate-pulse text-emerald-600" : ""
+                }`}
+              />
+              {ended
+                ? "Ding ding ding — run complete"
+                : isRunning
+                ? "Waiting for the run..."
+                : "Ding ding ding on finish"}
+            </div>
+          )}
+        </div>
+      ) : (
+        <TextNodeEditor
+          value={text}
+          onChange={(next) => updateNodeLogic(id, next)}
+          inputs={data.inputs}
+          nodes={nodeSuggestions}
+          placeholder={defaultText(data.inputs)}
+        />
+      )}
+
+      {/* Socket ports */}
+      <div className="flex items-start justify-between gap-4 border-t border-slate-100 py-2">
+        <div className="flex flex-col gap-1.5">
+          {data.inputs.map((socket) => {
+            const style = KIND_STYLES[socket.kind] ?? KIND_STYLES.any;
+            return (
+              <div
+                key={socket.id}
+                className="relative flex items-center gap-1.5 pl-3.5 text-[11px]"
+              >
+                <Handle
+                  type="target"
+                  position={Position.Left}
+                  id={socket.id}
+                  className={`!h-2.5 !w-2.5 !border-2 ${style.dot}`}
+                />
+                <span className="text-slate-600">
+                  {socket.label ?? socket.id}
+                </span>
+                <span
+                  className={`rounded border px-1 py-px font-mono text-[9px] ${style.badge}`}
+                >
+                  {socket.kind}
+                  {socket.multi ? "[]" : ""}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="ml-auto flex flex-col items-end gap-1.5">
+          {data.outputs.map((socket) => {
+            const style = KIND_STYLES[socket.kind] ?? KIND_STYLES.any;
+            return (
+              <div
+                key={socket.id}
+                className="relative flex items-center justify-end gap-1.5 pr-3.5 text-[11px]"
+              >
+                <span
+                  className={`rounded border px-1 py-px font-mono text-[9px] ${style.badge}`}
+                >
+                  {socket.kind}
+                </span>
+                <span className="text-slate-600">
+                  {socket.label ?? socket.id}
+                </span>
+                <Handle
+                  type="source"
+                  position={Position.Right}
+                  id={socket.id}
+                  className={`!h-2.5 !w-2.5 !border-2 ${style.dot}`}
+                />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Runtime Output / Error Footer */}
+      {data.error && (
+        <div className="rounded-b-[10px] border-t border-rose-200 bg-rose-50 px-3 py-1.5 font-mono text-[11px] text-rose-600">
+          {data.error}
+        </div>
+      )}
+      {data.lastOutputs && !data.error && !isStart && !isEnd && (
+        <div className="rounded-b-[10px] border-t border-slate-100 bg-slate-50 px-3 py-1.5 font-mono text-[11px] text-emerald-700">
+          {JSON.stringify(data.lastOutputs)}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function StatusPill({ status }: { status?: string }) {
+  if (!status || status === "idle") {
+    return (
+      <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-500">
+        idle
+      </span>
+    );
+  }
+  if (status === "running") {
+    return (
+      <span className="shrink-0 animate-pulse rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-medium text-sky-700">
+        running
+      </span>
+    );
+  }
+  if (status === "success") {
+    return (
+      <span className="shrink-0 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-medium text-emerald-700">
+        done
+      </span>
+    );
+  }
+  return (
+    <span className="shrink-0 rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-medium text-rose-700">
+      error
+    </span>
+  );
+}

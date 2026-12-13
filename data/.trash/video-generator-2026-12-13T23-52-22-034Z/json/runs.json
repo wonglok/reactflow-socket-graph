@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "project": "video-generator",
+  "updatedAt": "2026-12-13T23:44:22.385Z",
+  "runs": [
+    {
+      "id": "fde8cc7a-9da0-49c5-930e-a6aceb5993ee",
+      "startedAt": "2026-12-13T23:44:15.787Z",
+      "finishedAt": "2026-12-13T23:44:22.380Z",
+      "status": "success",
+      "waves": [
+        [
+          "start"
+        ],
+        [
+          "user_source"
+        ],
+        [
+          "profile_score",
+          "activity_score"
+        ],
+        [
+          "sum_scores"
+        ],
+        [
+          "format_badge"
+        ],
+        [
+          "end"
+        ]
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Start",
+          "handlerType": "start",
+          "status": "success",
+          "outputs": {
+            "trigger": true
+          }
+        },
+        {
+          "id": "user_source",
+          "label": "User Context",
+          "handlerType": "input-user",
+          "status": "success",
+          "outputs": {
+            "userId": "usr_42"
+          }
+        },
+        {
+          "id": "profile_score",
+          "label": "Profile Score",
+          "handlerType": "score-profile",
+          "status": "success",
+          "outputs": {
+            "points": 30
+          }
+        },
+        {
+          "id": "activity_score",
+          "label": "Activity Score",
+          "handlerType": "score-activity",
+          "status": "success",
+          "outputs": {
+            "points": 60
+          }
+        },
+        {
+          "id": "sum_scores",
+          "label": "Aggregate Score",
+          "handlerType": "math-sum",
+          "status": "success",
+          "outputs": {
+            "total": 90
+          }
+        },
+        {
+          "id": "format_badge",
+          "label": "Format Badge",
+          "handlerType": "text-template",
+          "status": "success",
+          "outputs": {
+            "label": "Lead Score: 90 pts"
+          }
+        },
+        {
+          "id": "end",
+          "label": "End",
+          "handlerType": "end",
+          "status": "success",
+          "outputs": {}
+        }
+      ]
+    },
+    {
+      "id": "e3b1738b-305d-46fa-a708-78754c8fc06d",
+      "startedAt": "2026-12-13T23:43:51.216Z",
+      "finishedAt": "2026-12-13T23:43:55.989Z",
+      "status": "success",
+      "waves": [
+        [
+          "start"
+        ],
+        [
+          "user_source"
+        ],
+        [
+          "profile_score",
+          "activity_score"
+        ],
+        [
+          "sum_scores"
+        ],
+        [
+          "format_badge"
+        ],
+        [
+          "end"
+        ]
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Start",
+          "handlerType": "start",
+          "status": "success",
+          "outputs": {
+            "trigger": true
+          }
+        },
+        {
+          "id": "user_source",
+          "label": "User Context",
+          "handlerType": "input-user",
+          "status": "success",
+          "outputs": {
+            "userId": "usr_42"
+          }
+        },
+        {
+          "id": "profile_score",
+          "label": "Profile Score",
+          "handlerType": "score-profile",
+          "status": "success",
+          "outputs": {
+            "points": 30
+          }
+        },
+        {
+          "id": "activity_score",
+          "label": "Activity Score",
+          "handlerType": "score-activity",
+          "status": "success",
+          "outputs": {
+            "points": 60
+          }
+        },
+        {
+          "id": "sum_scores",
+          "label": "Aggregate Score",
+          "handlerType": "math-sum",
+          "status": "success",
+          "outputs": {
+            "total": 90
+          }
+        },
+        {
+          "id": "format_badge",
+          "label": "Format Badge",
+          "handlerType": "text-template",
+          "status": "success",
+          "outputs": {
+            "label": "Lead Score: 90 pts"
+          }
+        },
+        {
+          "id": "end",
+          "label": "End",
+          "handlerType": "end",
+          "status": "success",
+          "outputs": {}
+        }
+      ]
+    }
+  ]
+}

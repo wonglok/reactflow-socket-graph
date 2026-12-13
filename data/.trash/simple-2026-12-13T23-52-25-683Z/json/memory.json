@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "project": "simple",
+  "updatedAt": "2026-12-13T23:43:46.177Z",
+  "memory": {
+    "collections": {
+      "score-history": []
+    },
+    "keyValues": {
+      "run-settings": []
+    }
+  }
+}

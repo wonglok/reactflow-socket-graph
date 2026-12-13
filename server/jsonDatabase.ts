@@ -1,0 +1,646 @@
+import {
+  mkdir,
+  readFile,
+  readdir,
+  rename,
+  stat,
+  writeFile,
+} from "node:fs/promises";
+import path from "node:path";
+
+/**
+ * Tiny JSON-file database for graph runtime state.
+ *
+ * Layout (default):
+ *   data/<project-slug>/json/memory.json
+ *   data/<project-slug>/json/runs.json
+ *
+ * Override the root with GRAPH_DATA_DIR when ./data is not writable (for
+ * example on a serverless host, where only /tmp is writable).
+ */
+
+export interface RuntimeMemorySnapshot {
+  collections: Record<string, unknown[]>;
+  keyValues: Record<string, Array<[unknown, unknown]>>;
+}
+
+export interface RuntimeRunNode {
+  id: string;
+  label?: string;
+  handlerType?: string;
+  status?: string;
+  outputs?: Record<string, unknown>;
+  error?: string;
+}
+
+export interface RuntimeRunRecord {
+  id: string;
+  startedAt: string;
+  finishedAt: string;
+  status: "success" | "error";
+  waves: string[][];
+  nodes: RuntimeRunNode[];
+  error?: string;
+}
+
+export interface StoredRuntime {
+  project: string;
+  directory: string;
+  updatedAt?: string;
+  memory: RuntimeMemorySnapshot;
+  runs: RuntimeRunRecord[];
+  /** Saved editor manifest, when the project has been edited. */
+  source?: string;
+  title?: string;
+  description?: string;
+  harnessModel?: string;
+  slug?: string;
+}
+
+export interface ProjectSummary {
+  project: string;
+  title?: string;
+  description?: string;
+  harnessModel?: string;
+  slug?: string;
+  updatedAt?: string;
+  runs: number;
+}
+
+interface MemoryDocument {
+  version: 1;
+  project: string;
+  updatedAt: string;
+  memory: RuntimeMemorySnapshot;
+}
+
+interface RunsDocument {
+  version: 1;
+  project: string;
+  updatedAt: string;
+  runs: RuntimeRunRecord[];
+}
+
+interface ManifestDocument {
+  version: 1;
+  project: string;
+  updatedAt: string;
+  source: string;
+  title?: string;
+}
+
+interface MetadataDocument {
+  version: 1;
+  project: string;
+  updatedAt: string;
+  title?: string;
+  description?: string;
+  harnessModel?: string;
+  slug?: string;
+}
+
+const MAX_RUNS = 50;
+const MAX_RUN_NODES = 500;
+const MAX_STRING = 20_000;
+
+export class JsonDbError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "JsonDbError";
+  }
+}
+
+export function normalizeProjectSlug(raw: string): string {
+  return raw
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80);
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function emptyMemory(): RuntimeMemorySnapshot {
+  return { collections: {}, keyValues: {} };
+}
+
+function memoryName(value: string): boolean {
+  return /^[A-Za-z0-9_-]{1,80}$/.test(value);
+}
+
+/** Keep only well-formed collection arrays and key-value entry pairs. */
+export function sanitizeMemory(value: unknown): RuntimeMemorySnapshot {
+  const result = emptyMemory();
+  if (!isRecord(value)) return result;
+
+  if (isRecord(value.collections)) {
+    for (const [name, items] of Object.entries(value.collections)) {
+      if (!memoryName(name) || !Array.isArray(items)) continue;
+      result.collections[name] = items;
+    }
+  }
+
+  if (isRecord(value.keyValues)) {
+    for (const [name, entries] of Object.entries(value.keyValues)) {
+      if (!memoryName(name) || !Array.isArray(entries)) continue;
+      const pairs: Array<[unknown, unknown]> = [];
+      for (const entry of entries) {
+        if (Array.isArray(entry) && entry.length === 2) {
+          pairs.push([entry[0], entry[1]]);
+        }
+      }
+      result.keyValues[name] = pairs;
+    }
+  }
+
+  return result;
+}
+
+function asString(value: unknown, fallback = "", limit = MAX_STRING): string {
+  return typeof value === "string" ? value.slice(0, limit) : fallback;
+}
+
+function sanitizeRun(value: unknown): RuntimeRunRecord | null {
+  if (!isRecord(value)) return null;
+
+  const now = new Date().toISOString();
+  const nodes: RuntimeRunNode[] = [];
+  if (Array.isArray(value.nodes)) {
+    for (const raw of value.nodes.slice(0, MAX_RUN_NODES)) {
+      if (!isRecord(raw)) continue;
+      const id = asString(raw.id, "", 200);
+      if (!id) continue;
+
+      const node: RuntimeRunNode = { id };
+      if (typeof raw.label === "string") node.label = asString(raw.label, "", 400);
+      if (typeof raw.handlerType === "string") {
+        node.handlerType = asString(raw.handlerType, "", 120);
+      }
+      if (typeof raw.status === "string") {
+        node.status = asString(raw.status, "", 40);
+      }
+      if (isRecord(raw.outputs)) node.outputs = raw.outputs;
+      if (typeof raw.error === "string") node.error = asString(raw.error);
+      nodes.push(node);
+    }
+  }
+
+  const waves: string[][] = [];
+  if (Array.isArray(value.waves)) {
+    for (const wave of value.waves.slice(0, 100)) {
+      if (!Array.isArray(wave)) continue;
+      waves.push(
+        wave
+          .filter((id): id is string => typeof id === "string")
+          .slice(0, MAX_RUN_NODES)
+      );
+    }
+  }
+
+  const status = value.status === "error" ? "error" : "success";
+  return {
+    id: asString(value.id, `run-${Date.now()}`, 200),
+    startedAt: asString(value.startedAt, now, 80),
+    finishedAt: asString(value.finishedAt, now, 80),
+    status,
+    waves,
+    nodes,
+    ...(typeof value.error === "string"
+      ? { error: asString(value.error) }
+      : {}),
+  };
+}
+
+function dataRoot(): string {
+  return path.resolve(process.env.GRAPH_DATA_DIR?.trim() || "data");
+}
+
+function projectPaths(raw: string): {
+  project: string;
+  directory: string;
+  memoryFile: string;
+  runsFile: string;
+  manifestFile: string;
+  metadataFile: string;
+} {
+  const project = normalizeProjectSlug(raw);
+  if (!project) {
+    throw new JsonDbError("A non-empty project slug is required.");
+  }
+
+  const root = dataRoot();
+  const directory = path.join(root, project, "json");
+  const relative = path.relative(root, directory);
+  if (!relative || relative.startsWith("..") || path.isAbsolute(relative)) {
+    throw new JsonDbError(`Invalid project slug "${raw}".`);
+  }
+
+  return {
+    project,
+    directory,
+    memoryFile: path.join(directory, "memory.json"),
+    runsFile: path.join(directory, "runs.json"),
+    manifestFile: path.join(directory, "manifest.json"),
+    metadataFile: path.join(directory, "metadata.json"),
+  };
+}
+
+function displayDirectory(directory: string): string {
+  return path
+    .relative(process.cwd(), directory)
+    .split(path.sep)
+    .join("/");
+}
+
+async function readJson(file: string): Promise<unknown | null> {
+  let text: string;
+  try {
+    text = await readFile(file, "utf8");
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw error;
+  }
+
+  try {
+    return JSON.parse(text) as unknown;
+  } catch {
+    throw new JsonDbError(`Corrupt JSON database file "${file}".`);
+  }
+}
+
+async function writeJson(file: string, value: unknown): Promise<void> {
+  await mkdir(path.dirname(file), { recursive: true });
+  const temporary = `${file}.${process.pid}.${Date.now()}.tmp`;
+  await writeFile(temporary, `${JSON.stringify(value, null, 2)}\n`, "utf8");
+  await rename(temporary, file);
+}
+
+// Serialize reads/writes per project so two quick runs cannot clobber the
+// run history file.
+const projectQueues = new Map<string, Promise<unknown>>();
+
+function withProjectLock<T>(
+  project: string,
+  task: () => Promise<T>
+): Promise<T> {
+  const previous = projectQueues.get(project) ?? Promise.resolve();
+  const next = previous.catch(() => undefined).then(task);
+  projectQueues.set(project, next);
+
+  return next.finally(() => {
+    if (projectQueues.get(project) === next) {
+      projectQueues.delete(project);
+    }
+  }) as Promise<T>;
+}
+
+export async function loadProjectRuntime(
+  rawProject: string
+): Promise<StoredRuntime> {
+  const paths = projectPaths(rawProject);
+
+  return withProjectLock(paths.project, async () => {
+    const memoryDoc = await readJson(paths.memoryFile);
+    const runsDoc = await readJson(paths.runsFile);
+    const manifestDoc = await readJson(paths.manifestFile);
+    const metadataDoc = await readJson(paths.metadataFile);
+
+    let memory = emptyMemory();
+    let updatedAt: string | undefined;
+
+    if (isRecord(memoryDoc)) {
+      memory = sanitizeMemory(memoryDoc.memory);
+      if (typeof memoryDoc.updatedAt === "string") {
+        updatedAt = memoryDoc.updatedAt;
+      }
+    }
+
+    const runs: RuntimeRunRecord[] = [];
+    if (isRecord(runsDoc) && Array.isArray(runsDoc.runs)) {
+      for (const raw of runsDoc.runs.slice(0, MAX_RUNS)) {
+        const run = sanitizeRun(raw);
+        if (run) runs.push(run);
+      }
+      if (
+        typeof runsDoc.updatedAt === "string" &&
+        (!updatedAt || runsDoc.updatedAt > updatedAt)
+      ) {
+        updatedAt = runsDoc.updatedAt;
+      }
+    }
+
+    let source: string | undefined;
+    let title: string | undefined;
+    if (isRecord(manifestDoc) && typeof manifestDoc.source === "string") {
+      source = manifestDoc.source;
+      if (typeof manifestDoc.title === "string") {
+        title = manifestDoc.title;
+      }
+      if (
+        typeof manifestDoc.updatedAt === "string" &&
+        (!updatedAt || manifestDoc.updatedAt > updatedAt)
+      ) {
+        updatedAt = manifestDoc.updatedAt;
+      }
+    }
+
+    let description: string | undefined;
+    let harnessModel: string | undefined;
+    let slug: string | undefined = paths.project;
+    if (isRecord(metadataDoc)) {
+      if (typeof metadataDoc.title === "string" && metadataDoc.title.trim()) {
+        title = metadataDoc.title.trim();
+      }
+      if (typeof metadataDoc.description === "string") {
+        description = metadataDoc.description;
+      }
+      if (typeof metadataDoc.harnessModel === "string" && metadataDoc.harnessModel.trim()) {
+        harnessModel = metadataDoc.harnessModel.trim();
+      }
+      if (typeof metadataDoc.slug === "string" && metadataDoc.slug.trim()) {
+        slug = metadataDoc.slug.trim();
+      }
+      if (
+        typeof metadataDoc.updatedAt === "string" &&
+        (!updatedAt || metadataDoc.updatedAt > updatedAt)
+      ) {
+        updatedAt = metadataDoc.updatedAt;
+      }
+    }
+
+    return {
+      project: paths.project,
+      directory: displayDirectory(paths.directory),
+      ...(updatedAt ? { updatedAt } : {}),
+      memory,
+      runs,
+      ...(source !== undefined ? { source } : {}),
+      ...(title ? { title } : {}),
+      ...(description ? { description } : {}),
+      ...(harnessModel ? { harnessModel } : {}),
+    };
+  });
+}
+
+export async function saveProjectRuntime(
+  rawProject: string,
+  memoryValue: unknown,
+  runValue?: unknown
+): Promise<{
+  project: string;
+  directory: string;
+  savedAt: string;
+  run?: RuntimeRunRecord;
+}> {
+  const paths = projectPaths(rawProject);
+  const memory = sanitizeMemory(memoryValue);
+  const run = runValue === undefined ? null : sanitizeRun(runValue);
+
+  return withProjectLock(paths.project, async () => {
+    const savedAt = new Date().toISOString();
+
+    const memoryDoc: MemoryDocument = {
+      version: 1,
+      project: paths.project,
+      updatedAt: savedAt,
+      memory,
+    };
+    await writeJson(paths.memoryFile, memoryDoc);
+
+    if (run) {
+      const existing = await readJson(paths.runsFile);
+      const previousRuns =
+        isRecord(existing) && Array.isArray(existing.runs)
+          ? existing.runs
+              .map((raw) => sanitizeRun(raw))
+              .filter((entry): entry is RuntimeRunRecord => entry !== null)
+          : [];
+
+      const runsDoc: RunsDocument = {
+        version: 1,
+        project: paths.project,
+        updatedAt: savedAt,
+        runs: [run, ...previousRuns].slice(0, MAX_RUNS),
+      };
+      await writeJson(paths.runsFile, runsDoc);
+    }
+
+    return {
+      project: paths.project,
+      directory: displayDirectory(paths.directory),
+      savedAt,
+      ...(run ? { run } : {}),
+    };
+  });
+}
+
+function titleFromSource(source: string): string | undefined {
+  const match = source.match(/^\s*#\s+(.+?)\s*$/m);
+  return match?.[1]?.trim() || undefined;
+}
+
+/** Save the editor manifest for a project (autosaved by /editor/:id). */
+export async function saveProjectSource(
+  rawProject: string,
+  source: string,
+  title?: string
+): Promise<{
+  project: string;
+  directory: string;
+  savedAt: string;
+  title?: string;
+}> {
+  if (typeof source !== "string") {
+    throw new JsonDbError('Provide the manifest text as "source".');
+  }
+
+  const paths = projectPaths(rawProject);
+
+  return withProjectLock(paths.project, async () => {
+    const savedAt = new Date().toISOString();
+    const resolvedTitle = title?.trim() || titleFromSource(source);
+
+    const doc: ManifestDocument = {
+      version: 1,
+      project: paths.project,
+      updatedAt: savedAt,
+      source,
+      ...(resolvedTitle ? { title: resolvedTitle } : {}),
+    };
+    await writeJson(paths.manifestFile, doc);
+
+    return {
+      project: paths.project,
+      directory: displayDirectory(paths.directory),
+      savedAt,
+      ...(resolvedTitle ? { title: resolvedTitle } : {}),
+    };
+  });
+}
+
+/** Edit project metadata (sidebar name and description). */
+export async function saveProjectMetadata(
+  rawProject: string,
+  input: {
+    title?: string;
+    description?: string;
+    harnessModel?: string;
+    slug?: string;
+  }
+): Promise<{
+  project: string;
+  updatedAt: string;
+  title?: string;
+  description?: string;
+  harnessModel?: string;
+  slug?: string;
+}> {
+  const paths = projectPaths(rawProject);
+
+  return withProjectLock(paths.project, async () => {
+    const existingRaw = await readJson(paths.metadataFile);
+    const existing = isRecord(existingRaw) ? existingRaw : {};
+
+    const title =
+      input.title !== undefined
+        ? input.title.trim().slice(0, 200) || undefined
+        : typeof existing.title === "string"
+        ? existing.title.trim() || undefined
+        : undefined;
+
+    const description =
+      input.description !== undefined
+        ? input.description.trim().slice(0, 2_000) || undefined
+        : typeof existing.description === "string"
+        ? existing.description.trim() || undefined
+        : undefined;
+
+    const harnessModel =
+      input.harnessModel !== undefined
+        ? input.harnessModel.trim().slice(0, 200) || undefined
+        : typeof existing.harnessModel === "string"
+        ? existing.harnessModel.trim() || undefined
+        : undefined;
+
+    const slug =
+      input.slug !== undefined
+        ? input.slug.trim().slice(0, 80) || undefined
+        : typeof existing.slug === "string"
+        ? existing.slug.trim() || undefined
+        : paths.project;
+
+    const updatedAt = new Date().toISOString();
+    const doc: MetadataDocument = {
+      version: 1,
+      project: paths.project,
+      updatedAt,
+      ...(title ? { title } : {}),
+      ...(description ? { description } : {}),
+      ...(harnessModel ? { harnessModel } : {}),
+      ...(slug ? { slug } : {}),
+    };
+    await writeJson(paths.metadataFile, doc);
+
+    return {
+      project: paths.project,
+      updatedAt,
+      ...(title ? { title } : {}),
+      ...(description ? { description } : {}),
+      ...(harnessModel ? { harnessModel } : {}),
+      ...(slug ? { slug } : {}),
+    };
+  });
+}
+
+/**
+ * Move a project folder into data/.trash instead of deleting it from disk.
+ */
+export async function trashProject(
+  rawProject: string
+): Promise<{ project: string; trashedTo: string }> {
+  const paths = projectPaths(rawProject);
+  const projectRoot = path.dirname(paths.directory);
+  const root = dataRoot();
+  const trashRoot = path.join(root, ".trash");
+
+  try {
+    await stat(projectRoot);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+      throw new JsonDbError("Project not found.");
+    }
+    throw error;
+  }
+
+  await mkdir(trashRoot, { recursive: true });
+  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+  let target = path.join(trashRoot, `${paths.project}-${stamp}`);
+
+  for (let attempt = 2; attempt < 100; attempt++) {
+    try {
+      await stat(target);
+      target = path.join(
+        trashRoot,
+        `${paths.project}-${stamp}-${attempt}`
+      );
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") break;
+      throw error;
+    }
+  }
+
+  await rename(projectRoot, target);
+
+  return {
+    project: paths.project,
+    trashedTo: displayDirectory(target),
+  };
+}
+
+/** Projects that have at least one JSON document on disk. */
+export async function listProjects(): Promise<ProjectSummary[]> {
+  const root = dataRoot();
+
+  let entries;
+  try {
+    entries = await readdir(root, { withFileTypes: true });
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw error;
+  }
+
+  const summaries: ProjectSummary[] = [];
+
+  for (const entry of entries.slice(0, 200)) {
+    if (!entry.isDirectory()) continue;
+    const project = normalizeProjectSlug(entry.name);
+    if (!project || project !== entry.name) continue;
+
+    try {
+      const stored = await loadProjectRuntime(project);
+      const title = stored.title ?? titleFromSource(stored.source ?? "");
+      if (!stored.updatedAt && !stored.source && stored.runs.length === 0) {
+        continue;
+      }
+
+      summaries.push({
+        project: stored.project,
+        ...(title ? { title } : {}),
+        ...(stored.description ? { description: stored.description } : {}),
+        ...(stored.harnessModel ? { harnessModel: stored.harnessModel } : {}),
+        ...(stored.slug ? { slug: stored.slug } : {}),
+        ...(stored.updatedAt ? { updatedAt: stored.updatedAt } : {}),
+        runs: stored.runs.length,
+      });
+    } catch {
+      // Skip unreadable/corrupt projects instead of failing the whole list.
+    }
+  }
+
+  return summaries.sort((a, b) =>
+    (b.updatedAt ?? "").localeCompare(a.updatedAt ?? "")
+  );
+}

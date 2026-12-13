@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "project": "simple",
+  "updatedAt": "2026-12-13T23:43:46.177Z",
+  "runs": [
+    {
+      "id": "73dc1e7c-83cf-4b7b-96cc-c859086e540c",
+      "startedAt": "2026-12-13T23:43:17.221Z",
+      "finishedAt": "2026-12-13T23:43:46.168Z",
+      "status": "success",
+      "waves": [],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Start",
+          "handlerType": "start"
+        },
+        {
+          "id": "user_source",
+          "label": "User Context",
+          "handlerType": "input-user"
+        },
+        {
+          "id": "profile_score",
+          "label": "Profile Score",
+          "handlerType": "score-profile"
+        },
+        {
+          "id": "activity_score",
+          "label": "Activity Score",
+          "handlerType": "score-activity"
+        },
+        {
+          "id": "sum_scores",
+          "label": "Aggregate Score",
+          "handlerType": "math-sum"
+        },
+        {
+          "id": "format_badge",
+          "label": "Format Badge",
+          "handlerType": "text-template",
+          "status": "success",
+          "outputs": {
+            "label": "Lead Score: 90 pts"
+          }
+        },
+        {
+          "id": "end",
+          "label": "End",
+          "handlerType": "end",
+          "status": "success",
+          "outputs": {}
+        }
+      ]
+    }
+  ]
+}

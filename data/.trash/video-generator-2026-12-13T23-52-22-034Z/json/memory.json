@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "project": "video-generator",
+  "updatedAt": "2026-12-13T23:44:22.385Z",
+  "memory": {
+    "collections": {
+      "score-history": []
+    },
+    "keyValues": {
+      "run-settings": []
+    }
+  }
+}
