@@ -55,7 +55,6 @@ export default function ProjectsPage() {
   const [trashError, setTrashError] = useState<string | null>(null);
   const [editTitle, setEditTitle] = useState("");
   const [editDescription, setEditDescription] = useState("");
-  const [editHarnessModel, setEditHarnessModel] = useState("");
   const [savingMetadata, setSavingMetadata] = useState(false);
   const [metadataError, setMetadataError] = useState<string | null>(null);
 
@@ -134,7 +133,6 @@ export default function ProjectsPage() {
     setEditing(project);
     setEditTitle(project.title ?? humanize(project.project));
     setEditDescription(project.description ?? "");
-    setEditHarnessModel(project.harnessModel ?? "");
     setMetadataError(null);
   };
 
@@ -146,7 +144,6 @@ export default function ProjectsPage() {
       await updateProjectMetadata(editing.project, {
         title: editTitle,
         description: editDescription,
-        harnessModel: editHarnessModel,
       });
       setEditing(null);
       await refresh();
@@ -429,25 +426,6 @@ export default function ProjectsPage() {
                 className="mt-1 w-full resize-none rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
                 placeholder="What is this project for?"
               />
-            </label>
-
-            <label className="mt-3 block">
-              <span className="text-[11px] font-medium text-slate-600">
-                Harness model
-              </span>
-              <input
-                value={editHarnessModel}
-                onChange={(event) =>
-                  setEditHarnessModel(event.target.value)
-                }
-                maxLength={200}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-[12px] text-slate-800 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
-                placeholder="claude-sonnet-4-5"
-              />
-              <span className="mt-1 block text-[10px] text-slate-400">
-                Used by `slug: harness` nodes. Leave blank to use the server
-                default.
-              </span>
             </label>
 
             {metadataError && (

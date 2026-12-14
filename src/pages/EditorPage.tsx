@@ -26,7 +26,6 @@ import {
 } from "lucide-react";
 import { AgentChatPanel } from "../components/AgentChatPanel";
 import { GuardrailEdge } from "../components/GuardrailEdge";
-import { ModelPicker } from "../components/ModelPicker";
 import { SocketNode } from "../components/SocketNode";
 import { SourcePanel } from "../components/SourcePanel";
 import { WorkspacePanel } from "../components/WorkspacePanel";
@@ -305,8 +304,6 @@ export default function EditorPage() {
             <RotateCcw className="h-3.5 w-3.5" />
             Reset
           </button>
-
-          <ModelPicker />
 
           <button
             onClick={runGraph}

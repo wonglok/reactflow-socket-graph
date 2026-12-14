@@ -1,8 +1,290 @@
 {
   "version": 1,
   "project": "make-video",
-  "updatedAt": "2026-12-14T04:57:00.939Z",
+  "updatedAt": "2026-12-14T05:22:39.706Z",
   "runs": [
+    {
+      "id": "f04bad05-0a11-4d60-845b-7a9725b4184a",
+      "startedAt": "2026-12-14T05:22:21.769Z",
+      "finishedAt": "2026-12-14T05:22:39.702Z",
+      "status": "success",
+      "waves": [
+        [
+          "start"
+        ],
+        [
+          "brief"
+        ],
+        [
+          "script",
+          "soundtrack"
+        ],
+        [
+          "storyboard",
+          "voiceover"
+        ],
+        [
+          "shots"
+        ],
+        [
+          "assembly"
+        ],
+        [
+          "end"
+        ]
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Start",
+          "handlerType": "start",
+          "status": "success",
+          "outputs": {
+            "trigger": true
+          }
+        },
+        {
+          "id": "brief",
+          "label": "Video Brief",
+          "handlerType": "input-brief",
+          "status": "success",
+          "outputs": {
+            "brief": {
+              "topic": "Product launch teaser",
+              "durationSeconds": 30,
+              "aspectRatio": "16:9",
+              "audience": "general",
+              "trigger": true
+            }
+          }
+        },
+        {
+          "id": "script",
+          "label": "Script Writer",
+          "handlerType": "script-write",
+          "status": "success",
+          "outputs": {
+            "script": "[Scene 1 — 0:00-0:06] Hey! Something big is landing — and you're about to see it first.\n[Scene 2 — 0:06-0:12] Meet the product built to move as fast as you do: bold, seamless, unstoppable.\n[Scene 3 — 0:12-0:18] One tap. Instant results. Everything you need, right where you want it.\n[Scene 4 — 0:18-0:24] The wait is almost over — and trust us, it's worth every second.\n[Scene 5 — 0:24-0:30] Launching soon. Be there first. Turn on notifications — and let's go!",
+            "scenes": [
+              {
+                "scene": 1,
+                "start": "0:00",
+                "end": "0:06",
+                "durationSeconds": 6,
+                "visual": "Dark screen snaps to life with a pulse of light and the logo flickering into focus",
+                "narration": "Hey! Something big is landing — and you're about to see it first."
+              },
+              {
+                "scene": 2,
+                "start": "0:06",
+                "end": "0:12",
+                "durationSeconds": 6,
+                "visual": "Fast-cut product shots from multiple angles, motion blur and bold kinetic type",
+                "narration": "Meet the product built to move as fast as you do: bold, seamless, unstoppable."
+              },
+              {
+                "scene": 3,
+                "start": "0:12",
+                "end": "0:18",
+                "durationSeconds": 6,
+                "visual": "Close-up UI demo: a single tap triggers an instant, satisfying result on screen",
+                "narration": "One tap. Instant results. Everything you need, right where you want it."
+              },
+              {
+                "scene": 4,
+                "start": "0:18",
+                "end": "0:24",
+                "durationSeconds": 6,
+                "visual": "Energy builds with sweeping camera moves and a rising soundtrack swell",
+                "narration": "The wait is almost over — and trust us, it's worth every second."
+              },
+              {
+                "scene": 5,
+                "start": "0:24",
+                "end": "0:30",
+                "durationSeconds": 6,
+                "visual": "Product hero shot, logo lockup, launch date and countdown on screen",
+                "narration": "Launching soon. Be there first. Turn on notifications — and let's go!"
+              }
+            ]
+          }
+        },
+        {
+          "id": "storyboard",
+          "label": "Storyboard",
+          "handlerType": "storyboard",
+          "status": "success",
+          "outputs": {
+            "shots": [
+              {
+                "sceneIndex": 1,
+                "start": "0:00",
+                "end": "0:06",
+                "durationSeconds": 6,
+                "visual": "Dark screen snaps to life with a pulse of light and the logo flickering into focus",
+                "narration": "Hey! Something big is landing — and you're about to see it first.",
+                "cameraMove": "Slow push-in from black, slight handheld drift as light pulses",
+                "renderPrompt": "Locked storyboard look: cinematic dark frame snapping to life, single pulse of volumetric light blooming from center, brand logo flickering into sharp focus, high-contrast rim lighting, subtle lens flare, film grain, 16:9, shallow depth of field, moody teal-and-amber grade",
+                "shotType": "opening logo reveal"
+              },
+              {
+                "sceneIndex": 2,
+                "start": "0:06",
+                "end": "0:12",
+                "durationSeconds": 6,
+                "visual": "Fast-cut product shots from multiple angles, motion blur and bold kinetic type",
+                "narration": "Meet the product built to move as fast as you do: bold, seamless, unstoppable.",
+                "cameraMove": "Rapid whip pans and orbital sweeps between hard cuts",
+                "renderPrompt": "Locked storyboard look: fast-cut montage of product from multiple angles, dynamic motion blur, bold kinetic typography punching on beat, glossy studio lighting, high-contrast teal-and-amber grade, film grain, 16:9, energetic commercial energy",
+                "shotType": "kinetic product montage"
+              },
+              {
+                "sceneIndex": 3,
+                "start": "0:12",
+                "end": "0:18",
+                "durationSeconds": 6,
+                "visual": "Close-up UI demo: a single tap triggers an instant, satisfying result on screen",
+                "narration": "One tap. Instant results. Everything you need, right where you want it.",
+                "cameraMove": "Static macro hold with subtle parallax and a quick rack focus to the tap point",
+                "renderPrompt": "Locked storyboard look: macro close-up of a clean modern UI on a phone screen, fingertip tapping once, instant satisfying result animating into view, crisp screen glow on skin, soft dark background, teal-and-amber grade, film grain, 16:9, shallow depth of field",
+                "shotType": "UI demo close-up"
+              },
+              {
+                "sceneIndex": 4,
+                "start": "0:18",
+                "end": "0:24",
+                "durationSeconds": 6,
+                "visual": "Energy builds with sweeping camera moves and a rising soundtrack swell",
+                "narration": "The wait is almost over — and trust us, it's worth every second.",
+                "cameraMove": "Sweeping crane rise into a fast lateral dolly, accelerating to the beat",
+                "renderPrompt": "Locked storyboard look: escalating energy, sweeping camera moves through light streaks and particles, rising soundtrack swell, product silhouetted against bright bloom, high-contrast teal-and-amber grade, film grain, 16:9, momentum building toward climax",
+                "shotType": "build-up sweep"
+              },
+              {
+                "sceneIndex": 5,
+                "start": "0:24",
+                "end": "0:30",
+                "durationSeconds": 6,
+                "visual": "Product hero shot, logo lockup, launch date and countdown on screen",
+                "narration": "Launching soon. Be there first. Turn on notifications — and let's go!",
+                "cameraMove": "Slow push-in to a locked hero frame, settling to stillness on the logo",
+                "renderPrompt": "Locked storyboard look: hero product shot on clean dark stage, logo lockup centered, launch date and countdown graphic on screen, bold end-card typography, dramatic key light with soft falloff, teal-and-amber grade, film grain, 16:9, confident final frame",
+                "shotType": "hero end card"
+              }
+            ]
+          }
+        },
+        {
+          "id": "voiceover",
+          "label": "Voiceover",
+          "handlerType": "audio-tts",
+          "status": "success",
+          "outputs": {
+            "track": "audio/voiceover-narrator-1x.mp3"
+          }
+        },
+        {
+          "id": "shots",
+          "label": "Shot Renderer",
+          "handlerType": "video-gen",
+          "status": "success",
+          "outputs": {
+            "clips": [
+              {
+                "id": "shot-1",
+                "sceneIndex": 1,
+                "start": "0:00",
+                "end": "0:06",
+                "durationSeconds": 6,
+                "resolution": "1920x1080",
+                "fps": 24,
+                "audio": "silent",
+                "shotType": "opening logo reveal",
+                "renderPrompt": "Locked storyboard look: cinematic dark frame snapping to life, single pulse of volumetric light blooming from center, brand logo flickering into sharp focus, high-contrast rim lighting, subtle lens flare, film grain, 16:9, shallow depth of field, moody teal-and-amber grade",
+                "cameraMove": "Slow push-in from black, slight handheld drift as light pulses"
+              },
+              {
+                "id": "shot-2",
+                "sceneIndex": 2,
+                "start": "0:06",
+                "end": "0:12",
+                "durationSeconds": 6,
+                "resolution": "1920x1080",
+                "fps": 24,
+                "audio": "silent",
+                "shotType": "kinetic product montage",
+                "renderPrompt": "Locked storyboard look: fast-cut montage of product from multiple angles, dynamic motion blur, bold kinetic typography punching on beat, glossy studio lighting, high-contrast teal-and-amber grade, film grain, 16:9, energetic commercial energy",
+                "cameraMove": "Rapid whip pans and orbital sweeps between hard cuts"
+              },
+              {
+                "id": "shot-3",
+                "sceneIndex": 3,
+                "start": "0:12",
+                "end": "0:18",
+                "durationSeconds": 6,
+                "resolution": "1920x1080",
+                "fps": 24,
+                "audio": "silent",
+                "shotType": "UI demo close-up",
+                "renderPrompt": "Locked storyboard look: macro close-up of a clean modern UI on a phone screen, fingertip tapping once, instant satisfying result animating into view, crisp screen glow on skin, soft dark background, teal-and-amber grade, film grain, 16:9, shallow depth of field",
+                "cameraMove": "Static macro hold with subtle parallax and a quick rack focus to the tap point"
+              },
+              {
+                "id": "shot-4",
+                "sceneIndex": 4,
+                "start": "0:18",
+                "end": "0:24",
+                "durationSeconds": 6,
+                "resolution": "1920x1080",
+                "fps": 24,
+                "audio": "silent",
+                "shotType": "build-up sweep",
+                "renderPrompt": "Locked storyboard look: escalating energy, sweeping camera moves through light streaks and particles, rising soundtrack swell, product silhouetted against bright bloom, high-contrast teal-and-amber grade, film grain, 16:9, momentum building toward climax",
+                "cameraMove": "Sweeping crane rise into a fast lateral dolly, accelerating to the beat"
+              },
+              {
+                "id": "shot-5",
+                "sceneIndex": 5,
+                "start": "0:24",
+                "end": "0:30",
+                "durationSeconds": 6,
+                "resolution": "1920x1080",
+                "fps": 24,
+                "audio": "silent",
+                "shotType": "hero end card",
+                "renderPrompt": "Locked storyboard look: hero product shot on clean dark stage, logo lockup centered, launch date and countdown graphic on screen, bold end-card typography, dramatic key light with soft falloff, teal-and-amber grade, film grain, 16:9, confident final frame",
+                "cameraMove": "Slow push-in to a locked hero frame, settling to stillness on the logo"
+              }
+            ]
+          }
+        },
+        {
+          "id": "soundtrack",
+          "label": "Soundtrack",
+          "handlerType": "music",
+          "status": "success",
+          "outputs": {
+            "track": "uplifting-cinematic_110bpm_30s.wav"
+          }
+        },
+        {
+          "id": "assembly",
+          "label": "Assembly",
+          "handlerType": "video-edit",
+          "status": "success",
+          "outputs": {
+            "master": "renders/assembly-master.mp4"
+          }
+        },
+        {
+          "id": "end",
+          "label": "End",
+          "handlerType": "end",
+          "status": "success",
+          "outputs": {}
+        }
+      ]
+    },
     {
       "id": "bfdbb269-b161-4b6c-955a-7f2cf09e65c3",
       "startedAt": "2026-12-14T04:56:31.796Z",

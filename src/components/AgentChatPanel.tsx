@@ -17,10 +17,6 @@ import {
   type AgentChatTurn,
   type AgentStatusResponse,
 } from "../lib/agentClient";
-import {
-  AGENT_MODEL_CHANGED_EVENT,
-  getSelectedModel,
-} from "../lib/modelSelection";
 import { useGraphStore } from "../store/useGraphStore";
 import { parseGraphSource } from "../syntax/graphSyntax";
 
@@ -171,15 +167,13 @@ function ManifestResult({
 export function AgentChatPanel({ onClose }: AgentChatPanelProps) {
   const source = useGraphStore((state) => state.source);
   const setSource = useGraphStore((state) => state.setSource);
+  const projectId = useGraphStore((state) => state.projectId);
 
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [isSending, setIsSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<AgentStatusResponse | null>(null);
-  const [selectedModel, setSelectedModel] = useState<string | null>(
-    getSelectedModel()
-  );
 
   const listRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -198,12 +192,6 @@ export function AgentChatPanel({ onClose }: AgentChatPanelProps) {
     return () => {
       active = false;
     };
-  }, []);
-
-  useEffect(() => {
-    const sync = () => setSelectedModel(getSelectedModel());
-    window.addEventListener(AGENT_MODEL_CHANGED_EVENT, sync);
-    return () => window.removeEventListener(AGENT_MODEL_CHANGED_EVENT, sync);
   }, []);
 
   useEffect(() => {
@@ -247,6 +235,7 @@ export function AgentChatPanel({ onClose }: AgentChatPanelProps) {
           message,
           source: useGraphStore.getState().source,
           history,
+          ...(projectId ? { project: projectId } : {}),
         },
         controller.signal
       );
@@ -305,19 +294,13 @@ export function AgentChatPanel({ onClose }: AgentChatPanelProps) {
 
         <span
           className={`ml-auto shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-medium ${
-            status?.configured || status?.manifestBackend === "claude-cli"
+            status?.configured
               ? "border-emerald-200 bg-emerald-50 text-emerald-700"
               : "border-amber-200 bg-amber-50 text-amber-700"
           }`}
-          title={
-            status?.manifestBackend === "claude-cli"
-              ? "Manifest Agent uses the Claude Code CLI"
-              : status?.error
-          }
+          title={status?.error ?? "Eve agent"}
         >
-          {status?.configured || status?.manifestBackend === "claude-cli"
-            ? "ready"
-            : "offline"}
+          {status?.configured ? "ready" : "offline"}
         </span>
 
         <div className="flex shrink-0 items-center gap-0.5">
@@ -498,15 +481,7 @@ export function AgentChatPanel({ onClose }: AgentChatPanelProps) {
           </div>
         </div>
         <div className="mt-1 truncate text-[9px] text-slate-400">
-          {source.split("\n").length} lines in source ·{" "}
-          {status?.manifestBackend === "claude-cli"
-            ? "Claude Code CLI"
-            : status?.configured
-            ? selectedModel ??
-              status.manifestModel ??
-              status.model ??
-              "OpenRouter model"
-            : "configure OPENROUTER_API_KEY"}
+          {source.split("\n").length} lines in source · Eve agent
         </div>
       </div>
     </aside>

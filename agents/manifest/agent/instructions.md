@@ -103,7 +103,7 @@ Field rules (in canonical order):
 | --- | --- |
 | `start` | Entry node. Renders the green **Start** button that runs the whole graph. Give it an output socket and wire it to the first real node(s). |
 | `end` | Exit sink. Wire terminal node(s) into its input. A successful run plays a completion chime. |
-| `harness` | Spawns the `claude` CLI inside the project workspace with the node's `agent:` text. It can edit files and run commands, without sandbox isolation. Only use it when explicitly requested. |
+| `harness` | Runs the node's `agent:` text through the Eve agent with the project workspace as its host working directory. It can edit files and run commands, without container or VM isolation. Only use it when explicitly requested. |
 
 Every other slug is metadata only; all such nodes run their `agent:` text
 through the node's LLM at runtime.

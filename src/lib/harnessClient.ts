@@ -18,7 +18,7 @@ async function readJson<T>(response: Response): Promise<T> {
   return payload as T;
 }
 
-/** Execute a node prompt through the local Claude Code harness. */
+/** Execute a node prompt through the Eve workspace harness. */
 export async function runHarnessNode(
   request: {
     project: string;

@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import { eveVite } from "eve/vite";
 import { nitro } from "nitro/vite";
 
 export default defineConfig(({ command }) => ({
@@ -15,6 +16,9 @@ export default defineConfig(({ command }) => ({
   plugins: [
     react(),
     tailwindcss(),
+    // Mounts the eve agent in `agent/` at /eve/v1 in dev and adds it as a
+    // Vercel service on deploy.
+    eveVite(),
     // Production builds use nitro.config.ts (`preset: "vercel"`).
     // Local dev uses Nitro's own dev server instead of Vercel emulation.
     nitro(command === "serve" ? { preset: "nitro-dev" } : {}),

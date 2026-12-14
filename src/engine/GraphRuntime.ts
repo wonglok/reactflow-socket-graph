@@ -104,9 +104,14 @@ export function parseGuardrailVerdict(text: string): GuardrailVerdict {
 
 export async function checkGuardrail(
   request: GuardrailCheckRequest,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  projectId?: string
 ): Promise<GuardrailVerdict> {
-  const response = await askAgent(buildGuardrailPrompt(request), signal);
+  const response = await askAgent(
+    buildGuardrailPrompt(request),
+    signal,
+    projectId
+  );
   return parseGuardrailVerdict(response.text);
 }
 
@@ -229,7 +234,8 @@ export class ReactFlowGraphRuntime {
                           targetNodeId: node.id,
                           targetHandle: wire.targetHandle,
                         },
-                        abortController.signal
+                        abortController.signal,
+                        projectId
                       );
                     } catch (err) {
                       if (abortController.signal.aborted) throw err;
@@ -357,7 +363,11 @@ export function createDefaultRuntime(): ReactFlowGraphRuntime {
         inputs,
         outputs: ctx.outputs,
       });
-      const response = await askNodeAgent(prompt, ctx.signal);
+      const response = await askNodeAgent(
+        prompt,
+        ctx.signal,
+        ctx.projectId
+      );
       return parseNodeAgentOutput(response.text, ctx.outputs);
     });
 }

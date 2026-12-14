@@ -1,14 +1,30 @@
 import { defineHandler } from "nitro";
 import {
-  AgentConfigError,
+  AgentRunError,
   getAgentStatus,
   runGraphAgent,
   type AgentHistoryMessage,
   type AgentMode,
 } from "../agent";
-import { ClaudeCliError } from "../claudeCli";
 
 const MAX_BODY_BYTES = 1_000_000;
+
+/** Absolute origin of this request, used to reach /eve/v1 on the same server. */
+function requestOrigin(event: {
+  req: { url: string; headers: Headers };
+}): string {
+  try {
+    const url = new URL(event.req.url);
+    if (url.origin !== "null") return url.origin;
+  } catch {
+    // Relative request URL; fall back to the Host header.
+  }
+  const host =
+    event.req.headers.get("host") ??
+    `127.0.0.1:${process.env.PORT?.trim() || 5173}`;
+  const proto = event.req.headers.get("x-forwarded-proto") ?? "http";
+  return `${proto}://${host}`;
+}
 
 function json(
   payload: unknown,
@@ -26,16 +42,17 @@ function json(
 }
 
 /**
- * Nitro API route for the OpenRouter-backed agent.
- * GET  /api/agent  -> configuration status (never returns the key)
- * POST /api/agent  -> run the agent; `mode: "manifest"` edits the manifest and
- *                     `mode: "node"` executes one graph node from its agent text
+ * Nitro API route for the eve agent.
+ * GET  /api/agent  -> eve health status
+ * POST /api/agent  -> run the agent; `mode: "manifest"` edits the manifest,
+ *                     `mode: "node"` executes one graph node, and
+ *                     `mode: "harness"` runs a workspace task with tools
  */
 export default defineHandler(async (event) => {
   const method = event.req.method.toUpperCase();
 
   if (method === "GET") {
-    return getAgentStatus();
+    return getAgentStatus(requestOrigin(event));
   }
 
   if (method !== "POST") {
@@ -81,12 +98,12 @@ export default defineHandler(async (event) => {
       ? "manifest"
       : body.mode === "node"
         ? "node"
-        : "assistant";
+        : body.mode === "harness"
+          ? "harness"
+          : "assistant";
   const source = typeof body.source === "string" ? body.source : undefined;
-  const model =
-    typeof body.model === "string"
-      ? body.model.trim().slice(0, 200) || undefined
-      : undefined;
+  const projectId =
+    typeof body.project === "string" ? body.project.trim() : undefined;
 
   const history: AgentHistoryMessage[] = [];
   if (Array.isArray(body.history)) {
@@ -110,23 +127,22 @@ export default defineHandler(async (event) => {
       signal: event.req.signal,
       mode,
       source,
-      model,
       history,
+      projectId,
+      baseUrl: requestOrigin(event),
     });
     return result;
   } catch (error) {
     const status =
-      error instanceof ClaudeCliError
+      error instanceof AgentRunError
         ? error.kind === "aborted"
           ? 499
           : error.kind === "timeout"
             ? 504
             : 502
-        : error instanceof AgentConfigError
-          ? 503
-          : error instanceof SyntaxError
-            ? 400
-            : 500;
+        : error instanceof SyntaxError
+          ? 400
+          : 500;
     return json(
       {
         error:

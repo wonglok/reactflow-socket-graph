@@ -1,19 +1,6 @@
-import { getSelectedModel } from "./modelSelection";
-
 export interface AgentRunResponse {
   text: string;
   model: string;
-}
-
-export interface AvailableModel {
-  id: string;
-  name?: string;
-  contextLength?: number;
-}
-
-export interface ModelCatalogResponse {
-  defaultModel: string;
-  models: AvailableModel[];
 }
 
 export interface ManifestAgentResponse extends AgentRunResponse {
@@ -27,15 +14,12 @@ export interface AgentChatTurn {
 }
 
 export interface AgentStatusResponse {
+  /** True when the eve agent server is reachable. */
   configured: boolean;
-  baseURL?: string;
-  model?: string;
-  /** Backend used by the Manifest Agent chat. */
-  manifestBackend?: "claude-cli";
-  /** Default model used by the in-app agents. */
-  manifestModel?: string;
-  defaultModel?: string;
-  modelSelection?: "env" | "default";
+  /** Every agent call runs through the eve agent. */
+  backend?: "eve";
+  /** Workflow id reported by the eve health route. */
+  workflowId?: string;
   error?: string;
 }
 
@@ -51,16 +35,19 @@ async function readJson<T>(response: Response): Promise<T> {
   return payload as T;
 }
 
-/** Ask the OpenRouter-backed agent a question. */
+/** Ask the eve assistant a question. */
 export async function askAgent(
   message: string,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  projectId?: string
 ): Promise<AgentRunResponse> {
-  const model = getSelectedModel();
   const response = await fetch("/api/agent", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ message, ...(model ? { model } : {}) }),
+    body: JSON.stringify({
+      message,
+      ...(projectId ? { project: projectId } : {}),
+    }),
     signal,
   });
   return readJson<AgentRunResponse>(response);
@@ -69,16 +56,16 @@ export async function askAgent(
 /** Execute one graph node from its agent text and return the raw reply. */
 export async function askNodeAgent(
   message: string,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  projectId?: string
 ): Promise<AgentRunResponse> {
-  const model = getSelectedModel();
   const response = await fetch("/api/agent", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       message,
       mode: "node",
-      ...(model ? { model } : {}),
+      ...(projectId ? { project: projectId } : {}),
     }),
     signal,
   });
@@ -91,35 +78,23 @@ export async function askManifestAgent(
     message: string;
     source: string;
     history?: AgentChatTurn[];
+    project?: string;
   },
   signal?: AbortSignal
 ): Promise<ManifestAgentResponse> {
-  const model = getSelectedModel();
   const response = await fetch("/api/agent", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      ...request,
-      mode: "manifest",
-      ...(model ? { model } : {}),
-    }),
+    body: JSON.stringify({ ...request, mode: "manifest" }),
     signal,
   });
   return readJson<ManifestAgentResponse>(response);
 }
 
-/** Check whether the server sees OPENROUTER_API_KEY. */
+/** Check whether the eve agent server is reachable. */
 export async function getAgentStatus(
   signal?: AbortSignal
 ): Promise<AgentStatusResponse> {
   const response = await fetch("/api/agent", { signal, cache: "no-store" });
   return readJson<AgentStatusResponse>(response);
-}
-
-/** List the text models exposed by OpenRouter. */
-export async function getModelCatalog(
-  signal?: AbortSignal
-): Promise<ModelCatalogResponse> {
-  const response = await fetch("/api/models", { signal, cache: "no-store" });
-  return readJson<ModelCatalogResponse>(response);
 }

@@ -1,19 +1,11 @@
 import { defineHandler } from "nitro";
 import path from "node:path";
-import { runClaudeCli, ClaudeCliError } from "../claudeCli";
-import {
-  JsonDbError,
-  loadProjectRuntime,
-  normalizeProjectSlug,
-} from "../jsonDatabase";
+import { AgentRunError, runGraphAgent } from "../agent";
+import { JsonDbError, normalizeProjectSlug } from "../jsonDatabase";
 import { ensureWorkspaceDirectory } from "../workspace";
 
-const DEFAULT_HARNESS_MODEL =
-  process.env.HARNESS_MODEL?.trim() || "claude-sonnet-4-5";
 const MAX_BODY_BYTES = 200_000;
 const MAX_PROMPT_CHARS = 50_000;
-const HARNESS_TIMEOUT_MS = 15 * 60_000;
-const MAX_HARNESS_OUTPUT_BYTES = 5 * 1024 * 1024;
 
 function json(payload: unknown, status = 200): Response {
   return new Response(JSON.stringify(payload), {
@@ -25,11 +17,27 @@ function json(payload: unknown, status = 200): Response {
   });
 }
 
+/** Absolute origin of this request, used to reach /eve/v1 on the same server. */
+function requestOrigin(event: {
+  req: { url: string; headers: Headers };
+}): string {
+  try {
+    const url = new URL(event.req.url);
+    if (url.origin !== "null") return url.origin;
+  } catch {
+    // Relative request URL; fall back to the Host header.
+  }
+  const host =
+    event.req.headers.get("host") ??
+    `127.0.0.1:${process.env.PORT?.trim() || 5173}`;
+  const proto = event.req.headers.get("x-forwarded-proto") ?? "http";
+  return `${proto}://${host}`;
+}
+
 /**
- * Run one graph node through a spawned Claude Code CLI process inside the
- * project's workspace.
+ * Run one graph node through the eve agent inside the project's workspace.
  *
- * POST /api/harness { project, prompt, nodeId?, model? }
+ * POST /api/harness { project, prompt, nodeId? }
  */
 export default defineHandler(async (event) => {
   if (event.req.method.toUpperCase() !== "POST") {
@@ -79,15 +87,8 @@ export default defineHandler(async (event) => {
       : "node";
 
   let workingDirectory: string;
-  let harnessModel = DEFAULT_HARNESS_MODEL;
 
   try {
-    const stored = await loadProjectRuntime(project);
-    if (stored.harnessModel) harnessModel = stored.harnessModel;
-    if (typeof body.model === "string" && body.model.trim()) {
-      harnessModel = body.model.trim().slice(0, 200);
-    }
-
     const workspace = await ensureWorkspaceDirectory(project);
     workingDirectory = path.resolve(workspace.directory);
   } catch (error) {
@@ -96,21 +97,16 @@ export default defineHandler(async (event) => {
   }
 
   try {
-    const result = await runClaudeCli({
-      prompt,
-      cwd: workingDirectory,
-      model: harnessModel,
-      // Harness nodes edit files and run commands autonomously. There is no
-      // sandbox isolation; only the project workspace path is enforced.
-      permissionMode: "bypassPermissions",
-      timeoutMs: HARNESS_TIMEOUT_MS,
+    const result = await runGraphAgent(prompt, {
+      mode: "harness",
+      projectId: project,
+      baseUrl: requestOrigin(event),
       signal: event.req.signal,
-      maxOutputBytes: MAX_HARNESS_OUTPUT_BYTES,
     });
 
     return json({
       text: result.text,
-      model: result.model ?? harnessModel,
+      model: result.model,
       project,
       nodeId,
       workspace: path.relative(process.cwd(), workingDirectory),
@@ -118,7 +114,7 @@ export default defineHandler(async (event) => {
   } catch (error) {
     console.error(`[harness] ${project}/${nodeId} failed:`, error);
 
-    if (error instanceof ClaudeCliError) {
+    if (error instanceof AgentRunError) {
       const status =
         error.kind === "aborted"
           ? 499
@@ -132,7 +128,7 @@ export default defineHandler(async (event) => {
               ? "Harness run was aborted."
               : error.kind === "timeout"
                 ? "Harness run timed out."
-                : `Harness failed: ${error.message}. Check that the \`claude\` CLI is installed and authenticated, and that the harness model is available.`,
+                : `Harness failed: ${error.message}. Check that the eve agent is running and its model is configured.`,
         },
         status
       );
@@ -142,7 +138,7 @@ export default defineHandler(async (event) => {
       {
         error:
           `Harness failed: ${(error as Error).message}. ` +
-          "Check that the `claude` CLI is installed and authenticated.",
+          "Check that the eve agent is running and its model is configured.",
       },
       502
     );
