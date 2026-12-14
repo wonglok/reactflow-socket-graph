@@ -136,6 +136,8 @@ export interface ReactFlowGraphManifest {
   version?: string;
   id?: string;
   title?: string;
+  /** Top-level defaults inherited by every node; node config overrides these. */
+  config?: Record<string, unknown>;
   nodes: GraphNode[];
   edges: GraphEdge[];
   guardrails?: GuardrailDefinition[];

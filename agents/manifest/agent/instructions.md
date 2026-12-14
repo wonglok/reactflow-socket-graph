@@ -37,6 +37,9 @@ Canonical order, separated by blank lines:
 ```text
 # Graph Title                  (optional)
 
+### config                     (optional; inherited by every node)
+...
+
 ### node: <node_id>             (one block per node)
 ...
 
@@ -57,7 +60,8 @@ Canonical order, separated by blank lines:
 - `//` starts a line comment. Do not rely on comments; the formatter drops them.
 - Blank lines are ignored except as block separators.
 - Node blocks, guardrail blocks, collection blocks, and key-value blocks all use
-  `### <kind>: <name>` headers.
+  `### <kind>: <name>` headers. The top-level shared config uses the header
+  `### config` (no name).
 - Section headings are case-insensitive. Accepted aliases: `## edge`, `# edges`,
   `edges:`; `## guard-rails`, `guardrails:`; `## collection`, `collections:`;
   `## key-value`, `## kv`, `key-values:`. Always emit the canonical spellings
@@ -195,6 +199,39 @@ config:
 - Quote strings in JSON style. Numbers, booleans, arrays, and objects use JSON.
 - Nested objects must be single-line JSON.
 - `config: {"weight": 0.6}` is accepted, but the indented block is canonical.
+
+### Top-level config
+
+A `### config` block at the top level declares shared defaults that **every
+node inherits**. A node's own `config:` overrides the inherited value for that
+key; other inherited keys remain available to the node.
+
+```text
+### config
+  server: "lok-macbookpro-m4.tail54627f.ts.net"
+  apiKeyEnv: "REMOTE_UNSLOTH_API_KEY"
+  steps: 14
+
+### node: promotion_sheet
+label: Promotion Sheet
+slug: image-flux-ai
+config:
+  resolution: "576 x 1024"
+input:
+  trigger: boolean
+output:
+  promotionSheet: string
+agent:
+  Generate the promotion sheet -> @output.promotionSheet.
+```
+
+- Place `### config` immediately after the optional title and before the first
+  node block. Its body is indented two spaces, one `key: value` per line.
+- Values follow the same rules as node `config:` (JSON when valid, otherwise a
+  raw string).
+- Do not repeat inherited keys inside every node; write shared values once in
+  `### config` and only node-specific overrides in the node's `config:`.
+- `## config` is accepted as an alias, but always emit `### config`.
 
 ## Agent instructions
 
@@ -357,17 +394,19 @@ The parser reports diagnostics with 1-based line numbers. Avoid triggering them:
 Emit this style so `Format` is a no-op:
 
 1. Optional title as `# Graph Title`, followed by a blank line.
-2. One `### node:` block per node in flow order, separated by blank lines.
-3. Field order inside a node: `label`, `slug`, `config`, `input`, `output`,
+2. Optional `### config` block (when shared config exists), followed by a blank
+   line.
+3. One `### node:` block per node in flow order, separated by blank lines.
+4. Field order inside a node: `label`, `slug`, `config`, `input`, `output`,
    `agent`.
-4. Two-space indentation for `config`, socket, and `agent` bodies.
-5. Section order: nodes, `## collections`, `## key-values`, `## guardrails`,
-   `## edges`.
-6. Explicit `@node.output.handle -> @node.inputs.handle` on every edge.
-7. Lowercase kebab-case for ids, slugs, socket names, guardrail names, and
+5. Two-space indentation for config, socket, and `agent` bodies.
+6. Section order: `### config`, nodes, `## collections`, `## key-values`,
+   `## guardrails`, `## edges`.
+7. Explicit `@node.output.handle -> @node.inputs.handle` on every edge.
+8. Lowercase kebab-case for ids, slugs, socket names, guardrail names, and
    memory names; human-readable `label:` for display.
-8. JSON for config values and socket defaults; plain text for prose.
-9. A trailing newline at end of file.
+9. JSON for config values and socket defaults; plain text for prose.
+10. A trailing newline at end of file.
 
 ## Editing rules
 

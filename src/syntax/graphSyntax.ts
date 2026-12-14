@@ -314,6 +314,7 @@ interface KeyValueAccumulator {
   duplicate: boolean;
 }
 
+const CONFIG_SECTION = /^#{1,3}\s*config\s*:?\s*$/i;
 const GUARDRAIL_SECTION = /^#{1,3}\s*guard[ -]?rails?\s*:?\s*$/i;
 const GUARDRAIL_SECTION_LINE = /^guard[ -]?rails?\s*:\s*$/i;
 const GUARDRAIL_HEADER =
@@ -339,6 +340,10 @@ function isEdgeHeading(trimmed: string): boolean {
     /^#{1,3}\s*edges?\s*:?\s*$/i.test(trimmed) ||
     /^edges\s*:\s*$/i.test(trimmed)
   );
+}
+
+function isConfigHeading(trimmed: string): boolean {
+  return CONFIG_SECTION.test(trimmed);
 }
 
 function isGuardrailHeading(trimmed: string): boolean {
@@ -463,6 +468,7 @@ export function parseGraphSource(source: string): ParsedGraph {
   const blocks = new Map<string, NodeSourceBlock>();
   const inputRefsByNode = new Map<string, InputRefGroup[]>();
   const explicitEdges: ExplicitEdge[] = [];
+  const globalConfig: Record<string, unknown> = {};
   const guardrails: GuardrailDefinition[] = [];
   const guardrailNames = new Set<string>();
   const collections: CollectionMemoryDefinition[] = [];
@@ -475,8 +481,13 @@ export function parseGraphSource(source: string): ParsedGraph {
   let gacc: GuardrailAccumulator | null = null;
   let cacc: CollectionAccumulator | null = null;
   let kvacc: KeyValueAccumulator | null = null;
-  let section: "none" | "edges" | "guardrails" | "collections" | "keyValues" =
-    "none";
+  let section:
+    | "none"
+    | "config"
+    | "edges"
+    | "guardrails"
+    | "collections"
+    | "keyValues" = "none";
   let index = 0;
 
   const warn = (message: string, line: number, nodeId?: string) =>
@@ -1040,8 +1051,15 @@ export function parseGraphSource(source: string): ParsedGraph {
     const keyValueMatch =
       indent === 0 ? trimmed.match(KEY_VALUE_HEADER) : null;
 
-    // Top-level sections: edges, guardrails, collection memory and key-value
-    // memory. Any section change finalizes the block being edited.
+    // Top-level sections: config, edges, guardrails, collection memory and
+    // key-value memory. Any section change finalizes the block being edited.
+    if (indent === 0 && isConfigHeading(trimmed)) {
+      finalizeBlocks();
+      section = "config";
+      index++;
+      continue;
+    }
+
     if (indent === 0 && isEdgeHeading(trimmed)) {
       finalizeBlocks();
       section = "edges";
@@ -1068,6 +1086,26 @@ export function parseGraphSource(source: string): ParsedGraph {
       section = "keyValues";
       index++;
       continue;
+    }
+
+    if (section === "config") {
+      if (nodeMatch) {
+        section = "none";
+        // Fall through so the node header starts a new block.
+      } else if (indent === 0 && trimmed.startsWith("#")) {
+        section = "none";
+        index++;
+        continue;
+      } else {
+        const meta = trimmed.match(META_LINE);
+        if (!meta) {
+          error(`Cannot parse config line "${trimmed}"`, index);
+        } else {
+          globalConfig[meta[1]] = parseValue(meta[2]);
+        }
+        index++;
+        continue;
+      }
     }
 
     if (section === "edges") {
@@ -1469,6 +1507,9 @@ export function parseGraphSource(source: string): ParsedGraph {
       version: "2.0.0",
       id: title ? normalizeSlug(title) : "text-graph",
       ...(title ? { title } : {}),
+      ...(Object.keys(globalConfig).length > 0
+        ? { config: globalConfig }
+        : {}),
       nodes,
       edges,
       ...(guardrails.length > 0 ? { guardrails } : {}),
@@ -1688,6 +1729,18 @@ export function serializeGuardrailBlock(
   return lines.join("\n");
 }
 
+export function serializeConfigBlock(
+  config: Record<string, unknown> | undefined
+): string | null {
+  const entries = Object.entries(config ?? {});
+  if (entries.length === 0) return null;
+  const lines = ["### config"];
+  for (const [key, value] of entries) {
+    lines.push(`  ${key}: ${formatValue(value)}`);
+  }
+  return lines.join("\n");
+}
+
 export function serializeNodeBlock(node: GraphNode): string {
   const lines: string[] = [`### node: ${node.id}`];
   lines.push(`label: ${formatText(node.data.label)}`);
@@ -1727,7 +1780,11 @@ export function serializeNodeBlock(node: GraphNode): string {
 
 export function serializeGraph(manifest: ReactFlowGraphManifest): string {
   const header = manifest.title ? `# ${manifest.title}\n\n` : "";
-  const sections = manifest.nodes.map((node) => serializeNodeBlock(node));
+  const configBlock = serializeConfigBlock(manifest.config);
+  const sections = [
+    ...(configBlock ? [configBlock] : []),
+    ...manifest.nodes.map((node) => serializeNodeBlock(node)),
+  ];
 
   if (manifest.memory?.collections.length) {
     sections.push(

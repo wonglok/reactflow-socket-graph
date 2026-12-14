@@ -44,6 +44,8 @@ const runtime = createDefaultRuntime();
 interface GraphStoreState {
   nodes: GraphNode[];
   edges: GraphEdge[];
+  /** Top-level config inherited by every node. */
+  globalConfig: Record<string, unknown>;
   guardrails: GuardrailDefinition[];
   memory: ManifestMemoryDefinition;
   source: string;
@@ -119,6 +121,7 @@ function applySource(source: string, previousNodes: GraphNode[]) {
     source,
     nodes: mergeNodes(parsed.manifest.nodes, previousNodes),
     edges: parsed.manifest.edges,
+    globalConfig: parsed.manifest.config ?? {},
     guardrails: parsed.manifest.guardrails ?? [],
     memory: parsed.manifest.memory ?? emptyMemory(),
     graphTitle: parsed.manifest.title ?? null,
@@ -133,6 +136,7 @@ const initial = parseGraphSource(SAMPLE_SOURCE);
 export const useGraphStore = create<GraphStoreState>((set, get) => ({
   nodes: initial.manifest.nodes,
   edges: initial.manifest.edges,
+  globalConfig: initial.manifest.config ?? {},
   guardrails: initial.manifest.guardrails ?? [],
   memory: initial.manifest.memory ?? emptyMemory(),
   source: SAMPLE_SOURCE,
@@ -250,6 +254,7 @@ export const useGraphStore = create<GraphStoreState>((set, get) => ({
       source,
       nodes: parsed.manifest.nodes,
       edges: parsed.manifest.edges,
+      globalConfig: parsed.manifest.config ?? {},
       guardrails: parsed.manifest.guardrails ?? [],
       memory: parsed.manifest.memory ?? emptyMemory(),
       graphTitle: parsed.manifest.title ?? null,
@@ -270,6 +275,7 @@ export const useGraphStore = create<GraphStoreState>((set, get) => ({
       source: SAMPLE_SOURCE,
       nodes: parsed.manifest.nodes,
       edges: parsed.manifest.edges,
+      globalConfig: parsed.manifest.config ?? {},
       guardrails: parsed.manifest.guardrails ?? [],
       memory: parsed.manifest.memory ?? emptyMemory(),
       graphTitle: parsed.manifest.title ?? null,
@@ -285,6 +291,7 @@ export const useGraphStore = create<GraphStoreState>((set, get) => ({
     set({
       nodes: parsed.manifest.nodes,
       edges: parsed.manifest.edges,
+      globalConfig: parsed.manifest.config ?? {},
       guardrails: parsed.manifest.guardrails ?? [],
       memory: parsed.manifest.memory ?? emptyMemory(),
       graphTitle: parsed.manifest.title ?? null,
@@ -295,11 +302,15 @@ export const useGraphStore = create<GraphStoreState>((set, get) => ({
   },
 
   exportManifest: () => {
-    const { nodes, edges, guardrails, memory, graphTitle } = get();
+    const { nodes, edges, globalConfig, guardrails, memory, graphTitle } =
+      get();
     return {
       version: "2.0.0",
       id: "exported-socket-graph",
       ...(graphTitle ? { title: graphTitle } : {}),
+      ...(Object.keys(globalConfig).length > 0
+        ? { config: globalConfig }
+        : {}),
       nodes: nodes.map(({ selected, dragging, ...rest }) => rest),
       edges: edges.map(({ animated, selected, ...rest }) => rest),
       ...(guardrails.length > 0 ? { guardrails } : {}),

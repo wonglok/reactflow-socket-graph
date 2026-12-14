@@ -204,6 +204,23 @@ function renderLine(line: string, section: Section): React.ReactNode[] {
     ];
   }
 
+  const configHeading = body.match(
+    /^(#{1,3})(\s+)(config)(\s*:?\s*)$/i
+  );
+  if (configHeading) {
+    return [
+      indent,
+      <span key="hash" className="text-slate-400">
+        {configHeading[1]}
+      </span>,
+      configHeading[2],
+      <span key="title" className="text-indigo-700">
+        {configHeading[3]}
+      </span>,
+      configHeading[4],
+    ];
+  }
+
   const memoryHeading = body.match(
     /^(#{1,3})(\s+)(collections?|key[ -]?values?|kv)(\s*:?\s*)$/i
   );
@@ -369,6 +386,7 @@ function nextSection(line: string, current: Section): Section {
   if (!trimmed || trimmed.startsWith("//")) return current;
   if (indent > 0) return current;
 
+  if (/^#{1,3}\s*config\s*:?\s*$/i.test(trimmed)) return "config";
   if (/^#{1,3}\s/.test(trimmed)) return null;
   if (trimmed.startsWith("}")) return null;
 

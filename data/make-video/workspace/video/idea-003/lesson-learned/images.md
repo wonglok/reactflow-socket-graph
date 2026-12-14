@@ -425,3 +425,84 @@ Rejected / avoided this run:
 - Do not re-render an accepted overlay when the node runs again: the renderer
   re-QAs every PNG already on disk and skips what still passes, so the
   interrupted 70% run finished without duplicating a slug.
+
+## Findings — idea-003, step 2.1 (character faces, completion re-run)
+
+Re-ran step 2.1 with all ten face PNGs already accepted on disk. Zero pixels
+were generated and no slug was overwritten; this pass was QA + index rebuild.
+
+Accepted:
+- The character list is fully covered: NOAH, NAAMAH, SHEM, HAM, JAPHETH,
+  MIRIAM, KETURAH, ZARA (family) plus BALA and ELDAD (townspeople) — the cast
+  block of `source/script.md`, one 512x512 portrait each, ten unique slugs.
+- All ten files verified with `sips` at exactly **512x512** and re-opened and
+  read one by one: Noah grey-bearded in the beam workshop; Naamah in her oatmeal
+  head-wrap with the olive shawl and freckles; Shem with sawdust on the cheek
+  and the mallet; Ham with the leather chest strap and saw handle; Japheth with
+  the pale dove on his shoulder; Miriam with the copper-threaded braids and
+  indigo shawl; Keturah with the curled hair, headband and broad laugh; Zara
+  pale-hooded with clasped hands and lantern bokeh; Bala with the gold earring
+  and indigo mantle; Eldad with the striped olive-and-ochre mantle and the
+  raised gesturing hand.
+- High-trust cues hold across the set: eye-level medium close-up, direct eye
+  contact with glossy catch-lights, warm smiles that reach the eyes, relaxed
+  angled shoulders, muted wardrobe, soft diffused key light, creamy bokeh
+  background, and the shared stylized 3D CG feature-film style.
+- No stray on-screen lettering on any frame — the step-1.0 "STORM LIGHT"
+  title-card defect still has not recurred, confirming that physical light
+  wording plus "unlettered and clean" holds.
+- `build-faces-index.mjs` rebuilt `build/characters/faces/index.html` to 10/10
+  with the shared navigation menu pinned at the top; the sheet is generated from
+  `faces-state.json`, never hand-edited, so it cannot drift from the files.
+
+Rejected / avoided this run:
+- Do not re-render an accepted face because the node ran again. The driver's
+  `skip <slug> (already ok)` branch plus a full-size read of every PNG is the
+  correct QA path; a re-render would burn ~30–60 s per slug on the shared
+  server for no visual gain.
+- Do not trust the log for QA — all ten PNGs were opened and looked at before
+  the sheet was declared complete, and monitor lines were posted at each 10%
+  milestone of the QA pass.
+- Idempotency rule: a slug already on disk is never overwritten; a re-run of
+  step 2.1 is a QA pass, recorded as such rather than as fresh renders.
+
+## Completion pass — idea-003, step 2.2 (characters-clothes re-run)
+
+Re-ran step 2.2 with all ten wardrobe stills already accepted on disk. **Zero
+pixels were regenerated**; this pass was QA plus an index rebuild, exactly as the
+faces/places/promotion re-runs established.
+
+Accepted:
+- All ten PNGs re-verified with `sips` at exactly 576x1024 and re-opened and read
+  one by one: Noah (undyed wool tunic, braided cord belt, pitch-stained leather
+  apron, olive-brown cloak off one shoulder, strapped sandals); Naamah (clay and
+  barley layered linen dress, grey pocket apron, barley shawl, madder-red
+  headwrap); Shem (dusty indigo rolled-sleeve work tunic, tool belt with mallet
+  and measuring cord, forearm bracer, hide boots); Ham (sleeveless charcoal tunic
+  with ragged hem, crossed leather straps, paneled leather kilt, wrist bracers,
+  open-toed sandals); Japheth (open sage robe over cream tunic, rope belt with
+  grain pouch, rolled linen hood, wooden-bead cord); Miriam (terracotta wrap
+  dress, cream-and-rust woven sash, hemp shawl, beaded headband, folded cord);
+  Keturah (plum gathered-sleeve dress, ochre woven belt, chevron-wool mantle,
+  indigo headscarf, brass arm rings, pointed shoes); Zara (rose-lilac brushed
+  linen dress, knitted cream shawl crossed at the chest, wool girdle with leather
+  herb pouch, pale headwrap, felt slippers); Bala (crimson gold-threaded robe,
+  fringed ochre sash on a brass buckle, dark wine cape, tooled shoes); Eldad
+  (teal-and-sand striped robe, silver-buckled belt, patterned shawl over one
+  shoulder, clay token cord, woven-strap sandals).
+- Full body head-to-feet in every frame, plain seamless warm sandstone backdrop,
+  consistent stylized 3D CG art style, no extra limbs, no merged figures, no
+  stray on-screen lettering.
+- `build/_temp/qa-clothes-pass.mjs` refreshed `clothes-qa.json` (per-slug
+  `verifiedAt` from the file mtime, bytes, resolution, visual-read note) and
+  `build-clothes-index.mjs` rebuilt `build/characters/clothes/index.html` from the
+  manifest — 10/10 cards, the 13-link shared nav intact with Clothes active. The
+  sheet is never hand-edited, so it cannot drift from the manifest.
+- Monitor lines were posted at each 10% milestone of the QA pass, recording the
+  re-QA rather than pretending fresh renders happened.
+
+Rejected / avoided this run:
+- Do not re-render an accepted wardrobe still because the node ran again; the
+  idempotent driver plus a manual read of every PNG is the correct QA path.
+- Do not trust the run log for QA — all ten files were opened and looked at
+  before the sheet was declared complete.

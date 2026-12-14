@@ -39,6 +39,8 @@ and rebuilds the React Flow canvas deterministically.
   under `## guardrails`.
 - Typed memory: `## collections` declares object collections and
   `## key-values` declares typed key-value stores, both validated at runtime.
+- Shared config: a top-level `### config` block declares defaults inherited by
+  every node; a node's own `config:` overrides matching keys.
 - Slugs, guardrail names, and memory names are normalized to lowercase
   kebab-case (`score-profile`, `score-in-range`, `score-history`).
 - Every ordinary node is executed from its `agent:` text. The runtime sends the
@@ -55,6 +57,32 @@ and rebuilds the React Flow canvas deterministically.
   top toolbar has **Auto Layout**, which arranges nodes by dependency layer and
   recenters the graph at 100% zoom. The canvas stays at 1:1 and never scales the
   graph down to fit.
+
+## Top-level Config
+
+Declare shared defaults once in a `### config` block at the top level. Every
+node inherits those keys at runtime, and a node's own `config:` overrides any
+matching keys:
+
+```text
+# Shared defaults
+
+### config
+  server: "lok-macbookpro-m4.tail54627f.ts.net"
+  apiKeyEnv: "REMOTE_UNSLOTH_API_KEY"
+  steps: 14
+
+### node: promotion_sheet
+label: Promotion Sheet
+slug: image-flux-ai
+config:
+  resolution: "576 x 1024"
+...
+```
+
+`promotion_sheet` receives `{ server, apiKeyEnv, steps: 14, resolution }`;
+`steps` and `resolution` come from its own config. `## config` is accepted as
+an alias for `### config`.
 
 ## Guardrails
 

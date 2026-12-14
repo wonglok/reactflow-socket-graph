@@ -166,7 +166,13 @@ export class ReactFlowGraphRuntime {
       for (const wave of plan.waves) {
         await Promise.all(
           wave.map(async (node) => {
-          const { handlerType, config, inputs: inputSockets } = node.data;
+          const { handlerType, inputs: inputSockets } = node.data;
+          // Every node inherits the manifest's top-level config; node-level
+          // keys override inherited ones.
+          const config = {
+            ...(manifest.config ?? {}),
+            ...(node.data.config ?? {}),
+          };
           // start/end/harness keep their structural handlers; every other
           // node executes its agent text through the generic "agent" handler.
           const structural =

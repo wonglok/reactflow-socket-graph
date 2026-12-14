@@ -95,6 +95,7 @@ function isInEdgeSection(prefix: string): boolean {
       continue;
     }
     if (
+      /^#{1,3}\s*config\s*:?\s*$/i.test(line) ||
       /^#{1,3}\s*guard[ -]?rails?\s*:?\s*$/i.test(line) ||
       /^guard[ -]?rails?\s*:\s*$/i.test(line) ||
       /^#{1,3}\s*collections?\s*:?\s*$/i.test(line) ||
@@ -123,6 +124,7 @@ function isInGuardrailSection(prefix: string): boolean {
       continue;
     }
     if (
+      /^#{1,3}\s*config\s*:?\s*$/i.test(line) ||
       /^#{1,3}\s*edges?\s*:?\s*$/i.test(line) ||
       /^#{1,3}\s*collections?\s*:?\s*$/i.test(line) ||
       /^#{1,3}\s*(?:key[ -]?values?|kv)\s*:?\s*$/i.test(line) ||
@@ -148,6 +150,7 @@ function isInCollectionSection(prefix: string): boolean {
       continue;
     }
     if (
+      /^#{1,3}\s*config\s*:?\s*$/i.test(line) ||
       /^#{1,3}\s*edges?\s*:?\s*$/i.test(line) ||
       /^#{1,3}\s*guard[ -]?rails?\s*:?\s*$/i.test(line) ||
       /^#{1,3}\s*(?:key[ -]?values?|kv)\s*:?\s*$/i.test(line) ||
@@ -171,6 +174,7 @@ function isInKeyValueSection(prefix: string): boolean {
       continue;
     }
     if (
+      /^#{1,3}\s*config\s*:?\s*$/i.test(line) ||
       /^#{1,3}\s*edges?\s*:?\s*$/i.test(line) ||
       /^#{1,3}\s*guard[ -]?rails?\s*:?\s*$/i.test(line) ||
       /^#{1,3}\s*collections?\s*:?\s*$/i.test(line) ||

@@ -1,5 +1,11 @@
 export const SAMPLE_SOURCE = `# Lead Scoring Flow
 
+### config
+  userId: "usr_42"
+  weight: 0.6
+  windowDays: 30
+  template: "Lead Score: {{score}} pts"
+
 ### node: start
 label: Start
 slug: start
@@ -11,8 +17,6 @@ agent:
 ### node: user_source
 label: User Context
 slug: input-user
-config:
-  userId: "usr_42"
 input:
   trigger: boolean
 output:
@@ -23,8 +27,6 @@ agent:
 ### node: profile_score
 label: Profile Score
 slug: score-profile
-config:
-  weight: 0.6
 input:
   userId: string
 output:
@@ -35,8 +37,6 @@ agent:
 ### node: activity_score
 label: Activity Score
 slug: score-activity
-config:
-  windowDays: 30
 input:
   userId: string
 output:
@@ -57,8 +57,6 @@ agent:
 ### node: format_badge
 label: Format Badge
 slug: text-template
-config:
-  template: "Lead Score: {{score}} pts"
 input:
   score: string
 output:
