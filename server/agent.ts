@@ -34,12 +34,10 @@ const HARNESS_INSTRUCTIONS = [
   "When you finish, reply with a short report of what changed and any command output that matters.",
 ].join("\n");
 
-const MANIFEST_TIMEOUT_MS = 10 * 60_000;
-const AGENT_TIMEOUT_MS = 5 * 60_000;
 const MODEL_LABEL =
   process.env.EVE_MODEL_LABEL?.trim() || "deepseek/deepseek-v4.1-flash";
 
-export type AgentErrorKind = "aborted" | "timeout" | "failed";
+export type AgentErrorKind = "aborted" | "failed";
 
 export class AgentRunError extends Error {
   readonly kind: AgentErrorKind;
@@ -147,17 +145,6 @@ function createClient(options: AgentRunOptions, mode: AgentMode): Client {
   });
 }
 
-function combinedSignal(
-  signal: AbortSignal | undefined,
-  timeoutMs: number
-): { signal: AbortSignal; timeout: AbortSignal } {
-  const timeout = AbortSignal.timeout(timeoutMs);
-  return {
-    signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
-    timeout,
-  };
-}
-
 /** Stream a delivery's events into throttled token progress updates. */
 async function consumeProgress(
   delivery: Delivery<unknown>,
@@ -209,14 +196,7 @@ async function consumeProgress(
   emit(true);
 }
 
-function toRunError(
-  error: unknown,
-  signal: AbortSignal,
-  timeout: AbortSignal
-): AgentRunError {
-  if (timeout.aborted) {
-    return new AgentRunError("Eve agent timed out.", "timeout");
-  }
+function toRunError(error: unknown, signal: AbortSignal): AgentRunError {
   if (signal.aborted) {
     return new AgentRunError("Eve agent run was aborted.", "aborted");
   }
@@ -229,10 +209,10 @@ function toRunError(
 async function runEveAgent(
   prompt: string,
   options: AgentRunOptions,
-  mode: AgentMode,
-  timeoutMs: number
+  mode: AgentMode
 ): Promise<{ text: string; model: string }> {
-  const { signal, timeout } = combinedSignal(options.signal, timeoutMs);
+  // No time limit: the turn runs until it finishes or the caller aborts.
+  const signal = options.signal ?? new AbortController().signal;
   const client = createClient(options, mode);
 
   try {
@@ -269,7 +249,7 @@ async function runEveAgent(
     }
   } catch (error) {
     if (error instanceof AgentRunError) throw error;
-    throw toRunError(error, signal, timeout);
+    throw toRunError(error, signal);
   }
 }
 
@@ -326,12 +306,7 @@ export async function runGraphAgent(
       ? buildManifestInput(input, options.source, options.history)
       : [instructionsFor(mode), "", input].join("\n");
 
-  const { text, model } = await runEveAgent(
-    prompt,
-    options,
-    mode,
-    mode === "manifest" ? MANIFEST_TIMEOUT_MS : AGENT_TIMEOUT_MS
-  );
+  const { text, model } = await runEveAgent(prompt, options, mode);
 
   if (mode !== "manifest") return { text, model };
 

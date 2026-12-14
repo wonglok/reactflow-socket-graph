@@ -73,6 +73,20 @@ Accepted (worked first try):
   time means a retry loop that waits on "already generating" is required when
   other nodes also share the model.
 
+Completion pass (step 1.0 re-run, promotion-sheet):
+- The node re-ran with 5 of 6 hero stills already on disk. The driver's
+  "skip <slug> (already present)" branch is correct behaviour — do not
+  re-render an accepted image just because the node ran again; re-read and
+  re-QA the existing PNGs instead.
+- An interrupted run leaves the sheet at a partial count (5/6, progress 83%)
+  with a pending card and no PNG. Restarting the driver for the single missing
+  slug (`node driver.mjs <slug>`) regenerates only that item and rebuilds the
+  index, so the sheet self-heals without touching accepted work.
+- All six hero units verified with `sips` at exactly 576x1024 and read visually
+  before the sheet was declared complete; hero-06 (rainbow covenant) rendered
+  correctly first try with the family of eight, the arching rainbow, the dove
+  on the tallest figure's shoulder and no on-screen lettering.
+
 Rejected / failure found this run:
 - **FLUX.3 paints cinematic noun phrases as literal on-screen text.** The
   hero-04 prompt contained "an enormous shaft of storm light breaks through the
@@ -89,3 +103,143 @@ Rejected / failure found this run:
 - A running driver from another node holds the single image slot; a fixed 20 s
   retry back-off on "already generating" was needed (20 s is enough, shorter
   naps just burn attempts).
+
+## Findings — idea-003, step 2.2 (characters-clothes wardrobe)
+
+Run: 10 wardrobe stills (Noah, Naamah, Shem, Ham, Japheth, Miriam, Keturah,
+Zara, Bala, Eldad), FLUX.3 Klein text-to-image, 576x1024, 14 steps, CFG 1,
+server `lok-macbookpro-m4` (fallback `m1max64g-lok`). 10/10 accepted.
+
+Accepted (worked first try):
+- A wardrobe prompt is its own medium: state the framing first ("full-length
+  wardrobe reference still, portrait framing"), then the pose that clears the
+  garment ("arms held slightly clear of his sides so the entire outfit reads
+  from head to sandals"), then every garment layer in the order it is worn
+  (underlayer -> tunic/dress -> belt -> outer layer -> footwear), then the
+  background and light.
+- "Plain seamless warm sandstone studio backdrop" + soft even key light keeps
+  the read on the fabric and prevents the backdrop from competing with the
+  costume; a "gentle shadow beneath his hem" grounds the figure.
+- Keeping the same closing style sentence (caricatured proportions, sculpted
+  fabric folds, 35mm shallow depth of field, "unlettered and clean") across all
+  ten files is what makes the wardrobe sheet look like one production.
+- Distinct silhouettes and palettes per character (undyed wool + pitch apron,
+  grey apron over clay linen, indigo work tunic, plum dress + chevron mantle,
+  crimson robe with gold hems, teal stripe robe) keep the family and the
+  townsfolk instantly readable even at thumbnail size.
+- One generation per file with a unique slug (`clothes-<name>-<trait>`); the
+  index sheet was rebuilt after every single image and the shared nav stayed at
+  the top.
+
+Rejected / failure found this run:
+- **A second driver (or a stale request) holds the single image slot.** Noah's
+  first eight attempts all returned "already generating an image" every ~20 s;
+  the run only progressed once the slot freed. Fix: keep the retry loop at
+  ~20 s back-off with up to 40 attempts and never treat the busy message as a
+  prompt failure.
+- Do not regenerate a good file: an existing slug is skipped unless `--force`,
+  so a re-run of the driver is idempotent and cannot silently replace a QA'd
+  wardrobe still.
+- QA is `sips` **plus** opening every PNG. This run all ten were re-opened and
+  read: full body head-to-feet, outfit matching the script, no extra limbs or
+  merged figures, no stray on-screen text, style consistent. Recorded in the
+  QA block of `build/characters/clothes/index.html`.
+
+## Findings — idea-003, step 2.1 (character faces)
+
+Run: 10 face portraits (Noah, Naamah, Shem, Ham, Japheth, Miriam, Keturah,
+Zara, Bala, Eldad), FLUX.3 Klein text-to-image, **512x512**, 14 steps, CFG 1,
+server `lok-macbookpro-m4` (fallback `m1max64g-lok`). 10/10 accepted (Shem
+needed one extra attempt).
+
+Accepted (worked first try):
+- A face prompt is the high-trust formula plus the project art style, in order:
+  eye-level medium close-up -> demographics and distinct features -> genuine
+  Duchenne smile with direct eye contact -> relaxed, angled pose with muted
+  attire -> softly blurred background -> soft diffused key light with glossy
+  catch-lights. Nine of ten files landed on the first completed render.
+- Faces are **512x512**, unlike the 576x1024 wardrobe and frame stills; using
+  the portrait default here would break the identity-reference size contract.
+- Unique slug per character (`<name>-<trait>`, e.g.
+  `ham-restless-skeptic`), one PNG each, `faces/index.html` rebuilt after
+  **every** image with the shared nav pinned at the top.
+- Distinct silhouette cues make the cast readable at thumbnail size: Naamah's
+  oatmeal head-wrap, Shem's sawdust cheek and mallet, Japheth's dove on the
+  shoulder, Bala's earring and indigo mantle, Eldad's striped olive-and-ochre
+  mantle. Faces alone are not enough for a family of lookalikes.
+- Prompts stay free of short cinematic noun phrases, so no portrait rendered
+  stray on-screen lettering (the step-1.0 "STORM LIGHT" failure did not recur).
+
+Rejected / failure found this run:
+- Shem returned no usable file on the first attempt (busy slot / transport) and
+  was retried; the retry loop, not a prompt change, is what fixed it — keep the
+  ~20 s back-off and never treat `already generating an image` as a prompt fault.
+- **A defect can be visible only at print scale.** Eldad's raised gesturing hand
+  looked fused and blobby in the 512x512 card; cropping the region with
+  `sips -c 220 220 --cropOffset 292 292` and upscaling with `sips -z 440 440`
+  showed a correct thumb plus curled fingers with the index raised. Verdict:
+  accept — do not regenerate a good file to chase a thumbnail artefact.
+
+Completion pass (step 2.1 re-run):
+- All ten accepted PNGs were re-checked with `sips` (exactly 512x512) and
+  re-opened and read. The idempotent driver logged `skip <slug> (already ok)`
+  for all ten, so nothing was re-rendered or overwritten and the index rebuilt
+  to 10/10.
+- **Keep manual QA notes in the index template, not the generated HTML.**
+  The QA block lives in `build/_temp/build-faces-index.mjs`; anything written
+  directly into `faces/index.html` disappears the next time the index is rebuilt.
+- Monitor progress was logged at each 10% milestone; a re-run logs the re-QA
+  pass rather than pretending new renders happened.
+
+## Findings — idea-003, step 3.0 (places)
+
+Run: 6 location stills extracted from `source/script.md` — `arid-valley-ark-yard-day`,
+`ark-boarding-ramp-dusk`, `ark-lower-deck-night`, `ark-upper-deck-drift-storm-day`,
+`ark-dove-window-golden-day`, `mount-ararat-new-world-day`. FLUX.3 Klein
+text-to-image, 576x1024, 14 steps, CFG 1, server `lok-macbookpro-m4`
+(fallback `m1max64g-lok`). 6/6 accepted.
+
+Accepted (worked first try):
+- A place prompt is an **establishing-shot brief**, ordered: framing & lens →
+  architecture / terrain → props and secondary life → light with its direction →
+  shared style sentence → "unlettered and clean". Every one of the six rendered
+  on the first attempt that found the server free.
+- Naming the set-defining props explicitly is what makes the still usable later
+  as a segment reference: "curved ribs and half-planked hull", "scaffold towers
+  and rope ladders", "pitch bucket on a pulley block", "low mud-brick city walls
+  in the heat haze" (valley); "long boarding ramp", "pairs of lions beside
+  gazelles, wolves beside sheep" (dusk); "two rows of boxy wooden stalls, heaps
+  of pale hay, wide open threshold" (lower deck); "tilted planked floor, sliding
+  hay trough, lanterns swinging on chains, latched slatted window" (upper deck);
+  "open square window, single golden shaft, white dove on the sill" (dove
+  window); "great door lowered onto wet earth, torrent of animals, broad
+  sweeping rainbow" (Ararat).
+- Interiors read best with one dominant light direction plus one accent: torches
+  warm-orange against cool rain-blue at the doorway; grey slatted storm light
+  against warm swinging lantern flames; a single golden shaft with visible dust
+  motes against dim cedar shadow.
+- Spatial wording ("left", "right", "middle distance", "low foreground") keeps
+  the compositions legible in the portrait crop and prevents animal pairs from
+  merging.
+- Unique slug per place (`<place>-<moment>-<timeofday>`), manifest entry written
+  after each render, `places/index.html` rebuilt after **every** accepted image,
+  shared nav kept at the top.
+
+Rejected / failure found this run:
+- **Interrupted runs leave a partially generated sheet.** This pass resumed with
+  2 of 6 PNGs on disk and all six manifest entries still marked `pending`. Fix:
+  re-read and re-QA the existing PNGs (do not re-render), recover the missing
+  seed from `gen-places.log` (`seed <n>` on the OK line), mark the entry
+  accepted, then render only the missing slugs.
+- **Shared-server contention is normal, not a prompt failure.** The driver
+  returned "Unsloth Studio is already generating an image; cancel it first" for
+  consecutive attempts; a 20 s back-off loop with up to 30 attempts absorbed it,
+  and each slug completed on the first attempt that found the slot free.
+- Do not trust a driver exit code for QA. All six PNGs were opened and read
+  (`sips` confirms 576x1024): ark + ramp + animal pairs at dusk, torch-lit stall
+  deck with rain at the threshold, tilted storm deck with dragging lantern
+  flames, dove in the golden shaft, and the lowered door with lions, bears,
+  doves and the rainbow arch. No stray on-screen text on any frame.
+- A `gen-.log` left behind by a previous pass was an empty-prompt failure
+  (`Missing --prompt TEXT`) caused by an unquoted variable; prompts are therefore
+  always passed to the driver as a **file path**, never as an inline argument.

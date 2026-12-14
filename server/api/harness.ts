@@ -175,20 +175,13 @@ export default defineHandler(async (event) => {
     console.error(`[harness] ${project}/${nodeId} failed:`, error);
 
     if (error instanceof AgentRunError) {
-      const status =
-        error.kind === "aborted"
-          ? 499
-          : error.kind === "timeout"
-            ? 504
-            : 502;
+      const status = error.kind === "aborted" ? 499 : 502;
       return json(
         {
           error:
             error.kind === "aborted"
               ? "Harness run was aborted."
-              : error.kind === "timeout"
-                ? "Harness run timed out."
-                : `Harness failed: ${error.message}. Check that the eve agent is running and its model is configured.`,
+              : `Harness failed: ${error.message}. Check that the eve agent is running and its model is configured.`,
         },
         status
       );

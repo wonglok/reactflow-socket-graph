@@ -77,6 +77,41 @@
     <li><span class="ok">Rule:</span> explicit left/right pair wording works in text-to-image; references need <code>--init</code> and are impossible in a text-only prompt.</li>
     <li><span class="ok">Rule:</span> one image at a time per server — wait ~20 s and retry on “already generating”; rebuild <code>index.html</code> after every PNG.</li>
     <li><span class="ok">Rule:</span> QA = <code>sips -g pixelWidth -g pixelHeight</code> <em>and</em> opening the PNG; the text defect was invisible in logs.</li>
+    <li><span class="ok">Pass:</span> completion re-run — hero-01..hero-05 already accepted on disk were re-read and re-QA'd (all 576x1024, on-style, unlettered) and skipped, not re-rendered; only the missing <code>hero-06-the-rainbow-covenant</code> was generated, and the sheet rebuilt to 6/6 with the shared nav intact.</li>
+    <li><span class="ok">Rule:</span> an interrupted run self-heals — restart the driver for the single missing slug (<code>node driver.mjs &lt;slug&gt;</code>); it skips present files and rebuilds <code>index.html</code> after every generation.</li>
+  </ul>
+
+  <h2>Field notes — idea-003 step 2.1 (character faces)</h2>
+  <ul>
+    <li><span class="ok">Pass:</span> 10 face portraits (Noah, Naamah, Shem, Ham, Japheth, Miriam, Keturah, Zara, Bala, Eldad), FLUX.3 Klein text-to-image, 512x512 @14 steps, CFG 1 — 10/10 accepted (one extra attempt on Shem).</li>
+    <li><span class="ok">Rule:</span> a face prompt follows the high-trust formula and adds the project 3D-art-style sentence: eye-level MCU → demographics and distinct features → Duchenne smile plus direct eye contact → relaxed angled pose and muted attire → soft-bokeh background → soft diffused key with catch-lights.</li>
+    <li><span class="ok">Rule:</span> 512x512 is the face size (never the 576x1024 portrait default); give each portrait a unique slug and rebuild <code>faces/index.html</code> after every PNG, shared nav on top.</li>
+    <li><span class="no">Watch:</span> distinct silhouettes carry the cast at thumbnail size — a head-wrap and shawl for Naamah, sawdust and mallet for Shem, a dove on the shoulder for Japheth, an earring and indigo mantle for Bala; portraits that differ only in face would read as one person.</li>
+    <li><span class="ok">Pass:</span> completion re-run — all 10 accepted PNGs re-verified at exactly 512x512 and re-read (identity, expression, background bokeh, no text, no extra figures); the driver logged <code>skip &lt;slug&gt; (already ok)</code> for every file and rebuilt the index to 10/10 with no re-render.</li>
+    <li><span class="ok">Rule:</span> QA suspicious hands by cropping and enlarging (<code>sips -c</code>, then <code>sips -z</code>) — Eldad’s raised gesturing hand looked blobby at 512x512 but is anatomically correct when zoomed, so it was accepted rather than needlessly regenerated.</li>
+    <li><span class="ok">Rule:</span> keep the QA block inside the index <em>template</em> (<code>build-faces-index.mjs</code>), not in the generated HTML — any later rebuild would otherwise wipe the hand-written QA notes.</li>
+  </ul>
+
+  <h2>Field notes — idea-003 step 2.2 (character clothes)</h2>
+  <ul>
+    <li><span class="ok">Pass:</span> 10 wardrobe stills (Noah, Naamah, Shem, Ham, Japheth, Miriam, Keturah, Zara, Bala, Eldad), FLUX.3 Klein text-to-image, 576x1024 @14 steps, CFG 1 — 10/10 accepted on the first completed render.</li>
+    <li><span class="ok">Rule:</span> wardrobe prompts state framing → pose that clears the garment → every layer in wearing order → backdrop and light, and end with the shared style sentence so the sheet reads as one production.</li>
+    <li><span class="ok">Rule:</span> “plain seamless warm sandstone studio backdrop” plus a soft even key and a shadow under the hem keeps the read on the fabric; a unique slug per file, never overwritten.</li>
+    <li><span class="no">Watch:</span> the single image slot can be held by another driver — eight consecutive “already generating an image” replies (~20 s apart) before the slot freed; never treat that as a prompt failure.</li>
+    <li><span class="ok">Rule:</span> re-runs are idempotent — an existing slug is skipped unless <code>--force</code>, so a QA’d wardrobe still cannot be silently replaced.</li>
+    <li><span class="ok">Rule:</span> QA = <code>sips</code> at exactly 576x1024 <em>and</em> opening every PNG (full body, outfit matches the script, no text, no extra limbs); verdicts are recorded in the sheet’s QA block.</li>
+  </ul>
+
+  <h2>Field notes — idea-003 step 3.0 (places)</h2>
+  <ul>
+    <li><span class="ok">Pass:</span> 6 location stills extracted from <code>source/script.md</code> (arid valley ark yard, boarding ramp at dusk, lower deck at night, upper deck in the storm, dove window, Mount Ararat) — FLUX.3 Klein text-to-image, 576x1024 @14 steps, CFG 1 — 6/6 accepted.</li>
+    <li><span class="ok">Rule:</span> a place prompt is an establishing-shot brief: framing and lens first, then the architecture/terrain, then props and secondary life, then the light with its direction, then the shared style sentence, closing with “unlettered and clean”.</li>
+    <li><span class="ok">Rule:</span> a place must stay readable as a set for the later segments — the arid valley keeps the half-planked hull plus scaffolding, the ramp keeps lions/gazelles left and wolves/sheep right, Ararat keeps the lowered door and the rainbow arch.</li>
+    <li><span class="ok">Rule:</span> interior decks read best with one strong light direction and a controlled palette: torches + rain-blue doorway (lower deck), grey slatted storm light + warm swinging lanterns (upper deck), a single golden shaft with dust motes (dove window).</li>
+    <li><span class="no">Watch:</span> the run was interrupted mid-sequence and resumed — 2 of 6 PNGs were already on disk. Re-read and re-QA existing files instead of re-rendering, and recover the lost seed from the generation log.</li>
+    <li><span class="no">Watch:</span> the shared FLUX slot returns “already generating an image”; a 20 s back-off loop with up to 30 attempts absorbed the contention and every retry landed on the first attempt that found the server free.</li>
+    <li><span class="ok">Rule:</span> one image at a time, unique slug per place, manifest updated and <code>places/index.html</code> rebuilt after <em>every</em> accepted PNG, monitor line posted after every image.</li>
+    <li><span class="ok">Rule:</span> QA = <code>sips</code> at exactly 576x1024 <em>and</em> opening every PNG (composition, requested props/animals, no stray on-screen text, shared art style); all six were read before the sheet was declared complete.</li>
   </ul>
 
   <h2>Video quick rules</h2>

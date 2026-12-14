@@ -203,9 +203,7 @@ export default defineHandler(async (event) => {
       error instanceof AgentRunError
         ? error.kind === "aborted"
           ? 499
-          : error.kind === "timeout"
-            ? 504
-            : 502
+          : 502
         : error instanceof SyntaxError
           ? 400
           : 500;

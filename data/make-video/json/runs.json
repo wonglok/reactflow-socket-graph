@@ -1,8 +1,240 @@
 {
   "version": 1,
   "project": "make-video",
-  "updatedAt": "2026-12-14T05:54:15.462Z",
+  "updatedAt": "2026-12-14T06:33:56.185Z",
   "runs": [
+    {
+      "id": "2091d986-6c1e-4775-8112-3c3ae0879c09",
+      "startedAt": "2026-12-14T06:28:55.880Z",
+      "finishedAt": "2026-12-14T06:33:56.183Z",
+      "status": "error",
+      "waves": [
+        [
+          "start"
+        ],
+        [
+          "promotion_sheet",
+          "characters_faces",
+          "characters_clothes",
+          "places"
+        ],
+        [
+          "segment_plan"
+        ],
+        [
+          "segment_frame_images",
+          "lyrics_music",
+          "overlays"
+        ],
+        [
+          "segment_videos"
+        ],
+        [
+          "final_render"
+        ],
+        [
+          "end"
+        ]
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Start",
+          "handlerType": "start",
+          "status": "success",
+          "outputs": {
+            "trigger": true
+          }
+        },
+        {
+          "id": "promotion_sheet",
+          "label": "Promotion Sheet",
+          "handlerType": "image-flux-ai",
+          "status": "success",
+          "outputs": {
+            "promotionSheet": "./video/idea-003/build/promotion-sheet/index.html"
+          }
+        },
+        {
+          "id": "characters_faces",
+          "label": "Character Faces",
+          "handlerType": "image-flux-ai",
+          "status": "running"
+        },
+        {
+          "id": "characters_clothes",
+          "label": "Character Clothes",
+          "handlerType": "image-flux-ai",
+          "status": "success",
+          "outputs": {
+            "clothes": "./video/idea-003/build/characters/clothes/index.html"
+          }
+        },
+        {
+          "id": "places",
+          "label": "Places",
+          "handlerType": "image-flux-ai",
+          "status": "error",
+          "error": "Eve agent timed out."
+        },
+        {
+          "id": "segment_plan",
+          "label": "Segment Plan",
+          "handlerType": "plan-segments",
+          "status": "idle"
+        },
+        {
+          "id": "segment_frame_images",
+          "label": "Segment Frame Images",
+          "handlerType": "image-flux-ai",
+          "status": "idle"
+        },
+        {
+          "id": "segment_videos",
+          "label": "Segment Videos",
+          "handlerType": "video-ltx25",
+          "status": "idle"
+        },
+        {
+          "id": "lyrics_music",
+          "label": "Lyrics and Music",
+          "handlerType": "music-minimax-music",
+          "status": "idle"
+        },
+        {
+          "id": "overlays",
+          "label": "Overlays",
+          "handlerType": "render-overlays",
+          "status": "idle"
+        },
+        {
+          "id": "final_render",
+          "label": "Final Render",
+          "handlerType": "render-video",
+          "status": "idle"
+        },
+        {
+          "id": "end",
+          "label": "End",
+          "handlerType": "end",
+          "status": "idle"
+        }
+      ],
+      "error": "Node \"places\" failed: Eve agent timed out."
+    },
+    {
+      "id": "c0e4efeb-316d-4328-b3b2-1e373986b683",
+      "startedAt": "2026-12-14T06:15:20.000Z",
+      "finishedAt": "2026-12-14T06:20:20.241Z",
+      "status": "error",
+      "waves": [
+        [
+          "start"
+        ],
+        [
+          "promotion_sheet",
+          "characters_faces",
+          "characters_clothes",
+          "places"
+        ],
+        [
+          "segment_plan"
+        ],
+        [
+          "segment_frame_images",
+          "lyrics_music",
+          "overlays"
+        ],
+        [
+          "segment_videos"
+        ],
+        [
+          "final_render"
+        ],
+        [
+          "end"
+        ]
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Start",
+          "handlerType": "start",
+          "status": "success",
+          "outputs": {
+            "trigger": true
+          }
+        },
+        {
+          "id": "promotion_sheet",
+          "label": "Promotion Sheet",
+          "handlerType": "image-flux-ai",
+          "status": "running"
+        },
+        {
+          "id": "characters_faces",
+          "label": "Character Faces",
+          "handlerType": "image-flux-ai",
+          "status": "running"
+        },
+        {
+          "id": "characters_clothes",
+          "label": "Character Clothes",
+          "handlerType": "image-flux-ai",
+          "status": "running"
+        },
+        {
+          "id": "places",
+          "label": "Places",
+          "handlerType": "image-flux-ai",
+          "status": "error",
+          "error": "Eve agent timed out."
+        },
+        {
+          "id": "segment_plan",
+          "label": "Segment Plan",
+          "handlerType": "plan-segments",
+          "status": "idle"
+        },
+        {
+          "id": "segment_frame_images",
+          "label": "Segment Frame Images",
+          "handlerType": "image-flux-ai",
+          "status": "idle"
+        },
+        {
+          "id": "segment_videos",
+          "label": "Segment Videos",
+          "handlerType": "video-ltx25",
+          "status": "idle"
+        },
+        {
+          "id": "lyrics_music",
+          "label": "Lyrics and Music",
+          "handlerType": "music-minimax-music",
+          "status": "idle"
+        },
+        {
+          "id": "overlays",
+          "label": "Overlays",
+          "handlerType": "render-overlays",
+          "status": "idle"
+        },
+        {
+          "id": "final_render",
+          "label": "Final Render",
+          "handlerType": "render-video",
+          "status": "idle"
+        },
+        {
+          "id": "end",
+          "label": "End",
+          "handlerType": "end",
+          "status": "idle"
+        }
+      ],
+      "error": "Node \"places\" failed: Eve agent timed out."
+    },
     {
       "id": "ef6eb2c1-14ec-421e-bb7d-0caa6f20c297",
       "startedAt": "2026-12-14T05:48:57.954Z",

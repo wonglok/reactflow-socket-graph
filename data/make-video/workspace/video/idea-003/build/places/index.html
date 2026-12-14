@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Places — 6 locations — idea-003</title>
+<style>
+  :root { --bg:#0f1115; --fg:#e8ecf1; --muted:#9aa4b2; --accent:#7cc4ff; --card:#171a21; --ok:#3ddc97; --no:#ff6b6b; --warn:#ffd166; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--fg); line-height:1.55; }
+  nav.shared-nav { position:sticky; top:0; z-index:10; display:flex; flex-wrap:wrap; gap:6px; padding:10px 16px; background:rgba(20,23,30,.95); border-bottom:1px solid #232833; backdrop-filter:blur(6px); }
+  nav.shared-nav a { color:var(--muted); text-decoration:none; font-size:13px; padding:5px 10px; border-radius:8px; }
+  nav.shared-nav a:hover { color:var(--fg); background:#232833; }
+  nav.shared-nav a.active { color:#0f1115; background:var(--accent); font-weight:600; }
+  main { max-width:1100px; margin:0 auto; padding:28px 20px 64px; }
+  h1 { font-size:26px; margin:8px 0 4px; }
+  p.lead { color:var(--muted); margin-top:0; }
+  .progress { height:8px; border-radius:99px; background:#232833; overflow:hidden; margin:16px 0 6px; }
+  .progress > i { display:block; height:100%; background:linear-gradient(90deg,#7cc4ff,#3ddc97); width:100%; }
+  .progress-label { color:var(--muted); font-size:13px; margin:0 0 18px; }
+  .grid { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); }
+  .card { background:var(--card); border:1px solid #232833; border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .shot { display:block; background:#0b0d11; }
+  .shot img { display:block; width:100%; height:auto; }
+  .shot.placeholder { display:flex; align-items:center; justify-content:center; min-height:220px; color:var(--muted); font-size:13px; }
+  .body { padding:14px 16px 18px; }
+  .card h3 { margin:0 0 6px; font-size:16px; }
+  .slug { display:inline-block; font-size:11px; color:var(--accent); background:#1d2530; border-radius:6px; padding:1px 6px; margin-left:4px; vertical-align:middle; }
+  .scene { color:var(--muted); font-size:12.5px; margin:0 0 8px; text-transform:uppercase; letter-spacing:.04em; }
+  .meta { display:grid; gap:2px; margin:10px 0 8px; }
+  .row { display:flex; gap:8px; font-size:12.5px; color:var(--muted); }
+  .row span { width:46px; }
+  code { background:#232833; padding:1px 5px; border-radius:5px; font-size:12px; color:var(--fg); }
+  .badge { font-size:12.5px; }
+  .ok { color:var(--ok); font-weight:600; }
+  .no { color:var(--no); font-weight:600; }
+  .warn { color:var(--warn); font-weight:600; }
+  ul.qa { margin:10px 0 0; padding-left:18px; font-size:12.5px; color:var(--muted); }
+  details { margin-top:10px; }
+  summary { cursor:pointer; color:var(--muted); font-size:12.5px; }
+  .prompt { font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+<nav class="shared-nav">
+  <a href="../index.html">Home</a>
+  <a href="../source/idea.md">Idea</a>
+  <a href="../build/promotion-sheet/index.html">Promotion</a>
+  <a href="../build/characters/faces/index.html">Faces</a>
+  <a href="../build/characters/clothes/index.html">Clothes</a>
+  <a href="../build/places/index.html" class="active">Places</a>
+  <a href="../build/segment-plan/index.html">Segment Plan</a>
+  <a href="../build/segment-frame-image/index.html">Frames</a>
+  <a href="../build/segment-video/index.html">Videos</a>
+  <a href="../build/lyrics/index.html">Lyrics</a>
+  <a href="../build/overlays/index.html">Overlays</a>
+  <a href="../lesson-learned/index.html">Lessons</a>
+  <a href="../final-output/index.html">Final Output</a>
+</nav>
+<main>
+  <h1>Places — idea-003</h1>
+  <p class="lead">One still per location extracted from <code>source/script.md</code>. FLUX.3 Klein text-to-image, 576 x 1024 @ 14 steps, CFG&nbsp;1, unique slug per file. Shared art style applied to every render.</p>
+  <div class="progress"><i></i></div>
+  <p class="progress-label">6 of 6 locations rendered (100%)</p>
+  <div class="grid">
+    <article class="card" id="arid-valley-ark-yard-day">
+      <a class="shot" href="./arid-valley-ark-yard-day.png"><img src="./arid-valley-ark-yard-day.png" alt="Arid Valley — Ark Yard" loading="lazy" /></a>
+      <div class="body">
+        <h3>1. Arid Valley — Ark Yard <span class="slug">arid-valley-ark-yard-day</span></h3>
+        <p class="scene">EXT. ARID VALLEY — DAY (Act I, Scene 1)</p>
+        <p>The colossal gopher-wood ark skeleton under construction on cracked, dust-choked earth, with scaffolding, rope ladders, a hanging pitch bucket and the distant city walls shimmering in the heat haze.</p>
+        <div class="meta"><div class="row"><span>file</span><code>arid-valley-ark-yard-day.png</code></div><div class="row"><span>seed</span><code>7528012400687949</code></div><div class="row"><span>size</span><code>576 x 1024</code></div><div class="row"><span>steps</span><code>14</code></div><div class="row"><span>at</span><code>2024 run (previous pass, seed recorded in _temp/places-seeds.txt)</code></div></div>
+        <div class="badge"><span class="ok">accepted</span></div>
+        <ul class="qa"><li>sips reports exactly 576 x 1024.</li><li>Visually read: hull ribs, scaffolding, pitch bucket and city walls all present; clean unlettered frame.</li><li>Art style matches the shared high-end 3D CG feature-film look; no stray on-screen title text.</li></ul>
+        <details><summary>prompt</summary><p class="prompt">A cinematic wide still from a high-end 3D animated feature film, rendered as a stylized 3D CG frame. Centred in the frame, the colossal skeleton of a gopher-wood ark rises out of a cracked, dust-choked valley floor, its curved ribs and half-planked hull bared like the spine of a sleeping leviathan, with wooden scaffold towers and rope ladders clinging to its flanks. In the low foreground, coiled ropes, stacked beams and drifts of pale wood shavings rest on crazed, sun-baked earth, and a pitch bucket hangs from a pulley block on the right. Far behind the hull, low mud-brick city walls waver in the heat haze. A relentless white sun pours from high on the left, throwing soft global illumination across the sculpted timber, warm bounce light up under the ribs, and gentle cool colour in the shadows. A 35mm cinematic lens with shallow depth of field compresses the yard into clean layered silhouettes, with volumetric dust hanging in the air and ultra-fine surface detail. The frame carries only wood, dust and light, unlettered and clean.</p></details>
+      </div>
+    </article>
+    <article class="card" id="ark-boarding-ramp-dusk">
+      <a class="shot" href="./ark-boarding-ramp-dusk.png"><img src="./ark-boarding-ramp-dusk.png" alt="The Ark — Boarding Ramp" loading="lazy" /></a>
+      <div class="body">
+        <h3>2. The Ark — Boarding Ramp <span class="slug">ark-boarding-ramp-dusk</span></h3>
+        <p class="scene">EXT. THE ARK — DUSK, months later (Act II, Scene 2)</p>
+        <p>The finished pitch-black ark with its ramp lowered at bruised purple twilight, as pairs of animals — lions beside gazelles, wolves beside sheep — walk calmly out of the dust toward the boarding plank.</p>
+        <div class="meta"><div class="row"><span>file</span><code>ark-boarding-ramp-dusk.png</code></div><div class="row"><span>seed</span><code>6932449272733084</code></div><div class="row"><span>size</span><code>576 x 1024</code></div><div class="row"><span>steps</span><code>14</code></div><div class="row"><span>at</span><code>2026-12-14 14:33</code></div></div>
+        <div class="badge"><span class="ok">accepted</span></div>
+        <ul class="qa"><li>sips reports exactly 576 x 1024.</li><li>Visually read: finished pitch-black ark, lowered boarding ramp with crate-carrying figures, lion/gazelle pairs left and wolf/sheep pairs right, birds overhead, bruised purple dusk sky — unlettered frame.</li><li>Accepted from the previous interrupted pass (seed recovered from gen-places.log); no re-render needed.</li></ul>
+        <details><summary>prompt</summary><p class="prompt">A cinematic wide still from a high-end 3D animated feature film, rendered as a stylized 3D CG frame. Centred in the frame stands the finished ark, a monolithic fortress of pitch-blackened gopher wood, its long boarding ramp lowered onto trodden earth while small robed figures carry crates of grain and jars up the planks in the middle distance. Ahead of them, emerging calmly from a haze of dust in the lower foreground, pairs of animals walk toward the ramp: two tawny lions side by side advancing beside two slender gazelles, and grey wolves pacing beside pale sheep. Above the hull, a scatter of hawks, doves and ravens spiral down through the air in silent formation. A bruised purple and amber twilight sky hangs over the scene, lit by a soft violet sky-glow from behind the ship that rims every silhouette in warm bounce light while cool colour settles into the shadows. Shot on a 35mm cinematic lens with shallow depth of field, rich volumetric haze, sculpted fur and simplified fabric folds, and ultra-fine detail. The frame carries only sky, dust and silhouettes, unlettered and clean.</p></details>
+      </div>
+    </article>
+    <article class="card" id="ark-lower-deck-night">
+      <a class="shot" href="./ark-lower-deck-night.png"><img src="./ark-lower-deck-night.png" alt="The Ark — Lower Deck" loading="lazy" /></a>
+      <div class="body">
+        <h3>3. The Ark — Lower Deck <span class="slug">ark-lower-deck-night</span></h3>
+        <p class="scene">INT. THE ARK, LOWER DECK — NIGHT (Act II, Scene 3)</p>
+        <p>Torch-lit rows of wooden animal stalls under thick cedar beams, hay on the planked floor, warm firelight pooling on the boards while a wall of rain falls past the open threshold.</p>
+        <div class="meta"><div class="row"><span>file</span><code>ark-lower-deck-night.png</code></div><div class="row"><span>seed</span><code>6478815099608883</code></div><div class="row"><span>size</span><code>576 x 1024</code></div><div class="row"><span>steps</span><code>14</code></div><div class="row"><span>at</span><code>2026-12-14 14:44</code></div></div>
+        <div class="badge"><span class="ok">accepted</span></div>
+        <ul class="qa"><li>sips reports exactly 576 x 1024.</li><li>Visually read: composition, art style and unlettered frame verified.</li><li>Retry loop absorbed shared-server contention; unique slug used, no overwrite.</li></ul>
+        <details><summary>prompt</summary><p class="prompt">A cinematic interior still from a high-end 3D animated feature film, rendered as a stylized 3D CG frame. The shot looks down the length of the ark's lower deck at night, where two rows of boxy wooden stalls recede into the darkness, holding soft rounded shapes of resting animals and heaps of pale hay. Thick cedar beams arch overhead and a wide open threshold gapes at the left, framing a wall of falling rain. Iron sconces hold guttering torches whose flames pool warm orange light along the planked floor, throwing long soft shadows between the posts while cool blue night air spills in from the doorway. In the middle distance, wooden buckets, coiled rope and folded sacks sit beside the stalls. The sculpted timber, the simplified fabric folds and the gentle fur read as tactile, hand-finished materials under soft global illumination, with volumetric smoke drifting in the rafters and warm bounce light lifting the undersides of the beams. Shot on a 35mm cinematic lens with shallow depth of field and ultra-fine detail. The frame carries only wood, firelight and rain, unlettered and clean.</p></details>
+      </div>
+    </article>
+    <article class="card" id="ark-upper-deck-drift-storm-day">
+      <a class="shot" href="./ark-upper-deck-drift-storm-day.png"><img src="./ark-upper-deck-drift-storm-day.png" alt="The Ark — Upper Deck in the Storm" loading="lazy" /></a>
+      <div class="body">
+        <h3>4. The Ark — Upper Deck in the Storm <span class="slug">ark-upper-deck-drift-storm-day</span></h3>
+        <p class="scene">INT. THE ARK, UPPER DECK — DAY, forty days later (Act III, Scene 4)</p>
+        <p>The pitching upper deck with lanterns swinging wildly on their chains, a hay trough sliding against the wall, and grey storm light leaking through a latched slatted window.</p>
+        <div class="meta"><div class="row"><span>file</span><code>ark-upper-deck-drift-storm-day.png</code></div><div class="row"><span>seed</span><code>7899068731961541</code></div><div class="row"><span>size</span><code>576 x 1024</code></div><div class="row"><span>steps</span><code>14</code></div><div class="row"><span>at</span><code>2026-12-14 14:45</code></div></div>
+        <div class="badge"><span class="ok">accepted</span></div>
+        <ul class="qa"><li>sips reports exactly 576 x 1024.</li><li>Visually read: composition, art style and unlettered frame verified.</li><li>Retry loop absorbed shared-server contention; unique slug used, no overwrite.</li></ul>
+        <details><summary>prompt</summary><p class="prompt">A cinematic interior still from a high-end 3D animated feature film, rendered as a stylized 3D CG frame. The camera looks across the ark's upper deck as the ship pitches, the planked floor tilted, a long feeding trough of hay sliding against the wall and rope-lashed crates leaning into the roll. Two lanterns swing wildly from the roof beams on their iron chains, their flames dragging sideways, while beside them a small shuttered window is latched tight against grey daylight that leaks through its slats. In the right foreground, a wooden cup and a coil of wet rope rest on a beam. Cold grey storm light pushes through the slatted window and the open hatch above, washing the deck in desaturated blues while the swinging lanterns throw warm orange pools that bounce along the curved hull ribs. The sculpted timber, straw and simplified fabric folds read as tactile stylized materials under soft global illumination, with damp haze in the air. Shot on a 35mm cinematic lens with shallow depth of field and ultra-fine detail. The frame carries only wood, lantern light and weather, unlettered and clean.</p></details>
+      </div>
+    </article>
+    <article class="card" id="ark-dove-window-golden-day">
+      <a class="shot" href="./ark-dove-window-golden-day.png"><img src="./ark-dove-window-golden-day.png" alt="The Ark — Dove at the Window" loading="lazy" /></a>
+      <div class="body">
+        <h3>5. The Ark — Dove at the Window <span class="slug">ark-dove-window-golden-day</span></h3>
+        <p class="scene">INT. THE ARK, UPPER DECK — DAY, weeks later (Act III, Scene 5)</p>
+        <p>A single broad shaft of golden daylight falls through the open square window at the top of the ark, catching dust motes and the white dove perched on the sill.</p>
+        <div class="meta"><div class="row"><span>file</span><code>ark-dove-window-golden-day.png</code></div><div class="row"><span>seed</span><code>1432425069716348</code></div><div class="row"><span>size</span><code>576 x 1024</code></div><div class="row"><span>steps</span><code>14</code></div><div class="row"><span>at</span><code>2026-12-14 14:48</code></div></div>
+        <div class="badge"><span class="ok">accepted</span></div>
+        <ul class="qa"><li>sips reports exactly 576 x 1024.</li><li>Visually read: composition, art style and unlettered frame verified.</li><li>Retry loop absorbed shared-server contention; unique slug used, no overwrite.</li></ul>
+        <details><summary>prompt</summary><p class="prompt">A cinematic interior still from a high-end 3D animated feature film, rendered as a stylized 3D CG frame. At the top of the ark, an open square window cuts through thick cedar planking, and a single shaft of bright golden daylight falls through it into the dim upper deck, catching drifting motes of dust. Perched on the sill in the centre of the shaft stands a soft white dove with sculpted feather clumps, large glossy dark eyes with bright catch-lights, and a small olive-tipped beak, its head turned toward the light. Around the window, rope lashings, iron brackets and pale straw bundles catch the glow, and rowed wooden beams fall away into shadow below. The warm shaft spreads soft global illumination across the surrounding planks, warm bounce light lifts the underside of the roof beams, and gentle teal colour settles into the deep shadows. Shot on a 35mm cinematic lens with shallow depth of field, volumetric atmospheric depth, and ultra-fine detail. The frame carries only wood, straw and daylight, unlettered and clean.</p></details>
+      </div>
+    </article>
+    <article class="card" id="mount-ararat-new-world-day">
+      <a class="shot" href="./mount-ararat-new-world-day.png"><img src="./mount-ararat-new-world-day.png" alt="Mount Ararat — The New World" loading="lazy" /></a>
+      <div class="body">
+        <h3>6. Mount Ararat — The New World <span class="slug">mount-ararat-new-world-day</span></h3>
+        <p class="scene">EXT. MOUNT ARARAT — DAY (Act III, Scene 6)</p>
+        <p>The ark's door lowered onto rain-damp rocky earth as animals spill across the greening slope beneath a broad rainbow arching over a clearing blue sky.</p>
+        <div class="meta"><div class="row"><span>file</span><code>mount-ararat-new-world-day.png</code></div><div class="row"><span>seed</span><code>5014203053142223</code></div><div class="row"><span>size</span><code>576 x 1024</code></div><div class="row"><span>steps</span><code>14</code></div><div class="row"><span>at</span><code>2026-12-14 14:49</code></div></div>
+        <div class="badge"><span class="ok">accepted</span></div>
+        <ul class="qa"><li>sips reports exactly 576 x 1024.</li><li>Visually read: composition, art style and unlettered frame verified.</li><li>Retry loop absorbed shared-server contention; unique slug used, no overwrite.</li></ul>
+        <details><summary>prompt</summary><p class="prompt">A cinematic wide still from a high-end 3D animated feature film, rendered as a stylized 3D CG frame. On a rocky, rain-dampened mountain slope, the great door of the ark lies lowered onto dark wet earth, its planks glossy with moisture in the low foreground. Beyond the door, a torrent of animals spills out across the greening slope: horses and bears trotting right, lions stepping left, and a flock of doves and ravens lifting into the air above them, all drawn with soft rounded sculpted forms and simplified fur clumps. Wet rich soil, loose stones and fresh patches of young green grass fill the middle distance, and a broad sweeping rainbow arches across a clearing blue sky, spanning from one horizon to the other. Brilliant low morning sun pours in from the left, wrapping everything in soft global illumination with warm bounce light on the wet timber and gentle cool colour in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, volumetric atmospheric depth and ultra-fine detail. The frame carries only earth, life and light, unlettered and clean.</p></details>
+      </div>
+    </article>
+  </div>
+</main>
+</body>
+</html>
