@@ -12,10 +12,10 @@ type Section =
   | null;
 
 const TEXT_TOKEN =
-  /(@input\.[A-Za-z_][A-Za-z0-9_-]*|@output\b|@[A-Za-z_][A-Za-z0-9_-]*(?:\.[A-Za-z_][A-Za-z0-9_-]*){0,2}|->|"(?:[^"\\]|\\.)*"|\b(?:true|false|null)\b|\b-?\d+(?:\.\d+)?\b)/g;
+  /(@input\.[A-Za-z_][A-Za-z0-9_-]*|@output(?:\.[A-Za-z_][A-Za-z0-9_-]*)*|@[A-Za-z_][A-Za-z0-9_-]*(?:\.[A-Za-z_][A-Za-z0-9_-]*){0,2}|->|"(?:[^"\\]|\\.)*"|\b(?:true|false|null)\b|\b-?\d+(?:\.\d+)?\b)/g;
 
 const ARROW_TOKEN =
-  /(guard[ -]?rails?\b|<-|->|=|@input\.[A-Za-z_][A-Za-z0-9_-]*|@output\b|@[A-Za-z_][A-Za-z0-9_-]*(?:\.[A-Za-z_][A-Za-z0-9_-]*){0,2}|"(?:[^"\\]|\\.)*"|\b-?\d+(?:\.\d+)?\b)/gi;
+  /(guard[ -]?rails?\b|<-|->|=|@input\.[A-Za-z_][A-Za-z0-9_-]*|@output(?:\.[A-Za-z_][A-Za-z0-9_-]*)*|@[A-Za-z_][A-Za-z0-9_-]*(?:\.[A-Za-z_][A-Za-z0-9_-]*){0,2}|"(?:[^"\\]|\\.)*"|\b-?\d+(?:\.\d+)?\b)/gi;
 
 function tokenClass(token: string): string {
   if (/^@input\./.test(token)) {
@@ -24,7 +24,7 @@ function tokenClass(token: string): string {
   if (/^@config(?:\.|$)/.test(token)) {
     return "rounded-[2px] bg-amber-100 text-amber-700";
   }
-  if (token === "@output") {
+  if (/^@output(?:\.|$)/.test(token)) {
     return "rounded-[2px] bg-emerald-100 text-emerald-700";
   }
   if (token.startsWith("@")) {

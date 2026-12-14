@@ -32,7 +32,7 @@ interface TextNodeEditorProps {
 }
 
 const TOKEN_RE =
-  /(@input\.[A-Za-z0-9_-]+|@config\.[A-Za-z0-9_.-]+|@output\b|@[A-Za-z0-9_-]+)/g;
+  /(@input\.[A-Za-z0-9_-]+|@config\.[A-Za-z0-9_.-]+|@output(?:\.[A-Za-z0-9_-]+)*|@[A-Za-z0-9_-]+)/g;
 const INPUT_TRIGGER = /@input\.([A-Za-z0-9_-]*)$/;
 const CONFIG_TRIGGER = /@config\.([A-Za-z0-9_.-]*)$/;
 const AT_TRIGGER = /@([A-Za-z0-9_-]*)$/;
@@ -47,7 +47,8 @@ const DOT_COLORS: Record<Suggestion["kind"], string> = {
 const TOKEN_COLORS = (token: string) => {
   if (/^@input\./.test(token)) return "rounded-[2px] bg-sky-100 text-sky-700";
   if (/^@config\./.test(token)) return "rounded-[2px] bg-amber-100 text-amber-700";
-  if (token === "@output") return "rounded-[2px] bg-emerald-100 text-emerald-700";
+  if (/^@output(?:\.|$)/.test(token))
+    return "rounded-[2px] bg-emerald-100 text-emerald-700";
   return "rounded-[2px] bg-violet-100 text-violet-700";
 };
 
