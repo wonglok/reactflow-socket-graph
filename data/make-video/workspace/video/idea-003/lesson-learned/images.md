@@ -318,3 +318,62 @@ Rejected / avoided this run:
 - Do not trust the run log for QA — the six files were opened and looked at
   before the sheet was declared complete, and monitor lines were posted at each
   10% milestone of the QA pass.
+
+## Findings — idea-003, step 8.0 (overlays, HTML + CSS → PNG)
+
+Step 8.0 renders no FLUX frames: the 24 overlays are HTML + CSS documents
+rasterised to transparent PNGs by headless Chrome. The image-QA habits carry
+over unchanged, because the failure modes are the same ones — a file that looks
+fine in a log and wrong on screen.
+
+What shipped:
+
+- 24 accepted overlays at exactly 576x1024 with alpha — 1 title card, 3 act
+  cards, 16 segment lower thirds, 1 hero-unit motif, 1 pull quote, 1 end card,
+  1 corner brand bug. One unique slug per file, `build/overlays/index.html`
+  rebuilt after every render with the shared navigation menu on top.
+- Brand kit: ink `#0f1115`, dove `#f4f7fb`, gold `#ffd166`, sky `#7cc4ff`,
+  leaf `#3ddc97`, teal `#16323f`; serif display face for the film's voice, the
+  shared system sans for interface metadata, hairline gold rules.
+- The art style is applied to the overlays as light and texture: warm key from
+  the upper left, cool teal in the shadows, a volumetric light shaft, 35mm grain
+  at 7%, a deep vignette and clean silhouette reads.
+
+Accepted patterns:
+
+- Rasterise at 2x (`--force-device-scale-factor=2`) and resample back with
+  `sips --resampleWidth 576`: crisp type at video size, alpha preserved.
+- `--default-background-color=00000000` plus `background:transparent` on
+  `html,body` is what keeps the PNG transparent; without it Chrome paints white.
+- Full-frame cards (title, act, motif, quote, end) carry the scrim and the grain
+  across the whole canvas by design — alpha coverage 100%, mean alpha ~174, and
+  the still reads through them.
+- Interface elements (lower thirds, corner brand bug) scope their scrim and
+  grain to their own panel/corner: lower thirds 14.8% coverage in a 26 px inset
+  panel 96 px off the bottom, brand bug 2.3% in the top-right corner. The shot
+  outside those boxes is pixel-identical to the source still.
+- QA in two passes: automated (576x1024, alpha present, coverage inside the
+  per-kind window, ink bbox inside the safe area) and visual (the PNG composited
+  over the real still with `ffmpeg overlay`, plus a contact sheet of all 24).
+
+Rejected / avoided this run:
+
+- The v1 lower thirds washed the entire canvas (100% coverage, mean alpha 114) —
+  the shared `.grain` layer and the card scrim were applied full-frame. Every
+  segment would have been dimmed for its whole 1.25 s. Superseded by the inset
+  panel revision; the v1 PNGs are archived, not overwritten.
+- A soft outer `box-shadow` on that panel bleeds 48 px past its edges and pushed
+  the ink bbox to 0,748 -> 575,1023. Overlay chrome uses inset hairlines only.
+- The v1 end card's `conic-gradient` rainbow read as a colour-wheel blob over
+  the lower half of the shot; a stroked SVG arc replaced it. Both revisions
+  passed automated QA — only the visual read caught the defect.
+- The hero motif's vector dove sat on top of the dove in the still (v1), then
+  left its caption washed out across the bird's head (v2). v3 places the mark in
+  the light shaft and gives the text stack its own soft radial scrim.
+- The shared `alphaStats()` helper decoded the raw `ffmpeg alphaextract` plane
+  as utf8 (garbage coverage/bbox) and shelled out to `/usr/bin/cp`, which does
+  not exist on this host. Fixed in `_shared/build/_temp/html-to-png.ts`: spawn
+  without an encoding, and copy with `copyFileSync`.
+- Do not re-render an accepted overlay when the node runs again: the renderer
+  re-QAs every PNG already on disk and skips what still passes, so the
+  interrupted 70% run finished without duplicating a slug.

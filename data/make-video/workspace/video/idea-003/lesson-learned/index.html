@@ -127,6 +127,23 @@
     <li><span class="ok">Pass (re-run):</span> step 4.0 re-executed against the refreshed <code>promotion-sheet</code>, <code>characters/faces</code>, <code>characters/clothes</code> and <code>places</code> sheets — all 32 referenced PNG slugs still exist on disk (0 missing), 16/16 start-frame prompts and 16/16 video prompts are unique, and <code>build-segment-plan.mjs</code> rendered a byte-identical <code>build/segment-plan/index.html</code> with the shared nav, so steps 5.0–9.0 stay valid without rework.</li>
   </ul>
 
+  <h2>Field notes — idea-003 step 8.0 (overlays)</h2>
+  <ul>
+    <li><span class="ok">Pass:</span> 24 overlays rendered as HTML + CSS in TypeScript/Node and rasterised with headless Chrome to transparent 576&times;1024 PNGs — 1 title card, 3 act cards, 16 segment lower thirds, 1 hero-unit motif, 1 pull quote, 1 end card, 1 corner brand bug — each with a unique slug, QA-accepted, and <code>build/overlays/index.html</code> rebuilt after every render with the shared nav.</li>
+    <li><span class="ok">Rule:</span> render the overlay twice the target size (<code>--force-device-scale-factor=2</code>) and resample with <code>sips --resampleWidth 576</code> — the type stays crisp at 576&times;1024 and the alpha survives. <code>--default-background-color=00000000</code> is what keeps the PNG transparent.</li>
+    <li><span class="no">Fail:</span> the v1 lower thirds put the card's <code>.atmos</code>/<code>.vig</code> scrim and the shared full-frame grain layer across the whole canvas (100% alpha coverage, mean alpha 114) — every segment would have been dimmed for its whole 1.25 s. Fixed by scoping both the scrim and the grain to an inset panel (26 px side margins, 96 px off the bottom): 14.8% coverage, and the shot outside the panel is pixel-identical to the source still.</li>
+    <li><span class="no">Fail:</span> a soft <code>box-shadow</code> on that panel bleeds 48 px past its edges — the alpha bounding box ran 0,748 &rarr; 575,1023 and the QA safe-area check caught it. Use <code>box-shadow:inset</code> hairlines for overlay chrome, never an outer shadow.</li>
+    <li><span class="no">Fail:</span> the corner brand bug inherited the full-frame grain layer too (62% coverage for a 2 px rule in one corner). Grain and scrim are full-frame-card features only.</li>
+    <li><span class="no">Fail:</span> the v1 end card drew its rainbow with <code>conic-gradient</code> + a radial mask — composited over the still it read as a colour-wheel blob over the lower half. A stroked SVG arc (one blurred 13 px pass under a crisp 4 px pass) reads as an actual rainbow. Passed automated QA both times: only the visual read caught it.</li>
+    <li><span class="no">Fail:</span> the hero motif's vector dove landed exactly on the dove in the still (v1) and then left its caption line washed out across the bird's head (v2). v3 puts the mark in the light shaft and gives the text stack its own soft radial scrim.</li>
+    <li><span class="no">Fail:</span> the shared <code>alphaStats()</code> helper read the <code>ffmpeg alphaextract</code> raw plane with <code>encoding:"utf8"</code> — binary data through a text decoder, so coverage/mean/bbox were garbage (impossible full-canvas bboxes on a corner bug). Always spawn without an encoding for raw planes; <code>spawnSync</code> + <code>Buffer.isBuffer(stdout)</code>.</li>
+    <li><span class="no">Fail:</span> the helper also shelled out to <code>/usr/bin/cp</code>, which does not exist on this host. Use <code>copyFileSync</code> — never assume a BSD/GNU coreutils path.</li>
+    <li><span class="ok">Rule:</span> QA in two passes. Automated: exact 576&times;1024, alpha present, alpha coverage inside a per-kind window (full-frame cards 40–100%, lower thirds 3–32%, corner bug 0.3–6%), ink bounding box inside the safe area. Visual: composite the PNG over the real still with <code>ffmpeg overlay</code> and look at it — plus a 6-column contact sheet of the whole set.</li>
+    <li><span class="ok">Rule:</span> a PNG that passed automated QA but fails the visual read is retired with <code>REVISE=&lt;slug&gt;</code>: the file moves to <code>build/_temp/overlays/rejected/</code> and the slug is re-issued (<code>-v2</code>/<code>-v3</code>). The manifest keeps the full rejected history, so 24 accepted files sit next to 37 archived revisions and nothing is ever overwritten.</li>
+    <li><span class="ok">Rule:</span> every overlay is full-canvas 576&times;1024 with alpha, so step 9.0 composites with a plain <code>overlay=0:0:format=auto:enable='between(t,at,at+dur)'</code> — no scaling, no keying. Timing lives in <code>build/_temp/overlays/overlays-manifest.json</code>.</li>
+    <li><span class="ok">Rule:</span> the renderer is resumable and idempotent: it re-QAs every PNG already on disk from the file, skips what still passes, and only renders what is missing — the interrupted 70% run finished in one pass with no duplicate slugs.</li>
+  </ul>
+
   <h2>Video quick rules</h2>
   <ul>
     <li><span class="ok">Do:</span> one shot per clip; present-tense action + one camera move; I2V prompts only what changes.</li>
@@ -137,7 +154,11 @@
   <h2>Audio quick rules</h2>
   <ul>
     <li><span class="ok">Do:</span> explicit vocal gender/timbre; section tags on their own line; 6–12 syllable lines; happy hook opening.</li>
-    <li><span class="ok">Do:</span> validate with <code>ffprobe</code> and <code>afplay</code> before reporting success.</li>
+    <li><span class="ok">Do:</span> say "the lead vocal enters on the very first bar … no long instrumental intro, no count-in" and "no ad-libs, no shouts, no spoken interjections" — without it take 01 ad-libbed "Ha! Ha! / Shhh!" for 6.5 s and only sang from 9.5 s.</li>
+    <li><span class="ok">Do:</span> expect ~4–5 s of singing per lyric line: a 20 s bed carries two hook lines, a 26 s take about three. Write the hook first and keep the sung set short.</li>
+    <li><span class="ok">Do:</span> validate with <code>ffprobe</code>, <code>volumedetect</code>, <code>silencedetect</code> <b>and</b> an <code>mlx_whisper --output-format srt</code> read-back (words + vocal-entry timestamp) plus a spectrogram read before reporting success.</li>
+    <li><span class="ok">Do:</span> encode the mp3 with <code>volume=-1dB</code> (the model peaks at ~0 dBFS, flat factor 0) and cut to the segment-plan length with <code>-t 20 -af afade=t=out:st=18.5:d=1.5</code>.</li>
+    <li><span class="ok">Do:</span> give the GPU room — one model at a time is the default and loading evicts the other slot, cancelling the other node's in-flight job. <code>PUT /api/settings/multi-model {"mode":"fit"}</code> + <code>load_model … "alongside": true</code> lets the image and music models coexist.</li>
     <li><span class="no">Don't:</span> <code>--instrumental</code>, <code>--variations</code> &gt; 1, durations outside 5–240 s, guidance &gt; 3.5.</li>
   </ul>
 

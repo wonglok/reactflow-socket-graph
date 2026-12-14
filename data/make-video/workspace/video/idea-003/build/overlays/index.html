@@ -44,6 +44,7 @@
   th { color:var(--muted); font-weight:600; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; }
   .muted { color:var(--muted); }
   .rev { color:var(--warn); border-left:2px solid rgba(255,209,102,.5); padding-left:9px; }
+  h2 { font-size:19px; margin:30px 0 10px; border-bottom:1px solid var(--line); padding-bottom:6px; }
   pre { background:#0b0d11; border:1px solid var(--line); border-radius:8px; padding:12px 14px; overflow:auto; font-size:12px; }
   .ok-li { color:var(--ok); }
 </style>
@@ -67,7 +68,7 @@
 <main>
   <h1>Overlays — idea-003</h1>
   <p class="lead">Step 8.0 &middot; 24/24 overlays rendered as brand-matched HTML + CSS and written by headless Chrome to transparent PNGs at exactly <b>576&times;1024</b> (the segment video size), one unique slug per file. Source: <code>../segment-plan/index.html</code>.</p>
-  <p class="lead">Every overlay is composited over the stills and watched before it is accepted: full-frame cards may scrim the whole canvas, interface elements may not touch a pixel outside their own panel &middot; 1 QA-rejected revision moved to <code>build/_temp/overlays/rejected</code> and re-issued under a <code>-v2</code> slug.</p>
+  <p class="lead">Every overlay is composited over the stills and watched before it is accepted: full-frame cards may scrim the whole canvas, interface elements may not touch a pixel outside their own panel.</p>
   <div class="bar">
     <div class="track"><div class="fill" style="width:100%"></div></div>
     <span class="count">24 / 24 generated &middot; complete</span>
@@ -134,14 +135,14 @@
         
         <p class="meta">576&times;1024 &middot; alpha 100% &middot; 874 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
-      <article class="card" id="ov-hero-motif-the-precious-holy-spirit-dove">
-        <div class="thumb"><img src="./ov-hero-motif-the-precious-holy-spirit-dove.png" alt="Hero-unit motif" loading="lazy" /></div>
+      <article class="card" id="ov-hero-motif-the-precious-holy-spirit-dove-v3">
+        <div class="thumb"><img src="./ov-hero-motif-the-precious-holy-spirit-dove-v3.png" alt="Hero-unit motif" loading="lazy" /></div>
         <h3>Hero-unit motif</h3>
-        <p class="slug"><code>ov-hero-motif-the-precious-holy-spirit-dove.png</code></p>
+        <p class="slug"><code>ov-hero-motif-the-precious-holy-spirit-dove-v3.png</code></p>
         <p class="note">Dove brand mark: the Precious Sweet Holy Spirit, released and returning with the olive leaf.</p>
         <p class="note"><b>kind</b> hero-motif &middot; <b>at</b> 15.00s &middot; <b>dur</b> 2.5s &middot; full-frame scrim</p>
-        
-        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 888 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
+        <p class="note rev"><b>revision</b> v3 revision — v1 sat the mark on the dove in the shot and v2 left the caption line washed out across its head; both were rejected by eye. The mark now sits in the light shaft and the text stack carries its own soft scrim.</p>
+        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 867 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
       <article class="card" id="ov-pull-quote-our-only-task-is-the-door">
         <div class="thumb"><img src="./ov-pull-quote-our-only-task-is-the-door.png" alt="Pull quote (Noah, Act I)" loading="lazy" /></div>
@@ -296,13 +297,13 @@
         <p class="note rev"><b>revision</b> v2 revision — v1 scrimmed the full canvas (100% coverage, mean alpha 114) and was rejected; the scrim and the grain are now scoped to the inset panel.</p>
         <p class="meta">576&times;1024 &middot; alpha 14.81% &middot; 169 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
-      <article class="card" id="ov-end-card-never-again">
-        <div class="thumb"><img src="./ov-end-card-never-again.png" alt="End card" loading="lazy" /></div>
+      <article class="card" id="ov-end-card-never-again-v2">
+        <div class="thumb"><img src="./ov-end-card-never-again-v2.png" alt="End card" loading="lazy" /></div>
         <h3>End card</h3>
-        <p class="slug"><code>ov-end-card-never-again.png</code></p>
+        <p class="slug"><code>ov-end-card-never-again-v2.png</code></p>
         <p class="note">Closing title with the covenant line and the rainbow arch, over the last segment.</p>
         <p class="note"><b>kind</b> end-card &middot; <b>at</b> 18.75s &middot; <b>dur</b> 1.25s &middot; full-frame scrim</p>
-        
+        <p class="note rev"><b>revision</b> v2 revision — v1's conic-gradient rainbow read as a colour-wheel blob over the lower half of the shot and was rejected by eye; the arch is now a stroked SVG arc.</p>
         <p class="meta">576&times;1024 &middot; alpha 100% &middot; 890 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
       <article class="card" id="ov-corner-brand-bug-the-covenant-of-the-rain-v2">
@@ -326,6 +327,8 @@ node -e "const m=require('./build/_temp/overlays/overlays-manifest.json');for(co
   <p class="lead">Full-frame cards carry a volumetric scrim that never fully hides the shot; lower thirds sit in a rounded inset panel (26&nbsp;px side margins, 96&nbsp;px off the bottom, gold left rule) so the shot outside the panel is untouched; the corner brand bug runs the whole film at ~2% canvas coverage.</p>
 
   <h2>QA — dimensions, alpha and safe area</h2>
+  <p class="lead">Visual pass contact sheet — every accepted overlay composited over the film's stills (<code>build/_temp/overlays/qa-composite/contact-sheet.png</code>):</p>
+  <a href="../_temp/overlays/qa-composite/contact-sheet.png"><img src="../_temp/overlays/qa-composite/contact-sheet.png" alt="overlay QA contact sheet" style="width:100%;border:1px solid var(--line);border-radius:12px" /></a>
   <p class="lead">Automated pass: <code>sips</code> for exact 576&times;1024 + alpha, then <code>ffmpeg alphaextract</code> into a raw plane to measure alpha coverage and the ink bounding box. Visual pass: every PNG read back at full size before accept (contact sheets keep the whole set in view).</p>
   <table>
     <thead><tr><th>overlay</th><th>checks</th><th>result</th></tr></thead>
@@ -334,7 +337,7 @@ node -e "const m=require('./build/_temp/overlays/overlays-manifest.json');for(co
       <tr><td><code>ov-act-1-card-the-impossible-work</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">100% (expected 50-100%)</span> &middot; &#10003; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="ok">accept</span></td></tr>
       <tr><td><code>ov-act-2-card-the-gathering-at-dusk</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">100% (expected 50-100%)</span> &middot; &#10003; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="ok">accept</span></td></tr>
       <tr><td><code>ov-act-3-card-the-covenant-of-the-rain</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">100% (expected 50-100%)</span> &middot; &#10003; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="ok">accept</span></td></tr>
-      <tr><td><code>ov-hero-motif-the-precious-holy-spirit-dove</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">100% (expected 45-100%)</span> &middot; &#10003; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="ok">accept</span></td></tr>
+      <tr><td><code>ov-hero-motif-the-precious-holy-spirit-dove-v3</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">100% (expected 45-100%)</span> &middot; &#10003; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="ok">accept</span></td></tr>
       <tr><td><code>ov-pull-quote-our-only-task-is-the-door</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">100% (expected 40-100%)</span> &middot; &#10003; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="ok">accept</span></td></tr>
       <tr><td><code>ov-lower-third-seg-01-the-impossible-skeleton-v2</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">14.81% (expected 3-32%)</span> &middot; &#10003; safe area <span class="muted">bbox 26,761 -&gt; 549,927</span></td><td><span class="ok">accept</span></td></tr>
       <tr><td><code>ov-lower-third-seg-02-noah-drives-the-peg-v2</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">14.81% (expected 3-32%)</span> &middot; &#10003; safe area <span class="muted">bbox 26,761 -&gt; 549,927</span></td><td><span class="ok">accept</span></td></tr>
@@ -352,8 +355,53 @@ node -e "const m=require('./build/_temp/overlays/overlays-manifest.json');for(co
       <tr><td><code>ov-lower-third-seg-14-the-olive-leaf-v2</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">14.81% (expected 3-32%)</span> &middot; &#10003; safe area <span class="muted">bbox 26,761 -&gt; 549,927</span></td><td><span class="ok">accept</span></td></tr>
       <tr><td><code>ov-lower-third-seg-15-the-door-opens-on-ararat-v2</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">14.81% (expected 3-32%)</span> &middot; &#10003; safe area <span class="muted">bbox 26,761 -&gt; 549,927</span></td><td><span class="ok">accept</span></td></tr>
       <tr><td><code>ov-lower-third-seg-16-the-covenant-of-the-rain-v2</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">14.81% (expected 3-32%)</span> &middot; &#10003; safe area <span class="muted">bbox 26,761 -&gt; 549,927</span></td><td><span class="ok">accept</span></td></tr>
-      <tr><td><code>ov-end-card-never-again</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">100% (expected 50-100%)</span> &middot; &#10003; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="ok">accept</span></td></tr>
+      <tr><td><code>ov-end-card-never-again-v2</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">100% (expected 50-100%)</span> &middot; &#10003; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="ok">accept</span></td></tr>
       <tr><td><code>ov-corner-brand-bug-the-covenant-of-the-rain-v2</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">2.34% (expected 0.3-6%)</span> &middot; &#10003; safe area <span class="muted">bbox 291,22 -&gt; 553,83</span></td><td><span class="ok">accept</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Rejected revisions</h2>
+  <p class="lead">A revision that fails either pass is never overwritten: the PNG moves to <code>build/_temp/overlays/rejected</code> and the slug is re-issued (or re-rendered) until it passes. 37 retired files so far.</p>
+  <table>
+    <thead><tr><th>retired slug</th><th>why it was rejected</th><th>retired</th></tr></thead>
+    <tbody>
+      <tr><td><code>ov-hero-motif-the-precious-holy-spirit-dove-v2</code></td><td>visual QA revision — composited over the still and rejected by eye</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-corner-brand-bug-the-covenant-of-the-rain-v2</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-corner-brand-bug-the-covenant-of-the-rain</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-end-card-never-again</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-hero-motif-the-precious-holy-spirit-dove</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-01-the-impossible-skeleton-v2</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-01-the-impossible-skeleton</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-02-noah-drives-the-peg-v2</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-02-noah-drives-the-peg</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-03-pitch-and-pulley-v2</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-03-pitch-and-pulley</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-04-ham-in-the-shade-v2</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-04-ham-in-the-shade</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-05-the-mocking-townsfolk-v2</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-05-the-mocking-townsfolk</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-06-the-warning-from-the-scaffold-v2</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-06-the-warning-from-the-scaffold</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-07-a-hand-on-hams-shoulder-v2</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-07-a-hand-on-hams-shoulder</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-08-loading-the-last-crates-v2</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-08-loading-the-last-crates</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-09-the-animals-come-v2</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-09-the-animals-come</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-10-the-sealing-of-the-door-v2</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-10-the-sealing-of-the-door</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-11-forty-days-of-pitching-v2</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-11-forty-days-of-pitching</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-12-the-rain-stops-v2</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-12-the-rain-stops</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-13-the-dove-released-v2</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-13-the-dove-released</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-14-the-olive-leaf-v2</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-14-the-olive-leaf</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-15-the-door-opens-on-ararat-v2</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-15-the-door-opens-on-ararat</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-16-the-covenant-of-the-rain-v2</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
+      <tr><td><code>ov-lower-third-seg-16-the-covenant-of-the-rain</code></td><td>superseded revision — archived after a later render passed QA</td><td class="muted">2026-12-14 07:12:27Z</td></tr>
     </tbody>
   </table>
 

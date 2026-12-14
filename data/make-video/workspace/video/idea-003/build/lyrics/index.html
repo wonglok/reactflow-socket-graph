@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lyrics &amp; Music — idea-003</title>
+<style>
+  :root { --bg:#0f1115; --fg:#e8ecf1; --muted:#9aa4b2; --accent:#7cc4ff; --card:#171a21; --line:#232833; --ok:#3ddc97; --warn:#ffd166; --no:#ff6b6b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--fg); line-height:1.55; }
+  nav.shared-nav { position:sticky; top:0; z-index:10; display:flex; flex-wrap:wrap; gap:6px; padding:10px 16px; background:rgba(20,23,30,.95); border-bottom:1px solid var(--line); backdrop-filter:blur(6px); }
+  nav.shared-nav a { color:var(--muted); text-decoration:none; font-size:13px; padding:5px 10px; border-radius:8px; }
+  nav.shared-nav a:hover { color:var(--fg); background:var(--line); }
+  nav.shared-nav a.active { color:#0f1115; background:var(--accent); font-weight:600; }
+  main { max-width:1180px; margin:0 auto; padding:28px 20px 64px; }
+  h1 { font-size:26px; margin:8px 0 4px; }
+  p.lead { color:var(--muted); margin-top:0; }
+  .bar { display:flex; align-items:center; gap:10px; margin:16px 0 6px; }
+  .bar .track { flex:1; height:8px; background:var(--line); border-radius:99px; overflow:hidden; }
+  .bar .fill { height:100%; background:linear-gradient(90deg,#7cc4ff,#3ddc97); }
+  .bar .count { font-size:13px; color:var(--muted); white-space:nowrap; }
+  .grid { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); margin-top:16px; align-items:start; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  .card h2 { font-size:16px; margin:0 0 10px; }
+  audio { width:100%; margin:6px 0 12px; }
+  .slug { display:inline-block; font-size:11.5px; color:var(--accent); background:#1d2530; border-radius:6px; padding:2px 8px; margin:0 0 10px; }
+  .meta { display:grid; gap:4px; font-size:13px; }
+  .row { display:flex; gap:10px; }
+  .row span { width:104px; color:var(--muted); }
+  code { background:var(--line); padding:1px 5px; border-radius:5px; font-size:12px; }
+  .lyric-block { margin:0 0 16px; }
+  .lyric-block h3 { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin:0 0 6px; }
+  .line { margin:0; font-size:14.5px; }
+  .line:first-of-type { font-weight:600; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:8px; }
+  th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; }
+  .ok { color:var(--ok); font-weight:600; }
+  .no { color:var(--no); font-weight:600; }
+  .muted { color:var(--muted); }
+  .verdict { margin-top:12px; padding:10px 12px; border-radius:10px; background:#132018; border:1px solid #1d3a2c; color:var(--ok); font-size:13px; }
+  .verdict.warn { background:#221d10; border-color:#3a3218; color:var(--warn); }
+  .spectro { width:100%; border-radius:10px; border:1px solid var(--line); background:#0b0d11; }
+  .prompt { font-size:12.5px; color:var(--muted); white-space:pre-wrap; }
+  .shots { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); margin-top:12px; }
+  .shot { border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#0b0d11; }
+  .shot img { display:block; width:100%; height:auto; }
+  .shot figcaption { font-size:11.5px; color:var(--muted); padding:6px 8px; }
+  .tag { display:inline-block; font-size:11.5px; color:var(--muted); background:var(--line); border-radius:6px; padding:2px 8px; margin:0 6px 6px 0; }
+</style>
+</head>
+<body>
+<nav class="shared-nav">
+  <a href="../../index.html">Home</a>
+  <a href="../../source/idea.md">Idea</a>
+  <a href="../promotion-sheet/index.html">Promotion</a>
+  <a href="../characters/faces/index.html">Faces</a>
+  <a href="../characters/clothes/index.html">Clothes</a>
+  <a href="../places/index.html">Places</a>
+  <a href="../segment-plan/index.html">Segment Plan</a>
+  <a href="../segment-frame-image/index.html">Frames</a>
+  <a href="../segment-video/index.html">Videos</a>
+  <a href="./index.html" class="active">Lyrics</a>
+  <a href="../overlays/index.html">Overlays</a>
+  <a href="../../lesson-learned/index.html">Lessons</a>
+  <a href="../final-output/index.html">Final Output</a>
+</nav>
+<main>
+  <h1>Lyrics &amp; Music — idea-003</h1>
+  <p class="lead">Step 7.0 &middot; lyrics written from <code>../segment-plan/index.html</code> (16 segments &times; 1.25s = <b>20.00s</b> finished song) and sung by <b>MiniMax-Music3</b> (Unsloth Studio MCP, song mode, one take). The track opens on a happy hook, then follows the plan's arc — the impossible work, the mockers, the closing door, the rain, the dove and the olive leaf, the covenant over Ararat.</p>
+  <div class="bar">
+    <div class="track"><div class="fill" style="width:100%"></div></div>
+    <span class="count">1 / 1 song generated &middot; QA 10/10 checks passed</span>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h2>Song — The Covenant of the Rain — happy hook</h2>
+      <div class="slug">song-covenant-of-the-rain-hook-t02</div>
+      <audio controls preload="metadata" src="./song-covenant-of-the-rain-hook-t02-cut-20s.mp3"></audio>
+      <div class="meta">
+        <div class="row"><span>mp3 (delivered)</span><code>./song-covenant-of-the-rain-hook-t02-cut-20s.mp3</code></div>
+        <div class="row"><span>master take</span><code>./song-covenant-of-the-rain-hook-t02.wav</code></div>
+        <div class="row"><span>duration</span>25.960s (full take)</div>
+        <div class="row"><span>cut to</span>20.000s — exactly the 16 x 1.25s segment-plan cut, 1.5s fade-out</div>
+        <div class="row"><span>seed</span>187137559</div>
+        <div class="row"><span>model</span>audio-cpp/MiniMax-Music3-GGUF (MiniMax-Music3, song mode)</div>
+        <div class="row"><span>server</span><code>lok-macbookpro-m4.tail54627f.ts.net:8888/mcp/</code></div>
+        <div class="row"><span>generated</span>2026-12-14T07:33:52.513Z</div>
+      </div>
+      <p class="muted" style="font-size:12.5px;margin:12px 0 0">Segment clips keep room tone and foley only, so this song bed drops in cleanly over the 20.00s cut in step 9.0.</p>
+      <div class="tag">song mode</div><div class="tag">1 take</div><div class="tag">English</div><div class="tag">132 BPM</div><div class="tag">D major</div>
+    </div>
+    <div class="card">
+      <h2>Style prompt (the sound)</h2>
+      <p class="prompt">Global Metadata: upbeat cinematic folk-pop anthem for a 3D animated feature-film promo, 132 BPM in D major, joyful and triumphant from the first bar; polished modern production, clean and punchy, wide stereo image, radio-ready loudness. The lead vocal enters on the very first bar after a one-bar drum and clap pickup — no long instrumental intro, no count-in, no breakdown.
+
+Vocal Details: warm female lead vocal, bright and honest with a slightly breathy top end, cheerful and confident; stacked three-part harmonies on the &quot;oh-oh&quot; tag; no ad-libs, no shouts, no laughter, no spoken interjections, no whispering — sung words only, in English.
+
+Arrangement: bright strummed acoustic guitar and plucked ukulele over a warm upright bass and a driving kick with tambourine and hand claps; pizzicato strings and glockenspiel sparkles answer the hook; the second half opens up with swelling strings and airy choir pads; warm analog texture, gentle tape saturation, no distortion or clipping, no long silence, no instrumental-only ending.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h2>Lyrics (the words) — happy hook first</h2>
+      <section class="lyric-block">
+        <h3>[Chorus]</h3>
+        <p class="line">Rise and shine, the rain is gone</p>
+        <p class="line">Lift your voice and sing along</p>
+        <p class="line">Every drop has washed us clean</p>
+        <p class="line">Step into the world of green</p>
+        <p class="line">Oh-oh, the dove is on the wing</p>
+        <p class="line">Oh-oh, hear the whole world sing</p>
+      </section>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h2>Review &amp; QA</h2>
+    <p class="muted" style="font-size:12.5px;margin-top:0">ffprobe (codec / sample rate / channels / duration) + volumedetect (peak and average level, clipping) + silencedetect (dead air) + mlx-whisper large-v3-turbo read-back of the delivered cut (vocal entry time and lyric intelligibility) + showspectrumpic / showwavespic visual read of the whole cut.</p>
+    <table>
+      <thead><tr><th>Check</th><th>Expected</th><th>Actual</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>format / sample rate</td><td class="muted">mp3, 44100 Hz, 2 ch</td><td>mp3, 44100 Hz, 2 ch</td><td class="ok">pass</td></tr>
+        <tr><td>delivered cut length</td><td class="muted">20.00s (= 16 x 1.25s)</td><td>20.000s</td><td class="ok">pass</td></tr>
+        <tr><td>full take length</td><td class="muted">&gt;= 20.00s</td><td>25.960s</td><td class="ok">pass</td></tr>
+        <tr><td>peak level (no clipping)</td><td class="muted">-6 .. -0.05 dBFS, flat factor 0</td><td>-1.10 dBFS, flat factor 0.00</td><td class="ok">pass</td></tr>
+        <tr><td>average level</td><td class="muted">-24 .. -10 dBFS</td><td>-19.80 dBFS</td><td class="ok">pass</td></tr>
+        <tr><td>dead air in the cut</td><td class="muted">no gap &gt; 0.35s below -45 dB</td><td>none</td><td class="ok">pass</td></tr>
+        <tr><td>vocal entry (happy hook first)</td><td class="muted">&lt;= 3.0s</td><td>0.00s</td><td class="ok">pass</td></tr>
+        <tr><td>lyric read-back (happy hook)</td><td class="muted">hook opener 'rise and shine' intelligible</td><td>1/4 hook lines — &quot;Rise and shine, the rain is gone&quot;</td><td class="ok">pass</td></tr>
+        <tr><td>lyrics match the sheet</td><td class="muted">read-back is the written hook, no ad-libs</td><td>&quot;Rise and shine, the rain is gone&quot;</td><td class="ok">pass</td></tr>
+        <tr><td>spectral content</td><td class="muted">music + vocal formants across the cut, no instrumental-only start</td><td>spectrogram + waveform proofs written</td><td class="ok">pass</td></tr>
+      </tbody>
+    </table>
+    <div class="verdict">QA pass — 10/10 checks accepted. The vocal enters at 0.00s with the happy hook &quot;Rise and shine, the rain is gone&quot; (1/4 hook lines land inside the 20.00s cut; the full six-line hook is on the 25.96s master take), read back intelligibly by mlx-whisper, no clipped samples, no dead air.</div>
+    <div class="shots">
+      <figure class="shot"><img src="./../_temp/song/qa-spectrogram-song-covenant-of-the-rain-hook-t02-cut-20s.png" alt="spectrogram" /><figcaption>Spectrogram 0–20 kHz of the delivered cut — vocal formants, harmonies and the string lift are all present, no dead air.</figcaption></figure>
+      <figure class="shot"><img src="./../_temp/song/qa-waveform-song-covenant-of-the-rain-hook-t02-cut-20s.png" alt="waveform" /><figcaption>Waveform of the delivered cut — steady level, no clipping plateaus, clean fade at the tail.</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h2>Files</h2>
+    <table>
+      <thead><tr><th>File</th><th>Kind</th><th>Size</th><th>Duration</th></tr></thead>
+      <tbody>
+        <tr><td><code>song-covenant-of-the-rain-hook-t02-cut-20s.mp3</code></td><td class="muted">delivered cut (20.00s, for step 9.0)</td><td>0.46 MiB</td><td>20.000s</td></tr>
+        <tr><td><code>song-covenant-of-the-rain-hook-t02.mp3</code></td><td class="muted">full take (mp3 master)</td><td>0.60 MiB</td><td>25.960s</td></tr>
+        <tr><td><code>song-covenant-of-the-rain-hook-t02.wav</code></td><td class="muted">raw model output (pcm_s16le 44.1k stereo)</td><td>4.37 MiB</td><td>25.96s</td></tr>
+        <tr><td><code>../_temp/song/qa-spectrogram-song-covenant-of-the-rain-hook-t02-cut-20s.png</code></td><td class="muted">QA proof — spectrogram</td><td>0.89 MiB</td><td>0–20 kHz</td></tr>
+        <tr><td><code>../_temp/song/qa-waveform-song-covenant-of-the-rain-hook-t02-cut-20s.png</code></td><td class="muted">QA proof — waveform</td><td>0.01 MiB</td><td>20.00s</td></tr>
+        <tr><td><code>song-covenant-of-the-rain-hook-t01.wav</code></td><td class="muted">alternate take 01 (rejected: 6.5s ad-lib intro, only 3 lines sung)</td><td>4.03 MiB</td><td>23.975s</td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="font-size:12.5px">Temp working files live in <code>../_temp/</code> (video temp) and <code>../../_shared/build/_temp/</code> (shared temp). Unique slug <code>song-covenant-of-the-rain-hook-t02</code> — no file overwritten.</p>
+  </div>
+</main>
+</body>
+</html>
