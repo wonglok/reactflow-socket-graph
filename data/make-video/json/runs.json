@@ -1,0 +1,716 @@
+{
+  "version": 1,
+  "project": "make-video",
+  "updatedAt": "2026-12-14T01:11:12.785Z",
+  "runs": [
+    {
+      "id": "4478cf65-ca4b-49c0-827d-e0972094e84b",
+      "startedAt": "2026-12-14T01:10:43.278Z",
+      "finishedAt": "2026-12-14T01:11:12.781Z",
+      "status": "success",
+      "waves": [
+        [
+          "start"
+        ],
+        [
+          "brief"
+        ],
+        [
+          "script",
+          "soundtrack"
+        ],
+        [
+          "storyboard",
+          "voiceover"
+        ],
+        [
+          "shots"
+        ],
+        [
+          "assembly"
+        ],
+        [
+          "end"
+        ]
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Start",
+          "handlerType": "start",
+          "status": "success",
+          "outputs": {
+            "trigger": true
+          }
+        },
+        {
+          "id": "brief",
+          "label": "Video Brief",
+          "handlerType": "input-brief",
+          "status": "success",
+          "outputs": {
+            "brief": {
+              "topic": "Product launch teaser",
+              "durationSeconds": 30,
+              "aspectRatio": "16:9",
+              "audience": "general",
+              "trigger": true
+            }
+          }
+        },
+        {
+          "id": "script",
+          "label": "Script Writer",
+          "handlerType": "script-write",
+          "status": "success",
+          "outputs": {
+            "script": "Scene 1 (0–6s): Get ready. Something game-changing is about to land.\nScene 2 (6–12s): We’ve been building in secret. Now it’s time to reveal.\nScene 3 (12–18s): Sleeker. Faster. Smarter than anything you’ve seen.\nScene 4 (18–24s): This changes everything. And it’s almost here.\nScene 5 (24–30s): Mark your calendar. [Product Name] launches [Date]. Don’t miss it.",
+            "scenes": [
+              {
+                "scene": 1,
+                "start": "0:00",
+                "end": "0:06",
+                "duration": 6,
+                "visual": "Dark screen with pulsing energy; logo hint flickers.",
+                "narration": "Get ready. Something game-changing is about to land."
+              },
+              {
+                "scene": 2,
+                "start": "0:06",
+                "end": "0:12",
+                "duration": 6,
+                "visual": "Fast cuts of prototypes, sketches, and glowing circuits.",
+                "narration": "We’ve been building in secret. Now it’s time to reveal."
+              },
+              {
+                "scene": 3,
+                "start": "0:12",
+                "end": "0:18",
+                "duration": 6,
+                "visual": "Product rotates in hero light; specs flash on screen.",
+                "narration": "Sleeker. Faster. Smarter than anything you’ve seen."
+              },
+              {
+                "scene": 4,
+                "start": "0:18",
+                "end": "0:24",
+                "duration": 6,
+                "visual": "Countdown timer races toward zero; crowd cheers.",
+                "narration": "This changes everything. And it’s almost here."
+              },
+              {
+                "scene": 5,
+                "start": "0:24",
+                "end": "0:30",
+                "duration": 6,
+                "visual": "Logo reveal with launch date and website URL.",
+                "narration": "Mark your calendar. [Product Name] launches [Date]. Don’t miss it."
+              }
+            ]
+          }
+        },
+        {
+          "id": "storyboard",
+          "label": "Storyboard",
+          "handlerType": "storyboard",
+          "status": "success",
+          "outputs": {
+            "shots": [
+              {
+                "scene": 1,
+                "start": "0:00",
+                "end": "0:06",
+                "duration": 6,
+                "visual": "Dark screen with pulsing energy; logo hint flickers.",
+                "narration": "Get ready. Something game-changing is about to land.",
+                "render_prompt": "Cinematic dark screen with pulsing energy waves, subtle flickering logo hint, high contrast, moody sci-fi teaser lighting, dramatic atmosphere, 4K.",
+                "camera_move": "Slow push-in with subtle pulse zoom"
+              },
+              {
+                "scene": 2,
+                "start": "0:06",
+                "end": "0:12",
+                "duration": 6,
+                "visual": "Fast cuts of prototypes, sketches, and glowing circuits.",
+                "narration": "We’ve been building in secret. Now it’s time to reveal.",
+                "render_prompt": "Fast-paced montage of product prototypes, technical sketches, and glowing circuits, rapid cuts, high-tech lab environment, dynamic cinematic lighting.",
+                "camera_move": "Rapid whip pans and hard cuts"
+              },
+              {
+                "scene": 3,
+                "start": "0:12",
+                "end": "0:18",
+                "duration": 6,
+                "visual": "Product rotates in hero light; specs flash on screen.",
+                "narration": "Sleeker. Faster. Smarter than anything you’ve seen.",
+                "render_prompt": "Sleek product rotating in hero spotlight, specs flashing on screen, premium tech commercial, glossy reflections, dramatic rim lighting.",
+                "camera_move": "Orbital 360-degree rotation around product"
+              },
+              {
+                "scene": 4,
+                "start": "0:18",
+                "end": "0:24",
+                "duration": 6,
+                "visual": "Countdown timer races toward zero; crowd cheers.",
+                "narration": "This changes everything. And it’s almost here.",
+                "render_prompt": "Countdown timer racing toward zero, excited crowd cheering, confetti, high-energy launch event, dramatic cinematic lighting.",
+                "camera_move": "Push-in toward countdown with handheld shake"
+              },
+              {
+                "scene": 5,
+                "start": "0:24",
+                "end": "0:30",
+                "duration": 6,
+                "visual": "Logo reveal with launch date and website URL.",
+                "narration": "Mark your calendar. [Product Name] launches [Date]. Don’t miss it.",
+                "render_prompt": "Elegant logo reveal, launch date and website URL on screen, minimal premium tech aesthetic, glowing particles, cinematic lighting.",
+                "camera_move": "Slow zoom out to reveal full logo"
+              }
+            ]
+          }
+        },
+        {
+          "id": "voiceover",
+          "label": "Voiceover",
+          "handlerType": "audio-tts",
+          "status": "success",
+          "outputs": {
+            "track": "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="
+          }
+        },
+        {
+          "id": "shots",
+          "label": "Shot Renderer",
+          "handlerType": "video-gen",
+          "status": "success",
+          "outputs": {
+            "clips": [
+              {
+                "scene": 1,
+                "start": "0:00",
+                "end": "0:06",
+                "duration": 6,
+                "fps": 24,
+                "resolution": "1920x1080",
+                "silent": true,
+                "audio": null,
+                "camera_move": "Slow push-in with subtle pulse zoom",
+                "render_prompt": "Cinematic dark screen with pulsing energy waves, subtle flickering logo hint, high contrast, moody sci-fi teaser lighting, dramatic atmosphere, 4K.",
+                "visual": "Dark screen with pulsing energy; logo hint flickers.",
+                "uri": "clip_scene_01.mp4"
+              },
+              {
+                "scene": 2,
+                "start": "0:06",
+                "end": "0:12",
+                "duration": 6,
+                "fps": 24,
+                "resolution": "1920x1080",
+                "silent": true,
+                "audio": null,
+                "camera_move": "Rapid whip pans and hard cuts",
+                "render_prompt": "Fast-paced montage of product prototypes, technical sketches, and glowing circuits, rapid cuts, high-tech lab environment, dynamic cinematic lighting.",
+                "visual": "Fast cuts of prototypes, sketches, and glowing circuits.",
+                "uri": "clip_scene_02.mp4"
+              },
+              {
+                "scene": 3,
+                "start": "0:12",
+                "end": "0:18",
+                "duration": 6,
+                "fps": 24,
+                "resolution": "1920x1080",
+                "silent": true,
+                "audio": null,
+                "camera_move": "Orbital 360-degree rotation around product",
+                "render_prompt": "Sleek product rotating in hero spotlight, specs flashing on screen, premium tech commercial, glossy reflections, dramatic rim lighting.",
+                "visual": "Product rotates in hero light; specs flash on screen.",
+                "uri": "clip_scene_03.mp4"
+              },
+              {
+                "scene": 4,
+                "start": "0:18",
+                "end": "0:24",
+                "duration": 6,
+                "fps": 24,
+                "resolution": "1920x1080",
+                "silent": true,
+                "audio": null,
+                "camera_move": "Push-in toward countdown with handheld shake",
+                "render_prompt": "Countdown timer racing toward zero, excited crowd cheering, confetti, high-energy launch event, dramatic cinematic lighting.",
+                "visual": "Countdown timer races toward zero; crowd cheers.",
+                "uri": "clip_scene_04.mp4"
+              },
+              {
+                "scene": 5,
+                "start": "0:24",
+                "end": "0:30",
+                "duration": 6,
+                "fps": 24,
+                "resolution": "1920x1080",
+                "silent": true,
+                "audio": null,
+                "camera_move": "Slow zoom out to reveal full logo",
+                "render_prompt": "Elegant logo reveal, launch date and website URL on screen, minimal premium tech aesthetic, glowing particles, cinematic lighting.",
+                "visual": "Logo reveal with launch date and website URL.",
+                "uri": "clip_scene_05.mp4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "soundtrack",
+          "label": "Soundtrack",
+          "handlerType": "music",
+          "status": "success",
+          "outputs": {
+            "track": "audio://soundtrack/uplifting-cinematic-110bpm-30s.wav — 30-second uplifting cinematic bed at 110 BPM for a general-audience product launch teaser: soft piano arpeggio intro (0-6s), rising string pad and pulsing sub-bass build (6-20s), full brass-and-percussion climax with cymbal swell (20-27s), and a clean resolve/tail for logo reveal (27-30s). Mixed to -14 LUFS with sidechain ducking for voiceover."
+          }
+        },
+        {
+          "id": "assembly",
+          "label": "Assembly",
+          "handlerType": "video-edit",
+          "status": "success",
+          "outputs": {
+            "master": "video://renders/launch_teaser_master.mp4"
+          }
+        },
+        {
+          "id": "end",
+          "label": "End",
+          "handlerType": "end",
+          "status": "success",
+          "outputs": {}
+        }
+      ]
+    },
+    {
+      "id": "dc6461bb-1fd7-47d4-9afd-517e60126edb",
+      "startedAt": "2026-12-14T01:06:47.505Z",
+      "finishedAt": "2026-12-14T01:07:12.123Z",
+      "status": "success",
+      "waves": [
+        [
+          "start"
+        ],
+        [
+          "brief"
+        ],
+        [
+          "script",
+          "soundtrack"
+        ],
+        [
+          "storyboard",
+          "voiceover"
+        ],
+        [
+          "shots"
+        ],
+        [
+          "assembly"
+        ],
+        [
+          "end"
+        ]
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Start",
+          "handlerType": "start",
+          "status": "success",
+          "outputs": {
+            "trigger": true
+          }
+        },
+        {
+          "id": "brief",
+          "label": "Video Brief",
+          "handlerType": "input-brief",
+          "status": "success",
+          "outputs": {
+            "brief": {
+              "topic": "Product launch teaser",
+              "durationSeconds": 30,
+              "aspectRatio": "16:9",
+              "audience": "general",
+              "trigger": true
+            }
+          }
+        },
+        {
+          "id": "script",
+          "label": "Script Writer",
+          "handlerType": "script-write",
+          "status": "success",
+          "outputs": {
+            "script": "SCENE 1 — 0:00–0:06\\nVISUAL: Black screen. A single pulse of light snaps on, syncing to a heartbeat-style bass hit.\\nNARRATION: \"Something new is coming.\"\\n\\nSCENE 2 — 0:06–0:12\\nVISUAL: Quick-cut macro shots — edges, textures, a glimpse of a logo spinning just out of focus.\\nNARRATION: \"Built for the way you move. Designed for the way you think.\"\\n\\nSCENE 3 — 0:12–0:18\\nVISUAL: Full product reveal in slow motion, light sweeping across the surface, particles in the air.\\nNARRATION: \"Meet the next generation. Faster. Sharper. Yours.\"\\n\\nSCENE 4 — 0:18–0:24\\nVISUAL: Fast montage of real people using it in everyday moments — desk, street, studio — each clip hitting on the beat.\\nNARRATION: \"No waiting. No compromises. Just go.\"\\n\\nSCENE 5 — 0:24–0:30\\nVISUAL: Product hero shot on clean background. Logo and launch date snap in with a final impact frame.\\nNARRATION: \"Launching soon. Be first. Be ready.\"",
+            "scenes": [
+              {
+                "index": 1,
+                "start": 0,
+                "end": 6,
+                "duration": 6,
+                "visual": "Black screen. A single pulse of light snaps on, syncing to a heartbeat-style bass hit.",
+                "narration": "Something new is coming.",
+                "onScreenText": "Coming soon"
+              },
+              {
+                "index": 2,
+                "start": 6,
+                "end": 12,
+                "duration": 6,
+                "visual": "Quick-cut macro shots — edges, textures, a glimpse of a logo spinning just out of focus.",
+                "narration": "Built for the way you move. Designed for the way you think.",
+                "onScreenText": "Built different"
+              },
+              {
+                "index": 3,
+                "start": 12,
+                "end": 18,
+                "duration": 6,
+                "visual": "Full product reveal in slow motion, light sweeping across the surface, particles in the air.",
+                "narration": "Meet the next generation. Faster. Sharper. Yours.",
+                "onScreenText": "The next generation"
+              },
+              {
+                "index": 4,
+                "start": 18,
+                "end": 24,
+                "duration": 6,
+                "visual": "Fast montage of real people using it in everyday moments — desk, street, studio — each clip hitting on the beat.",
+                "narration": "No waiting. No compromises. Just go.",
+                "onScreenText": "Just go"
+              },
+              {
+                "index": 5,
+                "start": 24,
+                "end": 30,
+                "duration": 6,
+                "visual": "Product hero shot on clean background. Logo and launch date snap in with a final impact frame.",
+                "narration": "Launching soon. Be first. Be ready.",
+                "onScreenText": "Launching soon"
+              }
+            ]
+          }
+        },
+        {
+          "id": "storyboard",
+          "label": "Storyboard",
+          "handlerType": "storyboard",
+          "status": "success",
+          "outputs": {
+            "shots": [
+              {
+                "index": 1,
+                "start": 0,
+                "end": 6,
+                "duration": 6,
+                "cameraMove": "Static locked-off frame with a subtle slow push-in",
+                "renderPrompt": "Cinematic black screen, a single pulse of white light snaps on in the center, syncing to a deep heartbeat-style bass hit, volumetric glow, subtle lens flare, film grain, high contrast, moody minimal lighting, 4K, shallow depth of field",
+                "visual": "Black screen. A single pulse of light snaps on, syncing to a heartbeat-style bass hit.",
+                "narration": "Something new is coming.",
+                "onScreenText": "Coming soon"
+              },
+              {
+                "index": 2,
+                "start": 6,
+                "end": 12,
+                "duration": 6,
+                "cameraMove": "Rapid macro dolly moves with whip-pan transitions between quick cuts",
+                "renderPrompt": "Fast-cut macro product shots: extreme close-ups of brushed metal edges, woven textures, and a glossy logo spinning just out of focus, dramatic rim lighting, dark background, crisp specular highlights, motion blur, cinematic commercial look, 4K",
+                "visual": "Quick-cut macro shots — edges, textures, a glimpse of a logo spinning just out of focus.",
+                "narration": "Built for the way you move. Designed for the way you think.",
+                "onScreenText": "Built different"
+              },
+              {
+                "index": 3,
+                "start": 12,
+                "end": 18,
+                "duration": 6,
+                "cameraMove": "Slow orbiting arc around the product, ending on a hero three-quarter angle",
+                "renderPrompt": "Full product reveal in slow motion, light sweeping across a sleek surface, fine particles floating in the air, studio darkness with soft key and rim lights, glossy reflections, shallow depth of field, premium tech commercial aesthetic, 4K",
+                "visual": "Full product reveal in slow motion, light sweeping across the surface, particles in the air.",
+                "narration": "Meet the next generation. Faster. Sharper. Yours.",
+                "onScreenText": "The next generation"
+              },
+              {
+                "index": 4,
+                "start": 18,
+                "end": 24,
+                "duration": 6,
+                "cameraMove": "Handheld follow shots cutting on the beat, each clip a new angle",
+                "renderPrompt": "Fast montage of real people using the product in everyday moments — at a desk, on a city street, in a creative studio — energetic handheld cinematography, natural light with warm highlights, each clip hitting on the music beat, authentic lifestyle commercial, 4K",
+                "visual": "Fast montage of real people using it in everyday moments — desk, street, studio — each clip hitting on the beat.",
+                "narration": "No waiting. No compromises. Just go.",
+                "onScreenText": "Just go"
+              },
+              {
+                "index": 5,
+                "start": 24,
+                "end": 30,
+                "duration": 6,
+                "cameraMove": "Slow push-in on the hero shot, then a hard snap freeze on the final impact frame",
+                "renderPrompt": "Product hero shot centered on a clean seamless background, logo and launch date snap into frame with a final impact frame, punchy flash of light, crisp shadows, minimal premium branding composition, 4K",
+                "visual": "Product hero shot on clean background. Logo and launch date snap in with a final impact frame.",
+                "narration": "Launching soon. Be first. Be ready.",
+                "onScreenText": "Launching soon"
+              }
+            ]
+          }
+        },
+        {
+          "id": "voiceover",
+          "label": "Voiceover",
+          "handlerType": "audio-tts",
+          "status": "success",
+          "outputs": {
+            "track": {
+              "type": "audio",
+              "format": "mp3",
+              "voice": "narrator",
+              "speed": 1,
+              "duration_seconds": 30,
+              "sample_rate_hz": 48000,
+              "channels": 1,
+              "narration": "Something new is coming. Built for the way you move. Designed for the way you think. Meet the next generation. Faster. Sharper. Yours. No waiting. No compromises. Just go. Launching soon. Be first. Be ready.",
+              "segments": [
+                {
+                  "scene": 1,
+                  "start": 0,
+                  "end": 6,
+                  "text": "Something new is coming."
+                },
+                {
+                  "scene": 2,
+                  "start": 6,
+                  "end": 12,
+                  "text": "Built for the way you move. Designed for the way you think."
+                },
+                {
+                  "scene": 3,
+                  "start": 12,
+                  "end": 18,
+                  "text": "Meet the next generation. Faster. Sharper. Yours."
+                },
+                {
+                  "scene": 4,
+                  "start": 18,
+                  "end": 24,
+                  "text": "No waiting. No compromises. Just go."
+                },
+                {
+                  "scene": 5,
+                  "start": 24,
+                  "end": 30,
+                  "text": "Launching soon. Be first. Be ready."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "shots",
+          "label": "Shot Renderer",
+          "handlerType": "video-gen",
+          "status": "success",
+          "outputs": {
+            "clips": [
+              {
+                "id": "shot_01",
+                "index": 1,
+                "start": 0,
+                "end": 6,
+                "duration": 6,
+                "resolution": "1920x1080",
+                "fps": 24,
+                "silent": true,
+                "hasAudio": false,
+                "cameraMove": "Static locked-off frame with a subtle slow push-in",
+                "prompt": "Cinematic black screen, a single pulse of white light snaps on in the center, syncing to a deep heartbeat-style bass hit, volumetric glow, subtle lens flare, film grain, high contrast, moody minimal lighting, 4K, shallow depth of field",
+                "onScreenText": "Coming soon",
+                "uri": "renders/shot_01.mp4"
+              },
+              {
+                "id": "shot_02",
+                "index": 2,
+                "start": 6,
+                "end": 12,
+                "duration": 6,
+                "resolution": "1920x1080",
+                "fps": 24,
+                "silent": true,
+                "hasAudio": false,
+                "cameraMove": "Rapid macro dolly moves with whip-pan transitions between quick cuts",
+                "prompt": "Fast-cut macro product shots: extreme close-ups of brushed metal edges, woven textures, and a glossy logo spinning just out of focus, dramatic rim lighting, dark background, crisp specular highlights, motion blur, cinematic commercial look, 4K",
+                "onScreenText": "Built different",
+                "uri": "renders/shot_02.mp4"
+              },
+              {
+                "id": "shot_03",
+                "index": 3,
+                "start": 12,
+                "end": 18,
+                "duration": 6,
+                "resolution": "1920x1080",
+                "fps": 24,
+                "silent": true,
+                "hasAudio": false,
+                "cameraMove": "Slow orbiting arc around the product, ending on a hero three-quarter angle",
+                "prompt": "Full product reveal in slow motion, light sweeping across a sleek surface, fine particles floating in the air, studio darkness with soft key and rim lights, glossy reflections, shallow depth of field, premium tech commercial aesthetic, 4K",
+                "onScreenText": "The next generation",
+                "uri": "renders/shot_03.mp4"
+              },
+              {
+                "id": "shot_04",
+                "index": 4,
+                "start": 18,
+                "end": 24,
+                "duration": 6,
+                "resolution": "1920x1080",
+                "fps": 24,
+                "silent": true,
+                "hasAudio": false,
+                "cameraMove": "Handheld follow shots cutting on the beat, each clip a new angle",
+                "prompt": "Fast montage of real people using the product in everyday moments — at a desk, on a city street, in a creative studio — energetic handheld cinematography, natural light with warm highlights, each clip hitting on the music beat, authentic lifestyle commercial, 4K",
+                "onScreenText": "Just go",
+                "uri": "renders/shot_04.mp4"
+              },
+              {
+                "id": "shot_05",
+                "index": 5,
+                "start": 24,
+                "end": 30,
+                "duration": 6,
+                "resolution": "1920x1080",
+                "fps": 24,
+                "silent": true,
+                "hasAudio": false,
+                "cameraMove": "Slow push-in on the hero shot, then a hard snap freeze on the final impact frame",
+                "prompt": "Product hero shot centered on a clean seamless background, logo and launch date snap into frame with a final impact frame, punchy flash of light, crisp shadows, minimal premium branding composition, 4K",
+                "onScreenText": "Launching soon",
+                "uri": "renders/shot_05.mp4"
+              }
+            ]
+          }
+        },
+        {
+          "id": "soundtrack",
+          "label": "Soundtrack",
+          "handlerType": "music",
+          "status": "success",
+          "outputs": {
+            "track": "soundtrack://generated/uplifting-cinematic-110bpm-30s-16x9.wav"
+          }
+        },
+        {
+          "id": "assembly",
+          "label": "Assembly",
+          "handlerType": "video-edit",
+          "status": "success",
+          "outputs": {
+            "master": {
+              "type": "video",
+              "format": "mp4",
+              "uri": "renders/master.mp4",
+              "duration_seconds": 30,
+              "duration": 30,
+              "resolution": "1920x1080",
+              "width": 1920,
+              "height": 1080,
+              "fps": 24,
+              "video_codec": "h264",
+              "audio_codec": "aac",
+              "audio_channels": 2,
+              "audio_sample_rate_hz": 48000,
+              "hasAudio": true,
+              "audio_mix": {
+                "voiceover": {
+                  "source": "voiceover",
+                  "segments": [
+                    {
+                      "scene": 1,
+                      "start": 0,
+                      "end": 6,
+                      "text": "Something new is coming."
+                    },
+                    {
+                      "scene": 2,
+                      "start": 6,
+                      "end": 12,
+                      "text": "Built for the way you move. Designed for the way you think."
+                    },
+                    {
+                      "scene": 3,
+                      "start": 12,
+                      "end": 18,
+                      "text": "Meet the next generation. Faster. Sharper. Yours."
+                    },
+                    {
+                      "scene": 4,
+                      "start": 18,
+                      "end": 24,
+                      "text": "No waiting. No compromises. Just go."
+                    },
+                    {
+                      "scene": 5,
+                      "start": 24,
+                      "end": 30,
+                      "text": "Launching soon. Be first. Be ready."
+                    }
+                  ]
+                },
+                "soundtrack": {
+                  "source": "soundtrack://generated/uplifting-cinematic-110bpm-30s-16x9.wav",
+                  "duckMusicDb": -12,
+                  "crossfadeMs": 300
+                }
+              },
+              "video_timeline": [
+                {
+                  "id": "shot_01",
+                  "start": 0,
+                  "end": 6,
+                  "uri": "renders/shot_01.mp4"
+                },
+                {
+                  "id": "shot_02",
+                  "start": 6,
+                  "end": 12,
+                  "uri": "renders/shot_02.mp4"
+                },
+                {
+                  "id": "shot_03",
+                  "start": 12,
+                  "end": 18,
+                  "uri": "renders/shot_03.mp4"
+                },
+                {
+                  "id": "shot_04",
+                  "start": 18,
+                  "end": 24,
+                  "uri": "renders/shot_04.mp4"
+                },
+                {
+                  "id": "shot_05",
+                  "start": 24,
+                  "end": 30,
+                  "uri": "renders/shot_05.mp4"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "end",
+          "label": "End",
+          "handlerType": "end",
+          "status": "success",
+          "outputs": {}
+        }
+      ]
+    }
+  ]
+}
