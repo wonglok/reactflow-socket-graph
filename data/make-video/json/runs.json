@@ -1,8 +1,153 @@
 {
   "version": 1,
   "project": "make-video",
-  "updatedAt": "2026-12-14T06:33:56.185Z",
+  "updatedAt": "2026-12-14T10:17:09.277Z",
   "runs": [
+    {
+      "id": "9bb9f0c7-a505-4898-97b7-ec5963539620",
+      "startedAt": "2026-12-14T08:11:30.201Z",
+      "finishedAt": "2026-12-14T10:17:09.275Z",
+      "status": "error",
+      "waves": [
+        [
+          "start",
+          "bonus_8365"
+        ],
+        [
+          "promotion_sheet",
+          "characters_faces",
+          "characters_clothes",
+          "places"
+        ],
+        [
+          "segment_plan"
+        ],
+        [
+          "segment_frame_images",
+          "lyrics_music",
+          "overlays"
+        ],
+        [
+          "segment_videos"
+        ],
+        [
+          "final_render"
+        ],
+        [
+          "end"
+        ]
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Start",
+          "handlerType": "start",
+          "status": "success",
+          "outputs": {
+            "trigger": true
+          }
+        },
+        {
+          "id": "promotion_sheet",
+          "label": "Promotion Sheet",
+          "handlerType": "image-flux-ai",
+          "status": "success",
+          "outputs": {
+            "promotionSheet": "./video/idea-003/build/promotion-sheet/index.html"
+          }
+        },
+        {
+          "id": "characters_faces",
+          "label": "Character Faces",
+          "handlerType": "image-flux-ai",
+          "status": "success",
+          "outputs": {
+            "faces": "./video/idea-003/build/characters/faces/index.html"
+          }
+        },
+        {
+          "id": "characters_clothes",
+          "label": "Character Clothes",
+          "handlerType": "image-flux-ai",
+          "status": "success",
+          "outputs": {
+            "clothes": "./video/idea-003/build/characters/clothes/index.html"
+          }
+        },
+        {
+          "id": "places",
+          "label": "Places",
+          "handlerType": "image-flux-ai",
+          "status": "success",
+          "outputs": {
+            "places": "./video/idea-003/build/places/index.html"
+          }
+        },
+        {
+          "id": "segment_plan",
+          "label": "Segment Plan",
+          "handlerType": "plan-segments",
+          "status": "success",
+          "outputs": {
+            "segmentPlan": "./video/idea-003/build/segment-plan/index.html"
+          }
+        },
+        {
+          "id": "segment_frame_images",
+          "label": "Segment Frame Images",
+          "handlerType": "image-flux-ai",
+          "status": "error",
+          "error": "network error"
+        },
+        {
+          "id": "segment_videos",
+          "label": "Segment Videos",
+          "handlerType": "video-ltx25",
+          "status": "idle"
+        },
+        {
+          "id": "lyrics_music",
+          "label": "Lyrics and Music",
+          "handlerType": "music-minimax-music",
+          "status": "success",
+          "outputs": {
+            "lyrics": "[Chorus]\nRise and shine, the rain is gone\nLift your voice and sing along\nEvery drop has washed us clean\nStep into the world of green\nOh-oh, the dove is on the wing\nOh-oh, hear the whole world sing",
+            "song": "./video/idea-003/build/lyrics/song-covenant-of-the-rain-hook-t03-cut-20s.mp3"
+          }
+        },
+        {
+          "id": "overlays",
+          "label": "Overlays",
+          "handlerType": "render-overlays",
+          "status": "success",
+          "outputs": {
+            "overlays": "./video/idea-003/build/overlays/index.html"
+          }
+        },
+        {
+          "id": "final_render",
+          "label": "Final Render",
+          "handlerType": "render-video",
+          "status": "idle"
+        },
+        {
+          "id": "end",
+          "label": "End",
+          "handlerType": "end",
+          "status": "idle"
+        },
+        {
+          "id": "bonus_8365",
+          "label": "Bonus Activity",
+          "handlerType": "agent",
+          "status": "success",
+          "outputs": {
+            "points": 0
+          }
+        }
+      ],
+      "error": "Node \"segment_frame_images\" failed: network error"
+    },
     {
       "id": "2091d986-6c1e-4775-8112-3c3ae0879c09",
       "startedAt": "2026-12-14T06:28:55.880Z",
