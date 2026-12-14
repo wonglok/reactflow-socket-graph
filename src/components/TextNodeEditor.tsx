@@ -314,9 +314,8 @@ export function TextNodeEditor({
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={() => applySuggestion(item)}
                   onMouseEnter={() => setActiveIndex(index)}
-                  className={`flex w-full items-center gap-2 px-2.5 py-1.5 text-left transition ${
-                    index === activeIndex ? "bg-sky-50" : ""
-                  }`}
+                  className={`flex w-full items-center gap-2 px-2.5 py-1.5 text-left transition ${index === activeIndex ? "bg-sky-50" : ""
+                    }`}
                 >
                   <span
                     className={`h-1.5 w-1.5 shrink-0 rounded-full ${DOT_COLORS[item.kind]}`}
