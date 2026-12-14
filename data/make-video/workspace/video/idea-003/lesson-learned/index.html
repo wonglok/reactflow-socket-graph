@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Lessons Learned — idea-003</title>
+<style>
+  :root { --bg:#0f1115; --fg:#e8ecf1; --muted:#9aa4b2; --accent:#7cc4ff; --card:#171a21; --ok:#3ddc97; --no:#ff6b6b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--fg); line-height:1.55; }
+  nav.shared-nav { position:sticky; top:0; z-index:10; display:flex; flex-wrap:wrap; gap:6px; padding:10px 16px; background:rgba(20,23,30,.95); border-bottom:1px solid #232833; backdrop-filter:blur(6px); }
+  nav.shared-nav a { color:var(--muted); text-decoration:none; font-size:13px; padding:5px 10px; border-radius:8px; }
+  nav.shared-nav a:hover { color:var(--fg); background:#232833; }
+  nav.shared-nav a.active { color:#0f1115; background:var(--accent); font-weight:600; }
+  main { max-width:960px; margin:0 auto; padding:28px 20px 64px; }
+  h1 { font-size:26px; margin:8px 0 4px; }
+  h2 { font-size:19px; margin:28px 0 10px; border-bottom:1px solid #232833; padding-bottom:6px; }
+  p.lead { color:var(--muted); margin-top:0; }
+  .grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); margin-top:14px; }
+  .card { background:var(--card); border:1px solid #232833; border-radius:12px; padding:16px; }
+  .card h3 { margin:0 0 6px; font-size:16px; }
+  .card a { color:var(--accent); text-decoration:none; }
+  ul { margin:8px 0 0; padding-left:18px; }
+  li { margin:3px 0; }
+  .ok { color:var(--ok); font-weight:600; }
+  .no { color:var(--no); font-weight:600; }
+  code { background:#232833; padding:1px 5px; border-radius:5px; font-size:12.5px; }
+</style>
+</head>
+<body>
+<nav class="shared-nav">
+  <a href="../index.html">Home</a>
+  <a href="../source/idea.md">Idea</a>
+  <a href="../build/promotion-sheet/index.html">Promotion</a>
+  <a href="../build/characters/faces/index.html">Faces</a>
+  <a href="../build/characters/clothes/index.html">Clothes</a>
+  <a href="../build/places/index.html">Places</a>
+  <a href="../build/segment-plan/index.html">Segment Plan</a>
+  <a href="../build/segment-frame-image/index.html">Frames</a>
+  <a href="../build/segment-video/index.html">Videos</a>
+  <a href="../build/lyrics/index.html">Lyrics</a>
+  <a href="../build/overlays/index.html">Overlays</a>
+  <a href="./index.html" class="active">Lessons</a>
+  <a href="../final-output/index.html">Final Output</a>
+</nav>
+<main>
+  <h1>Lessons Learned — idea-003</h1>
+  <p class="lead">Accepted and rejected patterns for images, videos and audio. Read this before writing any prompt or generating anything.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3><a href="./images.md">Images — FLUX.3 Klein</a></h3>
+      <p>576x1024, 10 steps, CFG 1, no negatives. Dense descriptive prose, ordered structure, explicit framing/lighting.</p>
+    </div>
+    <div class="card">
+      <h3><a href="./videos.md">Videos — LTX-2.5</a></h3>
+      <p>576x1024, 5 s (generate 1.5 s, trim to 1.25 s), one continuous shot, 6-element paragraph, generated audio.</p>
+    </div>
+    <div class="card">
+      <h3><a href="./audio.md">Audio — MiniMax-Music3</a></h3>
+      <p>Song mode, 30 s, 44.1 kHz stereo WAV, always sings. Style caption + tagged lyrics, 3-part structured caption.</p>
+    </div>
+  </div>
+
+  <h2>Image quick rules</h2>
+  <ul>
+    <li><span class="ok">Do:</span> 100–200 word prose; framing → subject → environment → lighting → camera → quoted text.</li>
+    <li><span class="ok">Do:</span> faces 512x512; clothes/frames/video 576x1024 (multiples of 16).</li>
+    <li><span class="no">Don't:</span> tag spam, quality buzzwords, negative prompts, artist names, <code>--ref</code> without <code>--init</code>.</li>
+  </ul>
+
+  <h2>Video quick rules</h2>
+  <ul>
+    <li><span class="ok">Do:</span> one shot per clip; present-tense action + one camera move; I2V prompts only what changes.</li>
+    <li><span class="ok">Do:</span> keep guidance at 1; use 704x1280 for best portrait quality.</li>
+    <li><span class="no">Don't:</span> cuts/montage in one clip, <code>--last-frame</code>, <code>--ref</code>, both <code>--seconds</code> and <code>--frames</code>, non-64 sizes.</li>
+  </ul>
+
+  <h2>Audio quick rules</h2>
+  <ul>
+    <li><span class="ok">Do:</span> explicit vocal gender/timbre; section tags on their own line; 6–12 syllable lines; happy hook opening.</li>
+    <li><span class="ok">Do:</span> validate with <code>ffprobe</code> and <code>afplay</code> before reporting success.</li>
+    <li><span class="no">Don't:</span> <code>--instrumental</code>, <code>--variations</code> &gt; 1, durations outside 5–240 s, guidance &gt; 3.5.</li>
+  </ul>
+
+  <h2>Process</h2>
+  <ul>
+    <li>Read lessons before writing any prompt or generating anything.</li>
+    <li>QA every generated image, video and audio file; write new findings back here.</li>
+    <li>Use a unique slug per asset; write shared temp files to <code>./video/_shared/build/_temp</code> and per-video temp files to <code>./video/idea-003/build/_temp</code>.</li>
+    <li>Update the relevant <code>index.html</code> after every generation; report monitor progress every 10%.</li>
+  </ul>
+</main>
+</body>
+</html>

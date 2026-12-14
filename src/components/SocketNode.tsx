@@ -43,6 +43,10 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
   const isStart = data.handlerType === "start";
   const isEnd = data.handlerType === "end";
   const ended = isEnd && data.status === "success";
+  const thinkingTokens = data.thinkingTokens ?? 0;
+  const outputTokens = data.outputTokens ?? 0;
+  const showTokens =
+    !isStart && !isEnd && (thinkingTokens > 0 || outputTokens > 0);
 
   const nodeSuggestions = nodes
     .filter((node) => node.id !== id)
@@ -83,6 +87,20 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
         </div>
         <StatusPill status={data.status} />
       </div>
+
+      {showTokens && (
+        <div className="flex items-center gap-1.5 border-b border-slate-100 bg-sky-50/70 px-3.5 py-1 font-mono text-[10px] text-sky-700">
+          <span
+            className={`h-1.5 w-1.5 rounded-full bg-sky-500 ${
+              data.status === "running" ? "animate-pulse" : ""
+            }`}
+          />
+          <span>thinking {formatTokens(thinkingTokens)}</span>
+          <span className="text-sky-300">·</span>
+          <span>out {formatTokens(outputTokens)}</span>
+          <span className="ml-auto text-[9px] text-sky-500/70">tokens</span>
+        </div>
+      )}
 
       {/* Editable text body, or a run control for start/end nodes */}
       {isStart || isEnd ? (
@@ -207,6 +225,13 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
       )}
     </div>
   );
+}
+
+function formatTokens(value: number): string {
+  if (value >= 1000) {
+    return `${(value / 1000).toFixed(value >= 10000 ? 0 : 1)}k`;
+  }
+  return String(value);
 }
 
 function StatusPill({ status }: { status?: string }) {

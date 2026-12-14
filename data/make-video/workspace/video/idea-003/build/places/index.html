@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Places — idea-003 (The Covenant of the Rain)</title>
+<style>
+  :root { --bg:#0f1115; --fg:#e8ecf1; --muted:#9aa4b2; --accent:#7cc4ff; --card:#171a21; --ok:#3ddc97; --warn:#ffc46b; --no:#ff6b6b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--fg); line-height:1.55; }
+  nav.shared-nav { position:sticky; top:0; z-index:10; display:flex; flex-wrap:wrap; gap:6px; padding:10px 16px; background:rgba(20,23,30,.95); border-bottom:1px solid #232833; backdrop-filter:blur(6px); }
+  nav.shared-nav a { color:var(--muted); text-decoration:none; font-size:13px; padding:5px 10px; border-radius:8px; }
+  nav.shared-nav a:hover { color:var(--fg); background:#232833; }
+  nav.shared-nav a.active { color:#0f1115; background:var(--accent); font-weight:600; }
+  main { max-width:1100px; margin:0 auto; padding:28px 20px 64px; }
+  h1 { font-size:26px; margin:8px 0 4px; }
+  h2 { font-size:19px; margin:28px 0 10px; border-bottom:1px solid #232833; padding-bottom:6px; }
+  p.lead { color:var(--muted); margin-top:0; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); margin-top:14px; }
+  .card { background:var(--card); border:1px solid #232833; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:8px; }
+  .card h3 { margin:0; font-size:16px; }
+  .card img { width:100%; border-radius:8px; border:1px solid #232833; background:#0b0d11; }
+  .card .ph { width:100%; aspect-ratio:576/1024; border-radius:8px; border:1px dashed #2c333f; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:13px; }
+  .meta { font-size:12.5px; color:var(--muted); }
+  .meta code { background:#232833; padding:1px 5px; border-radius:5px; }
+  .scene { font-size:13px; color:var(--accent); }
+  .ok { color:var(--ok); font-weight:600; }
+  .warn { color:var(--warn); font-weight:600; }
+  .no { color:var(--no); font-weight:600; }
+  ul { margin:8px 0 0; padding-left:18px; font-size:14px; }
+</style>
+</head>
+<body>
+<nav class="shared-nav">
+  <a href="../../index.html">Home</a>
+  <a href="../../source/idea.md">Idea</a>
+  <a href="../promotion-sheet/index.html">Promotion</a>
+  <a href="../characters/faces/index.html">Faces</a>
+  <a href="../characters/clothes/index.html">Clothes</a>
+  <a href="./index.html" class="active">Places</a>
+  <a href="../segment-plan/index.html">Segment Plan</a>
+  <a href="../segment-frame-image/index.html">Frames</a>
+  <a href="../segment-video/index.html">Videos</a>
+  <a href="../lyrics/index.html">Lyrics</a>
+  <a href="../overlays/index.html">Overlays</a>
+  <a href="../../lesson-learned/index.html">Lessons</a>
+  <a href="../final-output/index.html">Final Output</a>
+</nav>
+<main>
+  <h1>Places — idea-003 “The Covenant of the Rain”</h1>
+  <p class="lead">Step 3.0 — every location extracted from <code>source/script.md</code> (Noah / Genesis 6–9), rendered one image per place with FLUX.3 Klein.</p>
+
+  <h2>Generation settings</h2>
+  <ul>
+    <li>Skill: <code>skills/image-flux-ai/execution-code.ts</code> (FLUX.3 Klein, <code>unsloth/flux-3-image-klein-GGUF</code>)</li>
+    <li>Resolution <code>576 x 1024</code> (both multiples of 16) · <code>14</code> steps · CFG 1 · empty negative (CFG 1 ignores negatives)</li>
+    <li>Server <code>lok-macbookpro-m4.tail54627f.ts.net</code> · text-to-image (no <code>--init</code>, no <code>--ref</code>)</li>
+    <li>Unique slug per image, PNG written next to this page, never overwritten</li>
+    <li>Art style applied to all: high-end 3D animated feature film still, stylized 3D CG render, sculpted forms, catch-lights, subsurface scattering, warm bounce light, volumetric depth, 35mm shallow depth of field</li>
+  </ul>
+
+  <h2>Locations</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>1 · Arid Valley — Ark Yard</h3>
+      <div class="scene">EXT. ARID VALLEY — DAY · Scene 1 “The Desert Ridge”</div>
+      <div class="ph">generating…</div>
+      <div class="meta">slug <code>arid-valley-ark-yard-day</code><br />status <span class="warn">generating</span></div>
+    </div>
+    <div class="card">
+      <h3>2 · The Ark — Boarding Ramp</h3>
+      <div class="scene">EXT. THE ARK — DUSK · Scene 2 “The Gathering”</div>
+      <div class="ph">pending</div>
+      <div class="meta">slug <code>ark-hull-boarding-ramp-dusk</code><br />status <span class="no">pending</span></div>
+    </div>
+    <div class="card">
+      <h3>3 · Lower Deck — Stalls</h3>
+      <div class="scene">INT. THE ARK, LOWER DECK — NIGHT · Scene 3 “The Sealing”</div>
+      <div class="ph">pending</div>
+      <div class="meta">slug <code>ark-lower-deck-stalls-night</code><br />status <span class="no">pending</span></div>
+    </div>
+    <div class="card">
+      <h3>4 · Upper Deck — Storm</h3>
+      <div class="scene">INT. THE ARK, UPPER DECK — DAY · Scene 4 “The Drift”</div>
+      <div class="ph">pending</div>
+      <div class="meta">slug <code>ark-upper-deck-storm-day</code><br />status <span class="no">pending</span></div>
+    </div>
+    <div class="card">
+      <h3>5 · Upper Deck — Dove Window</h3>
+      <div class="scene">INT. THE ARK, UPPER DECK — DAY · Scene 5 “The Dove and the Promise”</div>
+      <div class="ph">pending</div>
+      <div class="meta">slug <code>ark-upper-deck-dove-window</code><br />status <span class="no">pending</span></div>
+    </div>
+    <div class="card">
+      <h3>6 · Mount Ararat — New World</h3>
+      <div class="scene">EXT. MOUNT ARARAT — DAY · Scene 6 “The New World”</div>
+      <div class="ph">pending</div>
+      <div class="meta">slug <code>mount-ararat-new-world-day</code><br />status <span class="no">pending</span></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

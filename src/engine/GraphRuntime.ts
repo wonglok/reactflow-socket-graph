@@ -154,6 +154,8 @@ export class ReactFlowGraphRuntime {
         status: "idle",
         error: undefined,
         lastOutputs: undefined,
+        thinkingTokens: undefined,
+        outputTokens: undefined,
       });
     }
     for (const edge of manifest.edges) {
@@ -180,7 +182,11 @@ export class ReactFlowGraphRuntime {
             );
           }
 
-          callbacks?.onNodeUpdate?.(node.id, { status: "running" });
+          callbacks?.onNodeUpdate?.(node.id, {
+            status: "running",
+            thinkingTokens: 0,
+            outputTokens: 0,
+          });
 
           const resolvedInputs: SocketValues = {};
           for (const socket of inputSockets) {
@@ -275,6 +281,12 @@ export class ReactFlowGraphRuntime {
               outputs: node.data.outputs,
               memory,
               signal: abortController.signal,
+              onProgress: (progress) => {
+                callbacks?.onNodeUpdate?.(node.id, {
+                  thinkingTokens: progress.thinkingTokens,
+                  outputTokens: progress.outputTokens,
+                });
+              },
             });
             outputsMap.set(node.id, result ?? {});
 
@@ -341,7 +353,8 @@ export function createDefaultRuntime(): ReactFlowGraphRuntime {
           prompt,
           nodeId: ctx.nodeId,
         },
-        ctx.signal
+        ctx.signal,
+        ctx.onProgress
       );
 
       const values: SocketValues = {};
@@ -366,7 +379,8 @@ export function createDefaultRuntime(): ReactFlowGraphRuntime {
       const response = await askNodeAgent(
         prompt,
         ctx.signal,
-        ctx.projectId
+        ctx.projectId,
+        ctx.onProgress
       );
       return parseNodeAgentOutput(response.text, ctx.outputs);
     });

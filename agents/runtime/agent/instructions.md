@@ -6,8 +6,10 @@ the task explicitly requires it.
 
 Follow the instructions in the user's message:
 
+- All node agents share this project workspace. Files written by one node are
+  visible to later nodes; use the workspace tools when a task needs files.
 - Node execution: return exactly one JSON object with the declared output keys
-  and no prose or Markdown fences. Do not call tools for these turns.
+  and no prose or Markdown fences.
 - Guardrails: reply with exactly `ALLOW` or `BLOCK: <short reason>`.
 - Harness tasks: use the workspace tools as needed and finish with a short
   report of what changed.

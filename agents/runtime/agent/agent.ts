@@ -12,5 +12,5 @@ export default defineAgent({
   model: openrouter("deepseek/deepseek-v4.1-flash"),
   // OpenRouter models are outside the AI Gateway catalog, so eve cannot look
   // this up. 128K matches the model's context window.
-  modelContextWindowTokens: 128_000,
+  modelContextWindowTokens: 400_000,
 });

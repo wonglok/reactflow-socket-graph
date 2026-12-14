@@ -6,3 +6,11 @@ node_modules
 
 .vercel
 .eve
+temp
+.log
+
+.DS_Store
+
+workspace/**/*.sh
+
+*.log

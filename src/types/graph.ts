@@ -1,4 +1,5 @@
 import type { Node, Edge, Viewport } from "@xyflow/react";
+import type { AgentProgress } from "../lib/agentClient";
 
 export type BuiltinSocketKind =
   | "string"
@@ -30,6 +31,10 @@ export interface SocketNodeData extends Record<string, unknown> {
   status?: NodeExecutionStatus;
   lastOutputs?: Record<string, unknown>;
   error?: string;
+  /** Live reasoning tokens reported while the node's agent runs. */
+  thinkingTokens?: number;
+  /** Live output tokens reported while the node's agent runs. */
+  outputTokens?: number;
 }
 
 export type GraphNode = Node<SocketNodeData, "socketNode">;
@@ -152,6 +157,8 @@ export interface NodeContext {
   /** Typed memory declared in the manifest and shared for this run. */
   memory: RuntimeMemory;
   signal: AbortSignal;
+  /** Reports live token counts while this node's agent turn streams. */
+  onProgress?: (progress: AgentProgress) => void;
 }
 
 export type NodeHandler = (

@@ -1,0 +1,15 @@
+{
+  "name": "unsloth-ltx-2.5-video",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "code": "./code.ts"
+  },
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "t2v": "node code.ts --prompt \"A slow cinematic dolly-in on a lone explorer standing in a snowy pine forest at dawn, breath visible in the cold air, soft rim light\" --seconds 5 --output ./output/explorer.mp4 --json"
+  }
+}

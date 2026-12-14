@@ -96,6 +96,66 @@ export default defineHandler(async (event) => {
     return json({ error: (error as Error).message }, status);
   }
 
+  if (body.stream === true) {
+    const encoder = new TextEncoder();
+    const stream = new ReadableStream<Uint8Array>({
+      async start(controller) {
+        let open = true;
+        const send = (name: string, payload: unknown) => {
+          if (!open) return;
+          try {
+            controller.enqueue(
+              encoder.encode(
+                `event: ${name}\ndata: ${JSON.stringify(payload)}\n\n`
+              )
+            );
+          } catch {
+            open = false;
+          }
+        };
+
+        try {
+          send("start", { mode: "harness", project, nodeId });
+          const result = await runGraphAgent(prompt, {
+            mode: "harness",
+            projectId: project,
+            baseUrl: requestOrigin(event),
+            signal: event.req.signal,
+            onProgress: (progress) => send("progress", progress),
+          });
+          send("done", {
+            text: result.text,
+            model: result.model,
+            project,
+            nodeId,
+            workspace: path.relative(process.cwd(), workingDirectory),
+          });
+        } catch (error) {
+          send("error", {
+            message: (error as Error).message || "Harness request failed.",
+            kind: error instanceof AgentRunError ? error.kind : "failed",
+          });
+        } finally {
+          open = false;
+          try {
+            controller.close();
+          } catch {
+            // The client already disconnected.
+          }
+        }
+      },
+    });
+
+    return new Response(stream, {
+      headers: {
+        "Content-Type": "text/event-stream; charset=utf-8",
+        "Cache-Control": "no-cache, no-transform",
+        Connection: "keep-alive",
+        "X-Accel-Buffering": "no",
+      },
+    });
+  }
+
   try {
     const result = await runGraphAgent(prompt, {
       mode: "harness",

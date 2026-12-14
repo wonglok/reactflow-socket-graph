@@ -193,13 +193,15 @@ sandbox opens the matching workspace. Manifest turns go to `/eve/manifest`;
 everything else goes to `/eve/runtime`:
 
 - Node execution sends the runtime prompt and expects a JSON object matching
-  the declared output sockets.
+  the declared output sockets. Every node agent shares the same project
+  workspace, so a file written by one node is visible to later nodes, and any
+  node may use the workspace tools when its instructions need files.
 - Guardrails send their criteria plus the in-flight value and interpret
   `ALLOW` / `BLOCK: <reason>`.
 - The manifest chat sends the current manifest, recent turns, and the request,
   and expects one fenced `text` block.
-- `slug: harness` turns may use the workspace tools. The other modes are
-  instructed to answer directly without touching files.
+- `slug: harness` turns are workspace-focused: they use the tools to inspect,
+  edit, and run commands in that same shared workspace.
 
 The left sidebar shows the **Manifest Source** and **Workspace** tabs with the
 Manifest Agent chat pinned below them. Each manifest reply shows a parsed

@@ -104,6 +104,15 @@ export default defineHandler(async (event) => {
   const source = typeof body.source === "string" ? body.source : undefined;
   const projectId =
     typeof body.project === "string" ? body.project.trim() : undefined;
+  if (!projectId) {
+    return json(
+      {
+        error:
+          'Provide a "project" id so every node agent uses the same project workspace.',
+      },
+      400
+    );
+  }
 
   const history: AgentHistoryMessage[] = [];
   if (Array.isArray(body.history)) {
@@ -120,6 +129,63 @@ export default defineHandler(async (event) => {
         history.push({ role, content: content.slice(0, 20_000) });
       }
     }
+  }
+
+  if (body.stream === true) {
+    const encoder = new TextEncoder();
+    const stream = new ReadableStream<Uint8Array>({
+      async start(controller) {
+        let open = true;
+        const send = (name: string, payload: unknown) => {
+          if (!open) return;
+          try {
+            controller.enqueue(
+              encoder.encode(
+                `event: ${name}\ndata: ${JSON.stringify(payload)}\n\n`
+              )
+            );
+          } catch {
+            open = false;
+          }
+        };
+
+        try {
+          send("start", { mode, project: projectId });
+          const result = await runGraphAgent(message, {
+            signal: event.req.signal,
+            mode,
+            source,
+            history,
+            projectId,
+            baseUrl: requestOrigin(event),
+            onProgress: (progress) => send("progress", progress),
+          });
+          send("done", result);
+        } catch (error) {
+          send("error", {
+            message:
+              (error as Error).message || "Agent request failed.",
+            kind: error instanceof AgentRunError ? error.kind : "failed",
+          });
+        } finally {
+          open = false;
+          try {
+            controller.close();
+          } catch {
+            // The client already disconnected.
+          }
+        }
+      },
+    });
+
+    return new Response(stream, {
+      headers: {
+        "Content-Type": "text/event-stream; charset=utf-8",
+        "Cache-Control": "no-cache, no-transform",
+        Connection: "keep-alive",
+        "X-Accel-Buffering": "no",
+      },
+    });
   }
 
   try {

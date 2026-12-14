@@ -15,6 +15,7 @@ import {
   askManifestAgent,
   getAgentStatus,
   type AgentChatTurn,
+  type AgentProgress,
   type AgentStatusResponse,
 } from "../lib/agentClient";
 import { useGraphStore } from "../store/useGraphStore";
@@ -40,6 +41,13 @@ const PROMPTS = [
 
 function nextId(): string {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function formatTokens(value: number): string {
+  if (value >= 1000) {
+    return `${(value / 1000).toFixed(value >= 10000 ? 0 : 1)}k`;
+  }
+  return String(value);
 }
 
 /** Client-side fallback when the server could not extract a manifest. */
@@ -174,6 +182,7 @@ export function AgentChatPanel({ onClose }: AgentChatPanelProps) {
   const [isSending, setIsSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<AgentStatusResponse | null>(null);
+  const [progress, setProgress] = useState<AgentProgress | null>(null);
 
   const listRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -224,6 +233,7 @@ export function AgentChatPanel({ onClose }: AgentChatPanelProps) {
     ]);
     setInput("");
     setError(null);
+    setProgress(null);
     setIsSending(true);
 
     const controller = new AbortController();
@@ -237,7 +247,8 @@ export function AgentChatPanel({ onClose }: AgentChatPanelProps) {
           history,
           ...(projectId ? { project: projectId } : {}),
         },
-        controller.signal
+        controller.signal,
+        setProgress
       );
       const manifest =
         response.manifest ?? extractManifest(response.text);
@@ -266,6 +277,7 @@ export function AgentChatPanel({ onClose }: AgentChatPanelProps) {
       }
     } finally {
       setIsSending(false);
+      setProgress(null);
       abortRef.current = null;
     }
   };
@@ -426,7 +438,14 @@ export function AgentChatPanel({ onClose }: AgentChatPanelProps) {
         {isSending && (
           <div className="flex items-center gap-2 text-[11px] text-slate-400">
             <Bot className="h-3.5 w-3.5 animate-pulse text-orange-500" />
-            Editing the manifest…
+            <span>Editing the manifest…</span>
+            {progress && (
+              <span className="ml-auto font-mono text-[10px] text-sky-600">
+                thinking {formatTokens(progress.thinkingTokens)} · out{" "}
+                {formatTokens(progress.outputTokens)}
+                {progress.estimated ? " est." : ""}
+              </span>
+            )}
           </div>
         )}
 

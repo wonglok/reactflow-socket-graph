@@ -1,3 +1,8 @@
+import {
+  postEventStream,
+  type AgentProgressHandler,
+} from "./agentClient";
+
 export interface HarnessRunResponse {
   text: string;
   model: string;
@@ -25,8 +30,18 @@ export async function runHarnessNode(
     prompt: string;
     nodeId?: string;
   },
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  onProgress?: AgentProgressHandler
 ): Promise<HarnessRunResponse> {
+  if (onProgress) {
+    return postEventStream<HarnessRunResponse>(
+      "/api/harness",
+      { ...request, stream: true },
+      signal,
+      onProgress
+    );
+  }
+
   const response = await fetch("/api/harness", {
     method: "POST",
     headers: { "Content-Type": "application/json" },

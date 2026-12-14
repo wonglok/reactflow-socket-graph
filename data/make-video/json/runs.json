@@ -1,8 +1,393 @@
 {
   "version": 1,
   "project": "make-video",
-  "updatedAt": "2026-12-14T05:22:39.706Z",
+  "updatedAt": "2026-12-14T05:33:54.686Z",
   "runs": [
+    {
+      "id": "35bff49a-6342-4a83-a3ec-3671c4d724f7",
+      "startedAt": "2026-12-14T05:33:41.652Z",
+      "finishedAt": "2026-12-14T05:33:54.678Z",
+      "status": "success",
+      "waves": [],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Start",
+          "handlerType": "start"
+        },
+        {
+          "id": "user_source",
+          "label": "User Context",
+          "handlerType": "input-user"
+        },
+        {
+          "id": "profile_score",
+          "label": "Profile Score",
+          "handlerType": "score-profile",
+          "status": "success",
+          "outputs": {
+            "points": 0
+          }
+        },
+        {
+          "id": "activity_score",
+          "label": "Activity Score",
+          "handlerType": "score-activity"
+        },
+        {
+          "id": "sum_scores",
+          "label": "Aggregate Score",
+          "handlerType": "math-sum",
+          "status": "success",
+          "outputs": {
+            "total": 0
+          }
+        },
+        {
+          "id": "format_badge",
+          "label": "Format Badge",
+          "handlerType": "text-template",
+          "status": "success",
+          "outputs": {
+            "label": "Lead Score: 0 pts"
+          }
+        },
+        {
+          "id": "end",
+          "label": "End",
+          "handlerType": "end",
+          "status": "success",
+          "outputs": {}
+        }
+      ]
+    },
+    {
+      "id": "67337d4f-c381-4628-9c29-618a8cf25e4c",
+      "startedAt": "2026-12-14T05:24:03.353Z",
+      "finishedAt": "2026-12-14T05:24:37.282Z",
+      "status": "success",
+      "waves": [
+        [
+          "start"
+        ],
+        [
+          "brief"
+        ],
+        [
+          "script",
+          "soundtrack"
+        ],
+        [
+          "storyboard",
+          "voiceover"
+        ],
+        [
+          "shots"
+        ],
+        [
+          "assembly"
+        ],
+        [
+          "end"
+        ]
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Start",
+          "handlerType": "start",
+          "status": "success",
+          "outputs": {
+            "trigger": true
+          }
+        },
+        {
+          "id": "brief",
+          "label": "Video Brief",
+          "handlerType": "input-brief",
+          "status": "success",
+          "outputs": {
+            "brief": {
+              "topic": "Product launch teaser",
+              "durationSeconds": 30,
+              "aspectRatio": "16:9",
+              "audience": "general",
+              "trigger": true
+            }
+          }
+        },
+        {
+          "id": "script",
+          "label": "Script Writer",
+          "handlerType": "script-write",
+          "status": "success",
+          "outputs": {
+            "script": "[0:00-0:06] SCENE 1 — COLD OPEN / THE TEASE\nVO: Something big is about to land.\nVO: No hype. No filler. Just the next step forward.\nVISUAL: Black screen. A single pulse of light snaps on, sync'd to the beat. Logo silhouette barely visible.\nON-SCREEN TEXT: \"Something's coming.\"\n\n[0:06-0:12] SCENE 2 — THE PROBLEM\nVO: You've been settling for 'good enough' long enough.\nVO: Clunky. Slow. Yesterday's answer to today's problem.\nVISUAL: Fast cuts of the old way — buffering spinners, tangled cables, frustrated glances. Whip-pan transitions on every beat.\nON-SCREEN TEXT: \"Time to move on.\"\n\n[0:12-0:18] SCENE 3 — THE REVEAL\nVO: Meet the new standard.\nVO: Faster. Cleaner. Built for the way you actually work.\nVISUAL: Hard cut to full product reveal, rotating hero shot, light sweeps across the surface. Music drops into full energy.\nON-SCREEN TEXT: Product name slams in, centered.\n\n[0:18-0:24] SCENE 4 — THE PROOF\nVO: Three features. Zero compromises.\nVO: Launch it, run it, forget it's even running.\nVISUAL: Three rapid feature callouts, each 2 seconds, kinetic type and UI motion. Punch-in on each detail.\nON-SCREEN TEXT: Feature 1 / Feature 2 / Feature 3, stacked as they appear.\n\n[0:24-0:30] SCENE 5 — CALL TO ACTION\nVO: Launch day is here.\nVO: Be first. Check the link. Let's go.\nVISUAL: Logo lockup, product beauty shot, URL and date card. Beat-synced final flash to white.\nON-SCREEN TEXT: \"AVAILABLE NOW\" + URL + launch date.",
+            "scenes": [
+              {
+                "id": 1,
+                "start": 0,
+                "end": 6,
+                "title": "Cold Open / The Tease",
+                "narration": "Something big is about to land. No hype. No filler. Just the next step forward.",
+                "visual": "Black screen, single pulse of light sync'd to the beat, logo silhouette barely visible.",
+                "onScreenText": "Something's coming.",
+                "audio": "Low sub-bass swell, single impact hit at 0:00 and 0:05."
+              },
+              {
+                "id": 2,
+                "start": 6,
+                "end": 12,
+                "title": "The Problem",
+                "narration": "You've been settling for 'good enough' long enough. Clunky. Slow. Yesterday's answer to today's problem.",
+                "visual": "Fast cuts of the old way — buffering spinners, tangled cables, frustrated glances. Whip-pan on every beat.",
+                "onScreenText": "Time to move on.",
+                "audio": "Driving percussion enters, tempo builds."
+              },
+              {
+                "id": 3,
+                "start": 12,
+                "end": 18,
+                "title": "The Reveal",
+                "narration": "Meet the new standard. Faster. Cleaner. Built for the way you actually work.",
+                "visual": "Hard cut to full product reveal, rotating hero shot, light sweeps across the surface.",
+                "onScreenText": "Product name slams in, centered.",
+                "audio": "Full energy drop, music at peak."
+              },
+              {
+                "id": 4,
+                "start": 18,
+                "end": 24,
+                "title": "The Proof",
+                "narration": "Three features. Zero compromises. Launch it, run it, forget it's even running.",
+                "visual": "Three rapid feature callouts, roughly 2 seconds each, kinetic type with punch-in on each detail.",
+                "onScreenText": "Feature 1 / Feature 2 / Feature 3 stacked as they appear.",
+                "audio": "Tight rhythmic stabs on each feature cut."
+              },
+              {
+                "id": 5,
+                "start": 24,
+                "end": 30,
+                "title": "Call to Action",
+                "narration": "Launch day is here. Be first. Check the link. Let's go.",
+                "visual": "Logo lockup and product beauty shot, URL and date card, final beat-synced flash to white.",
+                "onScreenText": "AVAILABLE NOW + URL + launch date.",
+                "audio": "Final impact then clean tail-out on the beat."
+              }
+            ]
+          }
+        },
+        {
+          "id": "storyboard",
+          "label": "Storyboard",
+          "handlerType": "storyboard",
+          "status": "success",
+          "outputs": {
+            "shots": [
+              {
+                "sceneIndex": 0,
+                "shotId": "shot-1",
+                "title": "Cold Open / The Tease",
+                "start": 0,
+                "end": 6,
+                "duration": 6,
+                "cameraMove": "Static locked-off frame with a slow push-in on the logo silhouette",
+                "renderPrompt": "Storyboard style: cinematic dark teaser. Pure black screen with a single soft pulse of white light synced to the beat, faint logo silhouette barely emerging from the darkness. High contrast, minimal, moody. Vertical framing, shallow depth, subtle film grain.",
+                "onScreenText": "Something's coming.",
+                "narration": "Something big is about to land. No hype. No filler. Just the next step forward.",
+                "audio": "Low sub-bass swell, single impact hit at 0:00 and 0:05."
+              },
+              {
+                "sceneIndex": 1,
+                "shotId": "shot-2",
+                "title": "The Problem",
+                "start": 6,
+                "end": 12,
+                "duration": 6,
+                "cameraMove": "Whip-pan left-right on every beat, fast cut montage",
+                "renderPrompt": "Storyboard style: kinetic montage of the old way. Buffering spinners, tangled cables, frustrated glances in tight close-ups, harsh flickering light. Whip-pan transitions on each beat, high energy, desaturated tones with gritty contrast. Shallow depth of field.",
+                "onScreenText": "Time to move on.",
+                "narration": "You've been settling for 'good enough' long enough. Clunky. Slow. Yesterday's answer to today's problem.",
+                "audio": "Driving percussion enters, tempo builds."
+              },
+              {
+                "sceneIndex": 2,
+                "shotId": "shot-3",
+                "title": "The Reveal",
+                "start": 12,
+                "end": 18,
+                "duration": 6,
+                "cameraMove": "Slow orbiting hero rotation around the product",
+                "renderPrompt": "Storyboard style: hard cut to full product reveal. Hero shot rotating slowly, light sweeps gliding across the surface, crisp reflections, clean studio void background. Polished, premium, luminous highlights, centered composition.",
+                "onScreenText": "Product name slams in, centered.",
+                "narration": "Meet the new standard. Faster. Cleaner. Built for the way you actually work.",
+                "audio": "Full energy drop, music at peak."
+              },
+              {
+                "sceneIndex": 3,
+                "shotId": "shot-4",
+                "title": "The Proof",
+                "start": 18,
+                "end": 24,
+                "duration": 6,
+                "cameraMove": "Punch-in snap zooms on each feature cut",
+                "renderPrompt": "Storyboard style: three rapid feature callouts, roughly two seconds each. Kinetic bold typography punching in on each detail, UI accents and graphic overlays on clean background. Sharp cuts, syncopated rhythm, high contrast.",
+                "onScreenText": "Feature 1 / Feature 2 / Feature 3 stacked as they appear.",
+                "narration": "Three features. Zero compromises. Launch it, run it, forget it's even running.",
+                "audio": "Tight rhythmic stabs on each feature cut."
+              },
+              {
+                "sceneIndex": 4,
+                "shotId": "shot-5",
+                "title": "Call to Action",
+                "start": 24,
+                "end": 30,
+                "duration": 6,
+                "cameraMove": "Smooth dolly back to reveal lockup and URL card",
+                "renderPrompt": "Storyboard style: closing hero shot. Logo lockup and product beauty shot, URL and date card cleanly typeset, final beat-synced flash to white at the end. Bright, confident, high-key finish.",
+                "onScreenText": "AVAILABLE NOW + URL + launch date.",
+                "narration": "Launch day is here. Be first. Check the link. Let's go.",
+                "audio": "Final impact then clean tail-out on the beat."
+              }
+            ]
+          }
+        },
+        {
+          "id": "voiceover",
+          "label": "Voiceover",
+          "handlerType": "audio-tts",
+          "status": "success",
+          "outputs": {
+            "track": "voiceover/narrator-1.0x-30s.mp3"
+          }
+        },
+        {
+          "id": "shots",
+          "label": "Shot Renderer",
+          "handlerType": "video-gen",
+          "status": "success",
+          "outputs": {
+            "clips": [
+              {
+                "shotId": "shot-1",
+                "sceneIndex": 0,
+                "title": "Cold Open / The Tease",
+                "path": "clips/shot-1.mp4",
+                "start": 0,
+                "end": 6,
+                "duration": 6,
+                "frames": 144,
+                "resolution": "1920x1080",
+                "fps": 24,
+                "silent": true,
+                "cameraMove": "Static locked-off frame with a slow push-in on the logo silhouette",
+                "renderPrompt": "Storyboard style: cinematic dark teaser. Pure black screen with a single soft pulse of white light synced to the beat, faint logo silhouette barely emerging from the darkness. High contrast, minimal, moody. Vertical framing, shallow depth, subtle film grain.",
+                "onScreenText": "Something's coming.",
+                "hasNarrationTrack": false,
+                "hasAudioTrack": false
+              },
+              {
+                "shotId": "shot-2",
+                "sceneIndex": 1,
+                "title": "The Problem",
+                "path": "clips/shot-2.mp4",
+                "start": 6,
+                "end": 12,
+                "duration": 6,
+                "frames": 144,
+                "resolution": "1920x1080",
+                "fps": 24,
+                "silent": true,
+                "cameraMove": "Whip-pan left-right on every beat, fast cut montage",
+                "renderPrompt": "Storyboard style: kinetic montage of the old way. Buffering spinners, tangled cables, frustrated glances in tight close-ups, harsh flickering light. Whip-pan transitions on each beat, high energy, desaturated tones with gritty contrast. Shallow depth of field.",
+                "onScreenText": "Time to move on.",
+                "hasNarrationTrack": false,
+                "hasAudioTrack": false
+              },
+              {
+                "shotId": "shot-3",
+                "sceneIndex": 2,
+                "title": "The Reveal",
+                "path": "clips/shot-3.mp4",
+                "start": 12,
+                "end": 18,
+                "duration": 6,
+                "frames": 144,
+                "resolution": "1920x1080",
+                "fps": 24,
+                "silent": true,
+                "cameraMove": "Slow orbiting hero rotation around the product",
+                "renderPrompt": "Storyboard style: hard cut to full product reveal. Hero shot rotating slowly, light sweeps gliding across the surface, crisp reflections, clean studio void background. Polished, premium, luminous highlights, centered composition.",
+                "onScreenText": "Product name slams in, centered.",
+                "hasNarrationTrack": false,
+                "hasAudioTrack": false
+              },
+              {
+                "shotId": "shot-4",
+                "sceneIndex": 3,
+                "title": "The Proof",
+                "path": "clips/shot-4.mp4",
+                "start": 18,
+                "end": 24,
+                "duration": 6,
+                "frames": 144,
+                "resolution": "1920x1080",
+                "fps": 24,
+                "silent": true,
+                "cameraMove": "Punch-in snap zooms on each feature cut",
+                "renderPrompt": "Storyboard style: three rapid feature callouts, roughly two seconds each. Kinetic bold typography punching in on each detail, UI accents and graphic overlays on clean background. Sharp cuts, syncopated rhythm, high contrast.",
+                "onScreenText": "Feature 1 / Feature 2 / Feature 3 stacked as they appear.",
+                "hasNarrationTrack": false,
+                "hasAudioTrack": false
+              },
+              {
+                "shotId": "shot-5",
+                "sceneIndex": 4,
+                "title": "Call to Action",
+                "path": "clips/shot-5.mp4",
+                "start": 24,
+                "end": 30,
+                "duration": 6,
+                "frames": 144,
+                "resolution": "1920x1080",
+                "fps": 24,
+                "silent": true,
+                "cameraMove": "Smooth dolly back to reveal lockup and URL card",
+                "renderPrompt": "Storyboard style: closing hero shot. Logo lockup and product beauty shot, URL and date card cleanly typeset, final beat-synced flash to white at the end. Bright, confident, high-key finish.",
+                "onScreenText": "AVAILABLE NOW + URL + launch date.",
+                "hasNarrationTrack": false,
+                "hasAudioTrack": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "soundtrack",
+          "label": "Soundtrack",
+          "handlerType": "music",
+          "status": "success",
+          "outputs": {
+            "track": "soundtrack://uplifting-cinematic-110bpm-30s.mp3"
+          }
+        },
+        {
+          "id": "assembly",
+          "label": "Segment Video Page",
+          "handlerType": "html-export",
+          "status": "success",
+          "outputs": {
+            "page": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Segment Video — Cold Open → CTA</title>\n<style>\n  :root { --cf: 300ms; }\n  html,body{margin:0;height:100%;background:#000;color:#fff;font-family:system-ui,-apple-system,\"Segoe UI\",Helvetica,Arial,sans-serif;}\n  #stage{position:relative;width:100vw;height:100vh;overflow:hidden;background:#000;}\n  .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity;}\n  #text{position:absolute;left:0;right:0;bottom:8%;text-align:center;padding:0 6%;font-size:clamp(18px,3.4vw,44px);font-weight:700;letter-spacing:.02em;text-shadow:0 2px 24px rgba(0,0,0,.85);opacity:0;transition:opacity 240ms ease;pointer-events:none;}\n  #text.show{opacity:1;}\n  #hud{position:absolute;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:rgba(255,255,255,.7);pointer-events:none;}\n  #hud .seg{max-width:70%;}\n  #start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.72);border:0;color:#fff;font:inherit;font-size:clamp(16px,2.4vw,26px);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;z-index:5;}\n  #start.hidden{display:none;}\n  #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;}\n</style>\n</head>\n<body>\n<div id=\"stage\">\n  <video id=\"layerA\" class=\"layer\" muted playsinline preload=\"auto\"></video>\n  <video id=\"layerB\" class=\"layer\" muted playsinline preload=\"auto\"></video>\n  <div id=\"flash\"></div>\n  <div id=\"text\"></div>\n  <div id=\"hud\"><span class=\"seg\" id=\"hudSeg\"></span><span id=\"hudTime\"></span></div>\n  <button id=\"start\">▶ Play segments</button>\n</div>\n<audio id=\"vo\" src=\"voiceover/narrator-1.0x-30s.mp3\" preload=\"auto\"></audio>\n<audio id=\"st\" src=\"soundtrack://uplifting-cinematic-110bpm-30s.mp3\" preload=\"auto\" loop></audio>\n<script>\n(function(){\n  \"use strict\";\n  // Segment order: storyboard order, flattened from input.clips\n  var SEGMENTS = [\n    {shotId:\"shot-1\",sceneIndex:0,title:\"Cold Open / The Tease\",path:\"clips/shot-1.mp4\",duration:6,onScreenText:\"Something's coming.\"},\n    {shotId:\"shot-2\",sceneIndex:1,title:\"The Problem\",path:\"clips/shot-2.mp4\",duration:6,onScreenText:\"Time to move on.\"},\n    {shotId:\"shot-3\",sceneIndex:2,title:\"The Reveal\",path:\"clips/shot-3.mp4\",duration:6,onScreenText:\"Product name slams in, centered.\"},\n    {shotId:\"shot-4\",sceneIndex:3,title:\"The Proof\",path:\"clips/shot-4.mp4\",duration:6,onScreenText:\"Feature 1 / Feature 2 / Feature 3\"},\n    {shotId:\"shot-5\",sceneIndex:4,title:\"Call to Action\",path:\"clips/shot-5.mp4\",duration:6,onScreenText:\"AVAILABLE NOW + URL + launch date\"}\n  ];\n  var CROSSFADE_MS = 300;          // crossfades between segments\n  var DUCK_DB = -12;               // soundtrack level under narration\n  var DUCK_GAIN = Math.pow(10, DUCK_DB / 20);\n  var TOTAL = SEGMENTS.reduce(function(a,s){return a + s.duration;},0);\n\n  var stage = document.getElementById('stage');\n  var layers = [document.getElementById('layerA'), document.getElementById('layerB')];\n  var textEl = document.getElementById('text');\n  var hudSeg = document.getElementById('hudSeg');\n  var hudTime = document.getElementById('hudTime');\n  var flashEl = document.getElementById('flash');\n  var startBtn = document.getElementById('start');\n  var voEl = document.getElementById('vo');\n  var stEl = document.getElementById('st');\n\n  var ac = null, voGain = null, stGain = null, wired = false;\n  var timers = [], raf = 0, startedAt = 0, running = false;\n\n  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }\n\n  // Audio graph: voiceover at unity, soundtrack ducked by DUCK_DB beneath it.\n  function initAudio(){\n    if (wired) return;\n    var Ctx = window.AudioContext || window.webkitAudioContext;\n    if (!Ctx) return;                       // fall back to element volume below\n    ac = new Ctx();\n    var voSrc = ac.createMediaElementSource(voEl);\n    var stSrc = ac.createMediaElementSource(stEl);\n    voGain = ac.createGain(); voGain.gain.value = 1;\n    stGain = ac.createGain(); stGain.gain.value = DUCK_GAIN;\n    voSrc.connect(voGain).connect(ac.destination);\n    stSrc.connect(stGain).connect(ac.destination);\n    wired = true;\n  }\n\n  function startAudio(){\n    initAudio();\n    if (ac && ac.state === 'suspended') ac.resume();\n    if (!wired) { voEl.volume = 1; stEl.volume = DUCK_GAIN; }\n    try { voEl.currentTime = 0; } catch(e){}\n    try { stEl.currentTime = 0; } catch(e){}\n    voEl.play().catch(function(){});\n    stEl.play().catch(function(){});\n  }\n\n  function stopAudio(){\n    try { voEl.pause(); stEl.pause(); } catch(e){}\n  }\n\n  function showText(txt){\n    textEl.classList.remove('show');\n    timers.push(setTimeout(function(){\n      textEl.textContent = txt || '';\n      if (txt) textEl.classList.add('show');\n    }, 120));\n  }\n\n  function tick(){\n    if (!running) return;\n    var t = (performance.now() - startedAt) / 1000;\n    hudTime.textContent = Math.min(t, TOTAL).toFixed(1) + 's / ' + TOTAL.toFixed(1) + 's';\n    raf = requestAnimationFrame(tick);\n  }\n\n  function playSegment(i){\n    if (i >= SEGMENTS.length) { finish(); return; }\n    var seg = SEGMENTS[i];\n    var layer = layers[i % 2];\n    var cf = CROSSFADE_MS / 1000;\n\n    layer.style.transition = 'none';\n    layer.style.opacity = '0';\n    layer.src = seg.path;\n    try { layer.currentTime = 0; } catch(e){}\n    layer.load();\n\n    var begin = function(){\n      layer.play().catch(function(){});\n      // crossfade in over the configured window\n      layer.style.transition = 'opacity ' + CROSSFADE_MS + 'ms linear';\n      layer.style.opacity = '1';\n    };\n    if (layer.readyState >= 2) { begin(); }\n    else { layer.addEventListener('canplay', begin, {once:true}); }\n\n    hudSeg.textContent = (i + 1) + '/' + SEGMENTS.length + ' · ' + seg.title;\n    showText(seg.onScreenText);\n\n    // Hand off to the next segment CROSSFADE_MS before this one ends.\n    timers.push(setTimeout(function(){\n      layer.style.transition = 'opacity ' + CROSSFADE_MS + 'ms linear';\n      layer.style.opacity = '0';\n      playSegment(i + 1);\n    }, Math.max(0, seg.duration - cf) * 1000));\n  }\n\n  function finish(){\n    running = false;\n    cancelAnimationFrame(raf);\n    textEl.classList.remove('show');\n    stopAudio();\n    // closing beat-synced flash to white, then replay affordance\n    flashEl.style.transition = 'opacity 90ms linear';\n    flashEl.style.opacity = '0.9';\n    timers.push(setTimeout(function(){ flashEl.style.transition = 'opacity 600ms ease'; flashEl.style.opacity = '0'; }, 100));\n    timers.push(setTimeout(function(){\n      hudSeg.textContent = 'Complete — ' + SEGMENTS.length + ' segments';\n      startBtn.textContent = '↻ Replay';\n      startBtn.classList.remove('hidden');\n    }, 900));\n  }\n\n  function start(){\n    clearTimers();\n    running = true;\n    startBtn.classList.add('hidden');\n    startedAt = performance.now();\n    tick();\n    startAudio();\n    playSegment(0);\n  }\n\n  startBtn.addEventListener('click', start);\n  stage.addEventListener('click', function(){ if (!running && startBtn.classList.contains('hidden')) start(); });\n  window.segmentVideo = { segments: SEGMENTS, crossfadeMs: CROSSFADE_MS, duckMusicDb: DUCK_DB, totalSeconds: TOTAL, start: start };\n})();\n</script>\n</body>\n</html>"
+          }
+        },
+        {
+          "id": "end",
+          "label": "End",
+          "handlerType": "end",
+          "status": "success",
+          "outputs": {}
+        }
+      ]
+    },
     {
       "id": "f04bad05-0a11-4d60-845b-7a9725b4184a",
       "startedAt": "2026-12-14T05:22:21.769Z",

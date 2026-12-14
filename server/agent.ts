@@ -1,4 +1,5 @@
-import { Client } from "eve/client";
+import { Client, type SessionStreamEvent } from "eve/client";
+import type { Delivery } from "eve/sessions";
 import { buildManifestInput, extractManifestBlock } from "./manifestEdit";
 
 export type AgentMode = "assistant" | "manifest" | "node" | "harness";
@@ -18,11 +19,12 @@ const ASSISTANT_INSTRUCTIONS = [
 const NODE_INSTRUCTIONS = [
   "You execute exactly one node in a node-graph runtime.",
   "Follow the node's agent instructions using the provided config and inputs.",
+  "Every node agent shares this project's workspace; your sandbox working directory is the same directory for all nodes, so files written by one node are visible to later nodes.",
+  "You may use the workspace tools when the node's instructions require reading or writing files.",
   "Return only a single valid JSON object with exactly the declared output keys.",
   "Do not use Markdown fences, prose, explanations, or extra keys.",
   "Match each value to the declared kind: string, number, boolean, json, record, any, or an array when the socket is marked [].",
   "If the node has no declared outputs, return {}.",
-  "Do not call tools for this task; answer directly.",
 ].join("\n");
 
 const HARNESS_INSTRUCTIONS = [
@@ -61,6 +63,24 @@ export interface AgentHistoryMessage {
   content: string;
 }
 
+/** Live token progress for one agent turn. */
+export interface AgentProgress {
+  /** Characters of reasoning received so far. */
+  thinkingChars: number;
+  /** Characters of visible output received so far. */
+  outputChars: number;
+  /** Estimated reasoning tokens (characters / 4). */
+  thinkingTokens: number;
+  /** Output tokens: estimated while streaming, exact after `usage.recorded`. */
+  outputTokens: number;
+  /** Input tokens reported by the provider; 0 until usage arrives. */
+  inputTokens: number;
+  /** False once the provider's exact usage has been recorded. */
+  estimated: boolean;
+}
+
+export type AgentProgressHandler = (progress: AgentProgress) => void;
+
 export interface AgentRunOptions {
   signal?: AbortSignal;
   mode?: AgentMode;
@@ -72,6 +92,8 @@ export interface AgentRunOptions {
   projectId?: string;
   /** Origin where the eve routes are mounted (the app origin). */
   baseUrl?: string;
+  /** Receives throttled token progress while the turn streams. */
+  onProgress?: AgentProgressHandler;
 }
 
 export interface AgentStatus {
@@ -107,7 +129,13 @@ function instructionsFor(mode: AgentMode): string {
 }
 
 function createClient(options: AgentRunOptions, mode: AgentMode): Client {
-  const project = options.projectId?.trim() || "default";
+  const project = options.projectId?.trim();
+  if (!project) {
+    throw new AgentRunError(
+      "A project id is required to select the shared project workspace.",
+      "failed"
+    );
+  }
   const token = process.env.EVE_API_TOKEN?.trim();
 
   return new Client({
@@ -128,6 +156,57 @@ function combinedSignal(
     signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
     timeout,
   };
+}
+
+/** Stream a delivery's events into throttled token progress updates. */
+async function consumeProgress(
+  delivery: Delivery<unknown>,
+  signal: AbortSignal,
+  onProgress: AgentProgressHandler
+): Promise<void> {
+  const partKinds = new Map<string, string>();
+  let thinkingChars = 0;
+  let outputChars = 0;
+  let inputTokens = 0;
+  let outputTokens = 0;
+  let exact = false;
+  let lastSent = 0;
+
+  const emit = (force = false) => {
+    const now = Date.now();
+    if (!force && now - lastSent < 80) return;
+    lastSent = now;
+    const estimatedOutput = Math.ceil(outputChars / 4);
+    onProgress({
+      thinkingChars,
+      outputChars,
+      thinkingTokens: Math.ceil(thinkingChars / 4),
+      outputTokens: exact
+        ? Math.max(outputTokens, estimatedOutput)
+        : estimatedOutput,
+      inputTokens,
+      estimated: !exact,
+    });
+  };
+
+  const events: AsyncIterable<SessionStreamEvent> = delivery.stream({ signal });
+  for await (const event of events) {
+    if (event.type === "content.delta") {
+      const { partId, kind, delta } = event.data;
+      if (kind) partKinds.set(partId, kind);
+      const resolved = kind ?? partKinds.get(partId) ?? "text";
+      if (resolved === "reasoning") thinkingChars += delta.length;
+      else if (resolved === "text") outputChars += delta.length;
+      emit();
+    } else if (event.type === "usage.recorded") {
+      inputTokens += event.data.usage.inputTokens;
+      outputTokens += event.data.usage.outputTokens;
+      exact = true;
+      emit(true);
+    }
+  }
+
+  emit(true);
 }
 
 function toRunError(
@@ -162,6 +241,12 @@ async function runEveAgent(
       signal,
     });
 
+    const progressTask = options.onProgress
+      ? consumeProgress(delivery, signal, options.onProgress).catch(
+          () => undefined
+        )
+      : null;
+
     try {
       const result = await delivery.result({ signal });
       if (result.status === "failed") {
@@ -175,6 +260,7 @@ async function runEveAgent(
         model: MODEL_LABEL,
       };
     } finally {
+      if (progressTask) await progressTask;
       // Retire the one-shot session; ignore cleanup failures.
       await session
         .end()

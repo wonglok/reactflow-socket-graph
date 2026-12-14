@@ -230,7 +230,8 @@ export function TextNodeEditor({
 
   return (
     <div className="relative mx-2.5 my-2 rounded-lg border border-slate-200 bg-slate-50/80 transition focus-within:border-sky-300 focus-within:bg-white focus-within:ring-2 focus-within:ring-sky-100">
-      <div className="grid">
+      {/* Capped at 5 rows of text; both layers share this scroll container. */}
+      <div className="nodrag nowheel grid max-h-[116px] overflow-y-auto overscroll-contain">
         {/* Painted highlight layer. Styling here must not change text metrics. */}
         <div
           aria-hidden="true"
