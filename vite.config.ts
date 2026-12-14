@@ -4,7 +4,13 @@ import tailwindcss from "@tailwindcss/vite";
 import { nitro } from "nitro/vite";
 
 export default defineConfig(({ command }) => ({
-  server: { port: 5173 },
+  server: {
+    port: 5173,
+    // The editor autosaves projects into data/<project>/json/*.json. If Vite
+    // watches that folder, every save triggers a full page reload, which
+    // autosaves again — an endless reload loop.
+    watch: { ignored: ["**/data/**"] },
+  },
   preview: { port: 5173 },
   plugins: [
     react(),

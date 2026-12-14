@@ -6,6 +6,7 @@ import {
   type AgentHistoryMessage,
   type AgentMode,
 } from "../agent";
+import { ClaudeCliError } from "../claudeCli";
 
 const MAX_BODY_BYTES = 1_000_000;
 
@@ -115,7 +116,13 @@ export default defineHandler(async (event) => {
     return result;
   } catch (error) {
     const status =
-      error instanceof AgentConfigError
+      error instanceof ClaudeCliError
+        ? error.kind === "aborted"
+          ? 499
+          : error.kind === "timeout"
+          ? 504
+          : 502
+        : error instanceof AgentConfigError
         ? 503
         : error instanceof SyntaxError
         ? 400

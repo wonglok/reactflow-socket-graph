@@ -155,9 +155,9 @@ agent:
 
 ### Harness nodes
 
-`slug: harness` executes the node's `agent:` text with the durable Claude Code
-harness inside `data/<project-id>/workspace`. Declare an output socket to
-receive the harness reply:
+`slug: harness` spawns the `claude` CLI with the node's `agent:` text inside
+`data/<project-id>/workspace`. Declare an output socket to receive the harness
+reply:
 
 ```text
 ### node: fixer
@@ -173,8 +173,13 @@ agent:
 
 Resolved inputs are appended to the prompt as JSON. The harness model comes
 from the project metadata (`Harness model` on `/projects`), then
-`HARNESS_MODEL`, then `claude-sonnet-4-5`. Harness nodes run through Claude
-Code and do not use the OpenRouter model selected in the toolbar.
+`HARNESS_MODEL`, then `claude-sonnet-4-5`. The node runs as a spawned
+`claude -p` subprocess with `cwd` set to the workspace, so it can edit files and
+run commands. It does not use the OpenRouter model selected in the toolbar.
+
+> **Warning:** harness subprocesses run with `--permission-mode
+> bypassPermissions` and have no sandbox isolation. Only run prompts you would
+> run in a local Claude Code session.
 
 ## Sockets
 

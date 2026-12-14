@@ -268,8 +268,8 @@ export function ModelPicker() {
           </div>
 
           <div className="border-t border-slate-100 px-3 py-1.5 text-[9px] text-slate-400">
-            Used by Run Graph, guardrails, and Manifest Agent. Served by
-            OpenRouter.
+            Used by Run Graph, guardrails, and node execution via OpenRouter.
+            The Manifest Agent uses the Claude Code CLI.
           </div>
         </div>
       )}

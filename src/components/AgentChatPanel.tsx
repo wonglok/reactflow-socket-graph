@@ -305,13 +305,19 @@ export function AgentChatPanel({ onClose }: AgentChatPanelProps) {
 
         <span
           className={`ml-auto shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-medium ${
-            status?.configured
+            status?.configured || status?.manifestBackend === "claude-cli"
               ? "border-emerald-200 bg-emerald-50 text-emerald-700"
               : "border-amber-200 bg-amber-50 text-amber-700"
           }`}
-          title={status?.error}
+          title={
+            status?.manifestBackend === "claude-cli"
+              ? "Manifest Agent uses the Claude Code CLI"
+              : status?.error
+          }
         >
-          {status?.configured ? "ready" : "offline"}
+          {status?.configured || status?.manifestBackend === "claude-cli"
+            ? "ready"
+            : "offline"}
         </span>
 
         <div className="flex shrink-0 items-center gap-0.5">
@@ -493,7 +499,9 @@ export function AgentChatPanel({ onClose }: AgentChatPanelProps) {
         </div>
         <div className="mt-1 truncate text-[9px] text-slate-400">
           {source.split("\n").length} lines in source ·{" "}
-          {status?.configured
+          {status?.manifestBackend === "claude-cli"
+            ? "Claude Code CLI"
+            : status?.configured
             ? selectedModel ??
               status.manifestModel ??
               status.model ??

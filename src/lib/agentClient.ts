@@ -30,6 +30,8 @@ export interface AgentStatusResponse {
   configured: boolean;
   baseURL?: string;
   model?: string;
+  /** Backend used by the Manifest Agent chat. */
+  manifestBackend?: "claude-cli";
   /** Default model used by the in-app agents. */
   manifestModel?: string;
   defaultModel?: string;

@@ -6,6 +6,7 @@ import {
   setOpenAIAPI,
   setTracingDisabled,
 } from "@openai/agents";
+import { runClaudeCli } from "./claudeCli";
 import { buildManifestInput, extractManifestBlock } from "./manifestEdit";
 
 export type AgentMode = "assistant" | "manifest" | "node";
@@ -278,6 +279,7 @@ const NODE_INSTRUCTIONS = [
 export const DEFAULT_AGENT_MODEL = "deepseek/deepseek-v4.1-flash";
 
 const OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1";
+const MANIFEST_CLI_TIMEOUT_MS = 10 * 60_000;
 
 export class AgentConfigError extends Error {
   constructor(message: string) {
@@ -320,6 +322,8 @@ export interface AgentStatus {
   provider?: "openrouter";
   baseURL?: string;
   model?: string;
+  /** Backend used by the Manifest Agent chat. */
+  manifestBackend?: "claude-cli";
   /** Default model used by the in-app agents. */
   manifestModel?: string;
   defaultModel?: string;
@@ -358,13 +362,16 @@ export function getAgentStatus(): AgentStatus {
       provider: "openrouter",
       baseURL: config.baseURL,
       model: DEFAULT_AGENT_MODEL,
-      manifestModel: DEFAULT_AGENT_MODEL,
+      manifestBackend: "claude-cli",
+      manifestModel: "claude-cli",
       defaultModel: DEFAULT_AGENT_MODEL,
       modelSelection: "default",
     };
   } catch (error) {
     return {
       configured: false,
+      manifestBackend: "claude-cli",
+      manifestModel: "claude-cli",
       error: (error as Error).message,
     };
   }
@@ -501,17 +508,52 @@ async function getAgent(
   return { agent, model };
 }
 
+/**
+ * Manifest edits run through a spawned Claude Code CLI process. The toolbar
+ * model selection only applies to OpenRouter node/guardrail agents.
+ */
+async function runManifestAgent(
+  input: string,
+  options: AgentRunOptions
+): Promise<AgentRunResult> {
+  const prompt = [
+    MANIFEST_INSTRUCTIONS,
+    "",
+    "---",
+    "",
+    buildManifestInput(input, options.source, options.history),
+  ].join("\n");
+
+  const result = await runClaudeCli({
+    prompt,
+    tools: "none",
+    timeoutMs: MANIFEST_CLI_TIMEOUT_MS,
+    signal: options.signal,
+  });
+
+  const text = result.text;
+  const manifest = extractManifestBlock(text);
+
+  return {
+    text,
+    model: result.model ?? "claude-cli",
+    ...(manifest ? { manifest } : {}),
+  };
+}
+
 export async function runGraphAgent(
   input: string,
   options: AgentRunOptions = {}
 ): Promise<AgentRunResult> {
   const mode = options.mode ?? "assistant";
+
+  if (mode === "manifest") {
+    return runManifestAgent(input, options);
+  }
+
   const requestedModel = options.model?.trim() || undefined;
   const { agent, model } = await getAgent(mode, requestedModel);
-  const agentInput =
-    mode === "manifest"
-      ? buildManifestInput(input, options.source, options.history)
-      : input;
+  const agentInput = input;
 
   const result = await run(
     agent,
@@ -527,12 +569,5 @@ export async function runGraphAgent(
       ? ""
       : JSON.stringify(finalOutput);
 
-  const manifest =
-    mode === "manifest" ? extractManifestBlock(text) : null;
-
-  return {
-    text,
-    model,
-    ...(manifest ? { manifest } : {}),
-  };
+  return { text, model };
 }
