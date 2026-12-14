@@ -338,3 +338,9 @@ the server environment.
 During `npm run dev` the Vite config overrides the preset to `nitro-dev`, so
 Nitro owns the dev server on port 5173 and serves both the SPA and
 `/api/agent` without Vercel emulation.
+
+## License
+
+Released under the [MIT License](LICENSE).
+
+Copyright (c) 2026 [wonglok831](https://github.com/wonglok831).
