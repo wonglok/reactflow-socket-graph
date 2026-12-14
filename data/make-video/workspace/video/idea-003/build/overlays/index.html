@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Overlays — idea-003</title>
+<style>
+  :root { --bg:#0f1115; --fg:#e8ecf1; --muted:#9aa4b2; --accent:#7cc4ff; --card:#171a21; --line:#232833; --ok:#3ddc97; --warn:#ffd166; --no:#ff6b6b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--fg); line-height:1.55; }
+  nav.shared-nav { position:sticky; top:0; z-index:10; display:flex; flex-wrap:wrap; gap:6px; padding:10px 16px; background:rgba(20,23,30,.95); border-bottom:1px solid var(--line); backdrop-filter:blur(6px); }
+  nav.shared-nav a { color:var(--muted); text-decoration:none; font-size:13px; padding:5px 10px; border-radius:8px; }
+  nav.shared-nav a:hover { color:var(--fg); background:var(--line); }
+  nav.shared-nav a.active { color:#0f1115; background:var(--accent); font-weight:600; }
+  main { max-width:1180px; margin:0 auto; padding:28px 20px 64px; }
+  h1 { font-size:26px; margin:8px 0 4px; }
+  p.lead { color:var(--muted); margin-top:0; }
+  .bar { display:flex; align-items:center; gap:10px; margin:16px 0 6px; }
+  .bar .track { flex:1; height:8px; background:#232833; border-radius:99px; overflow:hidden; }
+  .bar .fill { height:100%; background:linear-gradient(90deg,#7cc4ff,#3ddc97); }
+  .bar .count { font-size:13px; color:var(--muted); white-space:nowrap; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); margin-top:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; display:flex; flex-direction:column; }
+  .card.pending { opacity:.55; border-style:dashed; }
+  .thumb { aspect-ratio:576/1024; border-radius:8px; overflow:hidden; display:flex; align-items:center; justify-content:center; margin-bottom:12px;
+           background-color:#101318; background-image:linear-gradient(45deg,#1b2028 25%,transparent 25%),linear-gradient(-45deg,#1b2028 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1b2028 75%),linear-gradient(-45deg,transparent 75%,#1b2028 75%);
+           background-size:22px 22px; background-position:0 0,0 11px,11px -11px,-11px 0; }
+  .thumb img { width:100%; height:100%; object-fit:contain; display:block; }
+  .placeholder { color:var(--muted); font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+  .card h3 { margin:0 0 4px; font-size:16px; }
+  .slug { margin:0 0 6px; }
+  .note { color:var(--muted); font-size:12.5px; margin:0 0 6px; }
+  .meta { margin:auto 0 0; font-size:12px; color:var(--muted); }
+  .ok { color:var(--ok); font-weight:600; }
+  .no { color:var(--no); font-weight:600; }
+  .pending { color:var(--warn); font-weight:600; }
+  code { background:#232833; padding:1px 5px; border-radius:5px; font-size:12px; }
+  .style { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; color:var(--muted); font-size:13.5px; margin-top:18px; }
+  .swatches { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+  .sw { width:96px; font-size:11px; color:var(--muted); }
+  .sw i { display:block; height:36px; border-radius:8px; border:1px solid var(--line); margin-bottom:5px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:12px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; }
+  .muted { color:var(--muted); }
+  pre { background:#0b0d11; border:1px solid var(--line); border-radius:8px; padding:12px 14px; overflow:auto; font-size:12px; }
+  .ok-li { color:var(--ok); }
+</style>
+</head>
+<body>
+<nav class="shared-nav">
+  <a href="../../index.html">Home</a>
+  <a href="../../source/idea.md">Idea</a>
+  <a href="../promotion-sheet/index.html">Promotion</a>
+  <a href="../characters/faces/index.html">Faces</a>
+  <a href="../characters/clothes/index.html">Clothes</a>
+  <a href="../places/index.html">Places</a>
+  <a href="../segment-plan/index.html">Segment Plan</a>
+  <a href="../segment-frame-image/index.html">Frames</a>
+  <a href="../segment-video/index.html">Videos</a>
+  <a href="../lyrics/index.html">Lyrics</a>
+  <a href="./index.html" class="active">Overlays</a>
+  <a href="../../lesson-learned/index.html">Lessons</a>
+  <a href="../final-output/index.html">Final Output</a>
+</nav>
+<main>
+  <h1>Overlays — idea-003</h1>
+  <p class="lead">Step 8.0 &middot; 17/24 overlays rendered as brand-matched HTML + CSS and written by headless Chrome to transparent PNGs at exactly <b>576&times;1024</b> (the segment video size), one unique slug per file. Source: <code>../segment-plan/index.html</code>.</p>
+  <div class="bar">
+    <div class="track"><div class="fill" style="width:71%"></div></div>
+    <span class="count">17 / 24 generated</span>
+  </div>
+  <p>
+    <span class="stat">title cards <b>1</b></span>
+    <span class="stat">act cards <b>3</b></span>
+    <span class="stat">lower thirds <b>16</b></span>
+    <span class="stat">motif + quote <b>2</b></span>
+    <span class="stat">end card <b>1</b></span>
+    <span class="stat">brand bug <b>1</b></span>
+    <span class="stat">renderer <b>HTML + CSS &rarr; PNG</b></span>
+  </p>
+
+  <h2>Brand kit used by every overlay</h2>
+  <div class="style">
+    <p style="margin-top:0">Shared art style, translated to type, light and texture: high-end 3D animated feature film still, stylized 3D CG render; caricatured, appealing proportions; soft rounded sculpted forms; large expressive eyes with glossy catch-lights; smooth skin with subtle subsurface scattering; tactile stylized materials with simplified fabric folds and sculpted hair clumps; rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, gentle colour in the shadows; 35mm cinematic lens, shallow depth of field, vibrant harmonious colour palette, clean silhouette reads, ultra-detailed 8k render.</p>
+    <p>Overlay grammar: warm key light from the upper left, cool teal in the shadows, volumetric light shaft, 35mm grain at 7%, deep vignette, hairline gold rules, a serif display face for the film's voice and the shared system sans for interface metadata.</p>
+    <div class="swatches">
+      <div class="sw"><i style="background:#0f1115"></i>ink #0f1115</div>
+      <div class="sw"><i style="background:#f4f7fb"></i>dove #f4f7fb</div>
+      <div class="sw"><i style="background:#ffd166"></i>gold #ffd166</div>
+      <div class="sw"><i style="background:#7cc4ff"></i>sky #7cc4ff</div>
+      <div class="sw"><i style="background:#3ddc97"></i>leaf #3ddc97</div>
+      <div class="sw"><i style="background:#16323f"></i>teal #16323f</div>
+    </div>
+  </div>
+
+  <h2>Overlays</h2>
+  <div class="grid">
+      <article class="card" id="ov-title-card-the-covenant-of-the-rain">
+        <div class="thumb"><img src="./ov-title-card-the-covenant-of-the-rain.png" alt="Opening title card" loading="lazy" /></div>
+        <h3>Opening title card</h3>
+        <p class="slug"><code>ov-title-card-the-covenant-of-the-rain.png</code></p>
+        <p class="note">Film title, eyebrow and run-of-show print over the first two segments.</p>
+        <p class="note"><b>kind</b> title-card &middot; <b>at</b> 0.00s &middot; <b>dur</b> 2.5s &middot; full-frame scrim</p>
+        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 899 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
+      </article>
+      <article class="card" id="ov-act-1-card-the-impossible-work">
+        <div class="thumb"><img src="./ov-act-1-card-the-impossible-work.png" alt="Act I card" loading="lazy" /></div>
+        <h3>Act I card</h3>
+        <p class="slug"><code>ov-act-1-card-the-impossible-work.png</code></p>
+        <p class="note">Act 1 title card, placed over the first segments of the act.</p>
+        <p class="note"><b>kind</b> act-card &middot; <b>at</b> 2.50s &middot; <b>dur</b> 2.5s &middot; full-frame scrim</p>
+        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 867 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
+      </article>
+      <article class="card" id="ov-act-2-card-the-gathering-at-dusk">
+        <div class="thumb"><img src="./ov-act-2-card-the-gathering-at-dusk.png" alt="Act II card" loading="lazy" /></div>
+        <h3>Act II card</h3>
+        <p class="slug"><code>ov-act-2-card-the-gathering-at-dusk.png</code></p>
+        <p class="note">Act 2 title card, placed over the first segments of the act.</p>
+        <p class="note"><b>kind</b> act-card &middot; <b>at</b> 8.75s &middot; <b>dur</b> 2.5s &middot; full-frame scrim</p>
+        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 867 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
+      </article>
+      <article class="card" id="ov-act-3-card-the-covenant-of-the-rain">
+        <div class="thumb"><img src="./ov-act-3-card-the-covenant-of-the-rain.png" alt="Act III card" loading="lazy" /></div>
+        <h3>Act III card</h3>
+        <p class="slug"><code>ov-act-3-card-the-covenant-of-the-rain.png</code></p>
+        <p class="note">Act 3 title card, placed over the first segments of the act.</p>
+        <p class="note"><b>kind</b> act-card &middot; <b>at</b> 12.50s &middot; <b>dur</b> 2.5s &middot; full-frame scrim</p>
+        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 874 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
+      </article>
+      <article class="card" id="ov-hero-motif-the-precious-holy-spirit-dove">
+        <div class="thumb"><img src="./ov-hero-motif-the-precious-holy-spirit-dove.png" alt="Hero-unit motif" loading="lazy" /></div>
+        <h3>Hero-unit motif</h3>
+        <p class="slug"><code>ov-hero-motif-the-precious-holy-spirit-dove.png</code></p>
+        <p class="note">Dove brand mark: the Precious Sweet Holy Spirit, released and returning with the olive leaf.</p>
+        <p class="note"><b>kind</b> hero-motif &middot; <b>at</b> 15.00s &middot; <b>dur</b> 2.5s &middot; full-frame scrim</p>
+        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 888 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
+      </article>
+      <article class="card" id="ov-pull-quote-our-only-task-is-the-door">
+        <div class="thumb"><img src="./ov-pull-quote-our-only-task-is-the-door.png" alt="Pull quote (Noah, Act I)" loading="lazy" /></div>
+        <h3>Pull quote (Noah, Act I)</h3>
+        <p class="slug"><code>ov-pull-quote-our-only-task-is-the-door.png</code></p>
+        <p class="note">The film's thesis line, held over the yard scene where the crowd walks away.</p>
+        <p class="note"><b>kind</b> pull-quote &middot; <b>at</b> 7.50s &middot; <b>dur</b> 2.5s &middot; full-frame scrim</p>
+        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 863 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
+      </article>
+      <article class="card" id="ov-lower-third-seg-01-the-impossible-skeleton">
+        <div class="thumb"><img src="./ov-lower-third-seg-01-the-impossible-skeleton.png" alt="Lower third — segment 01" loading="lazy" /></div>
+        <h3>Lower third — segment 01</h3>
+        <p class="slug"><code>ov-lower-third-seg-01-the-impossible-skeleton.png</code></p>
+        <p class="note">Captions segment 01 (seg-01-the-impossible-skeleton) with its number, act/scene line and beat.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 0.00s &middot; <b>dur</b> 1.25s &middot; interface element</p>
+        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 1071 KiB &middot; first render<br /><span class="no">QA review</span></p>
+      </article>
+      <article class="card" id="ov-lower-third-seg-02-noah-drives-the-peg">
+        <div class="thumb"><img src="./ov-lower-third-seg-02-noah-drives-the-peg.png" alt="Lower third — segment 02" loading="lazy" /></div>
+        <h3>Lower third — segment 02</h3>
+        <p class="slug"><code>ov-lower-third-seg-02-noah-drives-the-peg.png</code></p>
+        <p class="note">Captions segment 02 (seg-02-noah-drives-the-peg) with its number, act/scene line and beat.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 1.25s &middot; <b>dur</b> 1.25s &middot; interface element</p>
+        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 1069 KiB &middot; first render<br /><span class="no">QA review</span></p>
+      </article>
+      <article class="card" id="ov-lower-third-seg-03-pitch-and-pulley">
+        <div class="thumb"><img src="./ov-lower-third-seg-03-pitch-and-pulley.png" alt="Lower third — segment 03" loading="lazy" /></div>
+        <h3>Lower third — segment 03</h3>
+        <p class="slug"><code>ov-lower-third-seg-03-pitch-and-pulley.png</code></p>
+        <p class="note">Captions segment 03 (seg-03-pitch-and-pulley) with its number, act/scene line and beat.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 2.50s &middot; <b>dur</b> 1.25s &middot; interface element</p>
+        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 1065 KiB &middot; first render<br /><span class="no">QA review</span></p>
+      </article>
+      <article class="card" id="ov-lower-third-seg-04-ham-in-the-shade">
+        <div class="thumb"><img src="./ov-lower-third-seg-04-ham-in-the-shade.png" alt="Lower third — segment 04" loading="lazy" /></div>
+        <h3>Lower third — segment 04</h3>
+        <p class="slug"><code>ov-lower-third-seg-04-ham-in-the-shade.png</code></p>
+        <p class="note">Captions segment 04 (seg-04-ham-in-the-shade) with its number, act/scene line and beat.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 3.75s &middot; <b>dur</b> 1.25s &middot; interface element</p>
+        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 1065 KiB &middot; first render<br /><span class="no">QA review</span></p>
+      </article>
+      <article class="card" id="ov-lower-third-seg-05-the-mocking-townsfolk">
+        <div class="thumb"><img src="./ov-lower-third-seg-05-the-mocking-townsfolk.png" alt="Lower third — segment 05" loading="lazy" /></div>
+        <h3>Lower third — segment 05</h3>
+        <p class="slug"><code>ov-lower-third-seg-05-the-mocking-townsfolk.png</code></p>
+        <p class="note">Captions segment 05 (seg-05-the-mocking-townsfolk) with its number, act/scene line and beat.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 5.00s &middot; <b>dur</b> 1.25s &middot; interface element</p>
+        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 1069 KiB &middot; first render<br /><span class="no">QA review</span></p>
+      </article>
+      <article class="card" id="ov-lower-third-seg-06-the-warning-from-the-scaffold">
+        <div class="thumb"><img src="./ov-lower-third-seg-06-the-warning-from-the-scaffold.png" alt="Lower third — segment 06" loading="lazy" /></div>
+        <h3>Lower third — segment 06</h3>
+        <p class="slug"><code>ov-lower-third-seg-06-the-warning-from-the-scaffold.png</code></p>
+        <p class="note">Captions segment 06 (seg-06-the-warning-from-the-scaffold) with its number, act/scene line and beat.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 6.25s &middot; <b>dur</b> 1.25s &middot; interface element</p>
+        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 1072 KiB &middot; first render<br /><span class="no">QA review</span></p>
+      </article>
+      <article class="card" id="ov-lower-third-seg-07-a-hand-on-hams-shoulder">
+        <div class="thumb"><img src="./ov-lower-third-seg-07-a-hand-on-hams-shoulder.png" alt="Lower third — segment 07" loading="lazy" /></div>
+        <h3>Lower third — segment 07</h3>
+        <p class="slug"><code>ov-lower-third-seg-07-a-hand-on-hams-shoulder.png</code></p>
+        <p class="note">Captions segment 07 (seg-07-a-hand-on-hams-shoulder) with its number, act/scene line and beat.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 7.50s &middot; <b>dur</b> 1.25s &middot; interface element</p>
+        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 1071 KiB &middot; first render<br /><span class="no">QA review</span></p>
+      </article>
+      <article class="card" id="ov-lower-third-seg-08-loading-the-last-crates">
+        <div class="thumb"><img src="./ov-lower-third-seg-08-loading-the-last-crates.png" alt="Lower third — segment 08" loading="lazy" /></div>
+        <h3>Lower third — segment 08</h3>
+        <p class="slug"><code>ov-lower-third-seg-08-loading-the-last-crates.png</code></p>
+        <p class="note">Captions segment 08 (seg-08-loading-the-last-crates) with its number, act/scene line and beat.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 8.75s &middot; <b>dur</b> 1.25s &middot; interface element</p>
+        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 1068 KiB &middot; first render<br /><span class="no">QA review</span></p>
+      </article>
+      <article class="card" id="ov-lower-third-seg-09-the-animals-come">
+        <div class="thumb"><img src="./ov-lower-third-seg-09-the-animals-come.png" alt="Lower third — segment 09" loading="lazy" /></div>
+        <h3>Lower third — segment 09</h3>
+        <p class="slug"><code>ov-lower-third-seg-09-the-animals-come.png</code></p>
+        <p class="note">Captions segment 09 (seg-09-the-animals-come) with its number, act/scene line and beat.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 10.00s &middot; <b>dur</b> 1.25s &middot; interface element</p>
+        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 1067 KiB &middot; first render<br /><span class="no">QA review</span></p>
+      </article>
+      <article class="card" id="ov-lower-third-seg-10-the-sealing-of-the-door">
+        <div class="thumb"><img src="./ov-lower-third-seg-10-the-sealing-of-the-door.png" alt="Lower third — segment 10" loading="lazy" /></div>
+        <h3>Lower third — segment 10</h3>
+        <p class="slug"><code>ov-lower-third-seg-10-the-sealing-of-the-door.png</code></p>
+        <p class="note">Captions segment 10 (seg-10-the-sealing-of-the-door) with its number, act/scene line and beat.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 11.25s &middot; <b>dur</b> 1.25s &middot; interface element</p>
+        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 1071 KiB &middot; first render<br /><span class="no">QA review</span></p>
+      </article>
+      <article class="card" id="ov-lower-third-seg-11-forty-days-of-pitching">
+        <div class="thumb"><img src="./ov-lower-third-seg-11-forty-days-of-pitching.png" alt="Lower third — segment 11" loading="lazy" /></div>
+        <h3>Lower third — segment 11</h3>
+        <p class="slug"><code>ov-lower-third-seg-11-forty-days-of-pitching.png</code></p>
+        <p class="note">Captions segment 11 (seg-11-forty-days-of-pitching) with its number, act/scene line and beat.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 12.50s &middot; <b>dur</b> 1.25s &middot; interface element</p>
+        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 1070 KiB &middot; first render<br /><span class="no">QA review</span></p>
+      </article>
+      <article class="card pending" id="ov-lower-third-seg-12-the-rain-stops">
+        <div class="thumb"><span class="placeholder">pending</span></div>
+        <h3>Lower third — segment 12</h3>
+        <p class="slug"><code>ov-lower-third-seg-12-the-rain-stops.png</code></p>
+        <p class="note">Captions segment 12 (seg-12-the-rain-stops) with its number, act/scene line and beat.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 13.75s &middot; <b>dur</b> 1.25s &middot; interface element</p>
+        <p class="meta">576&times;1024 &middot; pending<br /><span class="pending">not yet rendered</span></p>
+      </article>
+      <article class="card pending" id="ov-lower-third-seg-13-the-dove-released">
+        <div class="thumb"><span class="placeholder">pending</span></div>
+        <h3>Lower third — segment 13</h3>
+        <p class="slug"><code>ov-lower-third-seg-13-the-dove-released.png</code></p>
+        <p class="note">Captions segment 13 (seg-13-the-dove-released) with its number, act/scene line and beat.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 15.00s &middot; <b>dur</b> 1.25s &middot; interface element</p>
+        <p class="meta">576&times;1024 &middot; pending<br /><span class="pending">not yet rendered</span></p>
+      </article>
+      <article class="card pending" id="ov-lower-third-seg-14-the-olive-leaf">
+        <div class="thumb"><span class="placeholder">pending</span></div>
+        <h3>Lower third — segment 14</h3>
+        <p class="slug"><code>ov-lower-third-seg-14-the-olive-leaf.png</code></p>
+        <p class="note">Captions segment 14 (seg-14-the-olive-leaf) with its number, act/scene line and beat.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 16.25s &middot; <b>dur</b> 1.25s &middot; interface element</p>
+        <p class="meta">576&times;1024 &middot; pending<br /><span class="pending">not yet rendered</span></p>
+      </article>
+      <article class="card pending" id="ov-lower-third-seg-15-the-door-opens-on-ararat">
+        <div class="thumb"><span class="placeholder">pending</span></div>
+        <h3>Lower third — segment 15</h3>
+        <p class="slug"><code>ov-lower-third-seg-15-the-door-opens-on-ararat.png</code></p>
+        <p class="note">Captions segment 15 (seg-15-the-door-opens-on-ararat) with its number, act/scene line and beat.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 17.50s &middot; <b>dur</b> 1.25s &middot; interface element</p>
+        <p class="meta">576&times;1024 &middot; pending<br /><span class="pending">not yet rendered</span></p>
+      </article>
+      <article class="card pending" id="ov-lower-third-seg-16-the-covenant-of-the-rain">
+        <div class="thumb"><span class="placeholder">pending</span></div>
+        <h3>Lower third — segment 16</h3>
+        <p class="slug"><code>ov-lower-third-seg-16-the-covenant-of-the-rain.png</code></p>
+        <p class="note">Captions segment 16 (seg-16-the-covenant-of-the-rain) with its number, act/scene line and beat.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 18.75s &middot; <b>dur</b> 1.25s &middot; interface element</p>
+        <p class="meta">576&times;1024 &middot; pending<br /><span class="pending">not yet rendered</span></p>
+      </article>
+      <article class="card pending" id="ov-end-card-never-again">
+        <div class="thumb"><span class="placeholder">pending</span></div>
+        <h3>End card</h3>
+        <p class="slug"><code>ov-end-card-never-again.png</code></p>
+        <p class="note">Closing title with the covenant line and the rainbow arch, over the last segment.</p>
+        <p class="note"><b>kind</b> end-card &middot; <b>at</b> 18.75s &middot; <b>dur</b> 1.25s &middot; full-frame scrim</p>
+        <p class="meta">576&times;1024 &middot; pending<br /><span class="pending">not yet rendered</span></p>
+      </article>
+      <article class="card pending" id="ov-corner-brand-bug-the-covenant-of-the-rain">
+        <div class="thumb"><span class="placeholder">pending</span></div>
+        <h3>Corner brand bug</h3>
+        <p class="slug"><code>ov-corner-brand-bug-the-covenant-of-the-rain.png</code></p>
+        <p class="note">Low-opacity brand mark held in the top-right corner for the whole film.</p>
+        <p class="note"><b>kind</b> brand-bug &middot; <b>at</b> 0.00s &middot; <b>dur</b> 20s &middot; interface element</p>
+        <p class="meta">576&times;1024 &middot; pending<br /><span class="pending">not yet rendered</span></p>
+      </article>
+  </div>
+
+  <h2>How step 9.0 composites these</h2>
+  <p class="lead">Every PNG is full-canvas 576&times;1024 with an alpha channel, so it drops onto a segment clip with a plain <code>overlay</code> filter — no scaling, no keying. Timing is in the manifest (<code>build/_temp/overlays/overlays-manifest.json</code>).</p>
+  <pre>ffmpeg -i final-cut-20s.mp4 -i overlays/ov-title-card-the-covenant-of-the-rain.png \
+  -filter_complex "[0:v][1:v]overlay=0:0:format=auto:enable='between(t,0,2.5)'[v1]" \
+  -map "[v1]" -c:v libx264 -pix_fmt yuv420p final-output.mp4</pre>
+  <p class="lead">Full-frame cards carry a scrim (they never fully hide the shot); lower thirds sit 126&nbsp;px above the bottom edge with a gold progress hairline; the corner brand bug runs the whole film.</p>
+
+  <h2>QA — dimensions, alpha and safe area</h2>
+  <p class="lead">Automated pass: <code>sips</code> for exact 576&times;1024 + alpha, then <code>ffmpeg alphaextract</code> into a raw plane to measure alpha coverage and the ink bounding box. Visual pass: every PNG read back at full size before accept (contact sheets keep the whole set in view).</p>
+  <table>
+    <thead><tr><th>overlay</th><th>checks</th><th>result</th></tr></thead>
+    <tbody>
+      <tr><td><code>ov-title-card-the-covenant-of-the-rain</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">100% (expected 55-100%)</span> &middot; &#10003; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="ok">accept</span></td></tr>
+      <tr><td><code>ov-act-1-card-the-impossible-work</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">100% (expected 50-100%)</span> &middot; &#10003; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="ok">accept</span></td></tr>
+      <tr><td><code>ov-act-2-card-the-gathering-at-dusk</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">100% (expected 50-100%)</span> &middot; &#10003; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="ok">accept</span></td></tr>
+      <tr><td><code>ov-act-3-card-the-covenant-of-the-rain</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">100% (expected 50-100%)</span> &middot; &#10003; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="ok">accept</span></td></tr>
+      <tr><td><code>ov-hero-motif-the-precious-holy-spirit-dove</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">100% (expected 45-100%)</span> &middot; &#10003; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="ok">accept</span></td></tr>
+      <tr><td><code>ov-pull-quote-our-only-task-is-the-door</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">100% (expected 40-100%)</span> &middot; &#10003; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="ok">accept</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-01-the-impossible-skeleton</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10007; alpha coverage <span class="muted">100% (expected 3-32%)</span> &middot; &#10007; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="no">review</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-02-noah-drives-the-peg</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10007; alpha coverage <span class="muted">100% (expected 3-32%)</span> &middot; &#10007; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="no">review</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-03-pitch-and-pulley</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10007; alpha coverage <span class="muted">100% (expected 3-32%)</span> &middot; &#10007; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="no">review</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-04-ham-in-the-shade</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10007; alpha coverage <span class="muted">100% (expected 3-32%)</span> &middot; &#10007; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="no">review</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-05-the-mocking-townsfolk</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10007; alpha coverage <span class="muted">100% (expected 3-32%)</span> &middot; &#10007; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="no">review</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-06-the-warning-from-the-scaffold</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10007; alpha coverage <span class="muted">100% (expected 3-32%)</span> &middot; &#10007; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="no">review</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-07-a-hand-on-hams-shoulder</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10007; alpha coverage <span class="muted">100% (expected 3-32%)</span> &middot; &#10007; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="no">review</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-08-loading-the-last-crates</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10007; alpha coverage <span class="muted">100% (expected 3-32%)</span> &middot; &#10007; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="no">review</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-09-the-animals-come</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10007; alpha coverage <span class="muted">100% (expected 3-32%)</span> &middot; &#10007; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="no">review</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-10-the-sealing-of-the-door</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10007; alpha coverage <span class="muted">100% (expected 3-32%)</span> &middot; &#10007; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="no">review</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-11-forty-days-of-pitching</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10007; alpha coverage <span class="muted">100% (expected 3-32%)</span> &middot; &#10007; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="no">review</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>QA rules carried in this template</h2>
+  <ul>
+    <li class="ok-li">One overlay per unique slug; PNGs are never overwritten — the renderer skips a slug whose file already exists and passed QA.</li>
+    <li class="ok-li"><code>index.html</code> is rewritten by the renderer after <b>every</b> overlay render, with the shared navigation menu kept on top.</li>
+    <li class="ok-li">Progress is logged to <code>build/_temp/monitor.log</code> after every 10% of the work.</li>
+    <li class="ok-li">Expectations by kind: full-frame cards alpha coverage 40-100% (scrims), lower thirds 3-32%, corner bug 0.3-6% — anything at 0% or ~100% is a render failure.</li>
+    <li class="ok-li">Text QA is visual: check every line breaks inside the safe area, no clipped ascenders/descenders at 576&times;1024, and no overlap between the title block and the beat line.</li>
+  </ul>
+</main>
+</body>
+</html>

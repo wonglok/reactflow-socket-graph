@@ -243,3 +243,39 @@ Rejected / failure found this run:
 - A `gen-.log` left behind by a previous pass was an empty-prompt failure
   (`Missing --prompt TEXT`) caused by an unquoted variable; prompts are therefore
   always passed to the driver as a **file path**, never as an inline argument.
+
+## Findings — idea-003, step 4.0 (segment plan / start-frame prompts)
+
+Planning only — no pixels generated in this step.
+
+Accepted (worked first try):
+- One start-frame prompt per segment, written as ordered prose: reference
+  mapping → medium and framing → subject and placement → environment → lighting
+  with direction → camera and optics → the shared art style → "unlettered and
+  clean". Same shape as the promotion/place prompts, so the frames will match the
+  sheets they are composed from.
+- The reference list is the command-line order: the first image is `--init` (the
+  hero unit, or the place still when the segment has no hero), then `--ref` in
+  slot order — remaining hero units → places → faces → clothes. Prompts address
+  the references by that order ("the man from the third image, dressed as in the
+  fourth image"), which is how FLUX reference mode is actually steered.
+- Keep the condition-image count at 10 or fewer (1 init + 9 refs). The busiest
+  segments are the four-wife crate loading (10) and the dove-return shot (10);
+  anything wider has to drop a reference rather than crowd the model.
+- **Wardrobe slugs are not the face slugs.** `shem-methodical-firstborn` wears
+  `clothes-shem-master-builder`; `bala-mocking-townsman` wears
+  `clothes-bala-townsman`; `eldad-jeering-townsman` wears
+  `clothes-eldad-townsmann`. Store the face→wardrobe map in the plan data and
+  check every path on disk before the sheet is published — a guessed
+  `clothes-<face-slug>.png` path silently breaks step 5.0.
+- Short cinematic noun phrases stay out of every prompt (the step-1.0 "STORM
+  LIGHT" title-card failure); light is described physically and each prompt ends
+  with "unlettered and clean".
+
+Rejected / failure found this run:
+- Do not derive wardrobe filenames from face filenames. The first draft of the
+  plan referenced 26 files that do not exist; validation against the filesystem
+  caught all of them before the page was written.
+- Do not scrape the segment plan out of HTML later. The plan is authored as
+  `build/_temp/segment-plan.json` and rendered by
+  `build/_temp/build-segment-plan.mjs`, so steps 5.0 and 6.0 read the data.

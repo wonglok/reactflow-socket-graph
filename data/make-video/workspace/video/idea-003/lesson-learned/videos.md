@@ -46,3 +46,35 @@ stitching in ffmpeg.
 - Width/height not multiples of 64.
 - CFG set too high (stiff motion / warping).
 - Reporting success without playing/looking at the clip.
+
+## Findings — idea-003, step 4.0 (segment plan / video prompts)
+
+Planning only — no clips rendered in this step.
+
+Accepted (worked first try):
+- One unique image-to-video prompt per segment, written as a single flowing
+  present-tense paragraph that describes **only what changes** from the start
+  frame: subject motion and micro-expression, one camera move, one environmental
+  shift, plus the audio. The still is never re-described — `--first-frame`
+  already carries the set, wardrobe and lighting.
+- One continuous shot per clip: no cuts, no montage, one camera direction
+  ("slow push-in", "crane up past the crowd", "tilt with the ship"), matching
+  the LTX-2.5 rule set.
+- Beats are paced explicitly ("pauses for a beat", "two small balancing steps",
+  "one slow, deliberate squeeze") because the clips are only ~1.5 s long and a
+  single readable action fits — the mallet blow, the bucket rising, the door
+  slamming, the dove leaving the hand.
+- Every prompt names its audio as room tone and foley and states "no music and
+  no spoken words": the step 7.0 song carries all the words, so a generic
+  generated score would fight the music bed. Room tone stays diegetic — dry
+  wind, creaking planks, drumming rain, hooves on wet earth, lapping water.
+- Duration contract: 16 segments × 1.5 s generated, trimmed to 1.25 s each in
+  step 9.0 = 20.00 s of finished song, over the 15 s minimum with margin.
+
+Rejected / failure found this run:
+- Do not write dialogue into segment prompts. The song covers the audio, so
+  spoken lines would be buried and would force odd lip movement in a 1.5 s clip;
+  the plan keeps lips closed and lets the lyrics tell the story.
+- Do not put two actions or two camera moves in one segment ("he waves and then
+  walks away while the camera cranes and pans") — that is the jitter/warp
+  pattern the video lessons already warn about. Each segment gets one beat.

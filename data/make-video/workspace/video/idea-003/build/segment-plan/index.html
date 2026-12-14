@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Segment Plan — idea-003</title>
+<style>
+  :root { --bg:#0f1115; --fg:#e8ecf1; --muted:#9aa4b2; --accent:#7cc4ff; --card:#171a21; --line:#232833; --ok:#3ddc97; --warn:#ffd166; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--fg); line-height:1.55; }
+  nav.shared-nav { position:sticky; top:0; z-index:10; display:flex; flex-wrap:wrap; gap:6px; padding:10px 16px; background:rgba(20,23,30,.95); border-bottom:1px solid var(--line); backdrop-filter:blur(6px); }
+  nav.shared-nav a { color:var(--muted); text-decoration:none; font-size:13px; padding:5px 10px; border-radius:8px; }
+  nav.shared-nav a:hover { color:var(--fg); background:var(--line); }
+  nav.shared-nav a.active { color:#0f1115; background:var(--accent); font-weight:600; }
+  main { max-width:1100px; margin:0 auto; padding:28px 20px 64px; }
+  h1 { font-size:26px; margin:8px 0 4px; }
+  h2 { font-size:19px; margin:30px 0 10px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+  h4 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:14px 0 6px; }
+  p.lead { color:var(--muted); margin-top:0; }
+  .stat { display:inline-block; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:4px 12px; font-size:13px; color:var(--muted); margin:0 8px 8px 0; }
+  .stat b { color:var(--fg); }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(420px,1fr)); margin-top:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px 18px; }
+  .card-head { display:flex; align-items:flex-start; gap:10px; }
+  .card-head .num { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; color:#0f1115; background:var(--accent); border-radius:6px; padding:2px 7px; margin-top:3px; }
+  .card-head h3 { margin:0; font-size:17px; }
+  .card-head .slug { margin:2px 0 0; font-size:11.5px; }
+  .card-head .dur { margin-left:auto; font-size:11.5px; color:var(--warn); white-space:nowrap; padding-top:4px; }
+  .scene { color:var(--muted); font-size:12.5px; text-transform:uppercase; letter-spacing:.04em; margin:10px 0 4px; }
+  .beat { margin:0; font-size:13.5px; color:#cfd6df; }
+  ul.refs { list-style:none; margin:0; padding:0; font-size:12.5px; }
+  ul.refs li { margin:3px 0; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .slot { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; border-radius:5px; padding:1px 6px; background:#1d2530; color:var(--accent); }
+  .slot.init { background:var(--accent); color:#0f1115; font-weight:700; }
+  .kind { color:var(--muted); font-size:11.5px; min-width:64px; }
+  .named { font-size:12px; color:var(--muted); margin:8px 0 0; }
+  code { background:#232833; padding:1px 5px; border-radius:5px; font-size:12px; color:var(--fg); }
+  .muted { color:var(--muted); }
+  details { margin-top:12px; border-top:1px solid var(--line); padding-top:10px; }
+  summary { cursor:pointer; font-size:13px; color:var(--fg); }
+  summary .muted { font-size:11.5px; }
+  .prompt { font-size:12.5px; color:#c3ccd8; background:#0b0d11; border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:8px 0 0; }
+  ul.notes { font-size:13.5px; color:var(--muted); }
+  ul.notes li { margin:4px 0; }
+  .ok { color:var(--ok); font-weight:600; }
+</style>
+</head>
+<body>
+<nav class="shared-nav">
+  <a href="../../index.html">Home</a>
+  <a href="../../source/idea.md">Idea</a>
+  <a href="../promotion-sheet/index.html">Promotion</a>
+  <a href="../characters/faces/index.html">Faces</a>
+  <a href="../characters/clothes/index.html">Clothes</a>
+  <a href="../places/index.html">Places</a>
+  <a href="./index.html" class="active">Segment Plan</a>
+  <a href="../segment-frame-image/index.html">Frames</a>
+  <a href="../segment-video/index.html">Videos</a>
+  <a href="../lyrics/index.html">Lyrics</a>
+  <a href="../overlays/index.html">Overlays</a>
+  <a href="../../lesson-learned/index.html">Lessons</a>
+  <a href="../final-output/index.html">Final Output</a>
+</nav>
+<main>
+  <h1>Segment Plan — idea-003</h1>
+  <p class="lead">Step 4.0 &middot; <em>The Covenant of the Rain</em> — 16 segments cut from <code>source/script.md</code> and the <code>source/idea.md</code> hero unit, planned so the finished song runs well past 15 seconds. Each segment carries a start-frame image prompt, its reference list and its own unique image-to-video prompt.</p>
+  <p>
+    <span class="stat">segments <b>16</b></span>
+    <span class="stat">generate <b>1.50s</b> each = <b>24.00s</b></span>
+    <span class="stat">trim <b>1.25s</b> each = <b>20.00s</b></span>
+    <span class="stat">target <b>&ge; 15s</b> <span class="ok">met</span></span>
+  </p>
+
+  <h2>How to read this plan</h2>
+  <ul class="notes">
+    <li><b>Reference order is the command-line order.</b> The row marked <code>init</code> is the base image (<code>--init</code>); every <code>ref</code> row follows it in slot order as <code>--ref</code>, up to 9 references (10 condition images). Prompts refer to references by that selection order ("the man from the third image").</li>
+    <li><b>Start-frame image</b> — FLUX.3 Klein, 576x1024, 16 steps, CFG 1, references-to-image. Written as ordered prose: reference mapping &rarr; medium and framing &rarr; subject and placement &rarr; environment &rarr; lighting with direction &rarr; camera and optics &rarr; the shared art style &rarr; "unlettered and clean".</li>
+    <li><b>Video prompt</b> — LTX-2.5 image-to-video, <code>--first-frame</code> = this segment's start frame, 576x1024 (704x1280 when quality matters), ~1.5s, guidance 1. One continuous shot: it describes only what moves (subject motion, micro-expression, camera move, environmental shift) plus the audio. No cuts, no re-description of the still.</li>
+    <li><b>Audio</b> — The song from step 7.0 carries every word. Segment clips keep room tone and foley only (no music, no spoken dialogue) so the music bed drops in cleanly.</li>
+    <li><b>Timing</b> — every clip is generated at 1.50s and trimmed to 1.25s before stitching in step 9.0, so 16 &times; 1.25s = <b>20.00s</b> of finished song, comfortably over the 15s minimum.</li>
+    <li><b>Shared art style</b> — high-end 3D animated feature film still, stylized 3D CG render; caricatured, appealing proportions; soft rounded sculpted forms; large expressive eyes with glossy catch-lights; smooth skin with subtle subsurface scattering; tactile stylized materials with simplified fabric folds and sculpted hair clumps; rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, gentle color in the shadows; 35mm cinematic lens, shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed 8k render.</li>
+    <li><b>QA</b> — frames are validated with <code>sips -g pixelWidth -g pixelHeight</code> (576x1024) and read visually; clips are validated with <code>ffprobe</code> and watched. Unique slug per file, never overwritten.</li>
+  </ul>
+
+  <h2>Segments</h2>
+  <div class="grid">
+
+      <article class="card" id="seg-01-the-impossible-skeleton">
+        <header class="card-head">
+          <span class="num">01</span>
+          <div>
+            <h3>The Impossible Skeleton</h3>
+            <p class="slug"><code>seg-01-the-impossible-skeleton</code></p>
+          </div>
+          <span class="dur">1.50s &rarr; 1.25s</span>
+        </header>
+        <p class="scene">Act I, Scene 1 — EXT. ARID VALLEY, DAY</p>
+        <p class="beat">The colossal gopher-wood skeleton rises out of the dust-choked valley, a work yard alive with scaffolding and heat haze.</p>
+        <h4>References</h4>
+        <ul class="refs">
+          <li><span class="slot init">init · slot 1</span> <span class="kind">hero unit</span> <code>../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png</code> <span class="muted">(hero-02-the-ark-on-the-desert-ridge)</span></li>
+          <li><span class="slot ref">ref · slot 2</span> <span class="kind">place</span> <code>../places/arid-valley-ark-yard-day.png</code> <span class="muted">(arid-valley-ark-yard-day)</span></li>
+        </ul>
+        <p class="named">hero units: <code>hero-02-the-ark-on-the-desert-ridge</code> &middot; places: <code>arid-valley-ark-yard-day</code></p>
+        <details open>
+          <summary>Start-frame image prompt <span class="muted">(FLUX.3 Klein, 576x1024, 16 steps, CFG 1, composed from the references above in slot order)</span></summary>
+          <p class="prompt">Compose one new frame from two references: the colossal gopher-wood vessel from the first image stands in the sun-cracked work yard of the second image. A cinematic wide establishing still, camera low in the yard, the ark skeleton centred as it rises out of a cracked, dust-choked valley floor, its curved ribs and half-planked hull bared like the spine of a sleeping leviathan, with wooden scaffold towers and rope ladders clinging to its flanks. In the low foreground, coiled ropes, stacked beams and drifts of pale wood shavings rest on sun-baked earth beside a pitch bucket hanging from a pulley block; far behind the hull, low mud-brick city walls waver in the heat haze. A relentless white sun pours from high on the left, spreading soft global illumination across the sculpted timber, warm bounce light up under the ribs and gentle cool colour in the shadows. 35mm cinematic lens, shallow depth of field, volumetric dust hanging in the air. Rendered as a high-end 3D animated feature film still, stylized 3D CG render, soft rounded sculpted forms, tactile stylized materials, ultra-detailed 8k render. The frame carries only wood, dust and light, unlettered and clean.</p>
+        </details>
+        <details>
+          <summary>Video prompt &mdash; image-to-video <span class="muted">(LTX-2.5, first frame = this segment's start frame, 576x1024, ~1.5s, guidance 1)</span></summary>
+          <p class="prompt">The shot holds steady on a slow, almost imperceptible push-in toward the vessel as fine dust drifts across the yard and the heat haze shimmers behind the far city walls. Rope ladders sway a little in the warm breeze, wood shavings skitter along the cracked ground, and the hanging pitch bucket turns slowly on its pulley block. A faint, regular hammer beat carries from somewhere inside the half-planked hull. Room tone only: dry wind, creaking timber, a distant bird, no music and no spoken words. The light stays warm and hard from the upper left, the vessel keeps its shape, and the camera never cuts.</p>
+        </details>
+      </article>
+
+      <article class="card" id="seg-02-noah-drives-the-peg">
+        <header class="card-head">
+          <span class="num">02</span>
+          <div>
+            <h3>Noah Drives the Peg</h3>
+            <p class="slug"><code>seg-02-noah-drives-the-peg</code></p>
+          </div>
+          <span class="dur">1.50s &rarr; 1.25s</span>
+        </header>
+        <p class="scene">Act I, Scene 1 — Noah on the high scaffold</p>
+        <p class="beat">Noah drives a massive wooden peg into a joint with a heavy mallet, three slow thuds that carry across the yard.</p>
+        <h4>References</h4>
+        <ul class="refs">
+          <li><span class="slot init">init · slot 1</span> <span class="kind">hero unit</span> <code>../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png</code> <span class="muted">(hero-02-the-ark-on-the-desert-ridge)</span></li>
+          <li><span class="slot ref">ref · slot 2</span> <span class="kind">place</span> <code>../places/arid-valley-ark-yard-day.png</code> <span class="muted">(arid-valley-ark-yard-day)</span></li>
+          <li><span class="slot ref">ref · slot 3</span> <span class="kind">face</span> <code>../characters/faces/noah-weathered-patriarch.png</code> <span class="muted">(noah-weathered-patriarch)</span></li>
+          <li><span class="slot ref">ref · slot 4</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-noah-weathered-patriarch.png</code> <span class="muted">(clothes-noah-weathered-patriarch)</span></li>
+        </ul>
+        <p class="named">hero units: <code>hero-02-the-ark-on-the-desert-ridge</code> &middot; characters (faces + clothes): <code>noah-weathered-patriarch</code> + <code>clothes-noah-weathered-patriarch</code> &middot; places: <code>arid-valley-ark-yard-day</code></p>
+        <details open>
+          <summary>Start-frame image prompt <span class="muted">(FLUX.3 Klein, 576x1024, 16 steps, CFG 1, composed from the references above in slot order)</span></summary>
+          <p class="prompt">Compose one new frame from four references: the man from the third image, dressed as in the fourth image, stands on the vessel from the first image, inside the work yard of the second image. A medium-wide still shot from just below the scaffold line, so the frame holds the upper body of a weathered patriarch in a coarse undyed wool tunic, a pitch-stained cracked-leather apron and a faded olive-brown cloak pushed off one shoulder, his fist wrapped around a heavy wooden mallet raised beside a massive timber peg. He stands on high scaffold planks in the upper left third, sweat on his brow, jaw set, eyes steady on the joint he is driving; below him the half-planked hull ribs sweep away to the right, and a coil of rope and a wooden bucket rest on the planks in the low foreground. The relentless white desert sun strikes from the upper left, rimming his shoulder and the mallet head in warm light, with soft global illumination over the sculpted timber and cool colour deep in the hull shadows. 35mm cinematic lens, shallow depth of field, volumetric dust. Rendered as a high-end 3D animated feature film still, stylized 3D CG render, caricatured appealing proportions, sculpted hair clumps, simplified fabric folds. The frame carries only timber, dust and light, unlettered and clean.</p>
+        </details>
+        <details>
+          <summary>Video prompt &mdash; image-to-video <span class="muted">(LTX-2.5, first frame = this segment's start frame, 576x1024, ~1.5s, guidance 1)</span></summary>
+          <p class="prompt">The patriarch swings the mallet down once and strikes the peg, his shoulders and beard jolting with the blow as a puff of pale dust jumps off the timber. He lifts the mallet again, pauses for a beat with his chest rising, and narrows his eyes along the joint; a loose rope end on the scaffold sways beside him. The camera creeps upward a few centimetres on a slow crane as the dust drifts past the lens. Foley and room tone: a deep wooden thud, dry wind, creaking planks, no music and no spoken words. The figure stays recognisable throughout, the vessel keeps its shape, and the shot is one continuous take.</p>
+        </details>
+      </article>
+
+      <article class="card" id="seg-03-pitch-and-pulley">
+        <header class="card-head">
+          <span class="num">03</span>
+          <div>
+            <h3>Pitch and Pulley</h3>
+            <p class="slug"><code>seg-03-pitch-and-pulley</code></p>
+          </div>
+          <span class="dur">1.50s &rarr; 1.25s</span>
+        </header>
+        <p class="scene">Act I, Scene 1 — the brothers below the hull</p>
+        <p class="beat">Shem and Japheth haul a bucket of boiling pitch up a pulley system, boots sliding in the dust.</p>
+        <h4>References</h4>
+        <ul class="refs">
+          <li><span class="slot init">init · slot 1</span> <span class="kind">hero unit</span> <code>../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png</code> <span class="muted">(hero-02-the-ark-on-the-desert-ridge)</span></li>
+          <li><span class="slot ref">ref · slot 2</span> <span class="kind">place</span> <code>../places/arid-valley-ark-yard-day.png</code> <span class="muted">(arid-valley-ark-yard-day)</span></li>
+          <li><span class="slot ref">ref · slot 3</span> <span class="kind">face</span> <code>../characters/faces/shem-methodical-firstborn.png</code> <span class="muted">(shem-methodical-firstborn)</span></li>
+          <li><span class="slot ref">ref · slot 4</span> <span class="kind">face</span> <code>../characters/faces/japheth-gentle-youngest.png</code> <span class="muted">(japheth-gentle-youngest)</span></li>
+          <li><span class="slot ref">ref · slot 5</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-shem-master-builder.png</code> <span class="muted">(clothes-shem-master-builder)</span></li>
+          <li><span class="slot ref">ref · slot 6</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-japheth-gentle-shepherd.png</code> <span class="muted">(clothes-japheth-gentle-shepherd)</span></li>
+        </ul>
+        <p class="named">hero units: <code>hero-02-the-ark-on-the-desert-ridge</code> &middot; characters (faces + clothes): <code>shem-methodical-firstborn</code> + <code>clothes-shem-master-builder</code>, <code>japheth-gentle-youngest</code> + <code>clothes-japheth-gentle-shepherd</code> &middot; places: <code>arid-valley-ark-yard-day</code></p>
+        <details open>
+          <summary>Start-frame image prompt <span class="muted">(FLUX.3 Klein, 576x1024, 16 steps, CFG 1, composed from the references above in slot order)</span></summary>
+          <p class="prompt">Compose one new frame from six references: the two young men from the third and fourth images, dressed as in the fifth and sixth images, stand beneath the vessel from the first image, inside the work yard of the second image. A medium shot at eye level with the lower hull, framing a methodical firstborn in a dusty indigo work tunic and a wide leather tool belt on the left and a gentler youngest son in a sage-green robe over a cream tunic on the right, both braced on the ground hauling a rope that runs up through a pulley block to a dark pitch bucket hanging against the planks. Between them, a shallow fire pit glows under a blackened cauldron in the low foreground, and the half-built hull ribs rise behind, filling the upper frame. Hard white sun from the upper right, warm bounce light off the dust, cool shadow under the hull. 35mm cinematic lens, shallow depth of field, volumetric dust. Rendered as a high-end 3D animated feature film still, stylized 3D CG render, caricatured appealing proportions, sculpted hair clumps, simplified fabric folds. The frame carries only timber, dust and light, unlettered and clean.</p>
+        </details>
+        <details>
+          <summary>Video prompt &mdash; image-to-video <span class="muted">(LTX-2.5, first frame = this segment's start frame, 576x1024, ~1.5s, guidance 1)</span></summary>
+          <p class="prompt">The two brothers lean back on the rope together and take the strain, and the dark pitch bucket rises hand over hand toward the hull, swinging slightly as it climbs. The elder's boots slide half a step in the dust and he plants them again; the younger glances up at the bucket with a quick open grin, then pulls once more. Steam curls off the cauldron in the foreground and a rope end flicks past the lens. The camera drifts slowly to the right, following the rope upward, one continuous shot. Foley and room tone: creaking pulley, hissing pitch, dry wind, no music and no spoken words. Both figures stay recognisable and the hull keeps its shape.</p>
+        </details>
+      </article>
+
+      <article class="card" id="seg-04-ham-in-the-shade">
+        <header class="card-head">
+          <span class="num">04</span>
+          <div>
+            <h3>Ham in the Shade</h3>
+            <p class="slug"><code>seg-04-ham-in-the-shade</code></p>
+          </div>
+          <span class="dur">1.50s &rarr; 1.25s</span>
+        </header>
+        <p class="scene">Act I, Scene 1 — Ham on his crate</p>
+        <p class="beat">Ham sharpens a saw in the shade, staring off toward the distant city walls instead of the work.</p>
+        <h4>References</h4>
+        <ul class="refs">
+          <li><span class="slot init">init · slot 1</span> <span class="kind">hero unit</span> <code>../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png</code> <span class="muted">(hero-02-the-ark-on-the-desert-ridge)</span></li>
+          <li><span class="slot ref">ref · slot 2</span> <span class="kind">place</span> <code>../places/arid-valley-ark-yard-day.png</code> <span class="muted">(arid-valley-ark-yard-day)</span></li>
+          <li><span class="slot ref">ref · slot 3</span> <span class="kind">face</span> <code>../characters/faces/ham-restless-skeptic.png</code> <span class="muted">(ham-restless-skeptic)</span></li>
+          <li><span class="slot ref">ref · slot 4</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-ham-restless-son.png</code> <span class="muted">(clothes-ham-restless-son)</span></li>
+        </ul>
+        <p class="named">hero units: <code>hero-02-the-ark-on-the-desert-ridge</code> &middot; characters (faces + clothes): <code>ham-restless-skeptic</code> + <code>clothes-ham-restless-son</code> &middot; places: <code>arid-valley-ark-yard-day</code></p>
+        <details open>
+          <summary>Start-frame image prompt <span class="muted">(FLUX.3 Klein, 576x1024, 16 steps, CFG 1, composed from the references above in slot order)</span></summary>
+          <p class="prompt">Compose one new frame from four references: the restless young man from the third image, dressed as in the fourth image, sits in the shade below the vessel from the first image, inside the work yard of the second image. A medium shot from slightly above, framing him in three-quarter view on a stacked crate at the right of the frame, a sleeveless charcoal tunic with a ragged hem, crossed leather shoulder straps and a knotted sweat rag at his neck, a saw laid across his knees and a whetstone in his hand. His head is turned away from the tool, chin lifted toward the left edge of the frame where the distant mud-brick city walls shimmer in the heat haze; the shaded timber of the hull leans over him from the upper right. Cool shadow covers his face and shoulders while a hot band of white sunlight cuts across the dusty ground behind him. 35mm cinematic lens, shallow depth of field, volumetric dust. Rendered as a high-end 3D animated feature film still, stylized 3D CG render, caricatured appealing proportions, large expressive eyes with glossy catch-lights, sculpted hair clumps, simplified fabric folds. The frame carries only timber, dust and light, unlettered and clean.</p>
+        </details>
+        <details>
+          <summary>Video prompt &mdash; image-to-video <span class="muted">(LTX-2.5, first frame = this segment's start frame, 576x1024, ~1.5s, guidance 1)</span></summary>
+          <p class="prompt">The young man drags the whetstone down the saw blade in three slow strokes, his wrist turning each time, and a thin metal rasp carries across the yard. He stops, wipes his palm on his thigh, lifts his chin toward the far city walls and blows out a long breath as a bead of sweat runs down his temple. Dust drifts through the band of sunlight behind him and the saw teeth catch a single glint. The camera pushes in slightly and settles, one continuous shot. Foley and room tone: metal rasp, dry wind, faint hammering from the hull, no music and no spoken words. The crate, the shade and the figure stay exactly as they are.</p>
+        </details>
+      </article>
+
+      <article class="card" id="seg-05-the-mocking-townsfolk">
+        <header class="card-head">
+          <span class="num">05</span>
+          <div>
+            <h3>The Mocking Townsfolk</h3>
+            <p class="slug"><code>seg-05-the-mocking-townsfolk</code></p>
+          </div>
+          <span class="dur">1.50s &rarr; 1.25s</span>
+        </header>
+        <p class="scene">Act I, Scene 1 — Bala and Eldad at the perimeter</p>
+        <p class="beat">Bala waves a mocking hand and Eldad laughs; the crowd jeers at the men on the scaffolding.</p>
+        <h4>References</h4>
+        <ul class="refs">
+          <li><span class="slot init">init · slot 1</span> <span class="kind">hero unit</span> <code>../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png</code> <span class="muted">(hero-02-the-ark-on-the-desert-ridge)</span></li>
+          <li><span class="slot ref">ref · slot 2</span> <span class="kind">place</span> <code>../places/arid-valley-ark-yard-day.png</code> <span class="muted">(arid-valley-ark-yard-day)</span></li>
+          <li><span class="slot ref">ref · slot 3</span> <span class="kind">face</span> <code>../characters/faces/bala-mocking-townsman.png</code> <span class="muted">(bala-mocking-townsman)</span></li>
+          <li><span class="slot ref">ref · slot 4</span> <span class="kind">face</span> <code>../characters/faces/eldad-jeering-townsman.png</code> <span class="muted">(eldad-jeering-townsman)</span></li>
+          <li><span class="slot ref">ref · slot 5</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-bala-townsman.png</code> <span class="muted">(clothes-bala-townsman)</span></li>
+          <li><span class="slot ref">ref · slot 6</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-eldad-townsmann.png</code> <span class="muted">(clothes-eldad-townsmann)</span></li>
+        </ul>
+        <p class="named">hero units: <code>hero-02-the-ark-on-the-desert-ridge</code> &middot; characters (faces + clothes): <code>bala-mocking-townsman</code> + <code>clothes-bala-townsman</code>, <code>eldad-jeering-townsman</code> + <code>clothes-eldad-townsmann</code> &middot; places: <code>arid-valley-ark-yard-day</code></p>
+        <details open>
+          <summary>Start-frame image prompt <span class="muted">(FLUX.3 Klein, 576x1024, 16 steps, CFG 1, composed from the references above in slot order)</span></summary>
+          <p class="prompt">Compose one new frame from six references: the two townsmen from the third and fourth images, dressed as in the fifth and sixth images, stand at the edge of the work yard of the second image in front of the vessel from the first image. A medium two-shot at eye level, framing a heavy-set man in a layered crimson wool robe with gold-thread hems on the left, one hand raised in an exaggerated mocking wave, and beside him a leaner companion in a teal-and-sand striped robe with a muted-gold shawl over one shoulder, laughing with his head tipped back. They stand on trodden earth in the low foreground; behind them a small knot of townsfolk in plain robes is half-visible and softly out of focus, and the ribbed hull of the vessel rises across the upper left. Late-afternoon sun from the right casts long shadows toward the camera and rims the robe hems, with warm bounce off the dust and cool shade behind the crowd. 35mm cinematic lens, shallow depth of field. Rendered as a high-end 3D animated feature film still, stylized 3D CG render, caricatured appealing proportions, large expressive eyes with glossy catch-lights, sculpted hair clumps, simplified fabric folds. The frame carries only figures, dust and light, unlettered and clean.</p>
+        </details>
+        <details>
+          <summary>Video prompt &mdash; image-to-video <span class="muted">(LTX-2.5, first frame = this segment's start frame, 576x1024, ~1.5s, guidance 1)</span></summary>
+          <p class="prompt">The townsman on the left raises his hand and waves it in a slow, exaggerated arc, then spits into the dust at his feet; the man beside him tips his head back and laughs, his shoulders shaking, and slaps his companion's arm. Behind them the blurred crowd shifts and a couple of figures turn to walk away. Dust drifts through the low sunlight between the two men and the camera, which holds an eye-level framing with a very slight handheld float. Foley and room tone: low laughter, boots on dry earth, dry wind, distant hammering, no music and no spoken words. One continuous shot, both faces stay recognisable.</p>
+        </details>
+      </article>
+
+      <article class="card" id="seg-06-the-warning-from-the-scaffold">
+        <header class="card-head">
+          <span class="num">06</span>
+          <div>
+            <h3>The Warning from the Scaffold</h3>
+            <p class="slug"><code>seg-06-the-warning-from-the-scaffold</code></p>
+          </div>
+          <span class="dur">1.50s &rarr; 1.25s</span>
+        </header>
+        <p class="scene">Act I, Scene 1 — Noah answers the crowd</p>
+        <p class="beat">Noah looks down from the scaffolding and warns them without anger; the townsfolk shrug and walk away.</p>
+        <h4>References</h4>
+        <ul class="refs">
+          <li><span class="slot init">init · slot 1</span> <span class="kind">hero unit</span> <code>../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png</code> <span class="muted">(hero-02-the-ark-on-the-desert-ridge)</span></li>
+          <li><span class="slot ref">ref · slot 2</span> <span class="kind">place</span> <code>../places/arid-valley-ark-yard-day.png</code> <span class="muted">(arid-valley-ark-yard-day)</span></li>
+          <li><span class="slot ref">ref · slot 3</span> <span class="kind">face</span> <code>../characters/faces/noah-weathered-patriarch.png</code> <span class="muted">(noah-weathered-patriarch)</span></li>
+          <li><span class="slot ref">ref · slot 4</span> <span class="kind">face</span> <code>../characters/faces/bala-mocking-townsman.png</code> <span class="muted">(bala-mocking-townsman)</span></li>
+          <li><span class="slot ref">ref · slot 5</span> <span class="kind">face</span> <code>../characters/faces/eldad-jeering-townsman.png</code> <span class="muted">(eldad-jeering-townsman)</span></li>
+          <li><span class="slot ref">ref · slot 6</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-noah-weathered-patriarch.png</code> <span class="muted">(clothes-noah-weathered-patriarch)</span></li>
+          <li><span class="slot ref">ref · slot 7</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-bala-townsman.png</code> <span class="muted">(clothes-bala-townsman)</span></li>
+          <li><span class="slot ref">ref · slot 8</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-eldad-townsmann.png</code> <span class="muted">(clothes-eldad-townsmann)</span></li>
+        </ul>
+        <p class="named">hero units: <code>hero-02-the-ark-on-the-desert-ridge</code> &middot; characters (faces + clothes): <code>noah-weathered-patriarch</code> + <code>clothes-noah-weathered-patriarch</code>, <code>bala-mocking-townsman</code> + <code>clothes-bala-townsman</code>, <code>eldad-jeering-townsman</code> + <code>clothes-eldad-townsmann</code> &middot; places: <code>arid-valley-ark-yard-day</code></p>
+        <details open>
+          <summary>Start-frame image prompt <span class="muted">(FLUX.3 Klein, 576x1024, 16 steps, CFG 1, composed from the references above in slot order)</span></summary>
+          <p class="prompt">Compose one new frame from eight references: the patriarch from the third image, dressed as in the sixth image, stands on the scaffold of the vessel from the first image in the yard of the second image, while the two townsmen from the fourth and fifth images, dressed as in the seventh and eighth images, stand far below him. A wide-to-medium still shot from behind and below the crowd, so the frame holds the small robed figures of the two townsmen in the low foreground with their backs to the camera, and the weathered patriarch high on the left with his mallet resting on his shoulder, looking down at them with quiet sorrow rather than anger. A haze of dust separates the two levels, and the half-planked hull sweeps behind him. Warm late light from the right rims the townsmen's shoulders while the patriarch stands in cooler open shade, so the two planes read apart. 35mm cinematic lens, shallow depth of field, volumetric dust. Rendered as a high-end 3D animated feature film still, stylized 3D CG render, caricatured appealing proportions, sculpted hair clumps, simplified fabric folds. The frame carries only figures, dust and light, unlettered and clean.</p>
+        </details>
+        <details>
+          <summary>Video prompt &mdash; image-to-video <span class="muted">(LTX-2.5, first frame = this segment's start frame, 576x1024, ~1.5s, guidance 1)</span></summary>
+          <p class="prompt">The patriarch lowers his mallet onto his shoulder and speaks one short, unhurried phrase down at the two men, his free hand opening once and then settling. In the foreground the two townsmen glance at each other, the left one shrugs, and both turn and walk off toward the right edge of the frame, kicking up small puffs of dust. The camera cranes slowly upward past the crowd until the scaffold and the half-planked hull fill the upper half of the frame, one continuous shot. Room tone and foley: dry wind, boots on dust, a faint wooden clack, no music and no spoken words. Faces stay recognisable and the vessel keeps its shape.</p>
+        </details>
+      </article>
+
+      <article class="card" id="seg-07-a-hand-on-hams-shoulder">
+        <header class="card-head">
+          <span class="num">07</span>
+          <div>
+            <h3>A Hand on Ham's Shoulder</h3>
+            <p class="slug"><code>seg-07-a-hand-on-hams-shoulder</code></p>
+          </div>
+          <span class="dur">1.50s &rarr; 1.25s</span>
+        </header>
+        <p class="scene">Act I, Scene 1 — the yard after the crowd leaves</p>
+        <p class="beat">Noah climbs down, places a pitch-stained hand on Ham's shoulder and says their only task is to finish the door.</p>
+        <h4>References</h4>
+        <ul class="refs">
+          <li><span class="slot init">init · slot 1</span> <span class="kind">hero unit</span> <code>../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png</code> <span class="muted">(hero-02-the-ark-on-the-desert-ridge)</span></li>
+          <li><span class="slot ref">ref · slot 2</span> <span class="kind">place</span> <code>../places/arid-valley-ark-yard-day.png</code> <span class="muted">(arid-valley-ark-yard-day)</span></li>
+          <li><span class="slot ref">ref · slot 3</span> <span class="kind">face</span> <code>../characters/faces/noah-weathered-patriarch.png</code> <span class="muted">(noah-weathered-patriarch)</span></li>
+          <li><span class="slot ref">ref · slot 4</span> <span class="kind">face</span> <code>../characters/faces/ham-restless-skeptic.png</code> <span class="muted">(ham-restless-skeptic)</span></li>
+          <li><span class="slot ref">ref · slot 5</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-noah-weathered-patriarch.png</code> <span class="muted">(clothes-noah-weathered-patriarch)</span></li>
+          <li><span class="slot ref">ref · slot 6</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-ham-restless-son.png</code> <span class="muted">(clothes-ham-restless-son)</span></li>
+        </ul>
+        <p class="named">hero units: <code>hero-02-the-ark-on-the-desert-ridge</code> &middot; characters (faces + clothes): <code>noah-weathered-patriarch</code> + <code>clothes-noah-weathered-patriarch</code>, <code>ham-restless-skeptic</code> + <code>clothes-ham-restless-son</code> &middot; places: <code>arid-valley-ark-yard-day</code></p>
+        <details open>
+          <summary>Start-frame image prompt <span class="muted">(FLUX.3 Klein, 576x1024, 16 steps, CFG 1, composed from the references above in slot order)</span></summary>
+          <p class="prompt">Compose one new frame from six references: the patriarch from the third image, dressed as in the fifth image, stands beside the restless young man from the fourth image, dressed as in the sixth image, on the ground of the yard in the second image, below the vessel from the first image. A medium two-shot at chest height, the older man on the right with his pitch-stained hand resting on the younger man's shoulder, seen in profile, and the younger man turned three-quarters toward the camera with his jaw working and his eyes down on the saw he has thrown in the dust at their feet. Behind them the ribbed hull and a scaffold tower fall softly out of focus, and a discarded mallet lies in the low foreground. Warm late sunlight comes from the left, catching the older man's grey beard and the younger man's cheek, with cool shade filling the space between the hull ribs. 35mm cinematic lens, shallow depth of field, volumetric dust. Rendered as a high-end 3D animated feature film still, stylized 3D CG render, caricatured appealing proportions, large expressive eyes with glossy catch-lights, sculpted hair clumps, simplified fabric folds. The frame carries only figures, dust and light, unlettered and clean.</p>
+        </details>
+        <details>
+          <summary>Video prompt &mdash; image-to-video <span class="muted">(LTX-2.5, first frame = this segment's start frame, 576x1024, ~1.5s, guidance 1)</span></summary>
+          <p class="prompt">The older man settles his hand more firmly on the younger man's shoulder and gives it one slow, deliberate squeeze, then lets his arm fall. The younger man lifts his head a little, swallows, and lets out a breath that drops his shoulders; the saw stays where it landed in the dust. A loose rope end on the scaffold sways behind them and dust drifts through the low sunlight. The camera holds a slow, gentle push-in on the two of them and never cuts. Foley and room tone: a soft fabric rustle, dry wind, the hammering inside the hull falling still, no music and no spoken words.</p>
+        </details>
+      </article>
+
+      <article class="card" id="seg-08-loading-the-last-crates">
+        <header class="card-head">
+          <span class="num">08</span>
+          <div>
+            <h3>Loading the Last Crates</h3>
+            <p class="slug"><code>seg-08-loading-the-last-crates</code></p>
+          </div>
+          <span class="dur">1.50s &rarr; 1.25s</span>
+        </header>
+        <p class="scene">Act II, Scene 2 — EXT. THE ARK, DUSK</p>
+        <p class="beat">Naamah and the wives carry the final crates of grain, figs and herbs up the lowered ramp at twilight.</p>
+        <h4>References</h4>
+        <ul class="refs">
+          <li><span class="slot init">init · slot 1</span> <span class="kind">hero unit</span> <code>../promotion-sheet/hero-03-the-gathering-at-dusk.png</code> <span class="muted">(hero-03-the-gathering-at-dusk)</span></li>
+          <li><span class="slot ref">ref · slot 2</span> <span class="kind">place</span> <code>../places/ark-boarding-ramp-dusk.png</code> <span class="muted">(ark-boarding-ramp-dusk)</span></li>
+          <li><span class="slot ref">ref · slot 3</span> <span class="kind">face</span> <code>../characters/faces/naamah-protective-matriarch.png</code> <span class="muted">(naamah-protective-matriarch)</span></li>
+          <li><span class="slot ref">ref · slot 4</span> <span class="kind">face</span> <code>../characters/faces/miriam-steadfast-wife.png</code> <span class="muted">(miriam-steadfast-wife)</span></li>
+          <li><span class="slot ref">ref · slot 5</span> <span class="kind">face</span> <code>../characters/faces/keturah-warm-hearted-wife.png</code> <span class="muted">(keturah-warm-hearted-wife)</span></li>
+          <li><span class="slot ref">ref · slot 6</span> <span class="kind">face</span> <code>../characters/faces/zara-quiet-brave-wife.png</code> <span class="muted">(zara-quiet-brave-wife)</span></li>
+          <li><span class="slot ref">ref · slot 7</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-naamah-matriarch.png</code> <span class="muted">(clothes-naamah-matriarch)</span></li>
+          <li><span class="slot ref">ref · slot 8</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-miriam-wife-of-shem.png</code> <span class="muted">(clothes-miriam-wife-of-shem)</span></li>
+          <li><span class="slot ref">ref · slot 9</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-keturah-wife-of-ham.png</code> <span class="muted">(clothes-keturah-wife-of-ham)</span></li>
+          <li><span class="slot ref">ref · slot 10</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-zara-wife-of-japheth.png</code> <span class="muted">(clothes-zara-wife-of-japheth)</span></li>
+        </ul>
+        <p class="named">hero units: <code>hero-03-the-gathering-at-dusk</code> &middot; characters (faces + clothes): <code>naamah-protective-matriarch</code> + <code>clothes-naamah-matriarch</code>, <code>miriam-steadfast-wife</code> + <code>clothes-miriam-wife-of-shem</code>, <code>keturah-warm-hearted-wife</code> + <code>clothes-keturah-wife-of-ham</code>, <code>zara-quiet-brave-wife</code> + <code>clothes-zara-wife-of-japheth</code> &middot; places: <code>ark-boarding-ramp-dusk</code></p>
+        <details open>
+          <summary>Start-frame image prompt <span class="muted">(FLUX.3 Klein, 576x1024, 16 steps, CFG 1, composed from the references above in slot order)</span></summary>
+          <p class="prompt">Compose one new frame from ten references: the four women from the third to sixth images, dressed as in the seventh to tenth images, carry provisions up the ark of the first image, on the boarding ramp of the second image. A medium-wide still at the foot of the ramp in bruised purple dusk, framing a poised matriarch in a clay linen dress, grey apron and faded madder-red headwrap in the centre foreground lifting a slatted crate of barley, with three younger women in a terracotta wrap dress, a deep plum dress with an ochre belt and a rose-lilac dress with a cream shawl spaced up the ramp behind her, each carrying sacks, jars or a folded scroll. The long planks run diagonally from the lower left to the upper right into the dark hull, and a lantern hangs on a hook beside the doorway above them. Violet sky-glow rims every figure in warm bounce light while cool colour settles into the shadows and dust hangs in the air. 35mm cinematic lens, shallow depth of field. Rendered as a high-end 3D animated feature film still, stylized 3D CG render, caricatured appealing proportions, sculpted hair clumps, simplified fabric folds. The frame carries only figures, dust and dusk light, unlettered and clean.</p>
+        </details>
+        <details>
+          <summary>Video prompt &mdash; image-to-video <span class="muted">(LTX-2.5, first frame = this segment's start frame, 576x1024, ~1.5s, guidance 1)</span></summary>
+          <p class="prompt">The matriarch shifts the crate in her arms and takes one heavy step up the ramp, then another, her headwrap lifting in the dusk breeze; behind her the three younger women walk up in file, a jar and a sack swinging with their stride, and the last one pauses to look back down the ramp. The lantern above the doorway swings a little and throws warm light across the planks. The camera rises slowly with them, keeping the line of women in frame, with the bruised purple sky behind them. Foley and room tone: creaking planks, cloth rustle, a soft huff of effort, evening insects, no music and no spoken words. One continuous shot, all four women stay separate and recognisable.</p>
+        </details>
+      </article>
+
+      <article class="card" id="seg-09-the-animals-come">
+        <header class="card-head">
+          <span class="num">09</span>
+          <div>
+            <h3>The Animals Come</h3>
+            <p class="slug"><code>seg-09-the-animals-come</code></p>
+          </div>
+          <span class="dur">1.50s &rarr; 1.25s</span>
+        </header>
+        <p class="scene">Act II, Scene 2 — the horizon at dusk</p>
+        <p class="beat">Pairs of lions and gazelles, wolves and sheep walk calmly out of the dust toward the ramp while birds spiral down.</p>
+        <h4>References</h4>
+        <ul class="refs">
+          <li><span class="slot init">init · slot 1</span> <span class="kind">hero unit</span> <code>../promotion-sheet/hero-03-the-gathering-at-dusk.png</code> <span class="muted">(hero-03-the-gathering-at-dusk)</span></li>
+          <li><span class="slot ref">ref · slot 2</span> <span class="kind">place</span> <code>../places/ark-boarding-ramp-dusk.png</code> <span class="muted">(ark-boarding-ramp-dusk)</span></li>
+          <li><span class="slot ref">ref · slot 3</span> <span class="kind">face</span> <code>../characters/faces/japheth-gentle-youngest.png</code> <span class="muted">(japheth-gentle-youngest)</span></li>
+          <li><span class="slot ref">ref · slot 4</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-japheth-gentle-shepherd.png</code> <span class="muted">(clothes-japheth-gentle-shepherd)</span></li>
+        </ul>
+        <p class="named">hero units: <code>hero-03-the-gathering-at-dusk</code> &middot; characters (faces + clothes): <code>japheth-gentle-youngest</code> + <code>clothes-japheth-gentle-shepherd</code> &middot; places: <code>ark-boarding-ramp-dusk</code></p>
+        <details open>
+          <summary>Start-frame image prompt <span class="muted">(FLUX.3 Klein, 576x1024, 16 steps, CFG 1, composed from the references above in slot order)</span></summary>
+          <p class="prompt">Compose one new frame from four references: the animal pairs from the first image walk toward the ark in the dusk scene of the second image, while the youngest son from the third image, dressed as in the fourth image, stands on the ramp. A wide still at eye level from the foot of the ramp, framing two tawny lions walking calmly beside two slender gazelles on the left, and grey wolves pacing beside pale sheep on the right, all advancing through a low haze of dust toward the lowered planks. On the ramp above them, small in the frame, a young man in a sage-green robe over a cream tunic stands with one hand raised and his mouth open in wonder. Hawks, doves and ravens spiral down through the air above the hull, and the finished pitch-black ark fills the upper frame. Bruised purple and amber twilight from behind the ship rims every silhouette while cool colour settles into the shadows. 35mm cinematic lens, shallow depth of field, volumetric haze. Rendered as a high-end 3D animated feature film still, stylized 3D CG render, soft rounded sculpted animal forms, sculpted fur clumps, simplified fabric folds. The frame carries only animals, dust and dusk light, unlettered and clean.</p>
+        </details>
+        <details>
+          <summary>Video prompt &mdash; image-to-video <span class="muted">(LTX-2.5, first frame = this segment's start frame, 576x1024, ~1.5s, guidance 1)</span></summary>
+          <p class="prompt">The pairs of animals keep walking steadily toward the ramp, paws and hooves lifting through the dust, and the two lions on the left swing their heads once toward the camera without breaking stride. Overhead the birds spiral lower in slow, silent turns. On the ramp the young man takes a half-step forward, raises his arm higher and turns his head to call back over his shoulder. The camera tracks slowly forward at the animals' walking pace and the ark grows behind them, one continuous shot. Room tone and foley: soft footfalls on dust, rustling wings, no growls, no music and no spoken words. All four animal pairs stay separate.</p>
+        </details>
+      </article>
+
+      <article class="card" id="seg-10-the-sealing-of-the-door">
+        <header class="card-head">
+          <span class="num">10</span>
+          <div>
+            <h3>The Sealing of the Door</h3>
+            <p class="slug"><code>seg-10-the-sealing-of-the-door</code></p>
+          </div>
+          <span class="dur">1.50s &rarr; 1.25s</span>
+        </header>
+        <p class="scene">Act II, Scene 3 — INT. THE ARK, LOWER DECK, NIGHT</p>
+        <p class="beat">One drop falls, thunder cracks, and the colossal door swings shut on its own with a final boom; the family stands in silence.</p>
+        <h4>References</h4>
+        <ul class="refs">
+          <li><span class="slot init">init · slot 1</span> <span class="kind">hero unit</span> <code>../promotion-sheet/hero-04b-the-deluge-v2.png</code> <span class="muted">(hero-04b-the-deluge-v2)</span></li>
+          <li><span class="slot ref">ref · slot 2</span> <span class="kind">place</span> <code>../places/ark-lower-deck-night.png</code> <span class="muted">(ark-lower-deck-night)</span></li>
+          <li><span class="slot ref">ref · slot 3</span> <span class="kind">face</span> <code>../characters/faces/noah-weathered-patriarch.png</code> <span class="muted">(noah-weathered-patriarch)</span></li>
+          <li><span class="slot ref">ref · slot 4</span> <span class="kind">face</span> <code>../characters/faces/naamah-protective-matriarch.png</code> <span class="muted">(naamah-protective-matriarch)</span></li>
+          <li><span class="slot ref">ref · slot 5</span> <span class="kind">face</span> <code>../characters/faces/ham-restless-skeptic.png</code> <span class="muted">(ham-restless-skeptic)</span></li>
+          <li><span class="slot ref">ref · slot 6</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-noah-weathered-patriarch.png</code> <span class="muted">(clothes-noah-weathered-patriarch)</span></li>
+          <li><span class="slot ref">ref · slot 7</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-naamah-matriarch.png</code> <span class="muted">(clothes-naamah-matriarch)</span></li>
+          <li><span class="slot ref">ref · slot 8</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-ham-restless-son.png</code> <span class="muted">(clothes-ham-restless-son)</span></li>
+        </ul>
+        <p class="named">hero units: <code>hero-04b-the-deluge-v2</code> &middot; characters (faces + clothes): <code>noah-weathered-patriarch</code> + <code>clothes-noah-weathered-patriarch</code>, <code>naamah-protective-matriarch</code> + <code>clothes-naamah-matriarch</code>, <code>ham-restless-skeptic</code> + <code>clothes-ham-restless-son</code> &middot; places: <code>ark-lower-deck-night</code></p>
+        <details open>
+          <summary>Start-frame image prompt <span class="muted">(FLUX.3 Klein, 576x1024, 16 steps, CFG 1, composed from the references above in slot order)</span></summary>
+          <p class="prompt">Compose one new frame from eight references: the ark interior and the rising door of the first image hold the lower deck of the second image, where the patriarch, the matriarch and the restless son from the third, fourth and fifth images, dressed as in the sixth, seventh and eighth images, stand at the open threshold. A medium-wide interior still at shoulder height behind the family, so the frame holds three robed figures seen from behind and in profile against the great open doorway on the left, the patriarch's hand resting on the younger man's back and the matriarch gripping a folded scroll. Torch sconces on the right-hand posts pool warm orange light along the planked floor, hay and boxy stalls recede into shadow on the right, and beyond the doorway a wall of grey rain falls across the ramp. Cool rain-blue pushes in from outside against the warm torchlight and the wet boards glisten at the threshold. 35mm cinematic lens, shallow depth of field, volumetric smoke in the rafters. Rendered as a high-end 3D animated feature film still, stylized 3D CG render, caricatured appealing proportions, simplified fabric folds, sculpted hair clumps. The frame carries only wood, firelight and rain, unlettered and clean.</p>
+        </details>
+        <details>
+          <summary>Video prompt &mdash; image-to-video <span class="muted">(LTX-2.5, first frame = this segment's start frame, 576x1024, ~1.5s, guidance 1)</span></summary>
+          <p class="prompt">A single heavy drop of rain strikes the dry ramp outside and the wet mark spreads; then the great wooden door begins to swing upward on its own, groaning as it rises past the threshold and blots out the grey wall of rain. The family flinches back half a step together, the matriarch pulling the scroll against her chest, and the door slams shut with one deep, resonant boom that shakes the torch flames. In the new silence the torches steady, dust sifts down from the rafters, and the three figures stand still and breathe. The camera stays low and steady behind them, then creeps forward a hand's width. Room tone and foley: groaning timber, a heavy boom, dripping water, no music and no spoken words.</p>
+        </details>
+      </article>
+
+      <article class="card" id="seg-11-forty-days-of-pitching">
+        <header class="card-head">
+          <span class="num">11</span>
+          <div>
+            <h3>Forty Days of Pitching</h3>
+            <p class="slug"><code>seg-11-forty-days-of-pitching</code></p>
+          </div>
+          <span class="dur">1.50s &rarr; 1.25s</span>
+        </header>
+        <p class="scene">Act III, Scene 4 — INT. THE ARK, UPPER DECK, DAY</p>
+        <p class="beat">The ark pitches violently, lanterns swing wild, Zara lies feverish and the brothers shovel feed against the roll.</p>
+        <h4>References</h4>
+        <ul class="refs">
+          <li><span class="slot init">init · slot 1</span> <span class="kind">hero unit</span> <code>../promotion-sheet/hero-04b-the-deluge-v2.png</code> <span class="muted">(hero-04b-the-deluge-v2)</span></li>
+          <li><span class="slot ref">ref · slot 2</span> <span class="kind">place</span> <code>../places/ark-upper-deck-drift-storm-day.png</code> <span class="muted">(ark-upper-deck-drift-storm-day)</span></li>
+          <li><span class="slot ref">ref · slot 3</span> <span class="kind">face</span> <code>../characters/faces/naamah-protective-matriarch.png</code> <span class="muted">(naamah-protective-matriarch)</span></li>
+          <li><span class="slot ref">ref · slot 4</span> <span class="kind">face</span> <code>../characters/faces/zara-quiet-brave-wife.png</code> <span class="muted">(zara-quiet-brave-wife)</span></li>
+          <li><span class="slot ref">ref · slot 5</span> <span class="kind">face</span> <code>../characters/faces/shem-methodical-firstborn.png</code> <span class="muted">(shem-methodical-firstborn)</span></li>
+          <li><span class="slot ref">ref · slot 6</span> <span class="kind">face</span> <code>../characters/faces/japheth-gentle-youngest.png</code> <span class="muted">(japheth-gentle-youngest)</span></li>
+          <li><span class="slot ref">ref · slot 7</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-naamah-matriarch.png</code> <span class="muted">(clothes-naamah-matriarch)</span></li>
+          <li><span class="slot ref">ref · slot 8</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-zara-wife-of-japheth.png</code> <span class="muted">(clothes-zara-wife-of-japheth)</span></li>
+          <li><span class="slot ref">ref · slot 9</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-shem-master-builder.png</code> <span class="muted">(clothes-shem-master-builder)</span></li>
+          <li><span class="slot ref">ref · slot 10</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-japheth-gentle-shepherd.png</code> <span class="muted">(clothes-japheth-gentle-shepherd)</span></li>
+        </ul>
+        <p class="named">hero units: <code>hero-04b-the-deluge-v2</code> &middot; characters (faces + clothes): <code>naamah-protective-matriarch</code> + <code>clothes-naamah-matriarch</code>, <code>zara-quiet-brave-wife</code> + <code>clothes-zara-wife-of-japheth</code>, <code>shem-methodical-firstborn</code> + <code>clothes-shem-master-builder</code>, <code>japheth-gentle-youngest</code> + <code>clothes-japheth-gentle-shepherd</code> &middot; places: <code>ark-upper-deck-drift-storm-day</code></p>
+        <details open>
+          <summary>Start-frame image prompt <span class="muted">(FLUX.3 Klein, 576x1024, 16 steps, CFG 1, composed from the references above in slot order)</span></summary>
+          <p class="prompt">Compose one new frame from ten references: the storm-tossed deck of the second image, the churning weather of the first image, and the four family members from the third to sixth images, dressed as in the seventh to tenth images. A medium-wide interior still, camera braced low on the tilted upper deck so the planked floor runs diagonally across the frame; on the left the matriarch kneels beside a young woman in a rose-lilac dress laid on straw with a damp cloth on her brow, while on the right the methodical firstborn in an indigo work tunic and the gentle youngest son in a sage-green robe shovel feed into a trough that has slid against the wall. Two lanterns swing wildly on their chains above them, their flames dragging sideways, and grey daylight leaks through a latched slatted window. Cold storm light washes the deck in desaturated blues while the swinging lanterns throw warm orange pools that bounce along the curved hull ribs. 35mm cinematic lens, shallow depth of field, damp haze. Rendered as a high-end 3D animated feature film still, stylized 3D CG render, caricatured appealing proportions, simplified fabric folds, sculpted hair clumps. The frame carries only wood, lantern light and weather, unlettered and clean.</p>
+        </details>
+        <details>
+          <summary>Video prompt &mdash; image-to-video <span class="muted">(LTX-2.5, first frame = this segment's start frame, 576x1024, ~1.5s, guidance 1)</span></summary>
+          <p class="prompt">The deck rolls under everyone's feet: the kneeling matriarch sways and catches herself on a post, the two brothers lurch together and keep shovelling, and loose straw slides across the planks toward the low side. The lanterns swing hard on their chains and their flames drag sideways, throwing moving shadows across the hull ribs. Rain drums on the roof, the slatted window rattles in its frame and the trough scrapes a hand's width along the wall. The camera tilts with the ship and holds, one continuous shot. Foley and room tone: drumming rain, groaning timber, scraping straw, no music and no spoken words.</p>
+        </details>
+      </article>
+
+      <article class="card" id="seg-12-the-rain-stops">
+        <header class="card-head">
+          <span class="num">12</span>
+          <div>
+            <h3>The Rain Stops</h3>
+            <p class="slug"><code>seg-12-the-rain-stops</code></p>
+          </div>
+          <span class="dur">1.50s &rarr; 1.25s</span>
+        </header>
+        <p class="scene">Act III, Scene 4 — the sudden silence</p>
+        <p class="beat">The pitching and the rain cease at once; Noah offers Ham a cup of water and Naamah whispers that the rain has stopped.</p>
+        <h4>References</h4>
+        <ul class="refs">
+          <li><span class="slot init">init · slot 1</span> <span class="kind">hero unit</span> <code>../promotion-sheet/hero-04b-the-deluge-v2.png</code> <span class="muted">(hero-04b-the-deluge-v2)</span></li>
+          <li><span class="slot ref">ref · slot 2</span> <span class="kind">place</span> <code>../places/ark-upper-deck-drift-storm-day.png</code> <span class="muted">(ark-upper-deck-drift-storm-day)</span></li>
+          <li><span class="slot ref">ref · slot 3</span> <span class="kind">face</span> <code>../characters/faces/noah-weathered-patriarch.png</code> <span class="muted">(noah-weathered-patriarch)</span></li>
+          <li><span class="slot ref">ref · slot 4</span> <span class="kind">face</span> <code>../characters/faces/ham-restless-skeptic.png</code> <span class="muted">(ham-restless-skeptic)</span></li>
+          <li><span class="slot ref">ref · slot 5</span> <span class="kind">face</span> <code>../characters/faces/naamah-protective-matriarch.png</code> <span class="muted">(naamah-protective-matriarch)</span></li>
+          <li><span class="slot ref">ref · slot 6</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-noah-weathered-patriarch.png</code> <span class="muted">(clothes-noah-weathered-patriarch)</span></li>
+          <li><span class="slot ref">ref · slot 7</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-ham-restless-son.png</code> <span class="muted">(clothes-ham-restless-son)</span></li>
+          <li><span class="slot ref">ref · slot 8</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-naamah-matriarch.png</code> <span class="muted">(clothes-naamah-matriarch)</span></li>
+        </ul>
+        <p class="named">hero units: <code>hero-04b-the-deluge-v2</code> &middot; characters (faces + clothes): <code>noah-weathered-patriarch</code> + <code>clothes-noah-weathered-patriarch</code>, <code>ham-restless-skeptic</code> + <code>clothes-ham-restless-son</code>, <code>naamah-protective-matriarch</code> + <code>clothes-naamah-matriarch</code> &middot; places: <code>ark-upper-deck-drift-storm-day</code></p>
+        <details open>
+          <summary>Start-frame image prompt <span class="muted">(FLUX.3 Klein, 576x1024, 16 steps, CFG 1, composed from the references above in slot order)</span></summary>
+          <p class="prompt">Compose one new frame from eight references: the storm weather of the first image calms around the deck of the second image, where the patriarch, the restless son and the matriarch from the third, fourth and fifth images, dressed as in the sixth, seventh and eighth images, stand near the latched window. A medium interior still at chest height, framing the weathered patriarch on the right holding out a wooden cup to the younger man in the sleeveless charcoal tunic, who sits on a rope-lashed crate on the left and takes it with both hands; behind them the matriarch in a grey apron looks up sharply from a lantern she has just steadied. The tilted deck, a hay trough and hanging lanterns fill the middle ground, and grey light through the slatted window has begun to brighten at the edge of the frame. The deck is still washed in desaturated blues, but a warmer, softer light is creeping in across the planks. 35mm cinematic lens, shallow depth of field, damp haze. Rendered as a high-end 3D animated feature film still, stylized 3D CG render, caricatured appealing proportions, large expressive eyes with glossy catch-lights, sculpted hair clumps, simplified fabric folds. The frame carries only wood, lantern light and weather, unlettered and clean.</p>
+        </details>
+        <details>
+          <summary>Video prompt &mdash; image-to-video <span class="muted">(LTX-2.5, first frame = this segment's start frame, 576x1024, ~1.5s, guidance 1)</span></summary>
+          <p class="prompt">The ship gives one last heavy roll, then settles level, and the drumming on the roof thins, stutters and stops; the lanterns stop swinging and hang straight while their flames stand up tall again. The patriarch holds out the cup and the younger man takes it with both hands, drinks, and looks up at him with a slow, disbelieving blink. The matriarch straightens and turns her head toward the window, her lips parting. The camera steadies with the deck and drifts very slightly toward the window, one continuous shot. Room tone and foley: rain fading into silence, water lapping at the hull, a soft wooden creak, no music and no spoken words.</p>
+        </details>
+      </article>
+
+      <article class="card" id="seg-13-the-dove-released">
+        <header class="card-head">
+          <span class="num">13</span>
+          <div>
+            <h3>The Dove Released</h3>
+            <p class="slug"><code>seg-13-the-dove-released</code></p>
+          </div>
+          <span class="dur">1.50s &rarr; 1.25s</span>
+        </header>
+        <p class="scene">Act III, Scene 5 — INT. THE ARK, UPPER DECK, DAY</p>
+        <p class="beat">In a shaft of golden light Noah lifts the white dove to the open window and releases it into the blinding day.</p>
+        <h4>References</h4>
+        <ul class="refs">
+          <li><span class="slot init">init · slot 1</span> <span class="kind">hero unit</span> <code>../promotion-sheet/hero-01-precious-holy-spirit-dove.png</code> <span class="muted">(hero-01-precious-holy-spirit-dove)</span></li>
+          <li><span class="slot ref">ref · slot 2</span> <span class="kind">hero unit</span> <code>../promotion-sheet/hero-05-the-dove-and-the-olive-leaf.png</code> <span class="muted">(hero-05-the-dove-and-the-olive-leaf)</span></li>
+          <li><span class="slot ref">ref · slot 3</span> <span class="kind">place</span> <code>../places/ark-dove-window-golden-day.png</code> <span class="muted">(ark-dove-window-golden-day)</span></li>
+          <li><span class="slot ref">ref · slot 4</span> <span class="kind">face</span> <code>../characters/faces/noah-weathered-patriarch.png</code> <span class="muted">(noah-weathered-patriarch)</span></li>
+          <li><span class="slot ref">ref · slot 5</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-noah-weathered-patriarch.png</code> <span class="muted">(clothes-noah-weathered-patriarch)</span></li>
+        </ul>
+        <p class="named">hero units: <code>hero-01-precious-holy-spirit-dove</code>, <code>hero-05-the-dove-and-the-olive-leaf</code> &middot; characters (faces + clothes): <code>noah-weathered-patriarch</code> + <code>clothes-noah-weathered-patriarch</code> &middot; places: <code>ark-dove-window-golden-day</code></p>
+        <details open>
+          <summary>Start-frame image prompt <span class="muted">(FLUX.3 Klein, 576x1024, 16 steps, CFG 1, composed from the references above in slot order)</span></summary>
+          <p class="prompt">Compose one new frame from five references: the white dove of the first and second images perches on the patriarch's forearm, and the patriarch from the fourth image, dressed as in the fifth image, stands at the open window of the third image. A medium interior still at chest height, framing the weathered man on the left in three-quarter view, both hands cupped and lifted so the soft white dove with sculpted feather clumps and large glossy dark eyes sits calm on his forearm, its head turned toward the bright opening. A broad square window cuts through thick cedar planking on the right, and a single shaft of golden daylight falls through it into the dim deck, catching drifting dust motes and the dove's feathers; rope lashings, iron brackets and pale straw bundles line the sill, and rowed beams fall away into shadow below. Warm light spreads soft global illumination across the planks with gentle teal colour deep in the shadows. 35mm cinematic lens, shallow depth of field, volumetric atmospheric depth. Rendered as a high-end 3D animated feature film still, stylized 3D CG render, caricatured appealing proportions, sculpted hair clumps, simplified fabric folds. The frame carries only wood, straw and daylight, unlettered and clean.</p>
+        </details>
+        <details>
+          <summary>Video prompt &mdash; image-to-video <span class="muted">(LTX-2.5, first frame = this segment's start frame, 576x1024, ~1.5s, guidance 1)</span></summary>
+          <p class="prompt">The dove shifts its weight on the man's forearm, dips its head once, then springs into the air and flies straight out through the open window into the golden light, its wings blurring as it crosses the shaft. The man's hands stay raised for a beat, his fingers slowly closing on the empty air, and his beard lifts in the small draught. Dust motes swirl where the wings passed and the light flickers across the planking. The camera holds steady, then tilts up a few degrees to follow the bird out of frame, one continuous shot. Room tone and foley: a soft wingbeat, a quiet deck creak, faint water below, no music and no spoken words. The dove stays a single clean white bird.</p>
+        </details>
+      </article>
+
+      <article class="card" id="seg-14-the-olive-leaf">
+        <header class="card-head">
+          <span class="num">14</span>
+          <div>
+            <h3>The Olive Leaf</h3>
+            <p class="slug"><code>seg-14-the-olive-leaf</code></p>
+          </div>
+          <span class="dur">1.50s &rarr; 1.25s</span>
+        </header>
+        <p class="scene">Act III, Scene 5 — the dove returns</p>
+        <p class="beat">The dove comes back to Noah's forearm with a fresh green olive leaf; Naamah sobs with relief and Japheth gasps.</p>
+        <h4>References</h4>
+        <ul class="refs">
+          <li><span class="slot init">init · slot 1</span> <span class="kind">hero unit</span> <code>../promotion-sheet/hero-05-the-dove-and-the-olive-leaf.png</code> <span class="muted">(hero-05-the-dove-and-the-olive-leaf)</span></li>
+          <li><span class="slot ref">ref · slot 2</span> <span class="kind">hero unit</span> <code>../promotion-sheet/hero-01-precious-holy-spirit-dove.png</code> <span class="muted">(hero-01-precious-holy-spirit-dove)</span></li>
+          <li><span class="slot ref">ref · slot 3</span> <span class="kind">place</span> <code>../places/ark-dove-window-golden-day.png</code> <span class="muted">(ark-dove-window-golden-day)</span></li>
+          <li><span class="slot ref">ref · slot 4</span> <span class="kind">face</span> <code>../characters/faces/noah-weathered-patriarch.png</code> <span class="muted">(noah-weathered-patriarch)</span></li>
+          <li><span class="slot ref">ref · slot 5</span> <span class="kind">face</span> <code>../characters/faces/naamah-protective-matriarch.png</code> <span class="muted">(naamah-protective-matriarch)</span></li>
+          <li><span class="slot ref">ref · slot 6</span> <span class="kind">face</span> <code>../characters/faces/japheth-gentle-youngest.png</code> <span class="muted">(japheth-gentle-youngest)</span></li>
+          <li><span class="slot ref">ref · slot 7</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-noah-weathered-patriarch.png</code> <span class="muted">(clothes-noah-weathered-patriarch)</span></li>
+          <li><span class="slot ref">ref · slot 8</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-naamah-matriarch.png</code> <span class="muted">(clothes-naamah-matriarch)</span></li>
+          <li><span class="slot ref">ref · slot 9</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-japheth-gentle-shepherd.png</code> <span class="muted">(clothes-japheth-gentle-shepherd)</span></li>
+        </ul>
+        <p class="named">hero units: <code>hero-05-the-dove-and-the-olive-leaf</code>, <code>hero-01-precious-holy-spirit-dove</code> &middot; characters (faces + clothes): <code>noah-weathered-patriarch</code> + <code>clothes-noah-weathered-patriarch</code>, <code>naamah-protective-matriarch</code> + <code>clothes-naamah-matriarch</code>, <code>japheth-gentle-youngest</code> + <code>clothes-japheth-gentle-shepherd</code> &middot; places: <code>ark-dove-window-golden-day</code></p>
+        <details open>
+          <summary>Start-frame image prompt <span class="muted">(FLUX.3 Klein, 576x1024, 16 steps, CFG 1, composed from the references above in slot order)</span></summary>
+          <p class="prompt">Compose one new frame from ten references: the white dove of the first and second images returns to the open window of the third image and lands on the forearm of the patriarch from the fourth image, dressed as in the seventh image, while the matriarch and the youngest son from the fifth and sixth images, dressed as in the eighth and ninth images, crowd in behind him. A medium interior still at chest height, framing the weathered man on the left with both arms outstretched so the dove settles on his forearm holding a fresh vibrant green olive leaf crosswise in its beak; the matriarch in a grey apron presses a hand to her mouth beside him, and the young man in the sage-green robe leans in past her shoulder with wide eyes. A single broad shaft of golden daylight falls through the square window on the right, catching dust motes, the leaf and the dove's feathers, while the dim deck and rowed beams fall away into teal shadow behind. 35mm cinematic lens, shallow depth of field, volumetric depth. Rendered as a high-end 3D animated feature film still, stylized 3D CG render, caricatured appealing proportions, large expressive eyes with glossy catch-lights, sculpted hair clumps, simplified fabric folds. The frame carries only wood, straw and daylight, unlettered and clean.</p>
+        </details>
+        <details>
+          <summary>Video prompt &mdash; image-to-video <span class="muted">(LTX-2.5, first frame = this segment's start frame, 576x1024, ~1.5s, guidance 1)</span></summary>
+          <p class="prompt">The dove glides in through the window with its wings spread and settles on the outstretched forearm in two small balancing steps, folding its wings and keeping the green olive leaf steady in its beak. The man's chest rises sharply and his eyes fill; beside him the matriarch's hand comes up to her mouth and her shoulders drop, and the young man leans in past her shoulder with his mouth open. Dust motes drift through the light shaft and the leaf trembles with the bird's breathing. The camera pushes in slowly on the three faces and the dove, one continuous shot. Room tone and foley: soft wing rustle, a shaken breath, a quiet deck creak, no music and no spoken words.</p>
+        </details>
+      </article>
+
+      <article class="card" id="seg-15-the-door-opens-on-ararat">
+        <header class="card-head">
+          <span class="num">15</span>
+          <div>
+            <h3>The Door Opens on Ararat</h3>
+            <p class="slug"><code>seg-15-the-door-opens-on-ararat</code></p>
+          </div>
+          <span class="dur">1.50s &rarr; 1.25s</span>
+        </header>
+        <p class="scene">Act III, Scene 6 — EXT. MOUNT ARARAT, DAY</p>
+        <p class="beat">The great door lowers onto wet rock and a torrent of animals spills out across the greening slope.</p>
+        <h4>References</h4>
+        <ul class="refs">
+          <li><span class="slot init">init · slot 1</span> <span class="kind">hero unit</span> <code>../promotion-sheet/hero-06-the-rainbow-covenant.png</code> <span class="muted">(hero-06-the-rainbow-covenant)</span></li>
+          <li><span class="slot ref">ref · slot 2</span> <span class="kind">place</span> <code>../places/mount-ararat-new-world-day.png</code> <span class="muted">(mount-ararat-new-world-day)</span></li>
+          <li><span class="slot ref">ref · slot 3</span> <span class="kind">face</span> <code>../characters/faces/japheth-gentle-youngest.png</code> <span class="muted">(japheth-gentle-youngest)</span></li>
+          <li><span class="slot ref">ref · slot 4</span> <span class="kind">face</span> <code>../characters/faces/naamah-protective-matriarch.png</code> <span class="muted">(naamah-protective-matriarch)</span></li>
+          <li><span class="slot ref">ref · slot 5</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-japheth-gentle-shepherd.png</code> <span class="muted">(clothes-japheth-gentle-shepherd)</span></li>
+          <li><span class="slot ref">ref · slot 6</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-naamah-matriarch.png</code> <span class="muted">(clothes-naamah-matriarch)</span></li>
+        </ul>
+        <p class="named">hero units: <code>hero-06-the-rainbow-covenant</code> &middot; characters (faces + clothes): <code>japheth-gentle-youngest</code> + <code>clothes-japheth-gentle-shepherd</code>, <code>naamah-protective-matriarch</code> + <code>clothes-naamah-matriarch</code> &middot; places: <code>mount-ararat-new-world-day</code></p>
+        <details open>
+          <summary>Start-frame image prompt <span class="muted">(FLUX.3 Klein, 576x1024, 16 steps, CFG 1, composed from the references above in slot order)</span></summary>
+          <p class="prompt">Compose one new frame from six references: the lowering ark door and the animals of the first image pour out onto the mountain slope of the second image, where the youngest son and the matriarch from the third and fourth images, dressed as in the fifth and sixth images, stand at the edge of the doorway. A wide still at eye level, the rain-damp door of the ark lying open across the low foreground with its planks glossy with moisture, a torrent of animals spilling down the greening slope beyond it: horses and bears trotting to the right, lions stepping to the left, and a flock of doves and ravens lifting into the air above. At the left of the doorway the young man in the sage-green robe throws an arm out toward the animals while the matriarch in a grey apron stands with a hand shielding her eyes and her headwrap lifting in the wind. Wet rich soil, loose stones and fresh patches of young green grass fill the middle distance under a clearing sky, and brilliant low morning sun from the left wraps everything in soft global illumination with warm bounce light on the wet timber. 35mm cinematic lens, shallow depth of field, volumetric depth. Rendered as a high-end 3D animated feature film still, stylized 3D CG render, caricatured appealing proportions, sculpted fur clumps, simplified fabric folds. The frame carries only earth, life and light, unlettered and clean.</p>
+        </details>
+        <details>
+          <summary>Video prompt &mdash; image-to-video <span class="muted">(LTX-2.5, first frame = this segment's start frame, 576x1024, ~1.5s, guidance 1)</span></summary>
+          <p class="prompt">The great door settles its last hand's width onto the wet rock with a soft grinding thud, and at once the animals pour out past it: horses and bears break right, lions step left, and a flock of doves and ravens bursts upward into the open sky. The young man swings his arm wide and laughs, stepping down onto the wet slope, while the matriarch follows a pace behind with a hand at her brow. Rainwater drips from the door planks and the young grass flattens under the hooves. The camera tracks slowly forward and down with the animals, one continuous shot. Room tone and foley: hooves and paws on wet earth, a rush of wings, dripping water, no music and no spoken words.</p>
+        </details>
+      </article>
+
+      <article class="card" id="seg-16-the-covenant-of-the-rain">
+        <header class="card-head">
+          <span class="num">16</span>
+          <div>
+            <h3>The Covenant of the Rain</h3>
+            <p class="slug"><code>seg-16-the-covenant-of-the-rain</code></p>
+          </div>
+          <span class="dur">1.50s &rarr; 1.25s</span>
+        </header>
+        <p class="scene">Act III, Scene 6 — the rainbow over the new world</p>
+        <p class="beat">Noah lifts a handful of wet soil, the rainbow arches from horizon to horizon, and the family stands hand in hand.</p>
+        <h4>References</h4>
+        <ul class="refs">
+          <li><span class="slot init">init · slot 1</span> <span class="kind">hero unit</span> <code>../promotion-sheet/hero-06-the-rainbow-covenant.png</code> <span class="muted">(hero-06-the-rainbow-covenant)</span></li>
+          <li><span class="slot ref">ref · slot 2</span> <span class="kind">hero unit</span> <code>../promotion-sheet/hero-01-precious-holy-spirit-dove.png</code> <span class="muted">(hero-01-precious-holy-spirit-dove)</span></li>
+          <li><span class="slot ref">ref · slot 3</span> <span class="kind">place</span> <code>../places/mount-ararat-new-world-day.png</code> <span class="muted">(mount-ararat-new-world-day)</span></li>
+          <li><span class="slot ref">ref · slot 4</span> <span class="kind">face</span> <code>../characters/faces/noah-weathered-patriarch.png</code> <span class="muted">(noah-weathered-patriarch)</span></li>
+          <li><span class="slot ref">ref · slot 5</span> <span class="kind">face</span> <code>../characters/faces/naamah-protective-matriarch.png</code> <span class="muted">(naamah-protective-matriarch)</span></li>
+          <li><span class="slot ref">ref · slot 6</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-noah-weathered-patriarch.png</code> <span class="muted">(clothes-noah-weathered-patriarch)</span></li>
+          <li><span class="slot ref">ref · slot 7</span> <span class="kind">clothes</span> <code>../characters/clothes/clothes-naamah-matriarch.png</code> <span class="muted">(clothes-naamah-matriarch)</span></li>
+        </ul>
+        <p class="named">hero units: <code>hero-06-the-rainbow-covenant</code>, <code>hero-01-precious-holy-spirit-dove</code> &middot; characters (faces + clothes): <code>noah-weathered-patriarch</code> + <code>clothes-noah-weathered-patriarch</code>, <code>naamah-protective-matriarch</code> + <code>clothes-naamah-matriarch</code> &middot; places: <code>mount-ararat-new-world-day</code></p>
+        <details open>
+          <summary>Start-frame image prompt <span class="muted">(FLUX.3 Klein, 576x1024, 16 steps, CFG 1, composed from the references above in slot order)</span></summary>
+          <p class="prompt">Compose one new frame from seven references: the rainbow sky and greening slope of the first image hold the patriarch and the matriarch from the fourth and fifth images, dressed as in the sixth and seventh images, while the white dove of the second image crosses the air above them. A wide still at eye level, framing the weathered patriarch kneeling on one knee in the low foreground with a handful of wet dark soil lifted in his open palm, and the matriarch standing just behind his shoulder with her hand on his back, both small against the wide slope; further off, softly out of focus, the rest of the family gathers hand in hand. A broad sweeping rainbow arches across a clearing sky from one horizon to the other, and fresh young grass, wet stones and a few wandering animals fill the middle distance, with the dove rising through the light in the upper third of the frame. Brilliant low morning sun from the left wraps the wet ground in soft global illumination with warm bounce light and gentle cool colour in the shadows. 35mm cinematic lens, shallow depth of field, volumetric depth. Rendered as a high-end 3D animated feature film still, stylized 3D CG render, caricatured appealing proportions, sculpted hair clumps, simplified fabric folds. The frame carries only earth, life and light, unlettered and clean.</p>
+        </details>
+        <details>
+          <summary>Video prompt &mdash; image-to-video <span class="muted">(LTX-2.5, first frame = this segment's start frame, 576x1024, ~1.5s, guidance 1)</span></summary>
+          <p class="prompt">The patriarch lifts the handful of wet soil, lets it crumble slowly through his fingers and raises his face to the sky; beside him the matriarch sets her hand on his back and follows his gaze upward. Above them the white dove climbs through the light and crosses the arch of the rainbow, and far off the family figures turn to look up as well. Young grass moves in the breeze, a few loose animals drift across the slope in the background, and the rainbow stays steady and unbroken across the clearing sky. The camera rises slowly and tilts up from the soil to the rainbow, one continuous shot. Room tone and foley: a light wind, distant birds, soft footsteps on wet grass, no music and no spoken words.</p>
+        </details>
+      </article>
+
+  </div>
+</main>
+</body>
+</html>

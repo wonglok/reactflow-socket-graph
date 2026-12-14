@@ -114,6 +114,16 @@
     <li><span class="ok">Rule:</span> QA = <code>sips</code> at exactly 576x1024 <em>and</em> opening every PNG (composition, requested props/animals, no stray on-screen text, shared art style); all six were read before the sheet was declared complete.</li>
   </ul>
 
+  <h2>Field notes — idea-003 step 4.0 (segment plan)</h2>
+  <ul>
+    <li><span class="ok">Pass:</span> 16 segments planned in <code>build/segment-plan/index.html</code> from <code>source/script.md</code> + the six promotion hero units, the ten faces, the ten wardrobe sheets and the six places — every segment has a start-frame image prompt, an ordered reference list and its own unique image-to-video prompt.</li>
+    <li><span class="ok">Rule:</span> the length contract drives the count — generate 1.5 s, trim to 1.25 s, so 16 segments = <b>20.00 s</b> of finished song, safely over the 15 s minimum (12 segments would land exactly on it).</li>
+    <li><span class="ok">Rule:</span> the reference list is the command-line order: one <code>init</code> (the hero unit, or the place when there is no hero) then <code>--ref</code> in slot order — remaining heroes → places → faces → clothes — capped at 10 condition images (1 init + 9 refs). Prompts name references by slot (“the man from the third image”).</li>
+    <li><span class="ok">Rule:</span> wardrobe files do <b>not</b> share the face slug — <code>noah-weathered-patriarch</code> pairs with <code>clothes-noah-weathered-patriarch</code>, but <code>shem-methodical-firstborn</code> pairs with <code>clothes-shem-master-builder</code> and <code>bala-mocking-townsman</code> with <code>clothes-bala-townsman</code>. Keep a face→wardrobe map in the plan data and validate every path on disk before publishing.</li>
+    <li><span class="ok">Rule:</span> the machine-readable plan lives at <code>build/_temp/segment-plan.json</code> and <code>build/_temp/build-segment-plan.mjs</code> renders the sheet, so steps 5.0/6.0 can consume the same data instead of scraping HTML.</li>
+    <li><span class="ok">Rule:</span> the segment video prompt states the audio (room tone and foley, “no music and no spoken words”) because the step 7.0 song supplies all the words; a generic generated score would fight the music bed.</li>
+  </ul>
+
   <h2>Video quick rules</h2>
   <ul>
     <li><span class="ok">Do:</span> one shot per clip; present-tense action + one camera move; I2V prompts only what changes.</li>
