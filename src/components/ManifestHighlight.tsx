@@ -21,6 +21,9 @@ function tokenClass(token: string): string {
   if (/^@input\./.test(token)) {
     return "rounded-[2px] bg-sky-100 text-sky-700";
   }
+  if (/^@config(?:\.|$)/.test(token)) {
+    return "rounded-[2px] bg-amber-100 text-amber-700";
+  }
   if (token === "@output") {
     return "rounded-[2px] bg-emerald-100 text-emerald-700";
   }

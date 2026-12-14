@@ -1,4 +1,5 @@
 import type { GraphNode } from "../types/graph";
+import { resolveConfigForNode } from "../engine/configResolver";
 
 export type SourceSuggestionKind =
   | "input"
@@ -28,6 +29,8 @@ interface SuggestionContext {
   nodes: GraphNode[];
   knownSlugs: readonly string[];
   guardrails?: readonly string[];
+  /** Raw top-level config from the manifest, including node-scoped keys. */
+  config?: Record<string, unknown>;
 }
 
 const FIELD_ITEMS: Array<Omit<SourceSuggestion, "key">> = [
@@ -565,6 +568,48 @@ export function buildSourceSuggestions(
 
   const currentNode = findCurrentNode(prefix, context.nodes);
   const inputs = currentNode?.data.inputs ?? [];
+
+  // @config.partial -> resolved config keys for this node
+  const configTrigger = prefix.match(/@config\.([A-Za-z0-9_.-]*)$/);
+  if (configTrigger) {
+    const query = configTrigger[1];
+    const effectiveConfig = currentNode
+      ? resolveConfigForNode(
+          context.config,
+          context.nodes.map((node) => node.id),
+          currentNode.id,
+          currentNode.data.config
+        )
+      : {};
+    const items = Object.entries(effectiveConfig)
+      .filter(([key, value]) => {
+        let preview: string;
+        try {
+          preview = typeof value === "string" ? value : JSON.stringify(value);
+        } catch {
+          preview = String(value);
+        }
+        return matches(query, key, preview ?? "");
+      })
+      .map<SourceSuggestion>(([key, value]) => {
+        let preview: string;
+        try {
+          preview = typeof value === "string" ? value : JSON.stringify(value);
+        } catch {
+          preview = String(value);
+        }
+        return {
+          key: `config:${key}`,
+          label: `@config.${key}`,
+          insert: `@config.${key}`,
+          description: preview ?? "",
+          kind: "field",
+        };
+      });
+    return items.length
+      ? { start: caret - configTrigger[0].length, end: caret, items }
+      : null;
+  }
 
   // @input.socket -> input socket names
   const inputTrigger = prefix.match(/@input\.([A-Za-z0-9_-]*)$/);

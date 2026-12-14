@@ -8,6 +8,7 @@ import type {
 } from "../types/graph";
 import { askAgent, askNodeAgent } from "../lib/agentClient";
 import { runHarnessNode } from "../lib/harnessClient";
+import { resolveConfigTokens, resolveNodeConfig } from "./configResolver";
 import { DependencyResolver } from "./DependencyResolver";
 import { createRuntimeMemory } from "./MemoryStore";
 import {
@@ -15,6 +16,8 @@ import {
   parseNodeAgentOutput,
 } from "./NodeAgent";
 import { SocketTypeSystem } from "./SocketTypeSystem";
+
+export { resolveNodeConfig } from "./configResolver";
 
 export interface RuntimeCallbacks {
   onNodeUpdate?: (nodeId: string, patch: Partial<SocketNodeData>) => void;
@@ -167,12 +170,9 @@ export class ReactFlowGraphRuntime {
         await Promise.all(
           wave.map(async (node) => {
           const { handlerType, inputs: inputSockets } = node.data;
-          // Every node inherits the manifest's top-level config; node-level
-          // keys override inherited ones.
-          const config = {
-            ...(manifest.config ?? {}),
-            ...(node.data.config ?? {}),
-          };
+          // Every node inherits the manifest's top-level config; node-scoped
+          // entries and node-level keys override inherited ones.
+          const config = resolveNodeConfig(manifest, node);
           // start/end/harness keep their structural handlers; every other
           // node executes its agent text through the generic "agent" handler.
           const structural =
@@ -345,13 +345,19 @@ export function createDefaultRuntime(): ReactFlowGraphRuntime {
       return {};
     })
     .register("harness", async (inputs, ctx) => {
+      const configSection =
+        Object.keys(ctx.config).length > 0
+          ? `\n\nConfig:\n${JSON.stringify(ctx.config, null, 2)}`
+          : "";
       const inputSection =
         Object.keys(inputs).length > 0
           ? `\n\nInputs:\n${JSON.stringify(inputs, null, 2)}`
           : "";
-      const prompt = `${
-        ctx.text.trim() || `Complete the "${ctx.nodeId}" step.`
-      }${inputSection}`;
+      const instructions = resolveConfigTokens(
+        ctx.text.trim() || `Complete the "${ctx.nodeId}" step.`,
+        ctx.config
+      );
+      const prompt = `${instructions}${configSection}${inputSection}`;
 
       const result = await runHarnessNode(
         {

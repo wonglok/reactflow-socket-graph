@@ -1,4 +1,5 @@
 import type { SocketDefinition, SocketValues } from "../types/graph";
+import { resolveConfigTokens } from "./configResolver";
 
 export interface NodeAgentPromptOptions {
   nodeId: string;
@@ -42,8 +43,11 @@ export function buildNodeAgentPrompt({
     `Node: ${nodeId} (${label})`,
     "",
     "Agent instructions:",
-    instructions.trim() ||
-      `Complete the "${label}" step using the provided inputs.`,
+    resolveConfigTokens(
+      instructions.trim() ||
+        `Complete the "${label}" step using the provided inputs.`,
+      config
+    ),
     "",
     "Config:",
     formatValue(config),
@@ -51,7 +55,7 @@ export function buildNodeAgentPrompt({
     "Inputs:",
     formatValue(inputs),
     "",
-    "In the instructions, @input.<name> refers to a value under Inputs, and @output refers to the JSON object you return.",
+    "In the instructions, @input.<name> refers to a value under Inputs, @config.<name> refers to a value under Config, and @output refers to the JSON object you return.",
     "",
     "Required output sockets:",
     outputLines,

@@ -136,6 +136,10 @@ function parseValue(raw: string): unknown {
   }
 }
 
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
 function parseText(raw: string): string {
   const text = raw.trim();
   if (text.startsWith('"') && text.endsWith('"')) {
@@ -469,6 +473,10 @@ export function parseGraphSource(source: string): ParsedGraph {
   const inputRefsByNode = new Map<string, InputRefGroup[]>();
   const explicitEdges: ExplicitEdge[] = [];
   const globalConfig: Record<string, unknown> = {};
+  const configStack: Array<{
+    indent: number;
+    container: Record<string, unknown>;
+  }> = [];
   const guardrails: GuardrailDefinition[] = [];
   const guardrailNames = new Set<string>();
   const collections: CollectionMemoryDefinition[] = [];
@@ -1056,6 +1064,7 @@ export function parseGraphSource(source: string): ParsedGraph {
     if (indent === 0 && isConfigHeading(trimmed)) {
       finalizeBlocks();
       section = "config";
+      configStack.length = 0;
       index++;
       continue;
     }
@@ -1101,7 +1110,26 @@ export function parseGraphSource(source: string): ParsedGraph {
         if (!meta) {
           error(`Cannot parse config line "${trimmed}"`, index);
         } else {
-          globalConfig[meta[1]] = parseValue(meta[2]);
+          while (
+            configStack.length > 0 &&
+            indent <= configStack[configStack.length - 1].indent
+          ) {
+            configStack.pop();
+          }
+          const container =
+            configStack.length > 0
+              ? configStack[configStack.length - 1].container
+              : globalConfig;
+          const key = meta[1];
+          const valueText = meta[2].trim();
+          if (valueText === "") {
+            const existing = container[key];
+            const child = isPlainObject(existing) ? existing : {};
+            container[key] = child;
+            configStack.push({ indent, container: child });
+          } else {
+            container[key] = parseValue(valueText);
+          }
         }
         index++;
         continue;
@@ -1729,15 +1757,29 @@ export function serializeGuardrailBlock(
   return lines.join("\n");
 }
 
+function serializeConfigEntries(
+  entries: Array<[string, unknown]>,
+  indent: number,
+  lines: string[]
+): void {
+  const prefix = " ".repeat(indent);
+  for (const [key, value] of entries) {
+    if (isPlainObject(value) && Object.keys(value).length > 0) {
+      lines.push(`${prefix}${key}:`);
+      serializeConfigEntries(Object.entries(value), indent + 2, lines);
+    } else {
+      lines.push(`${prefix}${key}: ${formatValue(value)}`);
+    }
+  }
+}
+
 export function serializeConfigBlock(
   config: Record<string, unknown> | undefined
 ): string | null {
   const entries = Object.entries(config ?? {});
   if (entries.length === 0) return null;
   const lines = ["### config"];
-  for (const [key, value] of entries) {
-    lines.push(`  ${key}: ${formatValue(value)}`);
-  }
+  serializeConfigEntries(entries, 2, lines);
   return lines.join("\n");
 }
 

@@ -84,6 +84,30 @@ config:
 `steps` and `resolution` come from its own config. `## config` is accepted as
 an alias for `### config`.
 
+### Nested sub-config
+
+Indent keys deeper under a `key:` line to create nested config objects. Read
+them in agent instructions with a dotted token path:
+
+```text
+### config
+  resolution: "576 x 1024"
+  segment_plan:
+    buildDir: "./video/[videoID]/build/segment-plan"
+    step: "4.0"
+
+### node: segment_plan
+...
+agent:
+  Write the plan into @config.segment_plan.buildDir using step
+  @config.segment_plan.step at @config.resolution.
+```
+
+Nested groups are inherited as objects by every node. A sub-config named after
+a node id is also flattened into that node's config, so `@config.buildDir`
+works there and its entries override shared keys for that node. The legacy
+`<node_id>.<key>` flat form is still accepted.
+
 ## Guardrails
 
 Edges can act as checkers between nodes. The value is passed to the guardrail
@@ -235,7 +259,8 @@ The left sidebar shows the **Manifest Source** and **Workspace** tabs with the
 Manifest Agent chat pinned below them. Each manifest reply shows a parsed
 summary (nodes, edges, guardrails, diagnostics) with an **Apply** button, so the
 source only changes when you accept the proposal. In node bodies, reference
-tokens all use `@`: `@input.socketId`, `@output`, and `@nodeId`.
+tokens all use `@`: `@input.socketId`, `@config.key` (a resolved config value),
+`@output`, and `@nodeId`.
 
 Endpoints:
 

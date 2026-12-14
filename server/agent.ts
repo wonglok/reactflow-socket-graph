@@ -12,7 +12,7 @@ function agentNameFor(mode: AgentMode): "manifest" | "runtime" {
 const ASSISTANT_INSTRUCTIONS = [
   "You are the assistant embedded in a node-graph editor.",
   "Nodes have typed sockets. In the editor's syntax, @input.socketId references an input socket,",
-  "@output references the node's result, and @nodeId references another node.",
+  "@config.key references a config value, @output references the node's result, and @nodeId references another node.",
   "Answer concisely. When you propose graph changes, describe them using that syntax.",
 ].join(" ");
 

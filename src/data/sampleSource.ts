@@ -22,7 +22,7 @@ input:
 output:
   userId: string
 agent:
-  Load the current user -> @output.
+  Load user @config.userId -> @output.
 
 ### node: profile_score
 label: Profile Score
@@ -32,7 +32,7 @@ input:
 output:
   points: number
 agent:
-  Read @user_source and score @input.userId -> @output.
+  Read @user_source and score @input.userId with weight @config.weight -> @output.
 
 ### node: activity_score
 label: Activity Score
@@ -42,7 +42,7 @@ input:
 output:
   points: number
 agent:
-  Read @user_source and score recent activity -> @output.
+  Read @user_source and score recent activity over @config.windowDays days -> @output.
 
 ### node: sum_scores
 label: Aggregate Score
@@ -62,7 +62,7 @@ input:
 output:
   label: string
 agent:
-  Format @input.score with @sum_scores -> @output.
+  Format @input.score with @config.template and @sum_scores -> @output.
 
 ### node: end
 label: End

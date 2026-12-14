@@ -229,6 +229,25 @@ agent:
   node block. Its body is indented two spaces, one `key: value` per line.
 - Values follow the same rules as node `config:` (JSON when valid, otherwise a
   raw string).
+- Indent nested keys two spaces deeper under a `key:` line to create a
+  sub-config object. Access nested values with token paths:
+
+```text
+### config
+  resolution: "576 x 1024"
+  steps: 14
+  segment_plan:
+    buildDir: "./video/[videoID]/build/segment-plan"
+    step: "4.0"
+```
+
+- Use `@config.segment_plan.buildDir` in agent instructions to read a nested
+  value. Any depth is allowed.
+- A sub-config whose name matches a node id is also flattened into that node's
+  top-level config, so `@config.buildDir` works inside `segment_plan` as well,
+  and its entries override shared keys for that node.
+- The legacy flat form `<node_id>.<key>: value` is still accepted but prefer
+  indented sub-config blocks.
 - Do not repeat inherited keys inside every node; write shared values once in
   `### config` and only node-specific overrides in the node's `config:`.
 - `## config` is accepted as an alias, but always emit `### config`.
@@ -243,6 +262,9 @@ declared outputs it must reply `{}`.
 Write prose instructions, not code. Reference values with prompt tokens:
 
 - `@input.<socketId>` — an input socket value.
+- `@config.<key>` — a resolved config value for this node (inherited,
+  node-scoped, or node-level). Nested JSON objects can be traversed with dots,
+  e.g. `@config.options.retries`.
 - `@output` — the JSON object the node returns.
 - `@<nodeId>` — another node, for context.
 

@@ -136,6 +136,7 @@ export function SourcePanel({ onClose }: SourcePanelProps) {
       guardrails: useGraphStore
         .getState()
         .guardrails.map((guardrail) => guardrail.name),
+      config: useGraphStore.getState().globalConfig,
     });
     setMenu(next);
     setActiveIndex(0);

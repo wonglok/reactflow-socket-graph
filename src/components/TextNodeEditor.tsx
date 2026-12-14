@@ -12,7 +12,7 @@ interface Suggestion {
   insert: string;
   label: string;
   description: string;
-  kind: "input" | "output" | "node";
+  kind: "input" | "output" | "config" | "node";
 }
 
 interface SuggestionMenu {
@@ -27,24 +27,38 @@ interface TextNodeEditorProps {
   onChange: (next: string) => void;
   inputs: SocketDefinition[];
   nodes: NodeSuggestion[];
+  config?: Record<string, unknown>;
   placeholder?: string;
 }
 
-const TOKEN_RE = /(@input\.[A-Za-z0-9_-]+|@output\b|@[A-Za-z0-9_-]+)/g;
+const TOKEN_RE =
+  /(@input\.[A-Za-z0-9_-]+|@config\.[A-Za-z0-9_.-]+|@output\b|@[A-Za-z0-9_-]+)/g;
 const INPUT_TRIGGER = /@input\.([A-Za-z0-9_-]*)$/;
+const CONFIG_TRIGGER = /@config\.([A-Za-z0-9_.-]*)$/;
 const AT_TRIGGER = /@([A-Za-z0-9_-]*)$/;
 
 const DOT_COLORS: Record<Suggestion["kind"], string> = {
   input: "bg-sky-500",
   output: "bg-emerald-500",
+  config: "bg-amber-500",
   node: "bg-violet-500",
 };
 
 const TOKEN_COLORS = (token: string) => {
   if (/^@input\./.test(token)) return "rounded-[2px] bg-sky-100 text-sky-700";
+  if (/^@config\./.test(token)) return "rounded-[2px] bg-amber-100 text-amber-700";
   if (token === "@output") return "rounded-[2px] bg-emerald-100 text-emerald-700";
   return "rounded-[2px] bg-violet-100 text-violet-700";
 };
+
+function previewValue(value: unknown): string {
+  if (typeof value === "string") return value;
+  try {
+    return JSON.stringify(value);
+  } catch {
+    return String(value);
+  }
+}
 
 function includesQuery(query: string, ...fields: string[]) {
   const q = query.toLowerCase();
@@ -55,9 +69,34 @@ function buildMenu(
   value: string,
   caret: number,
   inputs: SocketDefinition[],
-  nodes: NodeSuggestion[]
+  nodes: NodeSuggestion[],
+  config: Record<string, unknown>
 ): SuggestionMenu | null {
   const before = value.slice(0, caret);
+
+  // @config.partial  ->  config keys
+  const configMatch = before.match(CONFIG_TRIGGER);
+  if (configMatch) {
+    const query = configMatch[1];
+    const items = Object.entries(config)
+      .filter(([key, value]) =>
+        includesQuery(query, key, previewValue(value))
+      )
+      .map<Suggestion>(([key, value]) => ({
+        key: `config:${key}`,
+        insert: `@config.${key}`,
+        label: `@config.${key}`,
+        description: previewValue(value),
+        kind: "config",
+      }));
+    if (items.length === 0) return null;
+    return {
+      start: caret - configMatch[0].length,
+      end: caret,
+      title: "Config values",
+      items,
+    };
+  }
 
   // @input.partial  ->  input socket names
   const inputMatch = before.match(INPUT_TRIGGER);
@@ -158,14 +197,15 @@ export function TextNodeEditor({
   onChange,
   inputs,
   nodes,
-  placeholder = "Type @ for inputs, output and nodes…",
+  config = {},
+  placeholder = "Type @ for inputs, config, output and nodes…",
 }: TextNodeEditorProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [menu, setMenu] = useState<SuggestionMenu | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   const refreshMenu = (nextValue: string, caret: number) => {
-    setMenu(buildMenu(nextValue, caret, inputs, nodes));
+    setMenu(buildMenu(nextValue, caret, inputs, nodes, config));
     setActiveIndex(0);
   };
 

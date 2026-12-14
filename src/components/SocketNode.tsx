@@ -3,6 +3,7 @@ import { Handle, Position, type NodeProps } from "@xyflow/react";
 import { Play, Volume2 } from "lucide-react";
 import type { GraphNode, SocketDefinition } from "../types/graph";
 import { useGraphStore } from "../store/useGraphStore";
+import { resolveConfigForNode } from "../engine/configResolver";
 import { TextNodeEditor } from "./TextNodeEditor";
 
 const KIND_STYLES: Record<string, { dot: string; badge: string }> = {
@@ -36,6 +37,7 @@ function defaultText(inputs: SocketDefinition[]) {
 export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
   const updateNodeLogic = useGraphStore((state) => state.updateNodeLogic);
   const nodes = useGraphStore((state) => state.nodes);
+  const globalConfig = useGraphStore((state) => state.globalConfig);
   const runGraph = useGraphStore((state) => state.runGraph);
   const isRunning = useGraphStore((state) => state.isRunning);
 
@@ -150,6 +152,12 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
           onChange={(next) => updateNodeLogic(id, next)}
           inputs={data.inputs}
           nodes={nodeSuggestions}
+          config={resolveConfigForNode(
+            globalConfig,
+            nodes.map((node) => node.id),
+            id,
+            data.config
+          )}
           placeholder={defaultText(data.inputs)}
         />
       )}
