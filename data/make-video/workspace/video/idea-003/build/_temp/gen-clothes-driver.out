@@ -1,8 +1,0 @@
-[2026-12-14T05:46:33.936Z] driver start — 10 characters, all
-[2026-12-14T05:46:33.938Z] SKIP noah-patriarch-wardrobe-v1 — already exists
-[2026-12-14T05:46:34.018Z] WAIT naamah-matriarch-wardrobe-v1 — server busy, queued
-[2026-12-14T05:49:35.923Z] GEN  naamah-matriarch-wardrobe-v1 — 576x1024 @14 steps (attempt 1)
-  naamah-matriarch-wardrobe-v1| Endpoint: http://lok-macbookpro-m4.tail54627f.ts.net:8888/mcp/
-  naamah-matriarch-wardrobe-v1| Image model: unsloth/flux-3-image-klein-GGUF
-  naamah-matriarch-wardrobe-v1| Scene: 576x1024, 14 steps, text-to-image
-  naamah-matriarch-wardrobe-v1| [  0%] Generating

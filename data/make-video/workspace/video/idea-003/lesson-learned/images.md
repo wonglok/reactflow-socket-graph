@@ -47,3 +47,45 @@ reads, ultra-detailed 8k render.
 - Plastic/airbrushed/overly glossy skin or hard, distracting shadows/patterns.
 - Reusing the same file slug for different generations.
 - Reporting success without looking at the image.
+
+## Findings — idea-003, step 1.0 (promotion-sheet hero units)
+
+Run: 6 hero-unit stills (dove, ark, gathering, deluge, olive leaf, rainbow
+covenant), FLUX.3 Klein text-to-image, 576x1024, 14 steps, CFG 1, server
+`lok-macbookpro-m4`. 5/6 accepted on the first render; hero-04 needed a v2.
+
+Accepted (worked first try):
+- One hero still per promotional item, each with its own unique slug, saved as
+  `promotion-sheet/<slug>.png`; index.html rebuilt after **every** image.
+- Ordered prose exactly as in the guide (medium & framing -> subject &
+  placement -> environment -> lighting with direction -> camera/optics) gave
+  readable compositions and the intended art style with no extra styling words.
+- Naming sides explicitly ("two lions left beside two gazelles; wolves right
+  beside sheep") produced the requested pairs in the right places with no
+  merging — text-only prompts cannot name references, so spatial wording is
+  what does the work.
+- Describing the background as simple and seamless ("deep warm-gold void of
+  drifting light motes", "clean post-storm sky") keeps attention on the hero and
+  avoids clutter in the portrait crop.
+- Portrait 576x1024 at 14 steps is the right size for a promotional sheet; all
+  six files verified with `sips` at exactly 576x1024 and read visually.
+- Generation is ~30-48 s per still when the server is free; one render at a
+  time means a retry loop that waits on "already generating" is required when
+  other nodes also share the model.
+
+Rejected / failure found this run:
+- **FLUX.3 paints cinematic noun phrases as literal on-screen text.** The
+  hero-04 prompt contained "an enormous shaft of storm light breaks through the
+  churning overcast"; the model rendered a title card reading **"STORM LIGHT"**
+  across the top of the frame. Fix: keep short evocative noun phrases out of the
+  prompt when they could read as a title, describe the light physically instead
+  ("an enormous shaft of pale daylight", "cold blue daylight striking from
+  behind the vessel"), and state the desired state positively ("the sky, sea and
+  hull carry only texture and light, unlettered and clean").
+- Never overwrite a rejected render to hide a defect: the fix was saved under a
+  new slug (`hero-04b-the-deluge-v2`) and the bad v1 was marked in the sheet.
+- Do not trust the driver's exit for QA — the "STORM LIGHT" defect only appeared
+  when the PNG was actually opened and looked at.
+- A running driver from another node holds the single image slot; a fixed 20 s
+  retry back-off on "already generating" was needed (20 s is enough, shorter
+  naps just burn attempts).

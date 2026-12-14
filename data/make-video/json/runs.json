@@ -1,8 +1,133 @@
 {
   "version": 1,
   "project": "make-video",
-  "updatedAt": "2026-12-14T05:33:54.686Z",
+  "updatedAt": "2026-12-14T05:54:15.462Z",
   "runs": [
+    {
+      "id": "ef6eb2c1-14ec-421e-bb7d-0caa6f20c297",
+      "startedAt": "2026-12-14T05:48:57.954Z",
+      "finishedAt": "2026-12-14T05:54:15.459Z",
+      "status": "error",
+      "waves": [
+        [
+          "start"
+        ],
+        [
+          "lessons_learned"
+        ],
+        [
+          "promotion_sheet",
+          "characters_faces",
+          "characters_clothes",
+          "places"
+        ],
+        [
+          "segment_plan"
+        ],
+        [
+          "segment_frame_images",
+          "lyrics_music",
+          "overlays"
+        ],
+        [
+          "segment_videos"
+        ],
+        [
+          "final_render"
+        ],
+        [
+          "end"
+        ]
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Start",
+          "handlerType": "start",
+          "status": "success",
+          "outputs": {
+            "trigger": true
+          }
+        },
+        {
+          "id": "lessons_learned",
+          "label": "Lessons Learned",
+          "handlerType": "read-lessons",
+          "status": "success",
+          "outputs": {
+            "lessons": "LESSONS LEARNED — idea-003 (read from ./video/idea-003/lesson-learned/: index.html, images.md, videos.md, audio.md). Read these before writing any prompt or generating anything.\n\nIMAGES — FLUX.3 Klein (unsloth/flux-3-image-klein-GGUF; default 576x1024, 10 steps, CFG=1, PNG; project 14 steps). Art style: high-end 3D animated feature film still, stylized 3D CG render, caricatured appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, smooth skin with subtle subsurface scattering, tactile stylized materials, simplified fabric folds and sculpted hair clumps, rich cinematic lighting with soft GI, warm bounce light, volumetric depth, gentle shadow color, 35mm cinematic lens, shallow DOF, vibrant harmonious palette, clean silhouette reads, ultra-detailed 8k.\n  ACCEPTED: dense descriptive prose (100–200 words), natural cohesive sentences, one scene; ordered structure medium & framing → primary subject & placement → environment/secondary elements → lighting (source/direction/quality) → camera/optical → quoted text; describe scene, pose, framing, lighting and background explicitly ('full body from head to boots', 'plain seamless white studio background'); name each character and position ('left: …; right: …'); references/edit mode uses --init as hero/base first, then --ref per extra character/outfit/style, referring to them by selection order ('the subject from the first image'); state exactly what changes AND what stays unchanged (same face, hair, pose, armor); physically integrate shadows/reflections/color spill to match base lighting; correct resolutions — characters-faces 512x512, characters-clothes/segment-frame-image/segment-video 576x1024 (multiples of 16); face portraits use the high-trust formula (eye-level MCU, Duchenne smile, direct eye contact with catchlights, open/relaxed pose, approachable styling in muted tones, soft diffused key light, authentic skin texture, 85mm f/2.0); unique slug per image; update the relevant index.html after every generation; save PNGs with descriptive names and never overwrite; validate with sips -g pixelWidth -g pixelHeight AND visually read the image (identity, pose, hands, background, all requested figures present).\n  REJECTED: comma-separated keyword/tag spam and quality buzzwords ('photorealistic, 8k, masterpiece, ultra-detailed, best quality, trending on artstation'); negative prompts (FLUX.3 runs at CFG=1 and does not support them — state everything positively, e.g. 'crisp focus across an empty plaza', not 'no blur'); artist name-dropping (describe medium/texture/palette instead); --ref without --init (text-to-image takes prompt only); sizes not multiples of 16; plastic/airbrushed/overly glossy skin or hard distracting shadows/patterns; reusing the same file slug for different generations; reporting success without looking at the image.\n\nVIDEOS — LTX-2.5 (unsloth/LTX-2.5-GGUF; 576x1024 portrait, 10 steps, 5 s, 24 fps, MP4 with generated 48 kHz stereo audio; one render at a time; this project generates ~1.5 s then trims to 1.25 s before ffmpeg stitching).\n  ACCEPTED: a single flowing present-tense paragraph (4–8 sentences) covering 6 elements — establish the shot (real cinematography terms + lens) → set the scene (one coherent light logic, palette, texture) → describe the action with strong present-tense verbs → define the character (age/hair/clothing/emotion via physical cues) → identify camera movement (and how the subject looks after the move) → describe the audio (ambience, foley, music or 'no music', dialogue in quotes); one continuous shot per generation (LTX will not honor cuts/montage inside a clip); image-to-video passes --first-frame and prompts ONLY what changes (subject motion and micro-expressions, camera movement, environmental shifts, synchronized audio) without re-describing what is already visible; match clip size to first frame's aspect ratio, use trained portrait size 704x1280 when best quality matters (576x1024 works but warns); keep guidance at the distilled default 1 (higher stiffens motion), for troubleshooting keep CFG ~3.0–4.2 and one camera move per shot; 'show, don't label' (golden rim light on dust motes, shoulders slumping) over vague adjectives; pace beats explicitly ('she pauses for a beat', 'a moment of silence'); prevent unwanted generic score by naming room tone/foley or stating 'no music'; keep on-screen text short (complex spelling added in post); validate with ffprobe (codec h264, aac audio, size, fps, duration) AND look at extracted frames (identity, motion, hands, faces, background stability, flicker) before reporting success; unique per-segment slugs; update segment-video/index.html as you go.\n  REJECTED: comma-separated tag lists ('cinematic, 4k, masterpiece') and numbered bullet shot lists ('1. Wide shot, 2. Close-up'); multiple cuts/scene changes/montage inside one generation; conflicting camera directions or mixed lighting logic in one shot (causes jitter/warp); --last-frame on LTX-2.5 (only takes a first frame); --ref/--reference on LTX-2.5 (no reference images); passing both --seconds and --frames (frame counts must be 8n+1); width/height not multiples of 64; CFG set too high (stiff motion/warping); reporting success without playing/looking at the clip.\n\nAUDIO — MiniMax-Music3 (audio-cpp/MiniMax-Music3-GGUF; song mode, 30 s, one take, PCM 16-bit 44.1 kHz stereo WAV; always sings).\n  ACCEPTED: two separate inputs — --prompt = the SOUND (genre, instrumentation, tempo, mood, vocal type) and --lyrics = the WORDS with [verse] [chorus] [bridge] [outro] section tags, keeping musical/production instructions out of the lyrics; prefer the 3-part structured caption (~250–400 words): Global Metadata (genre/subgenre, tempo/key or feel, emotional progression, listening scenario, production profile) + Vocal Details (gender & timbre, sectional delivery, harmonies, vocal FX) + Arrangement (instruments, section-by-section evolution, groove/bass/percussion, textures/spatial FX); always state vocal gender & timbre explicitly (unspecified vocals are the #1 cause of instrumental drift/voice morphing); lyrics — each [Section] tag alone on its own line, lines 6–12 syllables, use ## on the line before a big energy lift (chorus/drop) sparingly; match lyric length to --duration (duration is an upper bound — write a full song's worth of sections for longer tracks); for this project sing a happy hook at the beginning; keep proper nouns/brand names simple and state the language in --prompt if it matters; recommended sampler defaults steps 30 (to 40), guidance 1.5–2.2 (default 1.7), top-k 50, keep text encoder (BF16) and VAE unquantized; validate with ffprobe (pcm_s16le, 44100 Hz, 2 channels, duration) AND listen with afplay (intelligible vocals, correct lyrics, matching style, no clipping or long silence); save WAVs with descriptive unique slugs; update lyrics/index.html after generation.\n  REJECTED: --instrumental/sfx (refused by MiniMax-Music3, it always sings — use a different audio model for instrumental underscore or SFX); --variations > 1 (one take at a time; rerun with a new seed instead); song mode without --lyrics; durations outside the 5–240 s range; lyric text on the same line as a [Section] tag (model drops those words); run-on lines (>12 syllables) that get compressed into rushed phrasing; conflicting genre keywords (dubstep + jazz + metal + bossa nova) causing a muddy mix (specify frequency separation instead); guidance above ~3.5 (metallic artifacts/harsh vocal distortion); claiming a .mp3 output (the CLI forces .wav); reporting success without listening to the track.\n\nPROCESS (applies to all): read lessons before writing any prompt or generating anything; QA every generated image, video and audio file; write new findings back into lesson-learned/index.html and the per-modality markdown; use a unique slug per asset; write shared temp files to ./video/_shared/build/_temp and per-video temp files to ./video/idea-003/build/_temp; update the relevant index.html after every generation; report monitor progress every 10%."
+          }
+        },
+        {
+          "id": "promotion_sheet",
+          "label": "Promotion Sheet",
+          "handlerType": "image-flux-ai",
+          "status": "error",
+          "error": "Eve agent timed out."
+        },
+        {
+          "id": "characters_faces",
+          "label": "Character Faces",
+          "handlerType": "image-flux-ai",
+          "status": "running"
+        },
+        {
+          "id": "characters_clothes",
+          "label": "Character Clothes",
+          "handlerType": "image-flux-ai",
+          "status": "running"
+        },
+        {
+          "id": "places",
+          "label": "Places",
+          "handlerType": "image-flux-ai",
+          "status": "running"
+        },
+        {
+          "id": "segment_plan",
+          "label": "Segment Plan",
+          "handlerType": "plan-segments",
+          "status": "idle"
+        },
+        {
+          "id": "segment_frame_images",
+          "label": "Segment Frame Images",
+          "handlerType": "image-flux-ai",
+          "status": "idle"
+        },
+        {
+          "id": "segment_videos",
+          "label": "Segment Videos",
+          "handlerType": "video-ltx25",
+          "status": "idle"
+        },
+        {
+          "id": "lyrics_music",
+          "label": "Lyrics and Music",
+          "handlerType": "music-minimax-music",
+          "status": "idle"
+        },
+        {
+          "id": "overlays",
+          "label": "Overlays",
+          "handlerType": "render-overlays",
+          "status": "idle"
+        },
+        {
+          "id": "final_render",
+          "label": "Final Render",
+          "handlerType": "render-video",
+          "status": "idle"
+        },
+        {
+          "id": "end",
+          "label": "End",
+          "handlerType": "end",
+          "status": "idle"
+        }
+      ],
+      "error": "Node \"promotion_sheet\" failed: Eve agent timed out."
+    },
     {
       "id": "35bff49a-6342-4a83-a3ec-3671c4d724f7",
       "startedAt": "2026-12-14T05:33:41.652Z",

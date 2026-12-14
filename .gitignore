@@ -14,5 +14,6 @@ temp
 workspace/**/*.sh
 
 *.log
+*.out
 
 _temp

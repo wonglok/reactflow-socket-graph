@@ -11,7 +11,7 @@ UNSLOTH Server 2: m1max64g-lok.tail54627f.ts.net with UNSLOTH_API_KEY
 
 Flux Image Resolution for [characters-faces]: 512 x 512
 Flux Image Resolution for [characters-clothes], [segment-frame-image] and [segment-video]: 576 x 1024
-Flux Image Steps: 14
+Flux Image Steps: 16
 output folder: ./output
 
 # please load skills:

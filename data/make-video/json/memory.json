@@ -1,13 +1,9 @@
 {
   "version": 1,
   "project": "make-video",
-  "updatedAt": "2026-12-14T05:33:54.686Z",
+  "updatedAt": "2026-12-14T05:54:15.462Z",
   "memory": {
-    "collections": {
-      "score-history": []
-    },
-    "keyValues": {
-      "run-settings": []
-    }
+    "collections": {},
+    "keyValues": {}
   }
 }

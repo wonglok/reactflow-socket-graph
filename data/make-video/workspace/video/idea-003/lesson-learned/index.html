@@ -65,7 +65,18 @@
   <ul>
     <li><span class="ok">Do:</span> 100–200 word prose; framing → subject → environment → lighting → camera → quoted text.</li>
     <li><span class="ok">Do:</span> faces 512x512; clothes/frames/video 576x1024 (multiples of 16).</li>
+    <li><span class="ok">Do:</span> describe light physically (“shaft of pale daylight”) and keep the frame “unlettered and clean”.</li>
     <li><span class="no">Don't:</span> tag spam, quality buzzwords, negative prompts, artist names, <code>--ref</code> without <code>--init</code>.</li>
+    <li><span class="no">Don't:</span> leave short cinematic noun phrases in the prompt — FLUX.3 may paint them as on-screen text (idea-003 hero-04 rendered “STORM LIGHT”).</li>
+  </ul>
+
+  <h2>Field notes — idea-003 step 1.0 (promotion sheet)</h2>
+  <ul>
+    <li><span class="ok">Pass:</span> 6 hero-unit stills, FLUX.3 Klein, 576x1024 @14 steps; hero-01/02/03/05/06 accepted first render (dove, ark, gathering, olive leaf, rainbow covenant).</li>
+    <li><span class="no">Fail:</span> hero-04 (deluge) rendered stray title text “STORM LIGHT” — re-run under a new slug <code>hero-04b-the-deluge-v2</code> with physical light wording; v1 kept and marked superseded.</li>
+    <li><span class="ok">Rule:</span> explicit left/right pair wording works in text-to-image; references need <code>--init</code> and are impossible in a text-only prompt.</li>
+    <li><span class="ok">Rule:</span> one image at a time per server — wait ~20 s and retry on “already generating”; rebuild <code>index.html</code> after every PNG.</li>
+    <li><span class="ok">Rule:</span> QA = <code>sips -g pixelWidth -g pixelHeight</code> <em>and</em> opening the PNG; the text defect was invisible in logs.</li>
   </ul>
 
   <h2>Video quick rules</h2>
