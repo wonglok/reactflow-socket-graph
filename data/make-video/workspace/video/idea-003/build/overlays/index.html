@@ -327,6 +327,8 @@ node -e "const m=require('./build/_temp/overlays/overlays-manifest.json');for(co
   <p class="lead">Full-frame cards carry a volumetric scrim that never fully hides the shot; lower thirds sit in a rounded inset panel (26&nbsp;px side margins, 96&nbsp;px off the bottom, gold left rule) so the shot outside the panel is untouched; the corner brand bug runs the whole film at ~2% canvas coverage.</p>
 
   <h2>QA — dimensions, alpha and safe area</h2>
+  <p class="lead">Lower thirds composited over the real segment start frames that exist at this point in the run (<code>build/_temp/overlays/qa-composite/real-stills-lower-thirds.png</code>) — read by eye for legibility over bright sky, busy timber and dust:</p>
+  <a href="../_temp/overlays/qa-composite/real-stills-lower-thirds.png"><img src="../_temp/overlays/qa-composite/real-stills-lower-thirds.png" alt="lower thirds over real segment stills" style="width:100%;border:1px solid var(--line);border-radius:12px" /></a>
   <p class="lead">Visual pass contact sheet — every accepted overlay composited over the film's stills (<code>build/_temp/overlays/qa-composite/contact-sheet.png</code>):</p>
   <a href="../_temp/overlays/qa-composite/contact-sheet.png"><img src="../_temp/overlays/qa-composite/contact-sheet.png" alt="overlay QA contact sheet" style="width:100%;border:1px solid var(--line);border-radius:12px" /></a>
   <p class="lead">Automated pass: <code>sips</code> for exact 576&times;1024 + alpha, then <code>ffmpeg alphaextract</code> into a raw plane to measure alpha coverage and the ink bounding box. Visual pass: every PNG read back at full size before accept (contact sheets keep the whole set in view).</p>
@@ -357,6 +359,38 @@ node -e "const m=require('./build/_temp/overlays/overlays-manifest.json');for(co
       <tr><td><code>ov-lower-third-seg-16-the-covenant-of-the-rain-v2</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">14.81% (expected 3-32%)</span> &middot; &#10003; safe area <span class="muted">bbox 26,761 -&gt; 549,927</span></td><td><span class="ok">accept</span></td></tr>
       <tr><td><code>ov-end-card-never-again-v2</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">100% (expected 50-100%)</span> &middot; &#10003; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="ok">accept</span></td></tr>
       <tr><td><code>ov-corner-brand-bug-the-covenant-of-the-rain-v2</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">2.34% (expected 0.3-6%)</span> &middot; &#10003; safe area <span class="muted">bbox 291,22 -&gt; 553,83</span></td><td><span class="ok">accept</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>QA — reproducibility (saved HTML + CSS &rarr; fresh raster &rarr; pixel diff)</h2>
+  <p class="lead">Every shipped PNG was re-rendered from its saved HTML+CSS source through headless Chrome and pixel-diffed against the file in <code>build/overlays/</code>: <b>24/24 match</b>, worst mean channel difference <b>0/255</b> (checked 2026-12-14 08:16:27Z). Nothing in <code>build/overlays/</code> is written by this pass — it only proves the PNG is the raster of that source.</p>
+  <table>
+    <thead><tr><th>overlay</th><th>fresh raster vs shipped</th><th>result</th></tr></thead>
+    <tbody>
+      <tr><td><code>ov-title-card-the-covenant-of-the-rain</code></td><td>mean 0 &middot; max 0 &middot; 0% pixels &gt;8</td><td><span class="ok">match</span></td></tr>
+      <tr><td><code>ov-act-1-card-the-impossible-work</code></td><td>mean 0 &middot; max 0 &middot; 0% pixels &gt;8</td><td><span class="ok">match</span></td></tr>
+      <tr><td><code>ov-act-2-card-the-gathering-at-dusk</code></td><td>mean 0 &middot; max 0 &middot; 0% pixels &gt;8</td><td><span class="ok">match</span></td></tr>
+      <tr><td><code>ov-act-3-card-the-covenant-of-the-rain</code></td><td>mean 0 &middot; max 0 &middot; 0% pixels &gt;8</td><td><span class="ok">match</span></td></tr>
+      <tr><td><code>ov-pull-quote-our-only-task-is-the-door</code></td><td>mean 0 &middot; max 0 &middot; 0% pixels &gt;8</td><td><span class="ok">match</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-01-the-impossible-skeleton-v2</code></td><td>mean 0 &middot; max 0 &middot; 0% pixels &gt;8</td><td><span class="ok">match</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-02-noah-drives-the-peg-v2</code></td><td>mean 0 &middot; max 0 &middot; 0% pixels &gt;8</td><td><span class="ok">match</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-03-pitch-and-pulley-v2</code></td><td>mean 0 &middot; max 0 &middot; 0% pixels &gt;8</td><td><span class="ok">match</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-04-ham-in-the-shade-v2</code></td><td>mean 0 &middot; max 0 &middot; 0% pixels &gt;8</td><td><span class="ok">match</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-05-the-mocking-townsfolk-v2</code></td><td>mean 0 &middot; max 0 &middot; 0% pixels &gt;8</td><td><span class="ok">match</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-06-the-warning-from-the-scaffold-v2</code></td><td>mean 0 &middot; max 0 &middot; 0% pixels &gt;8</td><td><span class="ok">match</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-07-a-hand-on-hams-shoulder-v2</code></td><td>mean 0 &middot; max 0 &middot; 0% pixels &gt;8</td><td><span class="ok">match</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-08-loading-the-last-crates-v2</code></td><td>mean 0 &middot; max 0 &middot; 0% pixels &gt;8</td><td><span class="ok">match</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-09-the-animals-come-v2</code></td><td>mean 0 &middot; max 0 &middot; 0% pixels &gt;8</td><td><span class="ok">match</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-10-the-sealing-of-the-door-v2</code></td><td>mean 0 &middot; max 0 &middot; 0% pixels &gt;8</td><td><span class="ok">match</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-11-forty-days-of-pitching-v2</code></td><td>mean 0 &middot; max 0 &middot; 0% pixels &gt;8</td><td><span class="ok">match</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-12-the-rain-stops-v2</code></td><td>mean 0 &middot; max 0 &middot; 0% pixels &gt;8</td><td><span class="ok">match</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-13-the-dove-released-v2</code></td><td>mean 0 &middot; max 0 &middot; 0% pixels &gt;8</td><td><span class="ok">match</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-14-the-olive-leaf-v2</code></td><td>mean 0 &middot; max 0 &middot; 0% pixels &gt;8</td><td><span class="ok">match</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-15-the-door-opens-on-ararat-v2</code></td><td>mean 0 &middot; max 0 &middot; 0% pixels &gt;8</td><td><span class="ok">match</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-16-the-covenant-of-the-rain-v2</code></td><td>mean 0 &middot; max 0 &middot; 0% pixels &gt;8</td><td><span class="ok">match</span></td></tr>
+      <tr><td><code>ov-corner-brand-bug-the-covenant-of-the-rain-v2</code></td><td>mean 0 &middot; max 0 &middot; 0% pixels &gt;8</td><td><span class="ok">match</span></td></tr>
+      <tr><td><code>ov-end-card-never-again-v2</code></td><td>mean 0 &middot; max 0 &middot; 0% pixels &gt;8</td><td><span class="ok">match</span></td></tr>
+      <tr><td><code>ov-hero-motif-the-precious-holy-spirit-dove-v3</code></td><td>mean 0 &middot; max 0 &middot; 0% pixels &gt;8</td><td><span class="ok">match</span></td></tr>
     </tbody>
   </table>
 

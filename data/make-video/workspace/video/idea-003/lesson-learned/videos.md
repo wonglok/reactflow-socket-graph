@@ -93,3 +93,8 @@ Rejected / failure found this run:
 - Rule: before publishing the plan, validate every reference path on disk
   (hero → place → face → wardrobe) and assert unique segment slugs; a missing
   wardrobe PNG is the easiest way to break step 5.0 silently.
+- Rule (automated): `build/_temp/verify-segment-plan.mjs` runs the whole gate in
+  one pass — inputs exist, all 32 reference paths resolve, start-frame and video
+  prompts are present and unique, trimmed total ≥ 15 s, cards == segments, shared
+  nav ≥ 12 links — then re-renders the sheet from the JSON and logs every 10%.
+  It is idempotent: a clean re-run leaves `segment-plan/index.html` unchanged.

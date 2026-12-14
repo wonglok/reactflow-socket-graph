@@ -2,28 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Lessons Learned — idea-003</title>
 <style>
-  :root { --bg:#0f1115; --fg:#e8ecf1; --muted:#9aa4b2; --accent:#7cc4ff; --card:#171a21; --ok:#3ddc97; --no:#ff6b6b; }
+  :root { --bg:#0f1115; --fg:#e8ecf1; --muted:#9aa4b2; --accent:#7cc4ff; --card:#171a21; --line:#232833; --ok:#3ddc97; --warn:#ffd166; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--fg); line-height:1.55; }
-  nav.shared-nav { position:sticky; top:0; z-index:10; display:flex; flex-wrap:wrap; gap:6px; padding:10px 16px; background:rgba(20,23,30,.95); border-bottom:1px solid #232833; backdrop-filter:blur(6px); }
+  nav.shared-nav { position:sticky; top:0; z-index:10; display:flex; flex-wrap:wrap; gap:6px; padding:10px 16px; background:rgba(20,23,30,.95); border-bottom:1px solid var(--line); backdrop-filter:blur(6px); }
   nav.shared-nav a { color:var(--muted); text-decoration:none; font-size:13px; padding:5px 10px; border-radius:8px; }
-  nav.shared-nav a:hover { color:var(--fg); background:#232833; }
+  nav.shared-nav a:hover { color:var(--fg); background:var(--line); }
   nav.shared-nav a.active { color:#0f1115; background:var(--accent); font-weight:600; }
-  main { max-width:960px; margin:0 auto; padding:28px 20px 64px; }
+  main { max-width:1000px; margin:0 auto; padding:28px 20px 64px; }
   h1 { font-size:26px; margin:8px 0 4px; }
-  h2 { font-size:19px; margin:28px 0 10px; border-bottom:1px solid #232833; padding-bottom:6px; }
+  h2 { font-size:19px; margin:30px 0 10px; border-bottom:1px solid var(--line); padding-bottom:6px; }
   p.lead { color:var(--muted); margin-top:0; }
-  .grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); margin-top:14px; }
-  .card { background:var(--card); border:1px solid #232833; border-radius:12px; padding:16px; }
-  .card h3 { margin:0 0 6px; font-size:16px; }
-  .card a { color:var(--accent); text-decoration:none; }
-  ul { margin:8px 0 0; padding-left:18px; }
-  li { margin:3px 0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-top:14px; }
+  .card h3 { margin:0 0 4px; font-size:17px; }
+  .card p { color:var(--muted); font-size:13.5px; margin:6px 0 0; }
+  code { background:#232833; padding:1px 5px; border-radius:5px; font-size:12px; }
+  a.doc { color:var(--accent); text-decoration:none; font-size:13px; }
+  ul { color:var(--muted); font-size:13.5px; }
+  li { margin:4px 0; }
   .ok { color:var(--ok); font-weight:600; }
-  .no { color:var(--no); font-weight:600; }
-  code { background:#232833; padding:1px 5px; border-radius:5px; font-size:12.5px; }
 </style>
 </head>
 <body>
@@ -40,134 +40,38 @@
   <a href="../build/lyrics/index.html">Lyrics</a>
   <a href="../build/overlays/index.html">Overlays</a>
   <a href="./index.html" class="active">Lessons</a>
-  <a href="../final-output/index.html">Final Output</a>
+  <a href="../build/final-output/index.html">Final Output</a>
 </nav>
 <main>
   <h1>Lessons Learned — idea-003</h1>
-  <p class="lead">Accepted and rejected patterns for images, videos and audio. Read this before writing any prompt or generating anything.</p>
+  <p class="lead">Read before writing any prompt or generating anything: what this project's pipeline accepts, what it rejects, and the numbers that came out of each step. Every markdown document here is written from a real run of the step it describes.</p>
 
-  <div class="grid">
-    <div class="card">
-      <h3><a href="./images.md">Images — FLUX.3 Klein</a></h3>
-      <p>576x1024, 10 steps, CFG 1, no negatives. Dense descriptive prose, ordered structure, explicit framing/lighting.</p>
-    </div>
-    <div class="card">
-      <h3><a href="./videos.md">Videos — LTX-2.5</a></h3>
-      <p>576x1024, 5 s (generate 1.5 s, trim to 1.25 s), one continuous shot, 6-element paragraph, generated audio.</p>
-    </div>
-    <div class="card">
-      <h3><a href="./audio.md">Audio — MiniMax-Music3</a></h3>
-      <p>Song mode, 30 s, 44.1 kHz stereo WAV, always sings. Style caption + tagged lyrics, 3-part structured caption.</p>
-    </div>
+  <h2>Documents</h2>
+  <div class="card">
+    <h3>Audio — MiniMax-Music3</h3>
+    <p>Song mode, structured captions, vocal gender/timbre, lyric section tags, validation with <code>ffprobe</code> + listening. Re-run findings: new take = new slug, trim a quiet lead-in in the cut instead of re-generating, mlx-whisper SRT read-back proves the hook-first rule, ~21 min per take while sharing the GPU. <a class="doc" href="./audio.md">audio.md &rarr;</a></p>
+  </div>
+  <div class="card">
+    <h3>Images — FLUX.3 Klein</h3>
+    <p>Reference-to-image composition, ordered reference slots, the shared art style, resolutions per asset kind (512&times;512 faces, 576&times;1024 everything else), 16 steps at CFG 1, and the findings from the promotion sheet, faces, clothes and places steps. <a class="doc" href="./images.md">images.md &rarr;</a></p>
+  </div>
+  <div class="card">
+    <h3>Videos — LTX-2.5 image-to-video</h3>
+    <p>One continuous shot per segment, generate at ~1.5 s and trim to 1.25 s, present-tense motion-only prompts with audio direction, and the findings from the segment plan and segment video steps. <a class="doc" href="./videos.md">videos.md &rarr;</a></p>
+  </div>
+  <div class="card">
+    <h3>Overlays — step 8.0 (HTML + CSS &rarr; PNG)</h3>
+    <p>Author overlays as HTML+CSS, rasterise with headless Chrome at 2&times; and resample to 576&times;1024 with alpha; full-frame cards vs interface elements and their QA coverage windows; unique slugs, rejected revisions moved aside, index rebuilt after every overlay. <a class="doc" href="./overlays.md">overlays.md &rarr;</a></p>
   </div>
 
-  <h2>Image quick rules</h2>
+  <h2>Rules that keep being right</h2>
   <ul>
-    <li><span class="ok">Do:</span> 100–200 word prose; framing → subject → environment → lighting → camera → quoted text.</li>
-    <li><span class="ok">Do:</span> faces 512x512; clothes/frames/video 576x1024 (multiples of 16).</li>
-    <li><span class="ok">Do:</span> describe light physically (“shaft of pale daylight”) and keep the frame “unlettered and clean”.</li>
-    <li><span class="no">Don't:</span> tag spam, quality buzzwords, negative prompts, artist names, <code>--ref</code> without <code>--init</code>.</li>
-    <li><span class="no">Don't:</span> leave short cinematic noun phrases in the prompt — FLUX.3 may paint them as on-screen text (idea-003 hero-04 rendered “STORM LIGHT”).</li>
-  </ul>
-
-  <h2>Field notes — idea-003 step 1.0 (promotion sheet)</h2>
-  <ul>
-    <li><span class="ok">Pass:</span> 6 hero-unit stills, FLUX.3 Klein, 576x1024 @14 steps; hero-01/02/03/05/06 accepted first render (dove, ark, gathering, olive leaf, rainbow covenant).</li>
-    <li><span class="no">Fail:</span> hero-04 (deluge) rendered stray title text “STORM LIGHT” — re-run under a new slug <code>hero-04b-the-deluge-v2</code> with physical light wording; v1 kept and marked superseded.</li>
-    <li><span class="ok">Rule:</span> explicit left/right pair wording works in text-to-image; references need <code>--init</code> and are impossible in a text-only prompt.</li>
-    <li><span class="ok">Rule:</span> one image at a time per server — wait ~20 s and retry on “already generating”; rebuild <code>index.html</code> after every PNG.</li>
-    <li><span class="ok">Rule:</span> QA = <code>sips -g pixelWidth -g pixelHeight</code> <em>and</em> opening the PNG; the text defect was invisible in logs.</li>
-    <li><span class="ok">Pass:</span> completion re-run — hero-01..hero-05 already accepted on disk were re-read and re-QA'd (all 576x1024, on-style, unlettered) and skipped, not re-rendered; only the missing <code>hero-06-the-rainbow-covenant</code> was generated, and the sheet rebuilt to 6/6 with the shared nav intact.</li>
-    <li><span class="ok">Rule:</span> an interrupted run self-heals — restart the driver for the single missing slug (<code>node driver.mjs &lt;slug&gt;</code>); it skips present files and rebuilds <code>index.html</code> after every generation.</li>
-    <li><span class="ok">Pass:</span> second completion re-run (step 1.0 re-executed) — all six hero PNGs were re-verified with <code>sips</code> at exactly 576x1024 and re-opened and read one by one; every one matches its promotional item and the shared art style, no stray on-screen lettering (the “STORM LIGHT” defect did not recur), and the sheet was rebuilt to 6/6 with the shared nav intact.</li>
-    <li><span class="ok">Rule:</span> a re-run of a finished sheet is a QA pass, not a render pass — rebuild the index from <code>prompts.json</code> + the PNGs on disk (<code>node sheet.mjs</code>) and log the re-QA milestones instead of pretending new generations happened.</li>
-  </ul>
-
-  <h2>Field notes — idea-003 step 2.1 (character faces)</h2>
-  <ul>
-    <li><span class="ok">Pass:</span> 10 face portraits (Noah, Naamah, Shem, Ham, Japheth, Miriam, Keturah, Zara, Bala, Eldad), FLUX.3 Klein text-to-image, 512x512 @14 steps, CFG 1 — 10/10 accepted (one extra attempt on Shem).</li>
-    <li><span class="ok">Rule:</span> a face prompt follows the high-trust formula and adds the project 3D-art-style sentence: eye-level MCU → demographics and distinct features → Duchenne smile plus direct eye contact → relaxed angled pose and muted attire → soft-bokeh background → soft diffused key with catch-lights.</li>
-    <li><span class="ok">Rule:</span> 512x512 is the face size (never the 576x1024 portrait default); give each portrait a unique slug and rebuild <code>faces/index.html</code> after every PNG, shared nav on top.</li>
-    <li><span class="no">Watch:</span> distinct silhouettes carry the cast at thumbnail size — a head-wrap and shawl for Naamah, sawdust and mallet for Shem, a dove on the shoulder for Japheth, an earring and indigo mantle for Bala; portraits that differ only in face would read as one person.</li>
-    <li><span class="ok">Pass:</span> completion re-run — all 10 accepted PNGs re-verified at exactly 512x512 and re-read (identity, expression, background bokeh, no text, no extra figures); the driver logged <code>skip &lt;slug&gt; (already ok)</code> for every file and rebuilt the index to 10/10 with no re-render.</li>
-    <li><span class="ok">Rule:</span> QA suspicious hands by cropping and enlarging (<code>sips -c</code>, then <code>sips -z</code>) — Eldad’s raised gesturing hand looked blobby at 512x512 but is anatomically correct when zoomed, so it was accepted rather than needlessly regenerated.</li>
-    <li><span class="ok">Rule:</span> keep the QA block inside the index <em>template</em> (<code>build-faces-index.mjs</code>), not in the generated HTML — any later rebuild would otherwise wipe the hand-written QA notes.</li>
-  </ul>
-
-  <h2>Field notes — idea-003 step 2.2 (character clothes)</h2>
-  <ul>
-    <li><span class="ok">Pass:</span> 10 wardrobe stills (Noah, Naamah, Shem, Ham, Japheth, Miriam, Keturah, Zara, Bala, Eldad), FLUX.3 Klein text-to-image, 576x1024 @14 steps, CFG 1 — 10/10 accepted on the first completed render.</li>
-    <li><span class="ok">Rule:</span> wardrobe prompts state framing → pose that clears the garment → every layer in wearing order → backdrop and light, and end with the shared style sentence so the sheet reads as one production.</li>
-    <li><span class="ok">Rule:</span> “plain seamless warm sandstone studio backdrop” plus a soft even key and a shadow under the hem keeps the read on the fabric; a unique slug per file, never overwritten.</li>
-    <li><span class="no">Watch:</span> the single image slot can be held by another driver — eight consecutive “already generating an image” replies (~20 s apart) before the slot freed; never treat that as a prompt failure.</li>
-    <li><span class="ok">Rule:</span> re-runs are idempotent — an existing slug is skipped unless <code>--force</code>, so a QA’d wardrobe still cannot be silently replaced.</li>
-    <li><span class="ok">Rule:</span> QA = <code>sips</code> at exactly 576x1024 <em>and</em> opening every PNG (full body, outfit matches the script, no text, no extra limbs); verdicts are recorded in the sheet’s QA block.</li>
-  </ul>
-
-  <h2>Field notes — idea-003 step 3.0 (places)</h2>
-  <ul>
-    <li><span class="ok">Pass:</span> 6 location stills extracted from <code>source/script.md</code> (arid valley ark yard, boarding ramp at dusk, lower deck at night, upper deck in the storm, dove window, Mount Ararat) — FLUX.3 Klein text-to-image, 576x1024 @14 steps, CFG 1 — 6/6 accepted.</li>
-    <li><span class="ok">Rule:</span> a place prompt is an establishing-shot brief: framing and lens first, then the architecture/terrain, then props and secondary life, then the light with its direction, then the shared style sentence, closing with “unlettered and clean”.</li>
-    <li><span class="ok">Rule:</span> a place must stay readable as a set for the later segments — the arid valley keeps the half-planked hull plus scaffolding, the ramp keeps lions/gazelles left and wolves/sheep right, Ararat keeps the lowered door and the rainbow arch.</li>
-    <li><span class="ok">Rule:</span> interior decks read best with one strong light direction and a controlled palette: torches + rain-blue doorway (lower deck), grey slatted storm light + warm swinging lanterns (upper deck), a single golden shaft with dust motes (dove window).</li>
-    <li><span class="no">Watch:</span> the run was interrupted mid-sequence and resumed — 2 of 6 PNGs were already on disk. Re-read and re-QA existing files instead of re-rendering, and recover the lost seed from the generation log.</li>
-    <li><span class="no">Watch:</span> the shared FLUX slot returns “already generating an image”; a 20 s back-off loop with up to 30 attempts absorbed the contention and every retry landed on the first attempt that found the server free.</li>
-    <li><span class="ok">Rule:</span> one image at a time, unique slug per place, manifest updated and <code>places/index.html</code> rebuilt after <em>every</em> accepted PNG, monitor line posted after every image.</li>
-    <li><span class="ok">Rule:</span> QA = <code>sips</code> at exactly 576x1024 <em>and</em> opening every PNG (composition, requested props/animals, no stray on-screen text, shared art style); all six were read before the sheet was declared complete.</li>
-  </ul>
-
-  <h2>Field notes — idea-003 step 4.0 (segment plan)</h2>
-  <ul>
-    <li><span class="ok">Pass:</span> 16 segments planned in <code>build/segment-plan/index.html</code> from <code>source/script.md</code> + the six promotion hero units, the ten faces, the ten wardrobe sheets and the six places — every segment has a start-frame image prompt, an ordered reference list and its own unique image-to-video prompt.</li>
-    <li><span class="ok">Rule:</span> the length contract drives the count — generate 1.5 s, trim to 1.25 s, so 16 segments = <b>20.00 s</b> of finished song, safely over the 15 s minimum (12 segments would land exactly on it).</li>
-    <li><span class="ok">Rule:</span> the reference list is the command-line order: one <code>init</code> (the hero unit, or the place when there is no hero) then <code>--ref</code> in slot order — remaining heroes → places → faces → clothes — capped at 10 condition images (1 init + 9 refs). Prompts name references by slot (“the man from the third image”).</li>
-    <li><span class="ok">Rule:</span> wardrobe files do <b>not</b> share the face slug — <code>noah-weathered-patriarch</code> pairs with <code>clothes-noah-weathered-patriarch</code>, but <code>shem-methodical-firstborn</code> pairs with <code>clothes-shem-master-builder</code> and <code>bala-mocking-townsman</code> with <code>clothes-bala-townsman</code>. Keep a face→wardrobe map in the plan data and validate every path on disk before publishing.</li>
-    <li><span class="ok">Rule:</span> the machine-readable plan lives at <code>build/_temp/segment-plan.json</code> and <code>build/_temp/build-segment-plan.mjs</code> renders the sheet, so steps 5.0/6.0 can consume the same data instead of scraping HTML.</li>
-    <li><span class="ok">Rule:</span> the segment video prompt states the audio (room tone and foley, “no music and no spoken words”) because the step 7.0 song supplies all the words; a generic generated score would fight the music bed.</li>
-    <li><span class="ok">Pass (re-run):</span> step 4.0 re-executed against the refreshed <code>promotion-sheet</code>, <code>characters/faces</code>, <code>characters/clothes</code> and <code>places</code> sheets — all 32 referenced PNG slugs still exist on disk (0 missing), 16/16 start-frame prompts and 16/16 video prompts are unique, and <code>build-segment-plan.mjs</code> rendered a byte-identical <code>build/segment-plan/index.html</code> with the shared nav, so steps 5.0–9.0 stay valid without rework.</li>
-  </ul>
-
-  <h2>Field notes — idea-003 step 8.0 (overlays)</h2>
-  <ul>
-    <li><span class="ok">Pass:</span> 24 overlays rendered as HTML + CSS in TypeScript/Node and rasterised with headless Chrome to transparent 576&times;1024 PNGs — 1 title card, 3 act cards, 16 segment lower thirds, 1 hero-unit motif, 1 pull quote, 1 end card, 1 corner brand bug — each with a unique slug, QA-accepted, and <code>build/overlays/index.html</code> rebuilt after every render with the shared nav.</li>
-    <li><span class="ok">Rule:</span> render the overlay twice the target size (<code>--force-device-scale-factor=2</code>) and resample with <code>sips --resampleWidth 576</code> — the type stays crisp at 576&times;1024 and the alpha survives. <code>--default-background-color=00000000</code> is what keeps the PNG transparent.</li>
-    <li><span class="no">Fail:</span> the v1 lower thirds put the card's <code>.atmos</code>/<code>.vig</code> scrim and the shared full-frame grain layer across the whole canvas (100% alpha coverage, mean alpha 114) — every segment would have been dimmed for its whole 1.25 s. Fixed by scoping both the scrim and the grain to an inset panel (26 px side margins, 96 px off the bottom): 14.8% coverage, and the shot outside the panel is pixel-identical to the source still.</li>
-    <li><span class="no">Fail:</span> a soft <code>box-shadow</code> on that panel bleeds 48 px past its edges — the alpha bounding box ran 0,748 &rarr; 575,1023 and the QA safe-area check caught it. Use <code>box-shadow:inset</code> hairlines for overlay chrome, never an outer shadow.</li>
-    <li><span class="no">Fail:</span> the corner brand bug inherited the full-frame grain layer too (62% coverage for a 2 px rule in one corner). Grain and scrim are full-frame-card features only.</li>
-    <li><span class="no">Fail:</span> the v1 end card drew its rainbow with <code>conic-gradient</code> + a radial mask — composited over the still it read as a colour-wheel blob over the lower half. A stroked SVG arc (one blurred 13 px pass under a crisp 4 px pass) reads as an actual rainbow. Passed automated QA both times: only the visual read caught it.</li>
-    <li><span class="no">Fail:</span> the hero motif's vector dove landed exactly on the dove in the still (v1) and then left its caption line washed out across the bird's head (v2). v3 puts the mark in the light shaft and gives the text stack its own soft radial scrim.</li>
-    <li><span class="no">Fail:</span> the shared <code>alphaStats()</code> helper read the <code>ffmpeg alphaextract</code> raw plane with <code>encoding:"utf8"</code> — binary data through a text decoder, so coverage/mean/bbox were garbage (impossible full-canvas bboxes on a corner bug). Always spawn without an encoding for raw planes; <code>spawnSync</code> + <code>Buffer.isBuffer(stdout)</code>.</li>
-    <li><span class="no">Fail:</span> the helper also shelled out to <code>/usr/bin/cp</code>, which does not exist on this host. Use <code>copyFileSync</code> — never assume a BSD/GNU coreutils path.</li>
-    <li><span class="ok">Rule:</span> QA in two passes. Automated: exact 576&times;1024, alpha present, alpha coverage inside a per-kind window (full-frame cards 40–100%, lower thirds 3–32%, corner bug 0.3–6%), ink bounding box inside the safe area. Visual: composite the PNG over the real still with <code>ffmpeg overlay</code> and look at it — plus a 6-column contact sheet of the whole set.</li>
-    <li><span class="ok">Rule:</span> a PNG that passed automated QA but fails the visual read is retired with <code>REVISE=&lt;slug&gt;</code>: the file moves to <code>build/_temp/overlays/rejected/</code> and the slug is re-issued (<code>-v2</code>/<code>-v3</code>). The manifest keeps the full rejected history, so 24 accepted files sit next to 37 archived revisions and nothing is ever overwritten.</li>
-    <li><span class="ok">Rule:</span> every overlay is full-canvas 576&times;1024 with alpha, so step 9.0 composites with a plain <code>overlay=0:0:format=auto:enable='between(t,at,at+dur)'</code> — no scaling, no keying. Timing lives in <code>build/_temp/overlays/overlays-manifest.json</code>.</li>
-    <li><span class="ok">Rule:</span> the renderer is resumable and idempotent: it re-QAs every PNG already on disk from the file, skips what still passes, and only renders what is missing — the interrupted 70% run finished in one pass with no duplicate slugs.</li>
-  </ul>
-
-  <h2>Video quick rules</h2>
-  <ul>
-    <li><span class="ok">Do:</span> one shot per clip; present-tense action + one camera move; I2V prompts only what changes.</li>
-    <li><span class="ok">Do:</span> keep guidance at 1; use 704x1280 for best portrait quality.</li>
-    <li><span class="no">Don't:</span> cuts/montage in one clip, <code>--last-frame</code>, <code>--ref</code>, both <code>--seconds</code> and <code>--frames</code>, non-64 sizes.</li>
-  </ul>
-
-  <h2>Audio quick rules</h2>
-  <ul>
-    <li><span class="ok">Do:</span> explicit vocal gender/timbre; section tags on their own line; 6–12 syllable lines; happy hook opening.</li>
-    <li><span class="ok">Do:</span> say "the lead vocal enters on the very first bar … no long instrumental intro, no count-in" and "no ad-libs, no shouts, no spoken interjections" — without it take 01 ad-libbed "Ha! Ha! / Shhh!" for 6.5 s and only sang from 9.5 s.</li>
-    <li><span class="ok">Do:</span> expect ~4–5 s of singing per lyric line: a 20 s bed carries two hook lines, a 26 s take about three. Write the hook first and keep the sung set short.</li>
-    <li><span class="ok">Do:</span> validate with <code>ffprobe</code>, <code>volumedetect</code>, <code>silencedetect</code> <b>and</b> an <code>mlx_whisper --output-format srt</code> read-back (words + vocal-entry timestamp) plus a spectrogram read before reporting success.</li>
-    <li><span class="ok">Do:</span> encode the mp3 with <code>volume=-1dB</code> (the model peaks at ~0 dBFS, flat factor 0) and cut to the segment-plan length with <code>-t 20 -af afade=t=out:st=18.5:d=1.5</code>.</li>
-    <li><span class="ok">Do:</span> give the GPU room — one model at a time is the default and loading evicts the other slot, cancelling the other node's in-flight job. <code>PUT /api/settings/multi-model {"mode":"fit"}</code> + <code>load_model … "alongside": true</code> lets the image and music models coexist.</li>
-    <li><span class="no">Don't:</span> <code>--instrumental</code>, <code>--variations</code> &gt; 1, durations outside 5–240 s, guidance &gt; 3.5.</li>
-  </ul>
-
-  <h2>Process</h2>
-  <ul>
-    <li>Read lessons before writing any prompt or generating anything.</li>
-    <li>QA every generated image, video and audio file; write new findings back here.</li>
-    <li>Use a unique slug per asset; write shared temp files to <code>./video/_shared/build/_temp</code> and per-video temp files to <code>./video/idea-003/build/_temp</code>.</li>
-    <li>Update the relevant <code>index.html</code> after every generation; report monitor progress every 10%.</li>
+    <li class="ok">Never overwrite a generated asset: a new revision gets a new slug, and a rejected file is archived under <code>build/_temp/</code>.</li>
+    <li class="ok">QA every generated file — automated checks (dimensions, alpha, coverage, safe area) <b>and</b> a read by eye at full size. A file that only passed the automated pass is not accepted.</li>
+    <li class="ok">Update the step's <code>index.html</code> after every single generated asset, and keep the shared navigation menu on top of every index page.</li>
+    <li class="ok">Write shared temp files under <code>video/_shared/build/_temp</code> and video temp files under <code>video/&lt;videoID&gt;/build/_temp</code>.</li>
+    <li class="ok">Log progress to <code>build/_temp/monitor.log</code> after every 10% of the work.</li>
+    <li class="ok">Re-run a step's renderer for QA: it should re-measure what is already on disk and only re-render what is missing or failing.</li>
   </ul>
 </main>
 </body>

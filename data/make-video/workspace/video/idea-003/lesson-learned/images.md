@@ -254,6 +254,23 @@ Rejected / failure found this run:
 - Re-run QA result: 6/6 accepted (576x1024, unlettered, shared art style); no
   slug queued for re-render.
 
+Completion pass (step 3.0 re-run, places):
+- Re-ran the node with all six PNGs already accepted. No pixels were regenerated
+  and no slug was overwritten; the pass only re-opened each file (`sips` size +
+  visual read) and confirmed subject, framing, art style and a clean,
+  unlettered frame: valley ark skeleton at noon, dusk boarding ramp with lion /
+  gazelle / wolf / sheep pairs, torch-lit stall deck with rain at the threshold,
+  tilted storm deck with dragging lantern flames, dove in the golden shaft, and
+  the lowered door onto the rainbow-greened slope.
+- `qa-places-pass.mjs` refreshed `generatedAt` from each file mtime and rewrote
+  every QA list; `build-places.mjs` then rebuilt `build/places/index.html` from
+  the manifest (6/6, 100%) with the shared navigation menu intact — the sheet is
+  never hand-edited, so it cannot drift from the manifest.
+- Monitor lines were posted at each 10% milestone (0→100%) recording the QA
+  pass rather than pretending fresh renders happened.
+- Idempotency rule holds: a slug already on disk is never re-rendered or
+  overwritten; a re-run of step 3.0 is a QA pass.
+
 ## Findings — idea-003, step 4.0 (segment plan / start-frame prompts)
 
 Planning only — no pixels generated in this step.
@@ -318,6 +335,37 @@ Rejected / avoided this run:
 - Do not trust the run log for QA — the six files were opened and looked at
   before the sheet was declared complete, and monitor lines were posted at each
   10% milestone of the QA pass.
+
+## Findings — idea-003, step 1.0 (promotion sheet, third completion re-run)
+
+Third pass of the node: 6/6 hero stills already accepted on disk, so this run was
+a QA + index rebuild pass and rendered **zero** pixels.
+
+Accepted:
+- `source/promotion/` does not exist in this project; the promotional items are
+extracted from `source/idea.md` (hero unit + duration) cross-read with
+`source/script.md` (the six story beats). Do not fail the node on the missing
+folder — the idea and script are the source of record.
+- All six PNGs re-verified with `sips` at exactly 576x1024 and re-opened and read:
+hero-01 dove in the warm-gold void; hero-02 gopher-wood hull in the cracked
+valley; hero-03 twilight procession with the lit ark door; hero-04b iron-banded
+door sealing with the silhouetted family; hero-05 dove + glossy olive leaf on
+Noah's forearm; hero-06 the family of eight under the rainbow on Ararat.
+- No stray on-screen lettering on any frame — the step-1.0 "STORM LIGHT"
+title-card defect has not recurred across three passes.
+- `node sheet.mjs` rebuilt `build/promotion-sheet/index.html` to 6/6 with the
+shared navigation menu intact; the index is generated from `prompts.json` +
+the PNGs on disk, so sheet and files cannot drift.
+
+Rejected / avoided this run:
+- Do not re-render an accepted hero unit because the node ran again. The driver's
+`skip <slug> (already present)` branch plus a manual read of every PNG is the
+correct QA path; a re-render would burn ~40-140 s per slug on a shared server.
+- Do not trust the run log for QA — the six PNGs were opened and looked at
+before the sheet was declared complete, and monitor lines were posted at each
+10% milestone of the QA pass.
+- Never hand-edit `promotion-sheet/index.html`: it is rebuilt from
+`_temp/promotion-sheet/sheet.mjs` (template + `prompts.json`) on every run.
 
 ## Findings — idea-003, step 8.0 (overlays, HTML + CSS → PNG)
 

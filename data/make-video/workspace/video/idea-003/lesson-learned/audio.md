@@ -44,6 +44,35 @@ Default: song mode, 30 s, one take, PCM 16-bit 44.1 kHz stereo WAV.
 - Claiming a `.mp3` output — the CLI forces `.wav`.
 - Reporting success without listening to the track.
 
+## Findings from the step 7.0 re-run (idea-003 — take 03 `song-covenant-of-the-rain-hook-t03`)
+
+### Accepted
+- **Re-running step 7.0 idempotently = a new take, a new slug.** The accepted
+take 02 stayed on disk; the re-run generated take 03 (`seed 317210220`, 29.954s)
+and delivered a fresh 20.000s cut. Both takes and take 01 remain listed as
+alternates in `lyrics/index.html` — nothing overwritten.
+- **Singing rate was ~8–9 s per lyric line on this take** (hook line 1 at
+  0.0–18.4 s, line 2 at 18.4–26.0 s, line 3 starting at 26.0 s on the 29.95s
+  master). Faster than the earlier take's ~4–5 s/line but still slow, so a 20 s
+  cut carries one full hook line and the start of the second. Hook-first still
+  holds: the first sung word is at 0.00 s in the cut.
+- **The take can open on a short quiet lead-in before the first word.**
+  `silencedetect=noise=-45dB:d=0.35` found a 0.45 s gap at 0.05–0.50 s and
+  failed the "no dead air" check on the first encode. Fix: trim the lead-in in
+  the *cut* (`ffmpeg -ss 0.46 -i take.wav -t 20 -af volume=-1dB,afade=t=in:st=0:d=0.03,afade=t=out:st=18.5:d=1.5`)
+  instead of re-generating — the delivered cut then starts on the hook and
+  silencedetect reports nothing. Keep the full take untrimmed as the master.
+- **The whisper `--output-format srt` read-back is the lyric QA**: it gave both
+  the hook words and the 0.00 s vocal entry, so "happy hook first" is provable
+  without listening.
+- **Generation cost when the GPU is shared with a concurrent flux image job:**
+  29.95s take = **1286 s (~21.4 min)** vs ~7–10 min unshared. Run it as a
+  background task and do not kill the client at the 120 s shell timeout — the
+  server keeps generating headless and the clip is only downloadable through
+  the running client, so that take is wasted work.
+- **The 30 s ceiling cut the third hook line mid-word.** A ceiling just under
+the lyric length (e.g. 26–28 s) ends the take more musically.
+
 ## Findings from step 7.0 (idea-003 — "The Covenant of the Rain", 20.00s cut)
 
 ### Accepted (take 02 — `song-covenant-of-the-rain-hook-t02`, seed 187137559)

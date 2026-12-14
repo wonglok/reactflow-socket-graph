@@ -53,7 +53,7 @@
   <h1>Character Faces &mdash; idea-003</h1>
   <p class="lead">Step 2.1 &mdash; one portrait per character in <em>The Covenant of the Rain</em>. FLUX.3 Klein text-to-image, 512&times;512, 14 steps, CFG 1. High-trust portrait cues combined with the project 3D animated-feature art style. Unique slug per asset.</p>
   <div class="bar"><i style="width:100%"></i></div>
-  <p class="meta">10 / 10 rendered &mdash; 100% complete &middot; updated 2026-12-14T07:01:35.243Z</p>
+  <p class="meta">10 / 10 rendered &mdash; 100% complete &middot; updated 2026-12-14T08:12:31.866Z (verification pass)</p>
   <section class="grid">
     <article class="card">
       <img src="./noah-weathered-patriarch.png" alt="NOAH face" loading="lazy" />
@@ -130,7 +130,7 @@
   <ul>
     <li>Every PNG is checked twice: <code>sips -g pixelWidth -g pixelHeight</code> must report exactly <code>512 x 512</code>, then the image is opened and read.</li>
     <li>Visual checks per portrait: single subject, framed as an eye-level medium close-up, identity and role matching the script, direct eye contact with catch-lights, background reading as soft bokeh, no on-screen lettering, no extra or merged figures, hands anatomically clean where visible.</li>
-    <li>Status of this pass: <strong>10/10 accepted</strong>. Re-runs are idempotent &mdash; an accepted slug is skipped, never re-rendered or overwritten.</li>
+    <li>Status of this pass: <strong>10/10 accepted</strong> (re-verified 2026-12-14T08:12:31.866Z; machine-readable results in <code>./build/_temp/faces-qa.json</code>). Re-runs are idempotent &mdash; an accepted slug is skipped, never re-rendered or overwritten.</li>
     <li>A defect is never hidden by overwriting: the fix is saved under a new slug and the old render is marked rejected.</li>
   </ul>
   <h2 style="font-size:19px;margin:30px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px;">Usage</h2>
