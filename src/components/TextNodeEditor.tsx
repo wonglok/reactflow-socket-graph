@@ -270,12 +270,12 @@ export function TextNodeEditor({
 
   return (
     <div className="relative mx-2.5 my-2 rounded-lg border border-slate-200 bg-slate-50/80 transition focus-within:border-sky-300 focus-within:bg-white focus-within:ring-2 focus-within:ring-sky-100">
-      {/* Capped at 5 rows of text; both layers share this scroll container. */}
-      <div className="nodrag nowheel grid max-h-[116px] overflow-y-auto overscroll-contain">
+      {/* Fixed at 3 rows of text; both layers share this scroll container. */}
+      <div className="nodrag nowheel grid max-h-[76px] overflow-y-auto overscroll-contain">
         {/* Painted highlight layer. Styling here must not change text metrics. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none col-start-1 row-start-1 min-h-16 whitespace-pre-wrap break-words px-2.5 py-2 font-mono text-[11px] leading-5 text-slate-700"
+          className="pointer-events-none col-start-1 row-start-1 min-h-[76px] whitespace-pre-wrap break-words px-2.5 py-2 font-mono text-[11px] leading-5 text-slate-700"
         >
           {value ? (
             highlight(value)
@@ -296,7 +296,7 @@ export function TextNodeEditor({
           autoComplete="off"
           autoCorrect="off"
           autoCapitalize="off"
-          rows={1}
+          rows={3}
           className="nodrag nowheel col-start-1 row-start-1 block h-full w-full resize-none overflow-hidden break-words rounded-lg bg-transparent px-2.5 py-2 font-mono text-[11px] leading-5 text-transparent caret-slate-900 outline-none selection:bg-sky-200/70 selection:text-slate-900"
         />
       </div>
