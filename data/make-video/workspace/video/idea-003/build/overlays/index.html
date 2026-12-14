@@ -43,6 +43,7 @@
   th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
   th { color:var(--muted); font-weight:600; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; }
   .muted { color:var(--muted); }
+  .rev { color:var(--warn); border-left:2px solid rgba(255,209,102,.5); padding-left:9px; }
   pre { background:#0b0d11; border:1px solid var(--line); border-radius:8px; padding:12px 14px; overflow:auto; font-size:12px; }
   .ok-li { color:var(--ok); }
 </style>
@@ -65,10 +66,11 @@
 </nav>
 <main>
   <h1>Overlays — idea-003</h1>
-  <p class="lead">Step 8.0 &middot; 17/24 overlays rendered as brand-matched HTML + CSS and written by headless Chrome to transparent PNGs at exactly <b>576&times;1024</b> (the segment video size), one unique slug per file. Source: <code>../segment-plan/index.html</code>.</p>
+  <p class="lead">Step 8.0 &middot; 24/24 overlays rendered as brand-matched HTML + CSS and written by headless Chrome to transparent PNGs at exactly <b>576&times;1024</b> (the segment video size), one unique slug per file. Source: <code>../segment-plan/index.html</code>.</p>
+  <p class="lead">Every overlay is composited over the stills and watched before it is accepted: full-frame cards may scrim the whole canvas, interface elements may not touch a pixel outside their own panel &middot; 1 QA-rejected revision moved to <code>build/_temp/overlays/rejected</code> and re-issued under a <code>-v2</code> slug.</p>
   <div class="bar">
-    <div class="track"><div class="fill" style="width:71%"></div></div>
-    <span class="count">17 / 24 generated</span>
+    <div class="track"><div class="fill" style="width:100%"></div></div>
+    <span class="count">24 / 24 generated &middot; complete</span>
   </div>
   <p>
     <span class="stat">title cards <b>1</b></span>
@@ -102,6 +104,7 @@
         <p class="slug"><code>ov-title-card-the-covenant-of-the-rain.png</code></p>
         <p class="note">Film title, eyebrow and run-of-show print over the first two segments.</p>
         <p class="note"><b>kind</b> title-card &middot; <b>at</b> 0.00s &middot; <b>dur</b> 2.5s &middot; full-frame scrim</p>
+        
         <p class="meta">576&times;1024 &middot; alpha 100% &middot; 899 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
       <article class="card" id="ov-act-1-card-the-impossible-work">
@@ -110,6 +113,7 @@
         <p class="slug"><code>ov-act-1-card-the-impossible-work.png</code></p>
         <p class="note">Act 1 title card, placed over the first segments of the act.</p>
         <p class="note"><b>kind</b> act-card &middot; <b>at</b> 2.50s &middot; <b>dur</b> 2.5s &middot; full-frame scrim</p>
+        
         <p class="meta">576&times;1024 &middot; alpha 100% &middot; 867 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
       <article class="card" id="ov-act-2-card-the-gathering-at-dusk">
@@ -118,6 +122,7 @@
         <p class="slug"><code>ov-act-2-card-the-gathering-at-dusk.png</code></p>
         <p class="note">Act 2 title card, placed over the first segments of the act.</p>
         <p class="note"><b>kind</b> act-card &middot; <b>at</b> 8.75s &middot; <b>dur</b> 2.5s &middot; full-frame scrim</p>
+        
         <p class="meta">576&times;1024 &middot; alpha 100% &middot; 867 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
       <article class="card" id="ov-act-3-card-the-covenant-of-the-rain">
@@ -126,6 +131,7 @@
         <p class="slug"><code>ov-act-3-card-the-covenant-of-the-rain.png</code></p>
         <p class="note">Act 3 title card, placed over the first segments of the act.</p>
         <p class="note"><b>kind</b> act-card &middot; <b>at</b> 12.50s &middot; <b>dur</b> 2.5s &middot; full-frame scrim</p>
+        
         <p class="meta">576&times;1024 &middot; alpha 100% &middot; 874 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
       <article class="card" id="ov-hero-motif-the-precious-holy-spirit-dove">
@@ -134,6 +140,7 @@
         <p class="slug"><code>ov-hero-motif-the-precious-holy-spirit-dove.png</code></p>
         <p class="note">Dove brand mark: the Precious Sweet Holy Spirit, released and returning with the olive leaf.</p>
         <p class="note"><b>kind</b> hero-motif &middot; <b>at</b> 15.00s &middot; <b>dur</b> 2.5s &middot; full-frame scrim</p>
+        
         <p class="meta">576&times;1024 &middot; alpha 100% &middot; 888 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
       <article class="card" id="ov-pull-quote-our-only-task-is-the-door">
@@ -142,160 +149,181 @@
         <p class="slug"><code>ov-pull-quote-our-only-task-is-the-door.png</code></p>
         <p class="note">The film's thesis line, held over the yard scene where the crowd walks away.</p>
         <p class="note"><b>kind</b> pull-quote &middot; <b>at</b> 7.50s &middot; <b>dur</b> 2.5s &middot; full-frame scrim</p>
+        
         <p class="meta">576&times;1024 &middot; alpha 100% &middot; 863 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
-      <article class="card" id="ov-lower-third-seg-01-the-impossible-skeleton">
-        <div class="thumb"><img src="./ov-lower-third-seg-01-the-impossible-skeleton.png" alt="Lower third — segment 01" loading="lazy" /></div>
+      <article class="card" id="ov-lower-third-seg-01-the-impossible-skeleton-v2">
+        <div class="thumb"><img src="./ov-lower-third-seg-01-the-impossible-skeleton-v2.png" alt="Lower third — segment 01" loading="lazy" /></div>
         <h3>Lower third — segment 01</h3>
-        <p class="slug"><code>ov-lower-third-seg-01-the-impossible-skeleton.png</code></p>
-        <p class="note">Captions segment 01 (seg-01-the-impossible-skeleton) with its number, act/scene line and beat.</p>
-        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 0.00s &middot; <b>dur</b> 1.25s &middot; interface element</p>
-        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 1071 KiB &middot; first render<br /><span class="no">QA review</span></p>
+        <p class="slug"><code>ov-lower-third-seg-01-the-impossible-skeleton-v2.png</code></p>
+        <p class="note">Captions segment 01 (seg-01-the-impossible-skeleton) with its number, act/scene line and beat, in an inset panel that leaves the rest of the frame untouched.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 0.00s &middot; <b>dur</b> 1.25s &middot; interface element, scoped scrim</p>
+        <p class="note rev"><b>revision</b> v2 revision — v1 scrimmed the full canvas (100% coverage, mean alpha 114) and was rejected; the scrim and the grain are now scoped to the inset panel.</p>
+        <p class="meta">576&times;1024 &middot; alpha 14.81% &middot; 168 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
-      <article class="card" id="ov-lower-third-seg-02-noah-drives-the-peg">
-        <div class="thumb"><img src="./ov-lower-third-seg-02-noah-drives-the-peg.png" alt="Lower third — segment 02" loading="lazy" /></div>
+      <article class="card" id="ov-lower-third-seg-02-noah-drives-the-peg-v2">
+        <div class="thumb"><img src="./ov-lower-third-seg-02-noah-drives-the-peg-v2.png" alt="Lower third — segment 02" loading="lazy" /></div>
         <h3>Lower third — segment 02</h3>
-        <p class="slug"><code>ov-lower-third-seg-02-noah-drives-the-peg.png</code></p>
-        <p class="note">Captions segment 02 (seg-02-noah-drives-the-peg) with its number, act/scene line and beat.</p>
-        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 1.25s &middot; <b>dur</b> 1.25s &middot; interface element</p>
-        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 1069 KiB &middot; first render<br /><span class="no">QA review</span></p>
+        <p class="slug"><code>ov-lower-third-seg-02-noah-drives-the-peg-v2.png</code></p>
+        <p class="note">Captions segment 02 (seg-02-noah-drives-the-peg) with its number, act/scene line and beat, in an inset panel that leaves the rest of the frame untouched.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 1.25s &middot; <b>dur</b> 1.25s &middot; interface element, scoped scrim</p>
+        <p class="note rev"><b>revision</b> v2 revision — v1 scrimmed the full canvas (100% coverage, mean alpha 114) and was rejected; the scrim and the grain are now scoped to the inset panel.</p>
+        <p class="meta">576&times;1024 &middot; alpha 14.81% &middot; 167 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
-      <article class="card" id="ov-lower-third-seg-03-pitch-and-pulley">
-        <div class="thumb"><img src="./ov-lower-third-seg-03-pitch-and-pulley.png" alt="Lower third — segment 03" loading="lazy" /></div>
+      <article class="card" id="ov-lower-third-seg-03-pitch-and-pulley-v2">
+        <div class="thumb"><img src="./ov-lower-third-seg-03-pitch-and-pulley-v2.png" alt="Lower third — segment 03" loading="lazy" /></div>
         <h3>Lower third — segment 03</h3>
-        <p class="slug"><code>ov-lower-third-seg-03-pitch-and-pulley.png</code></p>
-        <p class="note">Captions segment 03 (seg-03-pitch-and-pulley) with its number, act/scene line and beat.</p>
-        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 2.50s &middot; <b>dur</b> 1.25s &middot; interface element</p>
-        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 1065 KiB &middot; first render<br /><span class="no">QA review</span></p>
+        <p class="slug"><code>ov-lower-third-seg-03-pitch-and-pulley-v2.png</code></p>
+        <p class="note">Captions segment 03 (seg-03-pitch-and-pulley) with its number, act/scene line and beat, in an inset panel that leaves the rest of the frame untouched.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 2.50s &middot; <b>dur</b> 1.25s &middot; interface element, scoped scrim</p>
+        <p class="note rev"><b>revision</b> v2 revision — v1 scrimmed the full canvas (100% coverage, mean alpha 114) and was rejected; the scrim and the grain are now scoped to the inset panel.</p>
+        <p class="meta">576&times;1024 &middot; alpha 14.81% &middot; 163 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
-      <article class="card" id="ov-lower-third-seg-04-ham-in-the-shade">
-        <div class="thumb"><img src="./ov-lower-third-seg-04-ham-in-the-shade.png" alt="Lower third — segment 04" loading="lazy" /></div>
+      <article class="card" id="ov-lower-third-seg-04-ham-in-the-shade-v2">
+        <div class="thumb"><img src="./ov-lower-third-seg-04-ham-in-the-shade-v2.png" alt="Lower third — segment 04" loading="lazy" /></div>
         <h3>Lower third — segment 04</h3>
-        <p class="slug"><code>ov-lower-third-seg-04-ham-in-the-shade.png</code></p>
-        <p class="note">Captions segment 04 (seg-04-ham-in-the-shade) with its number, act/scene line and beat.</p>
-        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 3.75s &middot; <b>dur</b> 1.25s &middot; interface element</p>
-        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 1065 KiB &middot; first render<br /><span class="no">QA review</span></p>
+        <p class="slug"><code>ov-lower-third-seg-04-ham-in-the-shade-v2.png</code></p>
+        <p class="note">Captions segment 04 (seg-04-ham-in-the-shade) with its number, act/scene line and beat, in an inset panel that leaves the rest of the frame untouched.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 3.75s &middot; <b>dur</b> 1.25s &middot; interface element, scoped scrim</p>
+        <p class="note rev"><b>revision</b> v2 revision — v1 scrimmed the full canvas (100% coverage, mean alpha 114) and was rejected; the scrim and the grain are now scoped to the inset panel.</p>
+        <p class="meta">576&times;1024 &middot; alpha 14.81% &middot; 162 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
-      <article class="card" id="ov-lower-third-seg-05-the-mocking-townsfolk">
-        <div class="thumb"><img src="./ov-lower-third-seg-05-the-mocking-townsfolk.png" alt="Lower third — segment 05" loading="lazy" /></div>
+      <article class="card" id="ov-lower-third-seg-05-the-mocking-townsfolk-v2">
+        <div class="thumb"><img src="./ov-lower-third-seg-05-the-mocking-townsfolk-v2.png" alt="Lower third — segment 05" loading="lazy" /></div>
         <h3>Lower third — segment 05</h3>
-        <p class="slug"><code>ov-lower-third-seg-05-the-mocking-townsfolk.png</code></p>
-        <p class="note">Captions segment 05 (seg-05-the-mocking-townsfolk) with its number, act/scene line and beat.</p>
-        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 5.00s &middot; <b>dur</b> 1.25s &middot; interface element</p>
-        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 1069 KiB &middot; first render<br /><span class="no">QA review</span></p>
+        <p class="slug"><code>ov-lower-third-seg-05-the-mocking-townsfolk-v2.png</code></p>
+        <p class="note">Captions segment 05 (seg-05-the-mocking-townsfolk) with its number, act/scene line and beat, in an inset panel that leaves the rest of the frame untouched.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 5.00s &middot; <b>dur</b> 1.25s &middot; interface element, scoped scrim</p>
+        <p class="note rev"><b>revision</b> v2 revision — v1 scrimmed the full canvas (100% coverage, mean alpha 114) and was rejected; the scrim and the grain are now scoped to the inset panel.</p>
+        <p class="meta">576&times;1024 &middot; alpha 13.3% &middot; 154 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
-      <article class="card" id="ov-lower-third-seg-06-the-warning-from-the-scaffold">
-        <div class="thumb"><img src="./ov-lower-third-seg-06-the-warning-from-the-scaffold.png" alt="Lower third — segment 06" loading="lazy" /></div>
+      <article class="card" id="ov-lower-third-seg-06-the-warning-from-the-scaffold-v2">
+        <div class="thumb"><img src="./ov-lower-third-seg-06-the-warning-from-the-scaffold-v2.png" alt="Lower third — segment 06" loading="lazy" /></div>
         <h3>Lower third — segment 06</h3>
-        <p class="slug"><code>ov-lower-third-seg-06-the-warning-from-the-scaffold.png</code></p>
-        <p class="note">Captions segment 06 (seg-06-the-warning-from-the-scaffold) with its number, act/scene line and beat.</p>
-        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 6.25s &middot; <b>dur</b> 1.25s &middot; interface element</p>
-        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 1072 KiB &middot; first render<br /><span class="no">QA review</span></p>
+        <p class="slug"><code>ov-lower-third-seg-06-the-warning-from-the-scaffold-v2.png</code></p>
+        <p class="note">Captions segment 06 (seg-06-the-warning-from-the-scaffold) with its number, act/scene line and beat, in an inset panel that leaves the rest of the frame untouched.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 6.25s &middot; <b>dur</b> 1.25s &middot; interface element, scoped scrim</p>
+        <p class="note rev"><b>revision</b> v2 revision — v1 scrimmed the full canvas (100% coverage, mean alpha 114) and was rejected; the scrim and the grain are now scoped to the inset panel.</p>
+        <p class="meta">576&times;1024 &middot; alpha 14.81% &middot; 171 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
-      <article class="card" id="ov-lower-third-seg-07-a-hand-on-hams-shoulder">
-        <div class="thumb"><img src="./ov-lower-third-seg-07-a-hand-on-hams-shoulder.png" alt="Lower third — segment 07" loading="lazy" /></div>
+      <article class="card" id="ov-lower-third-seg-07-a-hand-on-hams-shoulder-v2">
+        <div class="thumb"><img src="./ov-lower-third-seg-07-a-hand-on-hams-shoulder-v2.png" alt="Lower third — segment 07" loading="lazy" /></div>
         <h3>Lower third — segment 07</h3>
-        <p class="slug"><code>ov-lower-third-seg-07-a-hand-on-hams-shoulder.png</code></p>
-        <p class="note">Captions segment 07 (seg-07-a-hand-on-hams-shoulder) with its number, act/scene line and beat.</p>
-        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 7.50s &middot; <b>dur</b> 1.25s &middot; interface element</p>
-        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 1071 KiB &middot; first render<br /><span class="no">QA review</span></p>
+        <p class="slug"><code>ov-lower-third-seg-07-a-hand-on-hams-shoulder-v2.png</code></p>
+        <p class="note">Captions segment 07 (seg-07-a-hand-on-hams-shoulder) with its number, act/scene line and beat, in an inset panel that leaves the rest of the frame untouched.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 7.50s &middot; <b>dur</b> 1.25s &middot; interface element, scoped scrim</p>
+        <p class="note rev"><b>revision</b> v2 revision — v1 scrimmed the full canvas (100% coverage, mean alpha 114) and was rejected; the scrim and the grain are now scoped to the inset panel.</p>
+        <p class="meta">576&times;1024 &middot; alpha 14.81% &middot; 169 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
-      <article class="card" id="ov-lower-third-seg-08-loading-the-last-crates">
-        <div class="thumb"><img src="./ov-lower-third-seg-08-loading-the-last-crates.png" alt="Lower third — segment 08" loading="lazy" /></div>
+      <article class="card" id="ov-lower-third-seg-08-loading-the-last-crates-v2">
+        <div class="thumb"><img src="./ov-lower-third-seg-08-loading-the-last-crates-v2.png" alt="Lower third — segment 08" loading="lazy" /></div>
         <h3>Lower third — segment 08</h3>
-        <p class="slug"><code>ov-lower-third-seg-08-loading-the-last-crates.png</code></p>
-        <p class="note">Captions segment 08 (seg-08-loading-the-last-crates) with its number, act/scene line and beat.</p>
-        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 8.75s &middot; <b>dur</b> 1.25s &middot; interface element</p>
-        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 1068 KiB &middot; first render<br /><span class="no">QA review</span></p>
+        <p class="slug"><code>ov-lower-third-seg-08-loading-the-last-crates-v2.png</code></p>
+        <p class="note">Captions segment 08 (seg-08-loading-the-last-crates) with its number, act/scene line and beat, in an inset panel that leaves the rest of the frame untouched.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 8.75s &middot; <b>dur</b> 1.25s &middot; interface element, scoped scrim</p>
+        <p class="note rev"><b>revision</b> v2 revision — v1 scrimmed the full canvas (100% coverage, mean alpha 114) and was rejected; the scrim and the grain are now scoped to the inset panel.</p>
+        <p class="meta">576&times;1024 &middot; alpha 14.81% &middot; 166 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
-      <article class="card" id="ov-lower-third-seg-09-the-animals-come">
-        <div class="thumb"><img src="./ov-lower-third-seg-09-the-animals-come.png" alt="Lower third — segment 09" loading="lazy" /></div>
+      <article class="card" id="ov-lower-third-seg-09-the-animals-come-v2">
+        <div class="thumb"><img src="./ov-lower-third-seg-09-the-animals-come-v2.png" alt="Lower third — segment 09" loading="lazy" /></div>
         <h3>Lower third — segment 09</h3>
-        <p class="slug"><code>ov-lower-third-seg-09-the-animals-come.png</code></p>
-        <p class="note">Captions segment 09 (seg-09-the-animals-come) with its number, act/scene line and beat.</p>
-        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 10.00s &middot; <b>dur</b> 1.25s &middot; interface element</p>
-        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 1067 KiB &middot; first render<br /><span class="no">QA review</span></p>
+        <p class="slug"><code>ov-lower-third-seg-09-the-animals-come-v2.png</code></p>
+        <p class="note">Captions segment 09 (seg-09-the-animals-come) with its number, act/scene line and beat, in an inset panel that leaves the rest of the frame untouched.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 10.00s &middot; <b>dur</b> 1.25s &middot; interface element, scoped scrim</p>
+        <p class="note rev"><b>revision</b> v2 revision — v1 scrimmed the full canvas (100% coverage, mean alpha 114) and was rejected; the scrim and the grain are now scoped to the inset panel.</p>
+        <p class="meta">576&times;1024 &middot; alpha 14.81% &middot; 165 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
-      <article class="card" id="ov-lower-third-seg-10-the-sealing-of-the-door">
-        <div class="thumb"><img src="./ov-lower-third-seg-10-the-sealing-of-the-door.png" alt="Lower third — segment 10" loading="lazy" /></div>
+      <article class="card" id="ov-lower-third-seg-10-the-sealing-of-the-door-v2">
+        <div class="thumb"><img src="./ov-lower-third-seg-10-the-sealing-of-the-door-v2.png" alt="Lower third — segment 10" loading="lazy" /></div>
         <h3>Lower third — segment 10</h3>
-        <p class="slug"><code>ov-lower-third-seg-10-the-sealing-of-the-door.png</code></p>
-        <p class="note">Captions segment 10 (seg-10-the-sealing-of-the-door) with its number, act/scene line and beat.</p>
-        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 11.25s &middot; <b>dur</b> 1.25s &middot; interface element</p>
-        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 1071 KiB &middot; first render<br /><span class="no">QA review</span></p>
+        <p class="slug"><code>ov-lower-third-seg-10-the-sealing-of-the-door-v2.png</code></p>
+        <p class="note">Captions segment 10 (seg-10-the-sealing-of-the-door) with its number, act/scene line and beat, in an inset panel that leaves the rest of the frame untouched.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 11.25s &middot; <b>dur</b> 1.25s &middot; interface element, scoped scrim</p>
+        <p class="note rev"><b>revision</b> v2 revision — v1 scrimmed the full canvas (100% coverage, mean alpha 114) and was rejected; the scrim and the grain are now scoped to the inset panel.</p>
+        <p class="meta">576&times;1024 &middot; alpha 14.81% &middot; 169 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
-      <article class="card" id="ov-lower-third-seg-11-forty-days-of-pitching">
-        <div class="thumb"><img src="./ov-lower-third-seg-11-forty-days-of-pitching.png" alt="Lower third — segment 11" loading="lazy" /></div>
+      <article class="card" id="ov-lower-third-seg-11-forty-days-of-pitching-v2">
+        <div class="thumb"><img src="./ov-lower-third-seg-11-forty-days-of-pitching-v2.png" alt="Lower third — segment 11" loading="lazy" /></div>
         <h3>Lower third — segment 11</h3>
-        <p class="slug"><code>ov-lower-third-seg-11-forty-days-of-pitching.png</code></p>
-        <p class="note">Captions segment 11 (seg-11-forty-days-of-pitching) with its number, act/scene line and beat.</p>
-        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 12.50s &middot; <b>dur</b> 1.25s &middot; interface element</p>
-        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 1070 KiB &middot; first render<br /><span class="no">QA review</span></p>
+        <p class="slug"><code>ov-lower-third-seg-11-forty-days-of-pitching-v2.png</code></p>
+        <p class="note">Captions segment 11 (seg-11-forty-days-of-pitching) with its number, act/scene line and beat, in an inset panel that leaves the rest of the frame untouched.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 12.50s &middot; <b>dur</b> 1.25s &middot; interface element, scoped scrim</p>
+        <p class="note rev"><b>revision</b> v2 revision — v1 scrimmed the full canvas (100% coverage, mean alpha 114) and was rejected; the scrim and the grain are now scoped to the inset panel.</p>
+        <p class="meta">576&times;1024 &middot; alpha 14.81% &middot; 168 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
-      <article class="card pending" id="ov-lower-third-seg-12-the-rain-stops">
-        <div class="thumb"><span class="placeholder">pending</span></div>
+      <article class="card" id="ov-lower-third-seg-12-the-rain-stops-v2">
+        <div class="thumb"><img src="./ov-lower-third-seg-12-the-rain-stops-v2.png" alt="Lower third — segment 12" loading="lazy" /></div>
         <h3>Lower third — segment 12</h3>
-        <p class="slug"><code>ov-lower-third-seg-12-the-rain-stops.png</code></p>
-        <p class="note">Captions segment 12 (seg-12-the-rain-stops) with its number, act/scene line and beat.</p>
-        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 13.75s &middot; <b>dur</b> 1.25s &middot; interface element</p>
-        <p class="meta">576&times;1024 &middot; pending<br /><span class="pending">not yet rendered</span></p>
+        <p class="slug"><code>ov-lower-third-seg-12-the-rain-stops-v2.png</code></p>
+        <p class="note">Captions segment 12 (seg-12-the-rain-stops) with its number, act/scene line and beat, in an inset panel that leaves the rest of the frame untouched.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 13.75s &middot; <b>dur</b> 1.25s &middot; interface element, scoped scrim</p>
+        <p class="note rev"><b>revision</b> v2 revision — v1 scrimmed the full canvas (100% coverage, mean alpha 114) and was rejected; the scrim and the grain are now scoped to the inset panel.</p>
+        <p class="meta">576&times;1024 &middot; alpha 14.81% &middot; 164 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
-      <article class="card pending" id="ov-lower-third-seg-13-the-dove-released">
-        <div class="thumb"><span class="placeholder">pending</span></div>
+      <article class="card" id="ov-lower-third-seg-13-the-dove-released-v2">
+        <div class="thumb"><img src="./ov-lower-third-seg-13-the-dove-released-v2.png" alt="Lower third — segment 13" loading="lazy" /></div>
         <h3>Lower third — segment 13</h3>
-        <p class="slug"><code>ov-lower-third-seg-13-the-dove-released.png</code></p>
-        <p class="note">Captions segment 13 (seg-13-the-dove-released) with its number, act/scene line and beat.</p>
-        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 15.00s &middot; <b>dur</b> 1.25s &middot; interface element</p>
-        <p class="meta">576&times;1024 &middot; pending<br /><span class="pending">not yet rendered</span></p>
+        <p class="slug"><code>ov-lower-third-seg-13-the-dove-released-v2.png</code></p>
+        <p class="note">Captions segment 13 (seg-13-the-dove-released) with its number, act/scene line and beat, in an inset panel that leaves the rest of the frame untouched.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 15.00s &middot; <b>dur</b> 1.25s &middot; interface element, scoped scrim</p>
+        <p class="note rev"><b>revision</b> v2 revision — v1 scrimmed the full canvas (100% coverage, mean alpha 114) and was rejected; the scrim and the grain are now scoped to the inset panel.</p>
+        <p class="meta">576&times;1024 &middot; alpha 14.81% &middot; 165 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
-      <article class="card pending" id="ov-lower-third-seg-14-the-olive-leaf">
-        <div class="thumb"><span class="placeholder">pending</span></div>
+      <article class="card" id="ov-lower-third-seg-14-the-olive-leaf-v2">
+        <div class="thumb"><img src="./ov-lower-third-seg-14-the-olive-leaf-v2.png" alt="Lower third — segment 14" loading="lazy" /></div>
         <h3>Lower third — segment 14</h3>
-        <p class="slug"><code>ov-lower-third-seg-14-the-olive-leaf.png</code></p>
-        <p class="note">Captions segment 14 (seg-14-the-olive-leaf) with its number, act/scene line and beat.</p>
-        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 16.25s &middot; <b>dur</b> 1.25s &middot; interface element</p>
-        <p class="meta">576&times;1024 &middot; pending<br /><span class="pending">not yet rendered</span></p>
+        <p class="slug"><code>ov-lower-third-seg-14-the-olive-leaf-v2.png</code></p>
+        <p class="note">Captions segment 14 (seg-14-the-olive-leaf) with its number, act/scene line and beat, in an inset panel that leaves the rest of the frame untouched.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 16.25s &middot; <b>dur</b> 1.25s &middot; interface element, scoped scrim</p>
+        <p class="note rev"><b>revision</b> v2 revision — v1 scrimmed the full canvas (100% coverage, mean alpha 114) and was rejected; the scrim and the grain are now scoped to the inset panel.</p>
+        <p class="meta">576&times;1024 &middot; alpha 14.81% &middot; 163 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
-      <article class="card pending" id="ov-lower-third-seg-15-the-door-opens-on-ararat">
-        <div class="thumb"><span class="placeholder">pending</span></div>
+      <article class="card" id="ov-lower-third-seg-15-the-door-opens-on-ararat-v2">
+        <div class="thumb"><img src="./ov-lower-third-seg-15-the-door-opens-on-ararat-v2.png" alt="Lower third — segment 15" loading="lazy" /></div>
         <h3>Lower third — segment 15</h3>
-        <p class="slug"><code>ov-lower-third-seg-15-the-door-opens-on-ararat.png</code></p>
-        <p class="note">Captions segment 15 (seg-15-the-door-opens-on-ararat) with its number, act/scene line and beat.</p>
-        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 17.50s &middot; <b>dur</b> 1.25s &middot; interface element</p>
-        <p class="meta">576&times;1024 &middot; pending<br /><span class="pending">not yet rendered</span></p>
+        <p class="slug"><code>ov-lower-third-seg-15-the-door-opens-on-ararat-v2.png</code></p>
+        <p class="note">Captions segment 15 (seg-15-the-door-opens-on-ararat) with its number, act/scene line and beat, in an inset panel that leaves the rest of the frame untouched.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 17.50s &middot; <b>dur</b> 1.25s &middot; interface element, scoped scrim</p>
+        <p class="note rev"><b>revision</b> v2 revision — v1 scrimmed the full canvas (100% coverage, mean alpha 114) and was rejected; the scrim and the grain are now scoped to the inset panel.</p>
+        <p class="meta">576&times;1024 &middot; alpha 14.81% &middot; 167 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
-      <article class="card pending" id="ov-lower-third-seg-16-the-covenant-of-the-rain">
-        <div class="thumb"><span class="placeholder">pending</span></div>
+      <article class="card" id="ov-lower-third-seg-16-the-covenant-of-the-rain-v2">
+        <div class="thumb"><img src="./ov-lower-third-seg-16-the-covenant-of-the-rain-v2.png" alt="Lower third — segment 16" loading="lazy" /></div>
         <h3>Lower third — segment 16</h3>
-        <p class="slug"><code>ov-lower-third-seg-16-the-covenant-of-the-rain.png</code></p>
-        <p class="note">Captions segment 16 (seg-16-the-covenant-of-the-rain) with its number, act/scene line and beat.</p>
-        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 18.75s &middot; <b>dur</b> 1.25s &middot; interface element</p>
-        <p class="meta">576&times;1024 &middot; pending<br /><span class="pending">not yet rendered</span></p>
+        <p class="slug"><code>ov-lower-third-seg-16-the-covenant-of-the-rain-v2.png</code></p>
+        <p class="note">Captions segment 16 (seg-16-the-covenant-of-the-rain) with its number, act/scene line and beat, in an inset panel that leaves the rest of the frame untouched.</p>
+        <p class="note"><b>kind</b> lower-third &middot; <b>at</b> 18.75s &middot; <b>dur</b> 1.25s &middot; interface element, scoped scrim</p>
+        <p class="note rev"><b>revision</b> v2 revision — v1 scrimmed the full canvas (100% coverage, mean alpha 114) and was rejected; the scrim and the grain are now scoped to the inset panel.</p>
+        <p class="meta">576&times;1024 &middot; alpha 14.81% &middot; 169 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
-      <article class="card pending" id="ov-end-card-never-again">
-        <div class="thumb"><span class="placeholder">pending</span></div>
+      <article class="card" id="ov-end-card-never-again">
+        <div class="thumb"><img src="./ov-end-card-never-again.png" alt="End card" loading="lazy" /></div>
         <h3>End card</h3>
         <p class="slug"><code>ov-end-card-never-again.png</code></p>
         <p class="note">Closing title with the covenant line and the rainbow arch, over the last segment.</p>
         <p class="note"><b>kind</b> end-card &middot; <b>at</b> 18.75s &middot; <b>dur</b> 1.25s &middot; full-frame scrim</p>
-        <p class="meta">576&times;1024 &middot; pending<br /><span class="pending">not yet rendered</span></p>
+        
+        <p class="meta">576&times;1024 &middot; alpha 100% &middot; 890 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
-      <article class="card pending" id="ov-corner-brand-bug-the-covenant-of-the-rain">
-        <div class="thumb"><span class="placeholder">pending</span></div>
+      <article class="card" id="ov-corner-brand-bug-the-covenant-of-the-rain-v2">
+        <div class="thumb"><img src="./ov-corner-brand-bug-the-covenant-of-the-rain-v2.png" alt="Corner brand bug" loading="lazy" /></div>
         <h3>Corner brand bug</h3>
-        <p class="slug"><code>ov-corner-brand-bug-the-covenant-of-the-rain.png</code></p>
-        <p class="note">Low-opacity brand mark held in the top-right corner for the whole film.</p>
-        <p class="note"><b>kind</b> brand-bug &middot; <b>at</b> 0.00s &middot; <b>dur</b> 20s &middot; interface element</p>
-        <p class="meta">576&times;1024 &middot; pending<br /><span class="pending">not yet rendered</span></p>
+        <p class="slug"><code>ov-corner-brand-bug-the-covenant-of-the-rain-v2.png</code></p>
+        <p class="note">Low-opacity brand mark held in the top-right corner for the whole film; nothing else in the frame is touched.</p>
+        <p class="note"><b>kind</b> brand-bug &middot; <b>at</b> 0.00s &middot; <b>dur</b> 20s &middot; interface element, scoped scrim</p>
+        <p class="note rev"><b>revision</b> v2 revision — v1 carried the full-frame grain layer (62% coverage) and was rejected; the bug is now ink-only in the corner.</p>
+        <p class="meta">576&times;1024 &middot; alpha 2.34% &middot; 35 KiB &middot; first render<br /><span class="ok">QA accept</span></p>
       </article>
   </div>
 
   <h2>How step 9.0 composites these</h2>
   <p class="lead">Every PNG is full-canvas 576&times;1024 with an alpha channel, so it drops onto a segment clip with a plain <code>overlay</code> filter — no scaling, no keying. Timing is in the manifest (<code>build/_temp/overlays/overlays-manifest.json</code>).</p>
+  <pre># per-overlay slug + timing
+node -e "const m=require('./build/_temp/overlays/overlays-manifest.json');for(const k of Object.keys(m.results))console.log(m.results[k].at, m.results[k].dur, k)"</pre>
   <pre>ffmpeg -i final-cut-20s.mp4 -i overlays/ov-title-card-the-covenant-of-the-rain.png \
   -filter_complex "[0:v][1:v]overlay=0:0:format=auto:enable='between(t,0,2.5)'[v1]" \
   -map "[v1]" -c:v libx264 -pix_fmt yuv420p final-output.mp4</pre>
-  <p class="lead">Full-frame cards carry a scrim (they never fully hide the shot); lower thirds sit 126&nbsp;px above the bottom edge with a gold progress hairline; the corner brand bug runs the whole film.</p>
+  <p class="lead">Full-frame cards carry a volumetric scrim that never fully hides the shot; lower thirds sit in a rounded inset panel (26&nbsp;px side margins, 96&nbsp;px off the bottom, gold left rule) so the shot outside the panel is untouched; the corner brand bug runs the whole film at ~2% canvas coverage.</p>
 
   <h2>QA — dimensions, alpha and safe area</h2>
   <p class="lead">Automated pass: <code>sips</code> for exact 576&times;1024 + alpha, then <code>ffmpeg alphaextract</code> into a raw plane to measure alpha coverage and the ink bounding box. Visual pass: every PNG read back at full size before accept (contact sheets keep the whole set in view).</p>
@@ -308,17 +336,24 @@
       <tr><td><code>ov-act-3-card-the-covenant-of-the-rain</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">100% (expected 50-100%)</span> &middot; &#10003; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="ok">accept</span></td></tr>
       <tr><td><code>ov-hero-motif-the-precious-holy-spirit-dove</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">100% (expected 45-100%)</span> &middot; &#10003; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="ok">accept</span></td></tr>
       <tr><td><code>ov-pull-quote-our-only-task-is-the-door</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">100% (expected 40-100%)</span> &middot; &#10003; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="ok">accept</span></td></tr>
-      <tr><td><code>ov-lower-third-seg-01-the-impossible-skeleton</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10007; alpha coverage <span class="muted">100% (expected 3-32%)</span> &middot; &#10007; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="no">review</span></td></tr>
-      <tr><td><code>ov-lower-third-seg-02-noah-drives-the-peg</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10007; alpha coverage <span class="muted">100% (expected 3-32%)</span> &middot; &#10007; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="no">review</span></td></tr>
-      <tr><td><code>ov-lower-third-seg-03-pitch-and-pulley</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10007; alpha coverage <span class="muted">100% (expected 3-32%)</span> &middot; &#10007; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="no">review</span></td></tr>
-      <tr><td><code>ov-lower-third-seg-04-ham-in-the-shade</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10007; alpha coverage <span class="muted">100% (expected 3-32%)</span> &middot; &#10007; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="no">review</span></td></tr>
-      <tr><td><code>ov-lower-third-seg-05-the-mocking-townsfolk</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10007; alpha coverage <span class="muted">100% (expected 3-32%)</span> &middot; &#10007; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="no">review</span></td></tr>
-      <tr><td><code>ov-lower-third-seg-06-the-warning-from-the-scaffold</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10007; alpha coverage <span class="muted">100% (expected 3-32%)</span> &middot; &#10007; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="no">review</span></td></tr>
-      <tr><td><code>ov-lower-third-seg-07-a-hand-on-hams-shoulder</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10007; alpha coverage <span class="muted">100% (expected 3-32%)</span> &middot; &#10007; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="no">review</span></td></tr>
-      <tr><td><code>ov-lower-third-seg-08-loading-the-last-crates</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10007; alpha coverage <span class="muted">100% (expected 3-32%)</span> &middot; &#10007; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="no">review</span></td></tr>
-      <tr><td><code>ov-lower-third-seg-09-the-animals-come</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10007; alpha coverage <span class="muted">100% (expected 3-32%)</span> &middot; &#10007; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="no">review</span></td></tr>
-      <tr><td><code>ov-lower-third-seg-10-the-sealing-of-the-door</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10007; alpha coverage <span class="muted">100% (expected 3-32%)</span> &middot; &#10007; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="no">review</span></td></tr>
-      <tr><td><code>ov-lower-third-seg-11-forty-days-of-pitching</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10007; alpha coverage <span class="muted">100% (expected 3-32%)</span> &middot; &#10007; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="no">review</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-01-the-impossible-skeleton-v2</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">14.81% (expected 3-32%)</span> &middot; &#10003; safe area <span class="muted">bbox 26,761 -&gt; 549,927</span></td><td><span class="ok">accept</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-02-noah-drives-the-peg-v2</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">14.81% (expected 3-32%)</span> &middot; &#10003; safe area <span class="muted">bbox 26,761 -&gt; 549,927</span></td><td><span class="ok">accept</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-03-pitch-and-pulley-v2</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">14.81% (expected 3-32%)</span> &middot; &#10003; safe area <span class="muted">bbox 26,761 -&gt; 549,927</span></td><td><span class="ok">accept</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-04-ham-in-the-shade-v2</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">14.81% (expected 3-32%)</span> &middot; &#10003; safe area <span class="muted">bbox 26,761 -&gt; 549,927</span></td><td><span class="ok">accept</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-05-the-mocking-townsfolk-v2</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">13.3% (expected 3-32%)</span> &middot; &#10003; safe area <span class="muted">bbox 26,778 -&gt; 549,927</span></td><td><span class="ok">accept</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-06-the-warning-from-the-scaffold-v2</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">14.81% (expected 3-32%)</span> &middot; &#10003; safe area <span class="muted">bbox 26,761 -&gt; 549,927</span></td><td><span class="ok">accept</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-07-a-hand-on-hams-shoulder-v2</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">14.81% (expected 3-32%)</span> &middot; &#10003; safe area <span class="muted">bbox 26,761 -&gt; 549,927</span></td><td><span class="ok">accept</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-08-loading-the-last-crates-v2</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">14.81% (expected 3-32%)</span> &middot; &#10003; safe area <span class="muted">bbox 26,761 -&gt; 549,927</span></td><td><span class="ok">accept</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-09-the-animals-come-v2</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">14.81% (expected 3-32%)</span> &middot; &#10003; safe area <span class="muted">bbox 26,761 -&gt; 549,927</span></td><td><span class="ok">accept</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-10-the-sealing-of-the-door-v2</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">14.81% (expected 3-32%)</span> &middot; &#10003; safe area <span class="muted">bbox 26,761 -&gt; 549,927</span></td><td><span class="ok">accept</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-11-forty-days-of-pitching-v2</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">14.81% (expected 3-32%)</span> &middot; &#10003; safe area <span class="muted">bbox 26,761 -&gt; 549,927</span></td><td><span class="ok">accept</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-12-the-rain-stops-v2</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">14.81% (expected 3-32%)</span> &middot; &#10003; safe area <span class="muted">bbox 26,761 -&gt; 549,927</span></td><td><span class="ok">accept</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-13-the-dove-released-v2</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">14.81% (expected 3-32%)</span> &middot; &#10003; safe area <span class="muted">bbox 26,761 -&gt; 549,927</span></td><td><span class="ok">accept</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-14-the-olive-leaf-v2</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">14.81% (expected 3-32%)</span> &middot; &#10003; safe area <span class="muted">bbox 26,761 -&gt; 549,927</span></td><td><span class="ok">accept</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-15-the-door-opens-on-ararat-v2</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">14.81% (expected 3-32%)</span> &middot; &#10003; safe area <span class="muted">bbox 26,761 -&gt; 549,927</span></td><td><span class="ok">accept</span></td></tr>
+      <tr><td><code>ov-lower-third-seg-16-the-covenant-of-the-rain-v2</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">14.81% (expected 3-32%)</span> &middot; &#10003; safe area <span class="muted">bbox 26,761 -&gt; 549,927</span></td><td><span class="ok">accept</span></td></tr>
+      <tr><td><code>ov-end-card-never-again</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">100% (expected 50-100%)</span> &middot; &#10003; safe area <span class="muted">bbox 0,0 -&gt; 575,1023</span></td><td><span class="ok">accept</span></td></tr>
+      <tr><td><code>ov-corner-brand-bug-the-covenant-of-the-rain-v2</code></td><td>&#10003; dimensions <span class="muted">576x1024</span> &middot; &#10003; alpha channel <span class="muted">present</span> &middot; &#10003; alpha coverage <span class="muted">2.34% (expected 0.3-6%)</span> &middot; &#10003; safe area <span class="muted">bbox 291,22 -&gt; 553,83</span></td><td><span class="ok">accept</span></td></tr>
     </tbody>
   </table>
 
@@ -328,6 +363,7 @@
     <li class="ok-li"><code>index.html</code> is rewritten by the renderer after <b>every</b> overlay render, with the shared navigation menu kept on top.</li>
     <li class="ok-li">Progress is logged to <code>build/_temp/monitor.log</code> after every 10% of the work.</li>
     <li class="ok-li">Expectations by kind: full-frame cards alpha coverage 40-100% (scrims), lower thirds 3-32%, corner bug 0.3-6% — anything at 0% or ~100% is a render failure.</li>
+    <li class="ok-li">Interface elements must not carry the full-frame grain layer: it is applied only on full-frame cards, otherwise a lower third washes the entire shot (the v1 defect).</li>
     <li class="ok-li">Text QA is visual: check every line breaks inside the safe area, no clipped ascenders/descenders at 576&times;1024, and no overlap between the title block and the beat line.</li>
   </ul>
 </main>

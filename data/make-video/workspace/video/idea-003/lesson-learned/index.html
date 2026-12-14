@@ -79,6 +79,8 @@
     <li><span class="ok">Rule:</span> QA = <code>sips -g pixelWidth -g pixelHeight</code> <em>and</em> opening the PNG; the text defect was invisible in logs.</li>
     <li><span class="ok">Pass:</span> completion re-run — hero-01..hero-05 already accepted on disk were re-read and re-QA'd (all 576x1024, on-style, unlettered) and skipped, not re-rendered; only the missing <code>hero-06-the-rainbow-covenant</code> was generated, and the sheet rebuilt to 6/6 with the shared nav intact.</li>
     <li><span class="ok">Rule:</span> an interrupted run self-heals — restart the driver for the single missing slug (<code>node driver.mjs &lt;slug&gt;</code>); it skips present files and rebuilds <code>index.html</code> after every generation.</li>
+    <li><span class="ok">Pass:</span> second completion re-run (step 1.0 re-executed) — all six hero PNGs were re-verified with <code>sips</code> at exactly 576x1024 and re-opened and read one by one; every one matches its promotional item and the shared art style, no stray on-screen lettering (the “STORM LIGHT” defect did not recur), and the sheet was rebuilt to 6/6 with the shared nav intact.</li>
+    <li><span class="ok">Rule:</span> a re-run of a finished sheet is a QA pass, not a render pass — rebuild the index from <code>prompts.json</code> + the PNGs on disk (<code>node sheet.mjs</code>) and log the re-QA milestones instead of pretending new generations happened.</li>
   </ul>
 
   <h2>Field notes — idea-003 step 2.1 (character faces)</h2>
@@ -122,6 +124,7 @@
     <li><span class="ok">Rule:</span> wardrobe files do <b>not</b> share the face slug — <code>noah-weathered-patriarch</code> pairs with <code>clothes-noah-weathered-patriarch</code>, but <code>shem-methodical-firstborn</code> pairs with <code>clothes-shem-master-builder</code> and <code>bala-mocking-townsman</code> with <code>clothes-bala-townsman</code>. Keep a face→wardrobe map in the plan data and validate every path on disk before publishing.</li>
     <li><span class="ok">Rule:</span> the machine-readable plan lives at <code>build/_temp/segment-plan.json</code> and <code>build/_temp/build-segment-plan.mjs</code> renders the sheet, so steps 5.0/6.0 can consume the same data instead of scraping HTML.</li>
     <li><span class="ok">Rule:</span> the segment video prompt states the audio (room tone and foley, “no music and no spoken words”) because the step 7.0 song supplies all the words; a generic generated score would fight the music bed.</li>
+    <li><span class="ok">Pass (re-run):</span> step 4.0 re-executed against the refreshed <code>promotion-sheet</code>, <code>characters/faces</code>, <code>characters/clothes</code> and <code>places</code> sheets — all 32 referenced PNG slugs still exist on disk (0 missing), 16/16 start-frame prompts and 16/16 video prompts are unique, and <code>build-segment-plan.mjs</code> rendered a byte-identical <code>build/segment-plan/index.html</code> with the shared nav, so steps 5.0–9.0 stay valid without rework.</li>
   </ul>
 
   <h2>Video quick rules</h2>

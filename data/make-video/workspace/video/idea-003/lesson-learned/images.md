@@ -243,6 +243,16 @@ Rejected / failure found this run:
 - A `gen-.log` left behind by a previous pass was an empty-prompt failure
   (`Missing --prompt TEXT`) caused by an unquoted variable; prompts are therefore
   always passed to the driver as a **file path**, never as an inline argument.
+- **Re-running step 3.0 must be a QA pass, not a re-render.** The second pass of
+  this node found all six PNGs already present and accepted, so it re-opened
+  every file instead of spending ~2 min per slug on the shared server: `sips`
+  for the exact size, then a visual read for subject, silhouette and stray
+  lettering. Manifest `generatedAt` is refreshed from the file mtime, each QA
+  list is rewritten by the pass, and `places/index.html` is rebuilt from the
+  manifest — never hand-edited — so the sheet and the manifest cannot drift.
+  Idempotency rule: a slug that already exists on disk is never overwritten.
+- Re-run QA result: 6/6 accepted (576x1024, unlettered, shared art style); no
+  slug queued for re-render.
 
 ## Findings — idea-003, step 4.0 (segment plan / start-frame prompts)
 
@@ -279,3 +289,32 @@ Rejected / failure found this run:
 - Do not scrape the segment plan out of HTML later. The plan is authored as
   `build/_temp/segment-plan.json` and rendered by
   `build/_temp/build-segment-plan.mjs`, so steps 5.0 and 6.0 read the data.
+
+## Findings — idea-003, step 1.0 (promotion sheet, second completion re-run)
+
+Re-run with all six hero stills already accepted on disk. No pixels were
+regenerated; this pass was pure QA plus an index rebuild.
+
+Accepted:
+- All six PNGs (`hero-01-precious-holy-spirit-dove`,
+  `hero-02-the-ark-on-the-desert-ridge`, `hero-03-the-gathering-at-dusk`,
+  `hero-04b-the-deluge-v2`, `hero-05-the-dove-and-the-olive-leaf`,
+  `hero-06-the-rainbow-covenant`) verified with `sips` at exactly 576x1024 and
+  re-opened and read one by one: dove descending in a warm-gold void; the
+  gopher-wood hull in the cracked valley; the dusk procession (lions + gazelles
+  left, wolves + sheep right, lantern glow at the ark door); the sealed door
+  with rain, torches and the silhouetted family; the dove on Noah's forearm with
+  the olive leaf; the family of eight beneath the rainbow on Ararat.
+- No stray on-screen text on any frame — the step-1.0 "STORM LIGHT" title-card
+  defect did not recur, confirming that physical light wording plus
+  "unlettered and clean" holds.
+- `node sheet.mjs` rebuilt `build/promotion-sheet/index.html` to 6/6 with the
+  shared navigation menu intact; the driver's `skip <slug> (already present)`
+  branch means a re-run can never silently replace an accepted still.
+
+Rejected / avoided this run:
+- Do not re-render an accepted hero unit just because the node ran again; the
+  idempotent driver plus a manual read of every PNG is the correct QA path.
+- Do not trust the run log for QA — the six files were opened and looked at
+  before the sheet was declared complete, and monitor lines were posted at each
+  10% milestone of the QA pass.

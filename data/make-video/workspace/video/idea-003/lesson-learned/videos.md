@@ -78,3 +78,18 @@ Rejected / failure found this run:
 - Do not put two actions or two camera moves in one segment ("he waves and then
   walks away while the camera cranes and pans") — that is the jitter/warp
   pattern the video lessons already warn about. Each segment gets one beat.
+
+### Re-run verification — idea-003, step 4.0 (segment plan)
+
+- Step 4.0 was re-executed after the faces / clothes / places sheets were
+  rebuilt. Nothing in the plan had to change: every referenced slug (6 hero
+  units, 10 faces, 10 wardrobe sheets, 6 places = 32 files) still exists on
+  disk, all 16 start-frame prompts and all 16 video prompts are unique, and
+  re-rendering `build/_temp/build-segment-plan.mjs` produced a byte-identical
+  `build/segment-plan/index.html` (shared nav kept, 16 cards).
+- Rule: keep the plan in `build/_temp/segment-plan.json` and render the sheet
+  from it — a re-run is then a cheap idempotent diff instead of a rewrite, and
+  steps 5.0–9.0 keep consuming stable slugs.
+- Rule: before publishing the plan, validate every reference path on disk
+  (hero → place → face → wardrobe) and assert unique segment slugs; a missing
+  wardrobe PNG is the easiest way to break step 5.0 silently.
