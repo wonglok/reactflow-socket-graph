@@ -1,9 +1,15 @@
 {
   "version": 1,
   "project": "make-video",
-  "updatedAt": "2026-12-14T01:11:12.785Z",
+  "updatedAt": "2026-12-14T04:57:00.939Z",
   "memory": {
-    "collections": {},
-    "keyValues": {}
+    "collections": {
+      "storyboard-shots": [],
+      "storyboard-continuity": []
+    },
+    "keyValues": {
+      "storyboard-style": [],
+      "storyboard-progress": []
+    }
   }
 }

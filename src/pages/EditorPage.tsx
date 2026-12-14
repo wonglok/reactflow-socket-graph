@@ -78,9 +78,9 @@ export default function EditorPage() {
     runGraph,
   } = useGraphStore();
 
-  const [sidebarTab, setSidebarTab] = useState<
-    "agent" | "source" | "workspace"
-  >("source");
+  const [sidebarTab, setSidebarTab] = useState<"source" | "workspace">(
+    "source"
+  );
   const [showSidebar, setShowSidebar] = useState(true);
   const [showManifest, setShowManifest] = useState(false);
   const [projectTitle, setProjectTitle] = useState<string | null>(null);
@@ -232,12 +232,9 @@ export default function EditorPage() {
 
         <div className="flex items-center gap-2">
           <button
-            onClick={() => {
-              setSidebarTab("agent");
-              setShowSidebar(true);
-            }}
+            onClick={() => setShowSidebar(true)}
             className={`flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
-              showSidebar && sidebarTab === "agent"
+              showSidebar
                 ? "border-orange-200 bg-orange-50 text-orange-700"
                 : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
             }`}
@@ -328,18 +325,6 @@ export default function EditorPage() {
             <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
               <button
                 type="button"
-                onClick={() => setSidebarTab("agent")}
-                className={`flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-[11px] font-medium transition ${
-                  sidebarTab === "agent"
-                    ? "bg-orange-50 text-orange-700"
-                    : "text-slate-500 hover:bg-slate-50 hover:text-slate-700"
-                }`}
-              >
-                <Bot className="h-3.5 w-3.5" />
-                Manifest Agent
-              </button>
-              <button
-                type="button"
                 onClick={() => setSidebarTab("source")}
                 className={`flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-[11px] font-medium transition ${
                   sidebarTab === "source"
@@ -373,9 +358,7 @@ export default function EditorPage() {
             </div>
 
             <div className="min-h-0 flex-1">
-              {sidebarTab === "agent" ? (
-                <AgentChatPanel onClose={() => setShowSidebar(false)} />
-              ) : sidebarTab === "workspace" ? (
+              {sidebarTab === "workspace" ? (
                 <WorkspacePanel
                   projectId={projectId}
                   onClose={() => setShowSidebar(false)}
@@ -383,6 +366,10 @@ export default function EditorPage() {
               ) : (
                 <SourcePanel onClose={() => setShowSidebar(false)} />
               )}
+            </div>
+
+            <div className="h-[45%] min-h-[240px] shrink-0">
+              <AgentChatPanel onClose={() => setShowSidebar(false)} />
             </div>
           </div>
         )}

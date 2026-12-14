@@ -123,16 +123,16 @@ export default defineHandler(async (event) => {
         error.kind === "aborted"
           ? 499
           : error.kind === "timeout"
-          ? 504
-          : 502;
+            ? 504
+            : 502;
       return json(
         {
           error:
             error.kind === "aborted"
               ? "Harness run was aborted."
               : error.kind === "timeout"
-              ? "Harness run timed out."
-              : `Harness failed: ${error.message}. Check that the \`claude\` CLI is installed and authenticated, and that the harness model is available.`,
+                ? "Harness run timed out."
+                : `Harness failed: ${error.message}. Check that the \`claude\` CLI is installed and authenticated, and that the harness model is available.`,
         },
         status
       );

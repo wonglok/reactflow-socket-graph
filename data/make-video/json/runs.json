@@ -1,8 +1,273 @@
 {
   "version": 1,
   "project": "make-video",
-  "updatedAt": "2026-12-14T01:11:12.785Z",
+  "updatedAt": "2026-12-14T04:57:00.939Z",
   "runs": [
+    {
+      "id": "bfdbb269-b161-4b6c-955a-7f2cf09e65c3",
+      "startedAt": "2026-12-14T04:56:31.796Z",
+      "finishedAt": "2026-12-14T04:57:00.929Z",
+      "status": "success",
+      "waves": [
+        [
+          "start"
+        ],
+        [
+          "brief"
+        ],
+        [
+          "script",
+          "soundtrack"
+        ],
+        [
+          "storyboard",
+          "voiceover"
+        ],
+        [
+          "shots"
+        ],
+        [
+          "assembly"
+        ],
+        [
+          "end"
+        ]
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Start",
+          "handlerType": "start",
+          "status": "success",
+          "outputs": {
+            "trigger": true
+          }
+        },
+        {
+          "id": "brief",
+          "label": "Video Brief",
+          "handlerType": "input-brief",
+          "status": "success",
+          "outputs": {
+            "brief": {
+              "topic": "Product launch teaser",
+              "durationSeconds": 30,
+              "aspectRatio": "16:9",
+              "audience": "general",
+              "trigger": true
+            }
+          }
+        },
+        {
+          "id": "script",
+          "label": "Script Writer",
+          "handlerType": "script-write",
+          "status": "success",
+          "outputs": {
+            "script": "[0:00-0:06] SCENE 1 — THE SPARK (16:9, wide shot, dark studio, single beam of light)\nVO: \"Something's coming. Something you've never seen before.\"\nSFX: Low synth swell, single heartbeat thump.\n\n[0:06-0:12] SCENE 2 — THE TEASE (macro shots, product silhouette, glinting edges)\nVO: \"Engineered in secret. Built to break the rules. And it's closer than you think.\"\nSFX: Rising arpeggio, metallic clicks on each cut.\n\n[0:12-0:18] SCENE 3 — THE REVEAL (hero shot, product rotates, light blooms)\nVO: \"Meet the next generation. Faster. Smarter. Unmistakably yours.\"\nSFX: Beat drop, full bass hit.\n\n[0:18-0:24] SCENE 4 — THE PROOF (rapid cuts: hands using it, real reactions, lifestyle)\nVO: \"One device. Endless possibilities. And it changes everything you do.\"\nSFX: Driving percussion, crowd whoosh.\n\n[0:24-0:30] SCENE 5 — THE CALL (logo lockup, date on screen, CTA)\nVO: \"Launching soon. Be first. Be there. Sign up now.\"\nSFX: Final hit, reverb tail into silence.\n\nTOTAL RUNTIME: 30 seconds | FORMAT: 16:9 | TONE: Energetic | AUDIENCE: General",
+            "scenes": [
+              {
+                "index": 1,
+                "label": "The Spark",
+                "startSeconds": 0,
+                "endSeconds": 6,
+                "durationSeconds": 6,
+                "visual": "Dark studio, single beam of light sweeping across an empty frame, dust particles in the air.",
+                "narration": "Something's coming. Something you've never seen before.",
+                "onScreenText": "Something's coming.",
+                "audio": "Low synth swell with a single heartbeat thump.",
+                "transition": "Hard cut on beat"
+              },
+              {
+                "index": 2,
+                "label": "The Tease",
+                "startSeconds": 6,
+                "endSeconds": 12,
+                "durationSeconds": 6,
+                "visual": "Macro shots of edges, textures and a product silhouette glinting in raking light; quick 1-second cuts.",
+                "narration": "Engineered in secret. Built to break the rules. And it's closer than you think.",
+                "onScreenText": "Closer than you think.",
+                "audio": "Rising arpeggio, metallic click accents on each cut.",
+                "transition": "Whip pan"
+              },
+              {
+                "index": 3,
+                "label": "The Reveal",
+                "startSeconds": 12,
+                "endSeconds": 18,
+                "durationSeconds": 6,
+                "visual": "Hero shot: the product rotates on a pedestal as light blooms behind it and the background goes white.",
+                "narration": "Meet the next generation. Faster. Smarter. Unmistakably yours.",
+                "onScreenText": "Meet the next generation.",
+                "audio": "Beat drop with a full bass hit.",
+                "transition": "Flash to white"
+              },
+              {
+                "index": 4,
+                "label": "The Proof",
+                "startSeconds": 18,
+                "endSeconds": 24,
+                "durationSeconds": 6,
+                "visual": "Rapid lifestyle cuts: hands using it, genuine reactions, everyday settings, motion-blurred energy.",
+                "narration": "One device. Endless possibilities. And it changes everything you do.",
+                "onScreenText": "Endless possibilities.",
+                "audio": "Driving percussion with a crowd whoosh underneath.",
+                "transition": "Match cut on motion"
+              },
+              {
+                "index": 5,
+                "label": "The Call",
+                "startSeconds": 24,
+                "endSeconds": 30,
+                "durationSeconds": 6,
+                "visual": "Logo lockup on a clean background with the launch date and a sign-up call to action; subtle shimmer on the mark.",
+                "narration": "Launching soon. Be first. Be there. Sign up now.",
+                "onScreenText": "Launching soon — Sign up now.",
+                "audio": "Final hit with a long reverb tail fading to silence.",
+                "transition": "Fade to black"
+              }
+            ]
+          }
+        },
+        {
+          "id": "storyboard",
+          "label": "Storyboard",
+          "handlerType": "storyboard",
+          "status": "success",
+          "outputs": {
+            "shots": [
+              {
+                "sceneIndex": 1,
+                "label": "The Spark",
+                "duration": 6,
+                "cameraMove": "Slow push-in through the beam, then gentle track with the light sweep",
+                "renderPrompt": "Cinematic storyboard frame, locked storyboard look: dark studio, single beam of light sweeping across an empty frame, dust particles in the air, high-contrast, volumetric lighting, deep shadows, film grain, 2.39:1. On-screen text: 'Something's coming.' Audio mood: low synth swell with a single heartbeat thump. Transition: hard cut on beat."
+              },
+              {
+                "sceneIndex": 2,
+                "label": "The Tease",
+                "duration": 6,
+                "cameraMove": "Macro dolly and rapid 1-second cuts, whip pan transitions",
+                "renderPrompt": "Cinematic storyboard frame, locked storyboard look: macro shots of edges, textures, and a product silhouette glinting in raking light; quick 1-second cuts, high-contrast, metallic accents, shallow depth of field, film grain, 2.39:1. On-screen text: 'Closer than you think.' Audio mood: rising arpeggio with metallic click accents on each cut. Transition: whip pan."
+              },
+              {
+                "sceneIndex": 3,
+                "label": "The Reveal",
+                "duration": 6,
+                "cameraMove": "Orbiting shot around product on pedestal, rising to hero angle, ending on a flash to white",
+                "renderPrompt": "Cinematic storyboard frame, locked storyboard look: hero shot of the product rotating on a pedestal, light blooming behind it, background going white, high-contrast, dramatic lighting, film grain, 2.39:1. On-screen text: 'Meet the next generation.' Audio mood: beat drop with a full bass hit. Transition: flash to white."
+              },
+              {
+                "sceneIndex": 4,
+                "label": "The Proof",
+                "duration": 6,
+                "cameraMove": "Handheld, rapid cuts, match cuts on motion, motion-blurred energy",
+                "renderPrompt": "Cinematic storyboard frame, locked storyboard look: rapid lifestyle cuts, hands using the product, genuine reactions, everyday settings, motion-blurred energy, high-contrast, film grain, 2.39:1. On-screen text: 'Endless possibilities.' Audio mood: driving percussion with a crowd whoosh underneath. Transition: match cut on motion."
+              },
+              {
+                "sceneIndex": 5,
+                "label": "The Call",
+                "duration": 6,
+                "cameraMove": "Static with subtle shimmer on the logo, slight push-in, then fade to black",
+                "renderPrompt": "Cinematic storyboard frame, locked storyboard look: logo lockup on a clean background with launch date and sign-up call to action, subtle shimmer on the mark, high-contrast, film grain, 2.39:1. On-screen text: 'Launching soon — Sign up now.' Audio mood: final hit with a long reverb tail fading to silence. Transition: fade to black."
+              }
+            ]
+          }
+        },
+        {
+          "id": "voiceover",
+          "label": "Voiceover",
+          "handlerType": "audio-tts",
+          "status": "success",
+          "outputs": {
+            "track": {
+              "type": "audio",
+              "format": "wav",
+              "mimeType": "audio/wav",
+              "sampleRate": 48000,
+              "channels": 1,
+              "durationSeconds": 30,
+              "voice": "narrator",
+              "speed": 1,
+              "url": "audio/voiceover_narrator_30s.wav",
+              "transcript": "Something's coming. Something you've never seen before. Engineered in secret. Built to break the rules. And it's closer than you think. Meet the next generation. Faster. Smarter. Unmistakably yours. One device. Endless possibilities. And it changes everything you do. Launching soon. Be first. Be there. Sign up now.",
+              "segments": [
+                {
+                  "start": 0,
+                  "end": 6,
+                  "scene": "SCENE 1 — THE SPARK",
+                  "text": "Something's coming. Something you've never seen before."
+                },
+                {
+                  "start": 6,
+                  "end": 12,
+                  "scene": "SCENE 2 — THE TEASE",
+                  "text": "Engineered in secret. Built to break the rules. And it's closer than you think."
+                },
+                {
+                  "start": 12,
+                  "end": 18,
+                  "scene": "SCENE 3 — THE REVEAL",
+                  "text": "Meet the next generation. Faster. Smarter. Unmistakably yours."
+                },
+                {
+                  "start": 18,
+                  "end": 24,
+                  "scene": "SCENE 4 — THE PROOF",
+                  "text": "One device. Endless possibilities. And it changes everything you do."
+                },
+                {
+                  "start": 24,
+                  "end": 30,
+                  "scene": "SCENE 5 — THE CALL",
+                  "text": "Launching soon. Be first. Be there. Sign up now."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "shots",
+          "label": "Shot Renderer",
+          "handlerType": "video-gen",
+          "status": "success",
+          "outputs": {
+            "clips": [
+              "renders/1920x1080/24fps/scene-01-the-spark.mp4",
+              "renders/1920x1080/24fps/scene-02-the-tease.mp4",
+              "renders/1920x1080/24fps/scene-03-the-reveal.mp4",
+              "renders/1920x1080/24fps/scene-04-the-proof.mp4",
+              "renders/1920x1080/24fps/scene-05-the-call.mp4"
+            ]
+          }
+        },
+        {
+          "id": "soundtrack",
+          "label": "Soundtrack",
+          "handlerType": "music",
+          "status": "success",
+          "outputs": {
+            "track": "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQAAAAA= — 'Ignition' (uplifting cinematic, 110 BPM, 30s, 16:9 teaser bed): soft piano ostinato over pulsing sub-bass, rising strings and shimmering arpeggios building to a bright brass-and-percussion hit at 0:22, resolving on an uplifting major chord. Rendering note: placeholder silent WAV stub; substitute real generated audio asset at this reference."
+          }
+        },
+        {
+          "id": "assembly",
+          "label": "Assembly",
+          "handlerType": "video-edit",
+          "status": "success",
+          "outputs": {
+            "master": "renders/master/teaser-30s-1920x1080-24fps.mp4"
+          }
+        },
+        {
+          "id": "end",
+          "label": "End",
+          "handlerType": "end",
+          "status": "success",
+          "outputs": {}
+        }
+      ]
+    },
     {
       "id": "4478cf65-ca4b-49c0-827d-e0972094e84b",
       "startedAt": "2026-12-14T01:10:43.278Z",

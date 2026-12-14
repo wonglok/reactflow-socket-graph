@@ -80,8 +80,8 @@ export default defineHandler(async (event) => {
     body.mode === "manifest"
       ? "manifest"
       : body.mode === "node"
-      ? "node"
-      : "assistant";
+        ? "node"
+        : "assistant";
   const source = typeof body.source === "string" ? body.source : undefined;
   const model =
     typeof body.model === "string"
@@ -120,13 +120,13 @@ export default defineHandler(async (event) => {
         ? error.kind === "aborted"
           ? 499
           : error.kind === "timeout"
-          ? 504
-          : 502
+            ? 504
+            : 502
         : error instanceof AgentConfigError
-        ? 503
-        : error instanceof SyntaxError
-        ? 400
-        : 500;
+          ? 503
+          : error instanceof SyntaxError
+            ? 400
+            : 500;
     return json(
       {
         error:
