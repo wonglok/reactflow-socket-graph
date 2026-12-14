@@ -73,8 +73,6 @@ Canonical order, separated by blank lines:
 ### node: <node_id>
 label: <Human Label>
 slug: <kebab-case-slug>
-config:
-  key: <JSON value>
 input:
   <socketName>: <kind>
 output:
@@ -90,7 +88,6 @@ Field rules (in canonical order):
 | `### node: <id>` | yes | Starts the block. Id must match `[A-Za-z_][A-Za-z0-9_-]*`. Unique in the document. |
 | `label` | recommended | Human-readable name. Defaults to the humanized id. |
 | `slug` | recommended | Lowercase kebab-case metadata (`handlerType`). Defaults to `manual-node`. Normalized to kebab-case. |
-| `config` | optional | Flat key/value data passed to the node's agent. |
 | `input` | optional | Input socket declarations. |
 | `output` | optional | Output socket declarations. |
 | `agent` | optional | Instructions the node's LLM executes at runtime. |
@@ -181,42 +178,24 @@ output:
 
 ## Config
 
-`config:` is flat key/value data made available to the node's agent. It is not
-topology and is never a substitute for sockets.
+All config lives in one top-level `### config` block. Node blocks do **not**
+support `config:`; writing `config:` inside a node produces a diagnostic and is
+ignored. Config is never a substitute for sockets or topology.
 
-```text
-config:
-  userId: "usr_42"
-  weight: 0.6
-  windowDays: 30
-  enabled: true
-  template: "Lead Score: {{score}} pts"
-  flags: ["a", "b"]
-  options: {"retries": 2}
-```
-
-- Values are parsed as JSON when valid, otherwise kept as a raw string.
-- Quote strings in JSON style. Numbers, booleans, arrays, and objects use JSON.
-- Nested objects must be single-line JSON.
-- `config: {"weight": 0.6}` is accepted, but the indented block is canonical.
-
-### Top-level config
-
-A `### config` block at the top level declares shared defaults that **every
-node inherits**. A node's own `config:` overrides the inherited value for that
-key; other inherited keys remain available to the node.
+A `### config` block declares shared values that **every node inherits**:
 
 ```text
 ### config
   server: "lok-macbookpro-m4.tail54627f.ts.net"
   apiKeyEnv: "REMOTE_UNSLOTH_API_KEY"
   steps: 14
+  userId: "usr_42"
+  flags: ["a", "b"]
+  options: {"retries": 2}
 
 ### node: promotion_sheet
 label: Promotion Sheet
 slug: image-flux-ai
-config:
-  resolution: "576 x 1024"
 input:
   trigger: boolean
 output:
@@ -227,8 +206,10 @@ agent:
 
 - Place `### config` immediately after the optional title and before the first
   node block. Its body is indented two spaces, one `key: value` per line.
-- Values follow the same rules as node `config:` (JSON when valid, otherwise a
-  raw string).
+- Values are parsed as JSON when valid, otherwise kept as a raw string. Quote
+  strings in JSON style; numbers, booleans, arrays, and objects use JSON.
+- Nested objects written inline must be single-line JSON. Prefer indented
+  sub-config blocks.
 - Indent nested keys two spaces deeper under a `key:` line to create a
   sub-config object. Access nested values with token paths:
 
@@ -244,12 +225,12 @@ agent:
 - Use `@config.segment_plan.buildDir` in agent instructions to read a nested
   value. Any depth is allowed.
 - A sub-config whose name matches a node id is also flattened into that node's
-  top-level config, so `@config.buildDir` works inside `segment_plan` as well,
+  resolved config, so `@config.buildDir` works inside `segment_plan` as well,
   and its entries override shared keys for that node.
 - The legacy flat form `<node_id>.<key>: value` is still accepted but prefer
   indented sub-config blocks.
-- Do not repeat inherited keys inside every node; write shared values once in
-  `### config` and only node-specific overrides in the node's `config:`.
+- Do not repeat shared values inside nodes; write shared values once in
+  `### config` and use node-named sub-configs for node-specific values.
 - `## config` is accepted as an alias, but always emit `### config`.
 
 ## Agent instructions
@@ -419,8 +400,7 @@ Emit this style so `Format` is a no-op:
 2. Optional `### config` block (when shared config exists), followed by a blank
    line.
 3. One `### node:` block per node in flow order, separated by blank lines.
-4. Field order inside a node: `label`, `slug`, `config`, `input`, `output`,
-   `agent`.
+4. Field order inside a node: `label`, `slug`, `input`, `output`, `agent`.
 5. Two-space indentation for config, socket, and `agent` bodies.
 6. Section order: `### config`, nodes, `## collections`, `## key-values`,
    `## guardrails`, `## edges`.
@@ -460,6 +440,7 @@ Emit this style so `Format` is a no-op:
 | Comment with `# ...` | Use `// ...`; `#` is a heading |
 | Two wires into `topic: string` | Declare `topic: string[]` or remove one |
 | Guardrail used but not defined | Add `### guardrail: name` under `## guardrails` |
+| Node-level `config:` inside `### node:` | Declare values in the top-level `### config` block |
 
 ## Examples
 
@@ -479,8 +460,6 @@ agent:
 ### node: greet
 label: Greet
 slug: text-template
-config:
-  name: "World"
 input:
   trigger: boolean
 output:
@@ -504,23 +483,26 @@ agent:
 ### Example: optional sockets, defaults, and multi-wire inputs
 
 ```text
+### config
+  profile_scorer:
+    weight: 0.6
+  activity_scorer:
+    windowDays: 30
+
 ### node: profile_scorer
 label: Profile Scorer
 slug: score-profile
-config:
-  weight: 0.6
 input:
   userId: string
 output:
   points: number
 agent:
-  Score @input.userId by profile completeness -> @output.points.
+  Score @input.userId by profile completeness with weight
+  @config.profile_scorer.weight -> @output.points.
 
 ### node: activity_scorer
 label: Activity Scorer
 slug: score-activity
-config:
-  windowDays: 30
 input:
   userId: string
   region?: string = "us"
@@ -528,7 +510,8 @@ input:
 output:
   points: number
 agent:
-  Score @input.userId over the configured window -> @output.points.
+  Score @input.userId over @config.activity_scorer.windowDays days
+  -> @output.points.
 
 ### node: aggregate
 label: Aggregate Scores
@@ -662,6 +645,15 @@ Follow this style exactly (a complete, valid document):
 ```text
 # Lead Scoring Flow
 
+### config
+  user:
+    userId: "usr_42"
+  scoring:
+    weight: 0.6
+    windowDays: 30
+  badge:
+    template: "Lead Score: {{score}} pts"
+
 ### node: start
 label: Start
 slug: start
@@ -673,38 +665,34 @@ agent:
 ### node: user_source
 label: User Context
 slug: input-user
-config:
-  userId: "usr_42"
 input:
   trigger: boolean
 output:
   userId: string
 agent:
-  Load the current user -> @output.
+  Load user @config.user.userId -> @output.
 
 ### node: profile_score
 label: Profile Score
 slug: score-profile
-config:
-  weight: 0.6
 input:
   userId: string
 output:
   points: number
 agent:
-  Read @user_source and score @input.userId -> @output.
+  Read @user_source and score @input.userId with weight
+  @config.scoring.weight -> @output.
 
 ### node: activity_score
 label: Activity Score
 slug: score-activity
-config:
-  windowDays: 30
 input:
   userId: string
 output:
   points: number
 agent:
-  Read @user_source and score recent activity -> @output.
+  Read @user_source and score recent activity over
+  @config.scoring.windowDays days -> @output.
 
 ### node: sum_scores
 label: Aggregate Score
@@ -719,14 +707,12 @@ agent:
 ### node: format_badge
 label: Format Badge
 slug: text-template
-config:
-  template: "Lead Score: {{score}} pts"
 input:
   score: string
 output:
   label: string
 agent:
-  Format @input.score with @sum_scores -> @output.
+  Format @input.score with @config.badge.template and @sum_scores -> @output.
 
 ### node: end
 label: End

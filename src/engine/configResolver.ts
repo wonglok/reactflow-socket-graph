@@ -11,14 +11,12 @@ function isPlainRecord(value: unknown): value is Record<string, unknown> {
  * objects (e.g. `segment_plan.buildDir`). A nested group named after a node
  * is also flattened into that node's top-level keys so `config.buildDir`
  * works, while `config.segment_plan.buildDir` remains available. Legacy flat
- * `<nodeId>.<key>` entries are still accepted. The node's own `localConfig`
- * overrides everything.
+ * `<nodeId>.<key>` entries are still accepted.
  */
 export function resolveConfigForNode(
   manifestConfig: Record<string, unknown> | undefined,
   nodeIds: Iterable<string>,
-  nodeId: string,
-  localConfig?: Record<string, unknown>
+  nodeId: string
 ): Record<string, unknown> {
   const ids = new Set(nodeIds);
   const effective: Record<string, unknown> = {};
@@ -58,7 +56,7 @@ export function resolveConfigForNode(
     Object.assign(effective, groups.get(nodeId));
   }
 
-  return { ...effective, ...(localConfig ?? {}) };
+  return effective;
 }
 
 /** Resolve a node's effective config from the manifest. */
@@ -69,8 +67,7 @@ export function resolveNodeConfig(
   return resolveConfigForNode(
     manifest.config,
     manifest.nodes.map((candidate) => candidate.id),
-    node.id,
-    node.data.config
+    node.id
   );
 }
 

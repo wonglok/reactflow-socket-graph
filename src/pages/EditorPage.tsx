@@ -162,7 +162,6 @@ export default function EditorPage() {
         text:
           "Score the user from @input.userId using a 10-day activity window " +
           "and return the points -> @output.",
-        config: { windowDays: 10 },
         inputs: [
           {
             id: "userId",

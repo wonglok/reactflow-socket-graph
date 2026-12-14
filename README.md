@@ -31,7 +31,8 @@ and rebuilds the React Flow canvas deterministically.
 
 - Format reference: [`syntax.md`](./syntax.md)
 - Seed document: `src/data/sampleSource.ts`
-- Canonical node fields: `label:`, `slug:`, `config:`, `input:`, `output:`, `agent:`
+- Canonical node fields: `label:`, `slug:`, `input:`, `output:`, `agent:`.
+  Node-level `config:` is not supported; all config lives in `### config`.
 - Canonical topology: a `## edges` section with
   `@source.output.handle -> @target.inputs.handle` lines. Inline
   `userId: string <- @user_source.userId` is still accepted as a shorthand.
@@ -40,7 +41,7 @@ and rebuilds the React Flow canvas deterministically.
 - Typed memory: `## collections` declares object collections and
   `## key-values` declares typed key-value stores, both validated at runtime.
 - Shared config: a top-level `### config` block declares defaults inherited by
-  every node; a node's own `config:` overrides matching keys.
+  every node; nested sub-config groups are read with `@config.<group>.<key>`.
 - Slugs, guardrail names, and memory names are normalized to lowercase
   kebab-case (`score-profile`, `score-in-range`, `score-history`).
 - Every ordinary node is executed from its `agent:` text. The runtime sends the
@@ -60,29 +61,32 @@ and rebuilds the React Flow canvas deterministically.
 
 ## Top-level Config
 
-Declare shared defaults once in a `### config` block at the top level. Every
-node inherits those keys at runtime, and a node's own `config:` overrides any
-matching keys:
+Declare config once in a `### config` block at the top level. Every node
+inherits those keys at runtime. Node blocks do not support `config:`; a
+node-level `config:` produces a diagnostic and is ignored.
 
 ```text
-# Shared defaults
+# Shared config
 
 ### config
   server: "lok-macbookpro-m4.tail54627f.ts.net"
   apiKeyEnv: "REMOTE_UNSLOTH_API_KEY"
   steps: 14
+  promotion_sheet:
+    resolution: "576 x 1024"
 
 ### node: promotion_sheet
 label: Promotion Sheet
 slug: image-flux-ai
-config:
-  resolution: "576 x 1024"
-...
+input:
+  trigger: boolean
+output:
+  promotionSheet: string
+agent:
+  Generate the promotion sheet -> @output.promotionSheet.
 ```
 
-`promotion_sheet` receives `{ server, apiKeyEnv, steps: 14, resolution }`;
-`steps` and `resolution` come from its own config. `## config` is accepted as
-an alias for `### config`.
+`## config` is accepted as an alias for `### config`.
 
 ### Nested sub-config
 
@@ -104,9 +108,9 @@ agent:
 ```
 
 Nested groups are inherited as objects by every node. A sub-config named after
-a node id is also flattened into that node's config, so `@config.buildDir`
-works there and its entries override shared keys for that node. The legacy
-`<node_id>.<key>` flat form is still accepted.
+a node id is also flattened into that node's resolved config, so
+`@config.buildDir` works there and its entries override shared keys for that
+node. The legacy `<node_id>.<key>` flat form is still accepted.
 
 ## Guardrails
 

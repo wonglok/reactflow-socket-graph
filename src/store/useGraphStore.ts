@@ -91,7 +91,6 @@ function mergeNodes(next: GraphNode[], previous: GraphNode[]): GraphNode[] {
         data.label,
         data.inputs,
         data.outputs,
-        data.config,
       ]);
     const changed = structure(old.data) !== structure(node.data);
 

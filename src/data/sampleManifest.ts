@@ -12,7 +12,6 @@ export const SAMPLE_MANIFEST: ReactFlowGraphManifest = {
         handlerType: "input-user",
         label: "User Context",
         text: "@output\n// emits userId",
-        config: { userId: "usr_42" },
         inputs: [],
         outputs: [{ id: "userId", label: "User ID", kind: "string" }],
       },
@@ -25,7 +24,6 @@ export const SAMPLE_MANIFEST: ReactFlowGraphManifest = {
         handlerType: "score-profile",
         label: "Profile Score",
         text: "@input.userId -> @output\n@user_source",
-        config: { weight: 0.6 },
         inputs: [
           {
             id: "userId",
@@ -45,7 +43,6 @@ export const SAMPLE_MANIFEST: ReactFlowGraphManifest = {
         handlerType: "score-activity",
         label: "Activity Score",
         text: "@input.userId -> @output\n@user_source",
-        config: { windowDays: 30 },
         inputs: [
           {
             id: "userId",
@@ -85,7 +82,6 @@ export const SAMPLE_MANIFEST: ReactFlowGraphManifest = {
         handlerType: "text-template",
         label: "Format Badge",
         text: "@input.score -> @output\n@sum_scores",
-        config: { template: "Lead Score: {{score}} pts" },
         inputs: [
           {
             id: "score",

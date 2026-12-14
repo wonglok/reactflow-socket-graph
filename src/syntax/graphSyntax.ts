@@ -98,7 +98,6 @@ interface NodeAccumulator {
   duplicate: boolean;
   label?: string;
   handler?: string;
-  config: Record<string, unknown>;
   inputs: SocketDefinition[];
   outputs: SocketDefinition[];
   inputSpans: Map<string, SocketSourceSpan>;
@@ -515,7 +514,6 @@ export function parseGraphSource(source: string): ParsedGraph {
       inputs: current.inputs,
       outputs: current.outputs,
     };
-    if (Object.keys(current.config).length > 0) data.config = current.config;
     if (current.logic?.trim()) data.text = current.logic;
 
     nodes.push({
@@ -895,7 +893,7 @@ export function parseGraphSource(source: string): ParsedGraph {
         atTop &&
         (NODE_HEADER.test(rawLine) ||
           /^#{1,6}\s/.test(text) ||
-          /^(label|slug|handler|config|input|output|agent|logic)\s*:/i.test(
+          /^(label|slug|handler|input|output|agent|logic)\s*:/i.test(
             text
           ));
 
@@ -907,66 +905,6 @@ export function parseGraphSource(source: string): ParsedGraph {
     current.logic = trimBlankLines(freeLines.join("\n"));
     current.logicEndLine = freeIndex;
     return freeIndex;
-  };
-
-  const parseConfig = (
-    current: NodeAccumulator,
-    rest: string,
-    keyIndex: number,
-    keyIndent: number
-  ): number => {
-    const trimmed = rest.trim();
-
-    if (trimmed.startsWith("{")) {
-      if (trimmed.endsWith("}")) {
-        try {
-          const parsed = JSON.parse(trimmed) as unknown;
-          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-            Object.assign(current.config, parsed);
-            return keyIndex + 1;
-          }
-        } catch {
-          // Fall through to the line-oriented block parser.
-        }
-      }
-
-      const read = readBracedLines(lines, keyIndex);
-      if (read.error) error(read.error, keyIndex, current.id);
-      for (const line of read.lines) {
-        const text = line.raw.trim();
-        if (!text || text.startsWith("//")) continue;
-        const meta = text.match(META_LINE);
-        if (!meta) {
-          error(`Cannot parse config line "${text}"`, line.index, current.id);
-          continue;
-        }
-        current.config[meta[1]] = parseValue(meta[2]);
-      }
-      return read.nextIndex;
-    }
-
-    if (trimmed) {
-      const meta = trimmed.match(META_LINE);
-      if (meta) {
-        current.config[meta[1]] = parseValue(meta[2]);
-        return keyIndex + 1;
-      }
-      error(`Cannot parse config "${trimmed}"`, keyIndex, current.id);
-      return keyIndex + 1;
-    }
-
-    const read = readIndentedLines(lines, keyIndex, keyIndent);
-    for (const line of read.lines) {
-      const text = line.raw.trim();
-      if (!text || text.startsWith("//")) continue;
-      const meta = text.match(META_LINE);
-      if (!meta) {
-        error(`Cannot parse config line "${text}"`, line.index, current.id);
-        continue;
-      }
-      current.config[meta[1]] = parseValue(meta[2]);
-    }
-    return read.nextIndex;
   };
 
   const parseSockets = (
@@ -1250,7 +1188,6 @@ export function parseGraphSource(source: string): ParsedGraph {
         id,
         headerLine: index,
         duplicate,
-        config: {},
         inputs: [],
         outputs: [],
         inputSpans: new Map(),
@@ -1290,7 +1227,12 @@ export function parseGraphSource(source: string): ParsedGraph {
           continue;
         }
         if (key === "config") {
-          index = parseConfig(acc, rest, index, indent);
+          warn(
+            "Node-level config is not supported; declare values under ### config",
+            index,
+            acc.id
+          );
+          index++;
           continue;
         }
         if (key === "input" || key === "output") {
@@ -1318,7 +1260,7 @@ export function parseGraphSource(source: string): ParsedGraph {
       continue;
     }
 
-    warn("Unexpected indented line (is it under input/output/config?)", index, acc.id);
+    warn("Unexpected indented line (is it under input/output?)", index, acc.id);
     index++;
   }
 
@@ -1787,14 +1729,6 @@ export function serializeNodeBlock(node: GraphNode): string {
   const lines: string[] = [`### node: ${node.id}`];
   lines.push(`label: ${formatText(node.data.label)}`);
   lines.push(`slug: ${normalizeSlug(node.data.handlerType) || "manual-node"}`);
-
-  const configEntries = Object.entries(node.data.config ?? {});
-  if (configEntries.length > 0) {
-    lines.push("config:");
-    for (const [key, value] of configEntries) {
-      lines.push(`  ${key}: ${formatValue(value)}`);
-    }
-  }
 
   if (node.data.inputs.length > 0) {
     lines.push("input:");

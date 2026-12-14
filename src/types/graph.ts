@@ -25,7 +25,6 @@ export interface SocketNodeData extends Record<string, unknown> {
   label: string;
   /** Free-form editable body. Supports @input.socketId, @config.key, @output and @nodeId tokens. */
   text?: string;
-  config?: Record<string, unknown>;
   inputs: SocketDefinition[];
   outputs: SocketDefinition[];
   status?: NodeExecutionStatus;

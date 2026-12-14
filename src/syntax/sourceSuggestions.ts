@@ -47,12 +47,6 @@ const FIELD_ITEMS: Array<Omit<SourceSuggestion, "key">> = [
     kind: "field",
   },
   {
-    label: "config:",
-    insert: "config:",
-    description: "Configuration passed to the node agent",
-    kind: "field",
-  },
-  {
     label: "input:",
     insert: "input:",
     description: "Input sockets and wires",
@@ -577,8 +571,7 @@ export function buildSourceSuggestions(
       ? resolveConfigForNode(
           context.config,
           context.nodes.map((node) => node.id),
-          currentNode.id,
-          currentNode.data.config
+          currentNode.id
         )
       : {};
     const items = Object.entries(effectiveConfig)

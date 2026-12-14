@@ -155,8 +155,7 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
           config={resolveConfigForNode(
             globalConfig,
             nodes.map((node) => node.id),
-            id,
-            data.config
+            id
           )}
           placeholder={defaultText(data.inputs)}
         />
