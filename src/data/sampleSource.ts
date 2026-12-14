@@ -1,10 +1,13 @@
 export const SAMPLE_SOURCE = `# Lead Scoring Flow
 
 ### config
-  userId: "usr_42"
-  weight: 0.6
-  windowDays: 30
-  template: "Lead Score: {{score}} pts"
+  user:
+    userId: "usr_42"
+  scoring:
+    weight: 0.6
+    windowDays: 30
+  badge:
+    template: "Lead Score: {{score}} pts"
 
 ### node: start
 label: Start
@@ -22,7 +25,7 @@ input:
 output:
   userId: string
 agent:
-  Load user @config.userId -> @output.
+  Load user @config.user.userId -> @output.
 
 ### node: profile_score
 label: Profile Score
@@ -32,7 +35,7 @@ input:
 output:
   points: number
 agent:
-  Read @user_source and score @input.userId with weight @config.weight -> @output.
+  Read @user_source and score @input.userId with weight @config.scoring.weight -> @output.
 
 ### node: activity_score
 label: Activity Score
@@ -42,7 +45,7 @@ input:
 output:
   points: number
 agent:
-  Read @user_source and score recent activity over @config.windowDays days -> @output.
+  Read @user_source and score recent activity over @config.scoring.windowDays days -> @output.
 
 ### node: sum_scores
 label: Aggregate Score
@@ -62,7 +65,7 @@ input:
 output:
   label: string
 agent:
-  Format @input.score with @config.template and @sum_scores -> @output.
+  Format @input.score with @config.badge.template and @sum_scores -> @output.
 
 ### node: end
 label: End
