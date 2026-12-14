@@ -11,7 +11,7 @@ function json(payload: unknown, status = 200): Response {
   });
 }
 
-/** GET /api/models -> models available on the local Unsloth server. */
+/** GET /api/models -> text models available on OpenRouter. */
 export default defineHandler(async (event) => {
   if (event.req.method.toUpperCase() !== "GET") {
     return json({ error: "Use GET to list models." }, 405);

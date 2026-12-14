@@ -157,9 +157,11 @@ export default function EditorPage() {
       type: "socketNode",
       position: { x: 0, y: 0 },
       data: {
-        handlerType: "score-activity",
+        handlerType: "agent",
         label: "Bonus Activity",
-        text: "@input.userId -> @output\n@user_source",
+        text:
+          "Score the user from @input.userId using a 10-day activity window " +
+          "and return the points -> @output.",
         config: { windowDays: 10 },
         inputs: [
           {
@@ -202,7 +204,7 @@ export default function EditorPage() {
   return (
     <div className="flex h-screen w-screen flex-col overflow-hidden bg-slate-100">
       {/* Top Toolbar */}
-      <header className="mx-3 mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white/90 px-4 py-2.5 shadow-lg shadow-slate-900/5 backdrop-blur">
+      <header className="relative z-50 mx-3 mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white/90 px-4 py-2.5 shadow-lg shadow-slate-900/5 backdrop-blur">
         <div className="flex items-center gap-3">
           <Link
             to="/projects"

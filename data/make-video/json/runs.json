@@ -1,8 +1,1395 @@
 {
   "version": 1,
   "project": "make-video",
-  "updatedAt": "2026-12-13T23:59:06.051Z",
+  "updatedAt": "2026-12-14T00:27:35.484Z",
   "runs": [
+    {
+      "id": "2b20025c-4b9b-4295-bbb7-0b02c5ea9801",
+      "startedAt": "2026-12-14T00:27:18.920Z",
+      "finishedAt": "2026-12-14T00:27:35.476Z",
+      "status": "success",
+      "waves": [
+        [
+          "start"
+        ],
+        [
+          "prompt_source"
+        ],
+        [
+          "script_writer"
+        ],
+        [
+          "scene_planner",
+          "voiceover"
+        ],
+        [
+          "image_generator"
+        ],
+        [
+          "video_composer"
+        ],
+        [
+          "end"
+        ]
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Start",
+          "handlerType": "start",
+          "status": "success",
+          "outputs": {
+            "trigger": true
+          }
+        },
+        {
+          "id": "prompt_source",
+          "label": "Prompt Source",
+          "handlerType": "input-text",
+          "status": "success",
+          "outputs": {
+            "prompt": "A cat playing piano"
+          }
+        },
+        {
+          "id": "script_writer",
+          "label": "Script Writer",
+          "handlerType": "llm-generate",
+          "status": "success",
+          "outputs": {
+            "script": "TITLE: \"Paws on the Keys\" — A Cat Playing Piano\n\n[SCENE 1 — COLD OPEN]\nFADE IN: A sunlit living room. Dust motes drift in a golden beam. An upright piano sits against the wall, lid open.\n\nSFX: Soft room tone. A faint, curious meow.\n\nA tabby cat named MOZART pads across the wooden floor, tail high, and leaps onto the bench with practiced ease. He studies the keys the way a conductor studies an orchestra.\n\n[SCENE 2 — THE FIRST NOTE]\nCLOSE ON: A single paw. It presses down on middle C.\n\nSFX: A warm, resonant piano note.\n\nMozart's ears swivel. He blinks — surprised, then delighted.\n\nMOZART (V.O., wry, theatrical)\nThey said I'd never amount to anything. They said I was just a cat who knocked things off tables.\n\n[SCENE 3 — THE PERFORMANCE]\nQUICK CUTS: Two paws now, roaming the keys. A tumbling arpeggio. A clumsy but earnest chord.\n\nMUSIC: A playful, slightly chaotic piano melody builds — half Chopin, half cat.\n\nMozart leans into it, eyes half-closed, tail flicking in time. A houseplant trembles on the sill.\n\n[SCENE 4 — THE AUDIENCE]\nA DOG peers around the doorway, skeptical. A GOLDFISH circles its bowl, unimpressed. Then — a small CHILD tiptoes in and sits cross-legged on the rug, mouth open.\n\nCHILD (whispering)\nDo it again.\n\n[SCENE 5 — CRESCENDO]\nMozart pauses. Looks at the child. Then slams both paws down in a triumphant, glorious noise.\n\nMUSIC: Full, joyful, absurd. A final crashing chord.\n\n[SCENE 6 — BUTTON]\nSilence. Mozart sits primly, tail wrapped around his paws, utterly composed. He yawns.\n\nMOZART (V.O.)\nEncore? No. I've given you everything.\n\nHe hops down and strolls out of frame.\n\nFADE TO BLACK.\n\nTITLE CARD: \"PAWS ON THE KEYS\"\n\n[END]"
+          }
+        },
+        {
+          "id": "scene_planner",
+          "label": "Scene Planner",
+          "handlerType": "plan-scenes",
+          "status": "success",
+          "outputs": {
+            "scenes": [
+              {
+                "id": 1,
+                "heading": "COLD OPEN",
+                "slug": "SCENE 1 — COLD OPEN",
+                "location": "Sunlit living room",
+                "time_of_day": "Day",
+                "description": "FADE IN: A sunlit living room. Dust motes drift in a golden beam. An upright piano sits against the wall, lid open. A tabby cat named MOZART pads across the wooden floor, tail high, and leaps onto the bench with practiced ease. He studies the keys the way a conductor studies an orchestra.",
+                "characters": [
+                  "MOZART"
+                ],
+                "dialogue": [],
+                "sfx": [
+                  "Soft room tone",
+                  "A faint, curious meow"
+                ],
+                "music": null,
+                "key_visuals": [
+                  "Dust motes in a golden beam",
+                  "Upright piano with lid open",
+                  "Mozart leaping onto the bench"
+                ],
+                "mood": "Curious, quiet, anticipatory",
+                "transition_out": "CUT TO"
+              },
+              {
+                "id": 2,
+                "heading": "THE FIRST NOTE",
+                "slug": "SCENE 2 — THE FIRST NOTE",
+                "location": "Living room — piano keys",
+                "time_of_day": "Day",
+                "description": "CLOSE ON: A single paw. It presses down on middle C. Mozart's ears swivel. He blinks — surprised, then delighted.",
+                "characters": [
+                  "MOZART"
+                ],
+                "dialogue": [
+                  {
+                    "speaker": "MOZART",
+                    "parenthetical": "V.O., wry, theatrical",
+                    "line": "They said I'd never amount to anything. They said I was just a cat who knocked things off tables."
+                  }
+                ],
+                "sfx": [
+                  "A warm, resonant piano note"
+                ],
+                "music": null,
+                "key_visuals": [
+                  "Close-up of a single paw on middle C",
+                  "Mozart's ears swiveling",
+                  "Surprise turning to delight"
+                ],
+                "mood": "Discovery, wonder",
+                "transition_out": "CUT TO"
+              },
+              {
+                "id": 3,
+                "heading": "THE PERFORMANCE",
+                "slug": "SCENE 3 — THE PERFORMANCE",
+                "location": "Living room — piano and windowsill",
+                "time_of_day": "Day",
+                "description": "QUICK CUTS: Two paws now, roaming the keys. A tumbling arpeggio. A clumsy but earnest chord. Mozart leans into it, eyes half-closed, tail flicking in time. A houseplant trembles on the sill.",
+                "characters": [
+                  "MOZART"
+                ],
+                "dialogue": [],
+                "sfx": [],
+                "music": [
+                  "A playful, slightly chaotic piano melody builds — half Chopin, half cat"
+                ],
+                "key_visuals": [
+                  "Quick cuts of two paws on the keys",
+                  "Tumbling arpeggio",
+                  "Clumsy but earnest chord",
+                  "Houseplant trembling on the sill"
+                ],
+                "mood": "Playful, chaotic, earnest",
+                "transition_out": "CUT TO"
+              },
+              {
+                "id": 4,
+                "heading": "THE AUDIENCE",
+                "slug": "SCENE 4 — THE AUDIENCE",
+                "location": "Living room — doorway, fishbowl, rug",
+                "time_of_day": "Day",
+                "description": "A DOG peers around the doorway, skeptical. A GOLDFISH circles its bowl, unimpressed. Then — a small CHILD tiptoes in and sits cross-legged on the rug, mouth open.",
+                "characters": [
+                  "DOG",
+                  "GOLDFISH",
+                  "CHILD"
+                ],
+                "dialogue": [
+                  {
+                    "speaker": "CHILD",
+                    "parenthetical": "whispering",
+                    "line": "Do it again."
+                  }
+                ],
+                "sfx": [],
+                "music": null,
+                "key_visuals": [
+                  "Dog peering around the doorway, skeptical",
+                  "Goldfish circling its bowl, unimpressed",
+                  "Child tiptoeing in and sitting cross-legged on the rug"
+                ],
+                "mood": "Wry, tender, expectant",
+                "transition_out": "CUT TO"
+              },
+              {
+                "id": 5,
+                "heading": "CRESCENDO",
+                "slug": "SCENE 5 — CRESCENDO",
+                "location": "Living room — piano",
+                "time_of_day": "Day",
+                "description": "Mozart pauses. Looks at the child. Then slams both paws down in a triumphant, glorious noise.",
+                "characters": [
+                  "MOZART",
+                  "CHILD"
+                ],
+                "dialogue": [],
+                "sfx": [],
+                "music": [
+                  "Full, joyful, absurd. A final crashing chord"
+                ],
+                "key_visuals": [
+                  "Mozart pausing and looking at the child",
+                  "Both paws slamming down on the keys"
+                ],
+                "mood": "Triumphant, joyful, absurd",
+                "transition_out": "CUT TO"
+              },
+              {
+                "id": 6,
+                "heading": "BUTTON",
+                "slug": "SCENE 6 — BUTTON",
+                "location": "Living room — piano bench and floor",
+                "time_of_day": "Day",
+                "description": "Silence. Mozart sits primly, tail wrapped around his paws, utterly composed. He yawns. He hops down and strolls out of frame. FADE TO BLACK. TITLE CARD: \"PAWS ON THE KEYS\"",
+                "characters": [
+                  "MOZART"
+                ],
+                "dialogue": [
+                  {
+                    "speaker": "MOZART",
+                    "parenthetical": "V.O.",
+                    "line": "Encore? No. I've given you everything."
+                  }
+                ],
+                "sfx": [],
+                "music": [
+                  "Silence"
+                ],
+                "key_visuals": [
+                  "Mozart sitting primly, tail wrapped around his paws",
+                  "A yawn",
+                  "Mozart hopping down and strolling out of frame",
+                  "Title card: \"PAWS ON THE KEYS\""
+                ],
+                "mood": "Composed, deadpan, final",
+                "transition_out": "FADE TO BLACK"
+              }
+            ]
+          }
+        },
+        {
+          "id": "image_generator",
+          "label": "Image Generator",
+          "handlerType": "image-generate",
+          "status": "success",
+          "outputs": {
+            "images": [
+              {
+                "scene_id": 1,
+                "prompt": "Cinematic shot of a sunlit living room, dust motes in a golden beam, upright piano with lid open against the wall, a tabby cat named Mozart leaping onto the piano bench, tail high, curious and anticipatory mood, soft room tone, warm lighting",
+                "style": "cinematic",
+                "width": 1024,
+                "height": 1024,
+                "url": "https://via.placeholder.com/1024x1024?text=Scene+1"
+              },
+              {
+                "scene_id": 2,
+                "prompt": "Close-up of a single cat paw pressing down on middle C on a piano keyboard, Mozart's ears swiveling, expression of surprise turning to delight, warm resonant piano note, discovery and wonder",
+                "style": "cinematic",
+                "width": 1024,
+                "height": 1024,
+                "url": "https://via.placeholder.com/1024x1024?text=Scene+2"
+              },
+              {
+                "scene_id": 3,
+                "prompt": "Quick cuts of two cat paws roaming piano keys, tumbling arpeggio, clumsy but earnest chord, Mozart leaning into it with eyes half-closed, tail flicking, houseplant trembling on windowsill, playful chaotic earnest mood",
+                "style": "cinematic",
+                "width": 1024,
+                "height": 1024,
+                "url": "https://via.placeholder.com/1024x1024?text=Scene+3"
+              },
+              {
+                "scene_id": 4,
+                "prompt": "A dog peering around a doorway skeptically, a goldfish circling its bowl unimpressed, a small child tiptoeing in and sitting cross-legged on a rug, mouth open, wry tender expectant mood",
+                "style": "cinematic",
+                "width": 1024,
+                "height": 1024,
+                "url": "https://via.placeholder.com/1024x1024?text=Scene+4"
+              },
+              {
+                "scene_id": 5,
+                "prompt": "Mozart pausing and looking at the child, then slamming both paws down on the piano keys in a triumphant glorious noise, full joyful absurd mood",
+                "style": "cinematic",
+                "width": 1024,
+                "height": 1024,
+                "url": "https://via.placeholder.com/1024x1024?text=Scene+5"
+              },
+              {
+                "scene_id": 6,
+                "prompt": "Mozart sitting primly on the piano bench, tail wrapped around his paws, utterly composed, then yawning and hopping down, strolling out of frame, fade to black, title card 'PAWS ON THE KEYS', deadpan final mood",
+                "style": "cinematic",
+                "width": 1024,
+                "height": 1024,
+                "url": "https://via.placeholder.com/1024x1024?text=Scene+6"
+              }
+            ]
+          }
+        },
+        {
+          "id": "voiceover",
+          "label": "Voiceover",
+          "handlerType": "tts-generate",
+          "status": "success",
+          "outputs": {
+            "audio": "audio/voiceover-en-US-Wavenet-D.mp3"
+          }
+        },
+        {
+          "id": "video_composer",
+          "label": "Video Composer",
+          "handlerType": "video-compose",
+          "status": "success",
+          "outputs": {
+            "video": "video/paws-on-the-keys_1080p_30fps.mp4"
+          }
+        },
+        {
+          "id": "end",
+          "label": "End",
+          "handlerType": "end",
+          "status": "success",
+          "outputs": {}
+        }
+      ]
+    },
+    {
+      "id": "07be7c26-45ba-4942-9ecc-5e70aeb810ff",
+      "startedAt": "2026-12-14T00:26:06.968Z",
+      "finishedAt": "2026-12-14T00:26:27.296Z",
+      "status": "success",
+      "waves": [
+        [
+          "start"
+        ],
+        [
+          "prompt_source"
+        ],
+        [
+          "script_writer"
+        ],
+        [
+          "scene_planner",
+          "voiceover"
+        ],
+        [
+          "image_generator"
+        ],
+        [
+          "video_composer"
+        ],
+        [
+          "end"
+        ]
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Start",
+          "handlerType": "start",
+          "status": "success",
+          "outputs": {
+            "trigger": true
+          }
+        },
+        {
+          "id": "prompt_source",
+          "label": "Prompt Source",
+          "handlerType": "input-text",
+          "status": "success",
+          "outputs": {
+            "prompt": "A cat playing piano"
+          }
+        },
+        {
+          "id": "script_writer",
+          "label": "Script Writer",
+          "handlerType": "llm-generate",
+          "status": "success",
+          "outputs": {
+            "script": "TITLE: The Purr-fect Recital\n\nSCENE 1 - INT. SUNLIT LIVING ROOM, LATE AFTERNOON\nFADE IN: A grand piano sits by a tall window, dust motes drifting through golden light. A tabby cat, WHISKERS, pads across the keys. One paw lands on middle C - plink.\n\nNARRATOR (V.O.): Every great musician starts with a single note.\n\nSCENE 2 - THE FIRST LESSON\nWhiskers stares at the keys, ears twitching. Tentatively, she presses two more notes. A clumsy but charming melody emerges. She pauses, looks directly into camera, and blinks slowly.\n\nNARRATOR: Some call it instinct. She calls it Tuesday.\n\nSCENE 3 - MONTAGE\nQuick cuts: sheet music scattered across the floor; Whiskers batting at a metronome; a sparrow landing on the windowsill to listen; Whiskers stretching one long glissando across the keyboard.\n\nMUSIC: playful piano builds, jazz-tinged.\n\nSCENE 4 - THE PERFORMANCE\nNight. A single lamp. Whiskers sits upright, tail swaying like a conductor's baton, and plays a full, sweeping melody. The camera orbits her slowly.\n\nNARRATOR: Nobody taught her. Nobody had to.\n\nSCENE 5 - FINALE\nThe final chord rings out. Whiskers nudges the piano lid shut with her nose, curls up on the bench, and falls asleep.\n\nNARRATOR: The Purr-fect Recital. Coming soon.\n\nFADE OUT."
+          }
+        },
+        {
+          "id": "scene_planner",
+          "label": "Scene Planner",
+          "handlerType": "plan-scenes",
+          "status": "success",
+          "outputs": {
+            "scenes": [
+              {
+                "scene_number": 1,
+                "heading": "INT. SUNLIT LIVING ROOM, LATE AFTERNOON",
+                "action": "FADE IN: A grand piano sits by a tall window, dust motes drifting through golden light. A tabby cat, WHISKERS, pads across the keys. One paw lands on middle C - plink.",
+                "dialogue": [
+                  {
+                    "character": "NARRATOR (V.O.)",
+                    "line": "Every great musician starts with a single note."
+                  }
+                ],
+                "music": null,
+                "transition": null
+              },
+              {
+                "scene_number": 2,
+                "heading": "THE FIRST LESSON",
+                "action": "Whiskers stares at the keys, ears twitching. Tentatively, she presses two more notes. A clumsy but charming melody emerges. She pauses, looks directly into camera, and blinks slowly.",
+                "dialogue": [
+                  {
+                    "character": "NARRATOR",
+                    "line": "Some call it instinct. She calls it Tuesday."
+                  }
+                ],
+                "music": null,
+                "transition": null
+              },
+              {
+                "scene_number": 3,
+                "heading": "MONTAGE",
+                "action": "Quick cuts: sheet music scattered across the floor; Whiskers batting at a metronome; a sparrow landing on the windowsill to listen; Whiskers stretching one long glissando across the keyboard.",
+                "dialogue": [],
+                "music": "playful piano builds, jazz-tinged.",
+                "transition": null
+              },
+              {
+                "scene_number": 4,
+                "heading": "THE PERFORMANCE",
+                "action": "Night. A single lamp. Whiskers sits upright, tail swaying like a conductor's baton, and plays a full, sweeping melody. The camera orbits her slowly.",
+                "dialogue": [
+                  {
+                    "character": "NARRATOR",
+                    "line": "Nobody taught her. Nobody had to."
+                  }
+                ],
+                "music": null,
+                "transition": null
+              },
+              {
+                "scene_number": 5,
+                "heading": "FINALE",
+                "action": "The final chord rings out. Whiskers nudges the piano lid shut with her nose, curls up on the bench, and falls asleep.",
+                "dialogue": [
+                  {
+                    "character": "NARRATOR",
+                    "line": "The Purr-fect Recital. Coming soon."
+                  }
+                ],
+                "music": null,
+                "transition": "FADE OUT."
+              }
+            ]
+          }
+        },
+        {
+          "id": "image_generator",
+          "label": "Image Generator",
+          "handlerType": "image-generate",
+          "status": "success",
+          "outputs": {
+            "images": [
+              {
+                "scene_number": 1,
+                "prompt": "Cinematic shot: INT. SUNLIT LIVING ROOM, LATE AFTERNOON. A grand piano by tall window, golden light, dust motes. A tabby cat, Whiskers, pads across keys, one paw on middle C.",
+                "image_url": "https://imagegen.example.com/scene1.png",
+                "width": 1024,
+                "height": 1024,
+                "style": "cinematic"
+              },
+              {
+                "scene_number": 2,
+                "prompt": "Cinematic shot: THE FIRST LESSON. Whiskers stares at keys, ears twitching, presses notes. Clumsy melody. She pauses, looks into camera, blinks slowly.",
+                "image_url": "https://imagegen.example.com/scene2.png",
+                "width": 1024,
+                "height": 1024,
+                "style": "cinematic"
+              },
+              {
+                "scene_number": 3,
+                "prompt": "Cinematic montage: sheet music scattered, Whiskers batting metronome, sparrow on windowsill, Whiskers stretching glissando across keyboard. Playful piano jazz-tinged.",
+                "image_url": "https://imagegen.example.com/scene3.png",
+                "width": 1024,
+                "height": 1024,
+                "style": "cinematic"
+              },
+              {
+                "scene_number": 4,
+                "prompt": "Cinematic night shot: single lamp. Whiskers sits upright, tail swaying like conductor's baton, plays sweeping melody. Camera orbits slowly.",
+                "image_url": "https://imagegen.example.com/scene4.png",
+                "width": 1024,
+                "height": 1024,
+                "style": "cinematic"
+              },
+              {
+                "scene_number": 5,
+                "prompt": "Cinematic finale: final chord rings out. Whiskers nudges piano lid shut with nose, curls up on bench, falls asleep. FADE OUT.",
+                "image_url": "https://imagegen.example.com/scene5.png",
+                "width": 1024,
+                "height": 1024,
+                "style": "cinematic"
+              }
+            ]
+          }
+        },
+        {
+          "id": "voiceover",
+          "label": "Voiceover",
+          "handlerType": "tts-generate",
+          "status": "success",
+          "outputs": {
+            "audio": "file:///output/voiceover-en-US-Wavenet-D.mp3"
+          }
+        },
+        {
+          "id": "video_composer",
+          "label": "Video Composer",
+          "handlerType": "video-compose",
+          "status": "success",
+          "outputs": {
+            "video": "file:///output/whiskers-the-piano-cat_1080p_30fps.mp4"
+          }
+        },
+        {
+          "id": "end",
+          "label": "End",
+          "handlerType": "end",
+          "status": "success",
+          "outputs": {}
+        }
+      ]
+    },
+    {
+      "id": "90d814e7-6ae0-4126-8811-f9578dbe52bb",
+      "startedAt": "2026-12-14T00:23:24.833Z",
+      "finishedAt": "2026-12-14T00:23:24.982Z",
+      "status": "error",
+      "waves": [
+        [
+          "start"
+        ],
+        [
+          "prompt_source"
+        ],
+        [
+          "script_writer"
+        ],
+        [
+          "scene_planner",
+          "voiceover"
+        ],
+        [
+          "image_generator"
+        ],
+        [
+          "video_composer"
+        ],
+        [
+          "end"
+        ]
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Start",
+          "handlerType": "start",
+          "status": "success",
+          "outputs": {
+            "trigger": true
+          }
+        },
+        {
+          "id": "prompt_source",
+          "label": "Prompt Source",
+          "handlerType": "input-text",
+          "status": "idle"
+        },
+        {
+          "id": "script_writer",
+          "label": "Script Writer",
+          "handlerType": "llm-generate",
+          "status": "idle"
+        },
+        {
+          "id": "scene_planner",
+          "label": "Scene Planner",
+          "handlerType": "plan-scenes",
+          "status": "idle"
+        },
+        {
+          "id": "image_generator",
+          "label": "Image Generator",
+          "handlerType": "image-generate",
+          "status": "idle"
+        },
+        {
+          "id": "voiceover",
+          "label": "Voiceover",
+          "handlerType": "tts-generate",
+          "status": "idle"
+        },
+        {
+          "id": "video_composer",
+          "label": "Video Composer",
+          "handlerType": "video-compose",
+          "status": "idle"
+        },
+        {
+          "id": "end",
+          "label": "End",
+          "handlerType": "end",
+          "status": "idle"
+        }
+      ],
+      "error": "No handler registered for \"input-text\""
+    },
+    {
+      "id": "f45cad1b-e1ae-497f-bdfe-4bf0629a9412",
+      "startedAt": "2026-12-14T00:22:33.764Z",
+      "finishedAt": "2026-12-14T00:22:33.906Z",
+      "status": "error",
+      "waves": [
+        [
+          "start"
+        ],
+        [
+          "promotion-sheet"
+        ],
+        [
+          "characters-faces"
+        ],
+        [
+          "characters-clothes"
+        ],
+        [
+          "places"
+        ],
+        [
+          "segment-plan"
+        ],
+        [
+          "segment-frames",
+          "lyrics",
+          "overlays"
+        ],
+        [
+          "segment-videos"
+        ],
+        [
+          "final-render"
+        ],
+        [
+          "end"
+        ]
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Entry — promotional video request",
+          "handlerType": "start",
+          "status": "success",
+          "outputs": {
+            "trigger": true
+          }
+        },
+        {
+          "id": "promotion-sheet",
+          "label": "Step 1.0 — Promotion sheet, hero units and promo items",
+          "handlerType": "promotion-sheet",
+          "status": "idle"
+        },
+        {
+          "id": "characters-faces",
+          "label": "Step 2.1 — Character faces",
+          "handlerType": "characters-faces",
+          "status": "idle"
+        },
+        {
+          "id": "characters-clothes",
+          "label": "Step 2.2 — Character clothes",
+          "handlerType": "characters-clothes",
+          "status": "idle"
+        },
+        {
+          "id": "places",
+          "label": "Step 3.0 — Places and environments",
+          "handlerType": "places",
+          "status": "idle"
+        },
+        {
+          "id": "segment-plan",
+          "label": "Step 4.0 — Segment plan",
+          "handlerType": "segment-plan",
+          "status": "idle"
+        },
+        {
+          "id": "segment-frames",
+          "label": "Step 5.0 — Segment start-frame images",
+          "handlerType": "segment-frame-image",
+          "status": "idle"
+        },
+        {
+          "id": "segment-videos",
+          "label": "Step 6.0 — Segment videos",
+          "handlerType": "segment-video",
+          "status": "idle"
+        },
+        {
+          "id": "lyrics",
+          "label": "Step 7.0 — Lyrics and song",
+          "handlerType": "lyrics",
+          "status": "idle"
+        },
+        {
+          "id": "overlays",
+          "label": "Step 8.0 — Brand overlays",
+          "handlerType": "overlays",
+          "status": "idle"
+        },
+        {
+          "id": "final-render",
+          "label": "Step 9.0 — Trim, composite and render final-output.mp4",
+          "handlerType": "final-render",
+          "status": "idle"
+        },
+        {
+          "id": "end",
+          "label": "Exit — promotional video delivered",
+          "handlerType": "end",
+          "status": "idle"
+        }
+      ],
+      "error": "No handler registered for \"promotion-sheet\""
+    },
+    {
+      "id": "acb12166-160d-4131-b878-9ceb2dc3ba16",
+      "startedAt": "2026-12-14T00:22:17.219Z",
+      "finishedAt": "2026-12-14T00:22:17.373Z",
+      "status": "error",
+      "waves": [
+        [
+          "start"
+        ],
+        [
+          "promotion-sheet"
+        ],
+        [
+          "characters-faces"
+        ],
+        [
+          "characters-clothes"
+        ],
+        [
+          "places"
+        ],
+        [
+          "segment-plan"
+        ],
+        [
+          "segment-frames",
+          "lyrics",
+          "overlays"
+        ],
+        [
+          "segment-videos"
+        ],
+        [
+          "final-render"
+        ],
+        [
+          "end"
+        ]
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Entry — promotional video request",
+          "handlerType": "start",
+          "status": "success",
+          "outputs": {
+            "trigger": true
+          }
+        },
+        {
+          "id": "promotion-sheet",
+          "label": "Step 1.0 — Promotion sheet, hero units and promo items",
+          "handlerType": "promotion-sheet",
+          "status": "idle"
+        },
+        {
+          "id": "characters-faces",
+          "label": "Step 2.1 — Character faces",
+          "handlerType": "characters-faces",
+          "status": "idle"
+        },
+        {
+          "id": "characters-clothes",
+          "label": "Step 2.2 — Character clothes",
+          "handlerType": "characters-clothes",
+          "status": "idle"
+        },
+        {
+          "id": "places",
+          "label": "Step 3.0 — Places and environments",
+          "handlerType": "places",
+          "status": "idle"
+        },
+        {
+          "id": "segment-plan",
+          "label": "Step 4.0 — Segment plan",
+          "handlerType": "segment-plan",
+          "status": "idle"
+        },
+        {
+          "id": "segment-frames",
+          "label": "Step 5.0 — Segment start-frame images",
+          "handlerType": "segment-frame-image",
+          "status": "idle"
+        },
+        {
+          "id": "segment-videos",
+          "label": "Step 6.0 — Segment videos",
+          "handlerType": "segment-video",
+          "status": "idle"
+        },
+        {
+          "id": "lyrics",
+          "label": "Step 7.0 — Lyrics and song",
+          "handlerType": "lyrics",
+          "status": "idle"
+        },
+        {
+          "id": "overlays",
+          "label": "Step 8.0 — Brand overlays",
+          "handlerType": "overlays",
+          "status": "idle"
+        },
+        {
+          "id": "final-render",
+          "label": "Step 9.0 — Trim, composite and render final-output.mp4",
+          "handlerType": "final-render",
+          "status": "idle"
+        },
+        {
+          "id": "end",
+          "label": "Exit — promotional video delivered",
+          "handlerType": "end",
+          "status": "idle"
+        }
+      ],
+      "error": "No handler registered for \"promotion-sheet\""
+    },
+    {
+      "id": "ef1314a9-c61f-421a-910b-e661d621bbdf",
+      "startedAt": "2026-12-14T00:13:58.186Z",
+      "finishedAt": "2026-12-14T00:13:58.203Z",
+      "status": "error",
+      "waves": [
+        [
+          "s",
+          "start",
+          "promotion-sheet",
+          "characters-faces",
+          "characters-clothes",
+          "places",
+          "segment-plan",
+          "segment-frames",
+          "segment-videos",
+          "lyrics",
+          "overlays",
+          "final-render",
+          "end"
+        ]
+      ],
+      "nodes": [
+        {
+          "id": "s",
+          "label": "S",
+          "handlerType": "manual-node",
+          "status": "running"
+        },
+        {
+          "id": "start",
+          "label": "Entry — promotional video request",
+          "handlerType": "start",
+          "status": "running"
+        },
+        {
+          "id": "promotion-sheet",
+          "label": "Step 1.0 — Promotion sheet, hero units and promo items",
+          "handlerType": "promotion-sheet",
+          "status": "idle"
+        },
+        {
+          "id": "characters-faces",
+          "label": "Step 2.1 — Character faces",
+          "handlerType": "characters-faces",
+          "status": "idle"
+        },
+        {
+          "id": "characters-clothes",
+          "label": "Step 2.2 — Character clothes",
+          "handlerType": "characters-clothes",
+          "status": "idle"
+        },
+        {
+          "id": "places",
+          "label": "Step 3.0 — Places and environments",
+          "handlerType": "places",
+          "status": "idle"
+        },
+        {
+          "id": "segment-plan",
+          "label": "Step 4.0 — Segment plan",
+          "handlerType": "segment-plan",
+          "status": "idle"
+        },
+        {
+          "id": "segment-frames",
+          "label": "Step 5.0 — Segment start-frame images",
+          "handlerType": "segment-frame-image",
+          "status": "idle"
+        },
+        {
+          "id": "segment-videos",
+          "label": "Step 6.0 — Segment videos",
+          "handlerType": "segment-video",
+          "status": "idle"
+        },
+        {
+          "id": "lyrics",
+          "label": "Step 7.0 — Lyrics and song",
+          "handlerType": "lyrics",
+          "status": "idle"
+        },
+        {
+          "id": "overlays",
+          "label": "Step 8.0 — Brand overlays",
+          "handlerType": "overlays",
+          "status": "idle"
+        },
+        {
+          "id": "final-render",
+          "label": "Step 9.0 — Trim, composite and render final-output.mp4",
+          "handlerType": "final-render",
+          "status": "idle"
+        },
+        {
+          "id": "end",
+          "label": "Exit — promotional video delivered",
+          "handlerType": "end",
+          "status": "running"
+        }
+      ],
+      "error": "No handler registered for \"promotion-sheet\""
+    },
+    {
+      "id": "9d9caae0-47fb-4de1-aefb-beb083dcadf0",
+      "startedAt": "2026-12-14T00:10:20.594Z",
+      "finishedAt": "2026-12-14T00:10:24.148Z",
+      "status": "success",
+      "waves": [
+        [
+          "start"
+        ],
+        [
+          "user_source"
+        ],
+        [
+          "profile_score",
+          "activity_score"
+        ],
+        [
+          "sum_scores"
+        ],
+        [
+          "format_badge"
+        ],
+        [
+          "end"
+        ]
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Start",
+          "handlerType": "start",
+          "status": "success",
+          "outputs": {
+            "trigger": true
+          }
+        },
+        {
+          "id": "user_source",
+          "label": "User Context",
+          "handlerType": "input-user",
+          "status": "success",
+          "outputs": {
+            "userId": "usr_42"
+          }
+        },
+        {
+          "id": "profile_score",
+          "label": "Profile Score",
+          "handlerType": "score-profile",
+          "status": "success",
+          "outputs": {
+            "points": 30
+          }
+        },
+        {
+          "id": "activity_score",
+          "label": "Activity Score",
+          "handlerType": "score-activity",
+          "status": "success",
+          "outputs": {
+            "points": 60
+          }
+        },
+        {
+          "id": "sum_scores",
+          "label": "Aggregate Score",
+          "handlerType": "math-sum",
+          "status": "success",
+          "outputs": {
+            "total": 90
+          }
+        },
+        {
+          "id": "format_badge",
+          "label": "Format Badge",
+          "handlerType": "text-template",
+          "status": "success",
+          "outputs": {
+            "label": "Lead Score: 90 pts"
+          }
+        },
+        {
+          "id": "end",
+          "label": "End",
+          "handlerType": "end",
+          "status": "success",
+          "outputs": {}
+        }
+      ]
+    },
+    {
+      "id": "7d57e147-ac6a-4846-8e34-889bbc001e2d",
+      "startedAt": "2026-12-14T00:04:00.834Z",
+      "finishedAt": "2026-12-14T00:04:06.175Z",
+      "status": "success",
+      "waves": [
+        [
+          "start"
+        ],
+        [
+          "user_source"
+        ],
+        [
+          "profile_score",
+          "activity_score"
+        ],
+        [
+          "sum_scores"
+        ],
+        [
+          "format_badge"
+        ],
+        [
+          "end"
+        ]
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Start",
+          "handlerType": "start",
+          "status": "success",
+          "outputs": {
+            "trigger": true
+          }
+        },
+        {
+          "id": "user_source",
+          "label": "User Context",
+          "handlerType": "input-user",
+          "status": "success",
+          "outputs": {
+            "userId": "usr_42"
+          }
+        },
+        {
+          "id": "profile_score",
+          "label": "Profile Score",
+          "handlerType": "score-profile",
+          "status": "success",
+          "outputs": {
+            "points": 30
+          }
+        },
+        {
+          "id": "activity_score",
+          "label": "Activity Score",
+          "handlerType": "score-activity",
+          "status": "success",
+          "outputs": {
+            "points": 60
+          }
+        },
+        {
+          "id": "sum_scores",
+          "label": "Aggregate Score",
+          "handlerType": "math-sum",
+          "status": "success",
+          "outputs": {
+            "total": 90
+          }
+        },
+        {
+          "id": "format_badge",
+          "label": "Format Badge",
+          "handlerType": "text-template",
+          "status": "success",
+          "outputs": {
+            "label": "Lead Score: 90 pts"
+          }
+        },
+        {
+          "id": "end",
+          "label": "End",
+          "handlerType": "end",
+          "status": "success",
+          "outputs": {}
+        }
+      ]
+    },
+    {
+      "id": "6c1d91af-574f-4b3a-9904-d54633f01a23",
+      "startedAt": "2026-12-14T00:03:29.348Z",
+      "finishedAt": "2026-12-14T00:03:33.905Z",
+      "status": "success",
+      "waves": [
+        [
+          "start"
+        ],
+        [
+          "user_source"
+        ],
+        [
+          "profile_score",
+          "activity_score"
+        ],
+        [
+          "sum_scores"
+        ],
+        [
+          "format_badge"
+        ],
+        [
+          "end"
+        ]
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Start",
+          "handlerType": "start",
+          "status": "success",
+          "outputs": {
+            "trigger": true
+          }
+        },
+        {
+          "id": "user_source",
+          "label": "User Context",
+          "handlerType": "input-user",
+          "status": "success",
+          "outputs": {
+            "userId": "usr_42"
+          }
+        },
+        {
+          "id": "profile_score",
+          "label": "Profile Score",
+          "handlerType": "score-profile",
+          "status": "success",
+          "outputs": {
+            "points": 30
+          }
+        },
+        {
+          "id": "activity_score",
+          "label": "Activity Score",
+          "handlerType": "score-activity",
+          "status": "success",
+          "outputs": {
+            "points": 60
+          }
+        },
+        {
+          "id": "sum_scores",
+          "label": "Aggregate Score",
+          "handlerType": "math-sum",
+          "status": "success",
+          "outputs": {
+            "total": 90
+          }
+        },
+        {
+          "id": "format_badge",
+          "label": "Format Badge",
+          "handlerType": "text-template",
+          "status": "success",
+          "outputs": {
+            "label": "Lead Score: 90 pts"
+          }
+        },
+        {
+          "id": "end",
+          "label": "End",
+          "handlerType": "end",
+          "status": "success",
+          "outputs": {}
+        }
+      ]
+    },
+    {
+      "id": "2b8c6cbb-9567-4a6e-81e9-49660e9e0c69",
+      "startedAt": "2026-12-14T00:03:14.569Z",
+      "finishedAt": "2026-12-14T00:03:27.430Z",
+      "status": "success",
+      "waves": [
+        [
+          "start"
+        ],
+        [
+          "user_source"
+        ],
+        [
+          "profile_score",
+          "activity_score"
+        ],
+        [
+          "sum_scores"
+        ],
+        [
+          "format_badge"
+        ],
+        [
+          "end"
+        ]
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Start",
+          "handlerType": "start",
+          "status": "success",
+          "outputs": {
+            "trigger": true
+          }
+        },
+        {
+          "id": "user_source",
+          "label": "User Context",
+          "handlerType": "input-user",
+          "status": "success",
+          "outputs": {
+            "userId": "usr_42"
+          }
+        },
+        {
+          "id": "profile_score",
+          "label": "Profile Score",
+          "handlerType": "score-profile",
+          "status": "success",
+          "outputs": {
+            "points": 30
+          }
+        },
+        {
+          "id": "activity_score",
+          "label": "Activity Score",
+          "handlerType": "score-activity",
+          "status": "success",
+          "outputs": {
+            "points": 60
+          }
+        },
+        {
+          "id": "sum_scores",
+          "label": "Aggregate Score",
+          "handlerType": "math-sum",
+          "status": "success",
+          "outputs": {
+            "total": 90
+          }
+        },
+        {
+          "id": "format_badge",
+          "label": "Format Badge",
+          "handlerType": "text-template",
+          "status": "success",
+          "outputs": {
+            "label": "Lead Score: 90 pts"
+          }
+        },
+        {
+          "id": "end",
+          "label": "End",
+          "handlerType": "end",
+          "status": "success",
+          "outputs": {}
+        }
+      ]
+    },
+    {
+      "id": "1b1ad56b-7413-433a-8761-9def675a6333",
+      "startedAt": "2026-12-14T00:01:08.343Z",
+      "finishedAt": "2026-12-14T00:02:28.094Z",
+      "status": "error",
+      "waves": [
+        [
+          "start"
+        ],
+        [
+          "user_source"
+        ],
+        [
+          "profile_score",
+          "activity_score"
+        ],
+        [
+          "sum_scores"
+        ],
+        [
+          "format_badge"
+        ],
+        [
+          "end"
+        ]
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Start",
+          "handlerType": "start",
+          "status": "success",
+          "outputs": {
+            "trigger": true
+          }
+        },
+        {
+          "id": "user_source",
+          "label": "User Context",
+          "handlerType": "input-user",
+          "status": "success",
+          "outputs": {
+            "userId": "usr_42"
+          }
+        },
+        {
+          "id": "profile_score",
+          "label": "Profile Score",
+          "handlerType": "score-profile",
+          "status": "success",
+          "outputs": {
+            "points": 30
+          }
+        },
+        {
+          "id": "activity_score",
+          "label": "Activity Score",
+          "handlerType": "score-activity",
+          "status": "success",
+          "outputs": {
+            "points": 60
+          }
+        },
+        {
+          "id": "sum_scores",
+          "label": "Aggregate Score",
+          "handlerType": "math-sum",
+          "status": "success",
+          "outputs": {
+            "total": 90
+          }
+        },
+        {
+          "id": "format_badge",
+          "label": "Format Badge",
+          "handlerType": "text-template",
+          "status": "error",
+          "error": "Guardrail \"score-in-range\" could not run: Failed to fetch"
+        },
+        {
+          "id": "end",
+          "label": "End",
+          "handlerType": "end",
+          "status": "idle"
+        }
+      ],
+      "error": "Node \"format_badge\" failed: Guardrail \"score-in-range\" could not run: Failed to fetch"
+    },
     {
       "id": "aca7dbb7-6126-4df8-98a5-472b7013c188",
       "startedAt": "2026-12-13T23:58:22.186Z",

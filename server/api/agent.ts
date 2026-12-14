@@ -25,9 +25,10 @@ function json(
 }
 
 /**
- * Nitro API route for the local Unsloth agent.
+ * Nitro API route for the OpenRouter-backed agent.
  * GET  /api/agent  -> configuration status (never returns the key)
- * POST /api/agent  -> run the agent; `mode: "manifest"` edits the manifest
+ * POST /api/agent  -> run the agent; `mode: "manifest"` edits the manifest and
+ *                     `mode: "node"` executes one graph node from its agent text
  */
 export default defineHandler(async (event) => {
   const method = event.req.method.toUpperCase();
@@ -74,7 +75,12 @@ export default defineHandler(async (event) => {
     );
   }
 
-  const mode: AgentMode = body.mode === "manifest" ? "manifest" : "assistant";
+  const mode: AgentMode =
+    body.mode === "manifest"
+      ? "manifest"
+      : body.mode === "node"
+      ? "node"
+      : "assistant";
   const source = typeof body.source === "string" ? body.source : undefined;
   const model =
     typeof body.model === "string"

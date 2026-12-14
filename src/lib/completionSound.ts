@@ -1,38 +1,16 @@
 /**
- * Three-note "ding ding ding" for a finished graph run. Synthesised with the
- * Web Audio API so there is no asset to download.
+ * Three-note "ding ding ding" for a finished graph run. The clip lives at
+ * /audio/all-done.mp3; if it has not decoded yet, the same three bells are
+ * synthesized with Web Audio as a fallback.
  *
  * Call `primeCompletionSound()` synchronously from a click handler (Start /
- * Run) so the browser unlocks audio, then `playCompletionSound()` when the run
+ * Run) so the browser unlocks audio, then `playDoneSound()` when the run
  * reaches the end node.
  */
 
 let context: AudioContext | null = null;
-let doneVoice: AudioBuffer | null = null;
-let doneVoiceLoading: Promise<void> | null = null;
-
-/** Decode the edge-tts "all done" clip while the graph runs. */
-export function prepareDoneAnnouncement(): void {
-  if (doneVoice || doneVoiceLoading) return;
-  const audio = getAudioContext();
-  if (!audio) return;
-
-  doneVoiceLoading = fetch("/audio/all-done.mp3")
-    .then((response) => {
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      return response.arrayBuffer();
-    })
-    .then((buffer) => audio.decodeAudioData(buffer))
-    .then((decoded) => {
-      doneVoice = decoded;
-    })
-    .catch(() => {
-      // The chime still plays if the voice clip cannot be decoded.
-    })
-    .finally(() => {
-      doneVoiceLoading = null;
-    });
-}
+let doneDing: AudioBuffer | null = null;
+let doneDingLoading: Promise<void> | null = null;
 
 function getAudioContext(): AudioContext | null {
   if (typeof window === "undefined") return null;
@@ -61,35 +39,30 @@ export function primeCompletionSound(): void {
   }
 }
 
-/** Speak "All done. Your graph is complete." via the edge-tts clip. */
-export function playDoneAnnouncement(): void {
-  const audio = getAudioContext();
-  if (audio && doneVoice) {
-    const source = audio.createBufferSource();
-    source.buffer = doneVoice;
-    source.connect(audio.destination);
-    source.start();
-    return;
-  }
-
-  // Fallback while the clip is still loading or Web Audio is unavailable.
-  try {
-    const element = new Audio("/audio/all-done.mp3");
-    void element.play().catch(() => undefined);
-  } catch {
-    // Autoplay blocked; the chime already announced completion.
-  }
-}
-
-/** Play a bright three-note bell (A5, C#6, E6). */
-export function playCompletionSound(): void {
+/** Decode the ding clip while the graph runs. */
+export function prepareDoneSound(): void {
+  if (doneDing || doneDingLoading) return;
   const audio = getAudioContext();
   if (!audio) return;
 
-  if (audio.state === "suspended") {
-    void audio.resume();
-  }
+  doneDingLoading = fetch("/audio/all-done.mp3")
+    .then((response) => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.arrayBuffer();
+    })
+    .then((buffer) => audio.decodeAudioData(buffer))
+    .then((decoded) => {
+      doneDing = decoded;
+    })
+    .catch(() => {
+      // playDoneSound() falls back to synthesized bells.
+    })
+    .finally(() => {
+      doneDingLoading = null;
+    });
+}
 
+function playSynthesizedDings(audio: AudioContext): void {
   const notes = [880, 1108.73, 1318.51];
   const startAt = audio.currentTime + 0.03;
 
@@ -121,4 +94,24 @@ export function playCompletionSound(): void {
       oscillator.stop(at + partial.decay + 0.05);
     }
   });
+}
+
+/** Play the ding ding ding clip (or synthesize it if not ready). */
+export function playDoneSound(): void {
+  const audio = getAudioContext();
+  if (!audio) return;
+
+  if (audio.state === "suspended") {
+    void audio.resume();
+  }
+
+  if (doneDing) {
+    const source = audio.createBufferSource();
+    source.buffer = doneDing;
+    source.connect(audio.destination);
+    source.start();
+    return;
+  }
+
+  playSynthesizedDings(audio);
 }

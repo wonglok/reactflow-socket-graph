@@ -442,7 +442,7 @@ export default function ProjectsPage() {
                 }
                 maxLength={200}
                 className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-[12px] text-slate-800 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
-                placeholder="unsloth/Qwen4-35B-A3B-MLX-4bit"
+                placeholder="claude-sonnet-4-5"
               />
               <span className="mt-1 block text-[10px] text-slate-400">
                 Used by `slug: harness` nodes. Leave blank to use the server

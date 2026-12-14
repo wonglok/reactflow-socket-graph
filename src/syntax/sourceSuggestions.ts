@@ -40,13 +40,13 @@ const FIELD_ITEMS: Array<Omit<SourceSuggestion, "key">> = [
   {
     label: "slug: ",
     insert: "slug: ",
-    description: "Handler slug (kebab-case)",
+    description: "Node slug (kebab-case; start/end/harness are special)",
     kind: "field",
   },
   {
     label: "config:",
     insert: "config:",
-    description: "Handler configuration block",
+    description: "Configuration passed to the node agent",
     kind: "field",
   },
   {
@@ -64,7 +64,7 @@ const FIELD_ITEMS: Array<Omit<SourceSuggestion, "key">> = [
   {
     label: "agent:",
     insert: "agent:\n  ",
-    description: "Freeform agent prompt/body",
+    description: "Instructions executed at runtime for this node",
     kind: "field",
   },
 ];
@@ -684,7 +684,7 @@ export function buildSourceSuggestions(
       descriptions.set(node.data.handlerType, node.data.label);
     }
     for (const slug of context.knownSlugs) {
-      if (!descriptions.has(slug)) descriptions.set(slug, "registered handler");
+      if (!descriptions.has(slug)) descriptions.set(slug, "known node slug");
     }
 
     const items = [...descriptions.entries()]

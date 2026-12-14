@@ -13,7 +13,7 @@ import { withFileMetadataSandbox } from "../localSandboxCompat";
 import type { HarnessV1NetworkSandboxSession } from "@ai-sdk/harness";
 
 const DEFAULT_HARNESS_MODEL =
-  process.env.HARNESS_MODEL?.trim() || "unsloth/Qwen4-35B-A3B-MLX-4bit";
+  process.env.HARNESS_MODEL?.trim() || "claude-sonnet-4-5";
 const MAX_BODY_BYTES = 200_000;
 const MAX_PROMPT_CHARS = 50_000;
 const HARNESS_TIMEOUT_MS = 15 * 60_000;

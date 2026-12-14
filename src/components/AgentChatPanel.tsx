@@ -497,8 +497,8 @@ export function AgentChatPanel({ onClose }: AgentChatPanelProps) {
             ? selectedModel ??
               status.manifestModel ??
               status.model ??
-              "local model"
-            : "configure LOCAL_UNSLOTH_API_URL / _API_KEY"}
+              "OpenRouter model"
+            : "configure OPENROUTER_API_KEY"}
         </div>
       </div>
     </aside>

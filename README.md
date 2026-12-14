@@ -4,7 +4,7 @@ A Vite + React + TypeScript + Tailwind CSS + Zustand starter implementing:
 
 1. **Socket-Typed Manifest (`src/types/graph.ts`)**: Directly serializable via React Flow nodes and edges (`sourceHandle` / `targetHandle`).
 2. **Dependency Resolver (`src/engine/DependencyResolver.ts`)**: Levelized Kahn's algorithm for parallel execution waves, socket kind compatibility checks, multi-input cardinality checks, and live `isValidConnection` validation.
-3. **Reactive Execution Runtime (`src/engine/GraphRuntime.ts`)**: Asynchronous wave-by-wave runner with automatic socket coercion (`number -> string`), agent-backed edge guardrails, typed run memory (`src/engine/MemoryStore.ts`), and live Zustand state updates.
+3. **Reactive Execution Runtime (`src/engine/GraphRuntime.ts`)**: Asynchronous wave-by-wave runner with automatic socket coercion (`number -> string`), LLM execution of each node's `agent:` text (`src/engine/NodeAgent.ts`), agent-backed edge guardrails, typed run memory (`src/engine/MemoryStore.ts`), and live Zustand state updates.
 
 ## Quick Start
 
@@ -41,16 +41,14 @@ and rebuilds the React Flow canvas deterministically.
   `## key-values` declares typed key-value stores, both validated at runtime.
 - Slugs, guardrail names, and memory names are normalized to lowercase
   kebab-case (`score-profile`, `score-in-range`, `score-history`).
+- Every ordinary node is executed from its `agent:` text. The runtime sends the
+  resolved inputs and `config` to the LLM and asks for a JSON object matching
+  the declared output sockets. Only `slug: start`, `slug: end`, and
+  `slug: harness` have special handling; other slugs are metadata.
 - Start/end nodes: `slug: start` renders a Start button that runs the graph;
-  `slug: end` marks the sink. A successful run plays a *ding ding ding* chime
-  and then the edge-tts voice clip **“All done. Your graph is complete.”**
-  (`public/audio/all-done.mp3`). Regenerate it with:
-
-  ```bash
-  edge-tts --text "All done. Your graph is complete." \
-    --voice en-US-AriaNeural \
-    --write-media public/audio/all-done.mp3
-  ```
+  `slug: end` marks the sink. A successful run plays a three-note *ding ding
+  ding* from `public/audio/all-done.mp3`; if the clip has not decoded yet the
+  same three bells are synthesized with Web Audio.
 - Node bodies are editable in place; edits patch the `agent:` block.
 - Drawing a connection appends a `## edges` line; cutting an edge removes it.
 - The source panel toolbar can **Format** (canonicalize) the source, and the
@@ -61,7 +59,7 @@ and rebuilds the React Flow canvas deterministically.
 ## Guardrails
 
 Edges can act as checkers between nodes. The value is passed to the guardrail
-agent after socket coercion and before the target handler runs:
+agent after socket coercion and before the target node runs:
 
 ```text
 ## guardrails
@@ -78,10 +76,10 @@ agent:
 
 The guardrail replies `ALLOW` or `BLOCK: <reason>`. Anything that is not an
 explicit allow is treated as a block. A block stops the run and surfaces the
-reason on the target node. Guardrail calls use the local agent endpoint below,
-so guarded graphs require `LOCAL_UNSLOTH_API_URL` / `LOCAL_UNSLOTH_API_KEY`.
-Guarded edges are labelled on the canvas; while the checker is running the badge
-shows a spinner and `· checking`, and the path turns orange and dashed.
+reason on the target node. Guardrail calls use the agent endpoint below, so
+guarded graphs require `OPENROUTER_API_KEY`. Guarded edges are labelled on the
+canvas; while the checker is running the badge shows a spinner and `· checking`,
+and the path turns orange and dashed.
 
 ## Harness Nodes (Claude Code)
 
@@ -114,12 +112,12 @@ agent:
   destroys the session.
 - The returned text is written to every declared output socket.
 - Model resolution: project metadata **Harness model** (edit it from
-  `/projects`) → `HARNESS_MODEL` → `unsloth/Qwen4-35B-A3B-MLX-4bit`.
+  `/projects`) → `HARNESS_MODEL` → `claude-sonnet-4-5`.
 - Requires the `claude` CLI, authenticated. `pnpm` is a local dev dependency
   and is exposed to the sandbox for the harness bootstrap.
 - The harness drives Claude Code, so the selected model must be one that the
-  installed `claude` CLI can serve. Set a different **Harness model** in
-  project metadata if your local Qwen setup is not bridged into that CLI.
+  installed `claude` CLI can serve. The OpenRouter model selected in the
+  toolbar does **not** apply to `slug: harness` nodes.
 
 > **Warning:** `ai-sandbox-local` has no isolation. The harness reads, writes,
 > and executes as your user. Only run prompts you would run in a local CLI.
@@ -127,7 +125,7 @@ agent:
 ## Typed Memory
 
 Declare run-scoped memory in the manifest. Each execution starts with empty
-stores; handlers receive them as `ctx.memory`.
+stores; node handlers receive them as `ctx.memory`.
 
 ```text
 ## collections
@@ -164,7 +162,7 @@ settings.set("mode", { enabled: true, threshold: 80 });
 - Supported kinds: `string`, `number`, `boolean`, `json`, `record`, `any`, and
   `kind[]`. Custom named kinds are accepted permissively.
 
-## Local Unsloth Agent
+## OpenRouter Agent
 
 The left sidebar is tabbed: **Manifest Agent** and **Manifest Source**. The
 agent tab sends the current manifest plus the recent chat turns to the agent and
@@ -173,35 +171,28 @@ shows a parsed summary (nodes, edges, guardrails, diagnostics) with an **Apply**
 button, so the source only changes when you accept the proposal. In node bodies,
 reference tokens all use `@`: `@input.socketId`, `@output`, and `@nodeId`.
 
-The default agent model is `unsloth/Qwen4-35B-A3B-MLX-4bit`. The model dropdown next
-to **Run Graph** lists the text models reported by Unsloth and applies the
-selection to Run Graph agents, guardrails, and the Manifest Agent. Selections
-are stored in `localStorage`; choosing **Server default** clears the override.
-Resolution order is: dropdown selection → `LOCAL_UNSLOTH_MODEL` →
-`unsloth/Qwen4-35B-A3B-MLX-4bit`.
+The default agent model is `deepseek/deepseek-v4.1-flash`. The model dropdown
+next to **Run Graph** lists the text models reported by OpenRouter and applies
+the selection to Run Graph agents, guardrails, and the Manifest Agent.
+`z-ai/glm-5.3-flash` is offered as an optional alternative at the top of the
+menu. Selections are stored in `localStorage`; choosing **Server default**
+clears the override. Resolution order is: dropdown selection →
+`deepseek/deepseek-v4.1-flash`.
 
-The OpenAI Agents SDK (`@openai/agents`) is wired to a local, OpenAI-compatible
-Unsloth server. Configuration is read **server-side** by the Nitro route at
-`server/api/agent.ts` — the API key never reaches the browser.
+The OpenAI Agents SDK (`@openai/agents`) uses OpenRouter's OpenAI-compatible
+Chat Completions API (`https://openrouter.ai/api/v1`). Configuration is read
+**server-side** by the Nitro route at `server/api/agent.ts` — the API key never
+reaches the browser.
 
 ```bash
-export LOCAL_UNSLOTH_API_URL="http://localhost:8888"
-export LOCAL_UNSLOTH_API_KEY="sk-unsloth-..."
-# optional; default model used when the dropdown has no selection
-export LOCAL_UNSLOTH_MODEL=""
+export OPENROUTER_API_KEY="sk-or-v1-..."
 ```
 
-You can also put these in `.env`; Nitro loads it in development and keeps the
-values server-side. `LOCAL_UNSLOTH_API_URL` may be an origin
-(`http://localhost:8888`) or a full base URL (`http://localhost:8888/v1`).
-
-Models are loaded on demand. Before an agent call, the server checks
-`GET /v1/models`. If the selected model is unloaded it calls `POST /v1/load`
-with the model id and the quantization reported by Unsloth, then waits until
-the model reports `loaded`. The first request after starting the server can
-therefore take longer while the weights page in; concurrent requests share one
-load. This is what makes the guardrails and the manifest chat work without
-manually selecting a model in Unsloth first.
+You can also put it in `.env`; Nitro loads it in development and keeps the value
+server-side. This is the only environment variable the AI backend needs.
+Requests include OpenRouter attribution headers (`HTTP-Referer`, `X-Title`).
+Models are always available through OpenRouter, so there is no model-loading
+step.
 
 Endpoints:
 
@@ -209,13 +200,13 @@ Endpoints:
 # configuration status (no key returned)
 curl http://localhost:5173/api/agent
 
-# text models available from Unsloth
+# text models available from OpenRouter
 curl http://localhost:5173/api/models
 
 # run the agent with a specific model
 curl -X POST http://localhost:5173/api/agent \
   -H 'Content-Type: application/json' \
-  -d '{"message":"Explain the Profile Score node","model":"unsloth/Qwen4-35B-A3B-MLX-4bit"}'
+  -d '{"message":"Explain the Profile Score node","model":"deepseek/deepseek-v4.1-flash"}'
 ```
 
 `POST /api/agent` returns `{ "text": "...", "model": "..." }`, plus `manifest`
@@ -315,10 +306,8 @@ vercel deploy --prebuilt
 ```
 
 Vercel's Git integration also works: `vercel-build` runs the same Vite build,
-and Vercel reads `.vercel/output` automatically. Set
-`LOCAL_UNSLOTH_API_URL` and `LOCAL_UNSLOTH_API_KEY` (and optionally
-`LOCAL_UNSLOTH_MODEL`) in the Vercel project's environment variables for
-Production and Preview.
+and Vercel reads `.vercel/output` automatically. Set `OPENROUTER_API_KEY` in
+the Vercel project's environment variables for Production and Preview.
 
 During `npm run dev` the Vite config overrides the preset to `nitro-dev`, so
 Nitro owns the dev server on port 5173 and serves both the SPA and

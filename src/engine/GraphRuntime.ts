@@ -6,10 +6,14 @@ import type {
   SocketNodeData,
   SocketValues,
 } from "../types/graph";
-import { askAgent } from "../lib/agentClient";
+import { askAgent, askNodeAgent } from "../lib/agentClient";
 import { runHarnessNode } from "../lib/harnessClient";
 import { DependencyResolver } from "./DependencyResolver";
 import { createRuntimeMemory } from "./MemoryStore";
+import {
+  buildNodeAgentPrompt,
+  parseNodeAgentOutput,
+} from "./NodeAgent";
 import { SocketTypeSystem } from "./SocketTypeSystem";
 
 export interface RuntimeCallbacks {
@@ -156,9 +160,19 @@ export class ReactFlowGraphRuntime {
         await Promise.all(
           wave.map(async (node) => {
           const { handlerType, config, inputs: inputSockets } = node.data;
-          const handler = this.handlers.get(handlerType);
+          // start/end/harness keep their structural handlers; every other
+          // node executes its agent text through the generic "agent" handler.
+          const structural =
+            handlerType === "start" ||
+            handlerType === "end" ||
+            handlerType === "harness";
+          const handler = structural
+            ? this.handlers.get(handlerType)
+            : this.handlers.get("agent") ?? this.handlers.get(handlerType);
           if (!handler) {
-            throw new Error(`No handler registered for "${handlerType}"`);
+            throw new Error(
+              `No handler registered for "${handlerType}" or agent fallback`
+            );
           }
 
           callbacks?.onNodeUpdate?.(node.id, { status: "running" });
@@ -248,6 +262,7 @@ export class ReactFlowGraphRuntime {
 
             const result = await handler(resolvedInputs, {
               nodeId: node.id,
+              label: node.data.label,
               projectId,
               text: node.data.text ?? "",
               config: config ?? {},
@@ -289,12 +304,8 @@ export const KNOWN_HANDLER_SLUGS = [
   "start",
   "end",
   "harness",
+  "agent",
   "manual-node",
-  "input-user",
-  "score-profile",
-  "score-activity",
-  "math-sum",
-  "text-template",
 ] as const;
 
 export function createDefaultRuntime(): ReactFlowGraphRuntime {
@@ -337,44 +348,16 @@ export function createDefaultRuntime(): ReactFlowGraphRuntime {
       }
       return values;
     })
-    .register("manual-node", async (inputs, ctx) => {
-      await sleep(200);
-      const values = Object.values(inputs);
-      const passthrough = values.find(
-        (value) => typeof value === "string" || typeof value === "number"
-      );
-      const result: SocketValues = {};
-      for (const output of ctx.outputs) {
-        result[output.id] =
-          passthrough ?? `[manual] ${ctx.nodeId}.${output.id}`;
-      }
-      return result;
-    })
-    .register("input-user", async (_, ctx) => {
-      await sleep(250);
-      return { userId: String(ctx.config.userId ?? "usr_42") };
-    })
-    .register("score-profile", async (inputs, ctx) => {
-      await sleep(450);
-      const weight = Number(ctx.config.weight ?? 0.6);
-      const bonus = String(inputs.userId).endsWith("42") ? 50 : 30;
-      return { points: Math.round(bonus * weight) };
-    })
-    .register("score-activity", async (_, ctx) => {
-      await sleep(600);
-      const days = Number(ctx.config.windowDays ?? 30);
-      return { points: days * 2 };
-    })
-    .register("math-sum", async (inputs) => {
-      await sleep(300);
-      const values = (inputs.values as number[]) ?? [];
-      return { total: values.reduce((acc, n) => acc + n, 0) };
-    })
-    .register("text-template", async (inputs, ctx) => {
-      await sleep(250);
-      const template = String(ctx.config.template ?? "Score: {{score}}");
-      return {
-        label: template.replace("{{score}}", String(inputs.score ?? "")),
-      };
+    .register("agent", async (inputs, ctx) => {
+      const prompt = buildNodeAgentPrompt({
+        nodeId: ctx.nodeId,
+        label: ctx.label,
+        instructions: ctx.text,
+        config: ctx.config,
+        inputs,
+        outputs: ctx.outputs,
+      });
+      const response = await askNodeAgent(prompt, ctx.signal);
+      return parseNodeAgentOutput(response.text, ctx.outputs);
     });
 }

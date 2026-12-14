@@ -79,7 +79,7 @@ headings, not comments.
 ```text
 ### node: <node_id>
 label: <human label>          # optional
-slug: <handler-slug>          # optional, defaults to manual-node
+slug: <node-slug>             # optional metadata, defaults to manual-node
 config:
   key: value
 input:
@@ -87,29 +87,32 @@ input:
 output:
   <socket line>
 agent:
-  <freeform prompt/body>
+  <runtime instructions>
 ```
 
 - `### node: id` starts a block. `##` is also accepted. The id may contain
   letters, digits, `_`, and `-` and must start with a letter or `_`.
 - The block ends at the next `### node:` header, the next heading, or EOF.
-- `slug` names the runtime handler (`handlerType` in the compiled manifest).
-  Slugs are normalized to lowercase kebab-case: `Score.Profile` → `score-profile`.
-  `handler:` is still accepted as an alias, but `slug:` is canonical.
+- `slug` is optional metadata (`handlerType` in the compiled manifest). Slugs
+  are normalized to lowercase kebab-case: `Score.Profile` → `score-profile`.
+  `handler:` is still accepted as an alias, but `slug:` is canonical. The
+  reserved slugs `start`, `end`, and `harness` select structural behavior; every
+  other slug runs the node's `agent:` text through the LLM at runtime.
 - `label` defaults to a humanized id (`lyrics_writing` → `Lyrics Writing`).
-- `config` is optional flat key/value data passed to the handler.
+- `config` is optional flat key/value data included in the node's agent prompt.
 - `input` and `output` declare sockets.
-- `agent` is freeform prompt/body text. It is stored on the node and shown in
-  the editable node card, but it **does not create edges**. Topology comes from
-  the `## edges` section or the inline `<-` shorthand. `logic:` is accepted as
-  an alias.
+- `agent` contains the instructions executed at runtime for this node. The
+  agent receives the resolved inputs plus `config` and must reply with a JSON
+  object matching the declared output sockets. It **does not create edges**.
+  Topology comes from the `## edges` section or the inline `<-` shorthand.
+  `logic:` is accepted as an alias.
 
 Recommended field order: `label`, `slug`, `config`, `input`, `output`, `agent`.
 The formatter emits this order.
 
 ## Start and end nodes
 
-Two handler slugs are reserved for the graph's entry and exit:
+Two slugs are reserved for the graph's entry and exit:
 
 ```text
 ### node: start
@@ -146,8 +149,9 @@ agent:
 - A `slug: end` node is the sink. Wire the terminal node(s) into it. When the
   end node executes successfully, the canvas plays a three-note *ding ding
   ding* chime and the node shows **Ding ding ding — run complete**.
-- Start and end handlers are no-ops in the runtime; they exist to make the
-  entry/exit explicit in the manifest and visible on the canvas.
+- Start and end keep structural runtime handlers; they exist to make the
+  entry/exit explicit in the manifest and visible on the canvas. Every other
+  non-harness node is executed from its `agent:` text.
 
 ### Harness nodes
 
@@ -169,7 +173,8 @@ agent:
 
 Resolved inputs are appended to the prompt as JSON. The harness model comes
 from the project metadata (`Harness model` on `/projects`), then
-`HARNESS_MODEL`, then `unsloth/Qwen4-35B-A3B-MLX-4bit`.
+`HARNESS_MODEL`, then `claude-sonnet-4-5`. Harness nodes run through Claude
+Code and do not use the OpenRouter model selected in the toolbar.
 
 ## Sockets
 
@@ -282,7 +287,7 @@ agent:
 
 Attach one to an edge with `guardrail: <name>` in the `## edges` section. The
 checker runs **between** the source and target nodes: it receives the value
-after socket type coercion and before the target handler sees it.
+after socket type coercion and before the target node sees it.
 
 At runtime the guardrail agent is asked to reply with exactly one line:
 
@@ -301,9 +306,9 @@ Node "aggregate" failed: Guardrail "points-sane" blocked
 
 Names are normalized to lowercase kebab-case, so `Points_Sane` and
 `points-sane` refer to the same guardrail. A guardrail with an empty `agent:`
-body is parsed but performs no check. Guardrails call the local agent endpoint
-(`/api/agent`), so running a guarded graph requires the Unsloth environment to
-be configured.
+body is parsed but performs no check. Guardrails call the agent endpoint
+(`/api/agent`), so running a guarded graph requires `OPENROUTER_API_KEY` to be
+configured.
 
 ## Typed memory
 
@@ -388,7 +393,9 @@ config: {
 
 ## Agent
 
-`agent` holds freeform text for the node's prompt, notes, or readable body.
+`agent` holds the instructions executed for the node at runtime. The runtime
+sends them to the LLM together with the resolved inputs and `config`, and
+expects a JSON object matching the declared output sockets.
 
 Canonical indented form:
 
@@ -418,11 +425,12 @@ agent:
 read @research_notes and then write @output
 ```
 
-Inside `agent`, `@input.socketId`, `@output`, and `@nodeId` are presentation
-tokens: they are highlighted and autocompleted in the node editor, but they do
-**not** add wires. This separation is intentional: prose stays prose, topology
-stays deterministic. All three reference forms use the `@` sigil; `@input.<socket>`
-is reserved for an input socket and `@output` for the node's result.
+Inside `agent`, `@input.socketId`, `@output`, and `@nodeId` are prompt tokens:
+they are highlighted and autocompleted in the node editor, and the runtime
+passes them (with resolved inputs) to the node's LLM. They do **not** add wires.
+This separation is intentional: prose stays prose, topology stays deterministic.
+All three reference forms use the `@` sigil; `@input.<socket>` is reserved for
+an input socket and `@output` for the node's result.
 
 ## Blocks, braces, and comments
 
@@ -465,7 +473,7 @@ The parser produces `{ manifest, diagnostics, blocks }`:
 4. `## guardrails` blocks compile to `manifest.guardrails`.
 5. `## collections` and `## key-values` blocks compile to `manifest.memory`.
    Each execution builds typed stores from these declarations and passes them
-   to every node handler as `ctx.memory`.
+   to every node execution as `ctx.memory`.
 6. Nodes are auto-laid out by DAG waves (Kahn): sources on the left, one column
    per dependency level. Cyclic nodes go into a final column.
 7. Existing node positions are preserved across text edits. The **re-layout**

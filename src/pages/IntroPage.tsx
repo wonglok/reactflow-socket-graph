@@ -22,7 +22,7 @@ const STEPS = [
   },
   {
     title: "Run it with guardrails",
-    body: "Press Start and your local AI model runs each step. Guardrails can check values between steps, and typed memory keeps track of what happened.",
+    body: "Press Start and an AI model runs each step. Guardrails can check values between steps, and typed memory keeps track of what happened.",
     Icon: ShieldCheck,
   },
 ];
@@ -71,7 +71,7 @@ export default function IntroPage() {
               If you can describe a workflow in a few sentences, you can build
               one here. Type the steps, and Graph Idea draws the diagram,
               connects the pieces, checks the values in between, and runs the
-              whole thing with a local AI model.
+              whole thing with an AI model through OpenRouter.
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
@@ -92,8 +92,8 @@ export default function IntroPage() {
             </div>
 
             <p className="mt-4 text-[11px] text-slate-400">
-              The demo runs with a local Unsloth model. No account, no cloud
-              upload.
+              The demo runs with OpenRouter. Manifest content is sent to
+              OpenRouter when you run a graph.
             </p>
           </div>
 

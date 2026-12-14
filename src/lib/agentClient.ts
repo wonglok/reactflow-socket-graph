@@ -7,14 +7,12 @@ export interface AgentRunResponse {
 
 export interface AvailableModel {
   id: string;
-  loaded: boolean;
-  quant?: string;
-  status?: string;
+  name?: string;
+  contextLength?: number;
 }
 
 export interface ModelCatalogResponse {
   defaultModel: string;
-  envModel?: string;
   models: AvailableModel[];
 }
 
@@ -51,7 +49,7 @@ async function readJson<T>(response: Response): Promise<T> {
   return payload as T;
 }
 
-/** Ask the local Unsloth-backed agent a question. */
+/** Ask the OpenRouter-backed agent a question. */
 export async function askAgent(
   message: string,
   signal?: AbortSignal
@@ -61,6 +59,25 @@ export async function askAgent(
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ message, ...(model ? { model } : {}) }),
+    signal,
+  });
+  return readJson<AgentRunResponse>(response);
+}
+
+/** Execute one graph node from its agent text and return the raw reply. */
+export async function askNodeAgent(
+  message: string,
+  signal?: AbortSignal
+): Promise<AgentRunResponse> {
+  const model = getSelectedModel();
+  const response = await fetch("/api/agent", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      message,
+      mode: "node",
+      ...(model ? { model } : {}),
+    }),
     signal,
   });
   return readJson<AgentRunResponse>(response);
@@ -89,7 +106,7 @@ export async function askManifestAgent(
   return readJson<ManifestAgentResponse>(response);
 }
 
-/** Check whether the server sees LOCAL_UNSLOTH_API_URL / _API_KEY. */
+/** Check whether the server sees OPENROUTER_API_KEY. */
 export async function getAgentStatus(
   signal?: AbortSignal
 ): Promise<AgentStatusResponse> {
@@ -97,7 +114,7 @@ export async function getAgentStatus(
   return readJson<AgentStatusResponse>(response);
 }
 
-/** List the text models exposed by the local Unsloth server. */
+/** List the text models exposed by OpenRouter. */
 export async function getModelCatalog(
   signal?: AbortSignal
 ): Promise<ModelCatalogResponse> {

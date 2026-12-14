@@ -1,4 +1,5 @@
-export const DEFAULT_AGENT_MODEL = "unsloth/Qwen4-35B-A3B-MLX-4bit";
+export const DEFAULT_AGENT_MODEL = "deepseek/deepseek-v4.1-flash";
+export const OPTIONAL_AGENT_MODEL = "z-ai/glm-5.3-flash";
 export const AGENT_MODEL_CHANGED_EVENT = "graph-agent-model-changed";
 
 const STORAGE_KEY = "graph-agent-model";
@@ -7,7 +8,13 @@ function readStoredModel(): string | null {
   if (typeof window === "undefined") return null;
   try {
     const value = window.localStorage.getItem(STORAGE_KEY)?.trim();
-    return value || null;
+    if (!value) return null;
+    // Drop selections saved against the old local Unsloth backend.
+    if (value.startsWith("unsloth/")) {
+      window.localStorage.removeItem(STORAGE_KEY);
+      return null;
+    }
+    return value;
   } catch {
     return null;
   }

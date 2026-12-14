@@ -142,6 +142,7 @@ export type SocketValues = Record<string, unknown>;
 
 export interface NodeContext {
   nodeId: string;
+  label: string;
   /** Project id from /editor/:id; harness nodes run in its workspace. */
   projectId: string;
   /** Editable node body (agent instructions). */

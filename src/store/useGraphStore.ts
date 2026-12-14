@@ -27,9 +27,8 @@ import {
 import { createDefaultRuntime } from "../engine/GraphRuntime";
 import { SAMPLE_SOURCE } from "../data/sampleSource";
 import {
-  playCompletionSound,
-  playDoneAnnouncement,
-  prepareDoneAnnouncement,
+  playDoneSound,
+  prepareDoneSound,
   primeCompletionSound,
 } from "../lib/completionSound";
 import {
@@ -314,7 +313,7 @@ export const useGraphStore = create<GraphStoreState>((set, get) => ({
     if (get().isRunning) return;
     // The run is started by a click, so unlock audio for the end chime now.
     primeCompletionSound();
-    prepareDoneAnnouncement();
+    prepareDoneSound();
     const manifest = get().exportManifest();
     const project = get().projectId;
     const startedAt = new Date().toISOString();
@@ -405,8 +404,7 @@ export const useGraphStore = create<GraphStoreState>((set, get) => ({
           node.data.status === "success"
       );
       if (finishedAtEnd) {
-        playCompletionSound();
-        window.setTimeout(playDoneAnnouncement, 900);
+        playDoneSound();
       }
 
       await persistRun("success");
