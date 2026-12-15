@@ -19,11 +19,11 @@ import {
   LayoutGrid,
   Layers,
   Play,
-  RotateCcw,
   Square,
   X,
 } from "lucide-react";
 import { AgentChatPanel } from "../components/AgentChatPanel";
+import { ClockWidget } from "../components/ClockWidget";
 import { GuardrailEdge } from "../components/GuardrailEdge";
 import { SocketNode } from "../components/SocketNode";
 import { SourcePanel } from "../components/SourcePanel";
@@ -73,7 +73,6 @@ export default function EditorPage() {
     onEdgesChange,
     onConnect,
     isValidConnection,
-    resetSource,
     relayout,
     exportManifest,
     runGraph,
@@ -85,7 +84,6 @@ export default function EditorPage() {
   );
   const [showSidebar, setShowSidebar] = useState(true);
   const [showManifest, setShowManifest] = useState(false);
-  const [showResetConfirm, setShowResetConfirm] = useState(false);
   const [projectTitle, setProjectTitle] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
   const canvasRef = useRef<HTMLDivElement>(null);
@@ -316,14 +314,7 @@ export default function EditorPage() {
             {showManifest ? "Hide Manifest" : "Inspect Manifest"}
           </button>
 
-          <button
-            onClick={() => setShowResetConfirm(true)}
-            title="Replace this project's manifest with the starter sample"
-            className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            Factory Reset
-          </button>
+          <ClockWidget />
 
           {isRunning ? (
             <button
@@ -491,70 +482,6 @@ export default function EditorPage() {
         </aside>
       )}
 
-      {/* Factory Reset Confirmation */}
-      {showResetConfirm && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/25 p-4"
-          onMouseDown={() => setShowResetConfirm(false)}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="factory-reset-title"
-            className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-5 shadow-2xl"
-            onMouseDown={(event) => event.stopPropagation()}
-          >
-            <div className="flex items-start gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-rose-50 text-rose-600">
-                <RotateCcw className="h-4 w-4" />
-              </div>
-              <div className="min-w-0">
-                <h2
-                  id="factory-reset-title"
-                  className="text-sm font-semibold text-slate-900"
-                >
-                  Factory reset this project?
-                </h2>
-                <p className="mt-1 text-[12px] leading-5 text-slate-500">
-                  The manifest source for{" "}
-                  <span className="font-medium text-slate-700">
-                    {projectTitle ?? humanizeProjectId(projectId)}
-                  </span>{" "}
-                  will be replaced with the starter sample. Nodes, edges,
-                  guardrails, and memory declarations return to their defaults.
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] leading-5 text-amber-800">
-              The manifest autosaves, so this overwrites the project's saved
-              source. Saved runs and workspace files are left untouched. This
-              cannot be undone from the app.
-            </div>
-
-            <div className="mt-5 flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setShowResetConfirm(false)}
-                className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  resetSource();
-                  setShowResetConfirm(false);
-                }}
-                className="flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-rose-500"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                Factory Reset
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
