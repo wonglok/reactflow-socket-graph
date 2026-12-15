@@ -32,6 +32,7 @@ import {
   acknowledgeGraphControl,
   getGraphControlState,
 } from "../lib/graphControl";
+import { getGraphProcessingState } from "../lib/graphRun";
 import {
   loadProjectRuntime,
   normalizeProjectSlug,
@@ -75,6 +76,7 @@ export default function EditorPage() {
     isValidConnection,
     relayout,
     exportManifest,
+    applyProcessingState,
     runGraph,
     stopGraph,
   } = useGraphStore();
@@ -134,6 +136,38 @@ export default function EditorPage() {
     }, 600);
     return () => window.clearTimeout(timer);
   }, [hydrated, projectId, source, graphTitle]);
+
+  // Restore and follow durable backend graph processing state across refresh.
+  useEffect(() => {
+    if (!hydrated) return;
+    let active = true;
+    let inFlight = false;
+    const controller = new AbortController();
+
+    const sync = async () => {
+      if (!active || inFlight) return;
+      inFlight = true;
+      try {
+        const state = await getGraphProcessingState(
+          projectId,
+          controller.signal
+        );
+        if (active) applyProcessingState(state);
+      } catch {
+        // Ignore transient polling failures; the next tick retries.
+      } finally {
+        inFlight = false;
+      }
+    };
+
+    void sync();
+    const timer = window.setInterval(() => void sync(), 500);
+    return () => {
+      active = false;
+      controller.abort();
+      window.clearInterval(timer);
+    };
+  }, [hydrated, projectId, applyProcessingState]);
 
   // Poll for graph run/stop commands issued by the Manifest Agent tools.
   useEffect(() => {

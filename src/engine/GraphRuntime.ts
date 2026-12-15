@@ -118,10 +118,17 @@ export async function checkGuardrail(
   return parseGuardrailVerdict(response.text);
 }
 
+export interface RuntimeDependencies {
+  /** Override for server-side guardrail execution. */
+  checkGuardrail?: typeof checkGuardrail;
+}
+
 export class ReactFlowGraphRuntime {
   private handlers = new Map<string, NodeHandler>();
   public readonly typeSystem = new SocketTypeSystem();
   public readonly resolver = new DependencyResolver(this.typeSystem);
+
+  constructor(private readonly dependencies: RuntimeDependencies = {}) {}
 
   register(handlerType: string, handler: NodeHandler): this {
     this.handlers.set(handlerType, handler);
@@ -145,6 +152,8 @@ export class ReactFlowGraphRuntime {
     const memory = createRuntimeMemory(manifest.memory, initialMemory);
     const outputsMap = new Map<string, SocketValues>();
     const abortController = new AbortController();
+    const guardrailChecker =
+      this.dependencies.checkGuardrail ?? checkGuardrail;
 
     if (externalSignal) {
       if (externalSignal.aborted) {
@@ -249,7 +258,7 @@ export class ReactFlowGraphRuntime {
                   try {
                     let verdict: GuardrailVerdict;
                     try {
-                      verdict = await checkGuardrail(
+                      verdict = await guardrailChecker(
                         {
                           guardrail,
                           value,

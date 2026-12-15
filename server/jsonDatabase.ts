@@ -7,6 +7,12 @@ import {
   writeFile,
 } from "node:fs/promises";
 import path from "node:path";
+import type {
+  GraphNodeProcessingState,
+  GraphProcessingState,
+  GraphRunStatus,
+  NodeExecutionStatus,
+} from "../src/types/graph";
 
 /**
  * Tiny JSON-file database for graph runtime state.
@@ -225,6 +231,7 @@ function projectPaths(raw: string): {
   runsFile: string;
   manifestFile: string;
   metadataFile: string;
+  processingFile: string;
 } {
   const project = normalizeProjectSlug(raw);
   if (!project) {
@@ -245,6 +252,7 @@ function projectPaths(raw: string): {
     runsFile: path.join(directory, "runs.json"),
     manifestFile: path.join(directory, "manifest.json"),
     metadataFile: path.join(directory, "metadata.json"),
+    processingFile: path.join(directory, "processing.json"),
   };
 }
 
@@ -382,6 +390,164 @@ export async function loadProjectRuntime(
       ...(description ? { description } : {}),
       ...(harnessModel ? { harnessModel } : {}),
     };
+  });
+}
+
+function emptyGraphProcessingState(project: string): GraphProcessingState {
+  const now = new Date().toISOString();
+  return {
+    version: 1,
+    project,
+    runId: null,
+    status: "idle",
+    startedAt: null,
+    finishedAt: null,
+    updatedAt: now,
+    waves: [],
+    nodes: {},
+    edges: {},
+    guardrailEdges: [],
+  };
+}
+
+const GRAPH_RUN_STATUSES: readonly GraphRunStatus[] = [
+  "idle",
+  "running",
+  "success",
+  "error",
+  "stopped",
+];
+
+const NODE_EXECUTION_STATUSES: readonly NodeExecutionStatus[] = [
+  "idle",
+  "running",
+  "success",
+  "error",
+  "cancelled",
+];
+
+function sanitizeNodeProcessingState(
+  value: unknown
+): GraphNodeProcessingState | null {
+  if (!isRecord(value)) return null;
+  const node: GraphNodeProcessingState = {};
+  if (
+    typeof value.status === "string" &&
+    (NODE_EXECUTION_STATUSES as readonly string[]).includes(value.status)
+  ) {
+    node.status = value.status as NodeExecutionStatus;
+  }
+  if (isRecord(value.lastOutputs)) node.lastOutputs = value.lastOutputs;
+  if (typeof value.error === "string") node.error = asString(value.error);
+  if (typeof value.thinkingTokens === "number" && Number.isFinite(value.thinkingTokens)) {
+    node.thinkingTokens = Math.max(0, Math.round(value.thinkingTokens));
+  }
+  if (typeof value.outputTokens === "number" && Number.isFinite(value.outputTokens)) {
+    node.outputTokens = Math.max(0, Math.round(value.outputTokens));
+  }
+  return node;
+}
+
+function sanitizeGraphProcessingState(
+  value: unknown,
+  project: string
+): GraphProcessingState {
+  const fallback = emptyGraphProcessingState(project);
+  if (!isRecord(value)) return fallback;
+
+  const waves: string[][] = [];
+  if (Array.isArray(value.waves)) {
+    for (const wave of value.waves.slice(0, 200)) {
+      if (!Array.isArray(wave)) continue;
+      waves.push(
+        wave
+          .filter((id): id is string => typeof id === "string")
+          .slice(0, MAX_RUN_NODES)
+      );
+    }
+  }
+
+  const nodes: Record<string, GraphNodeProcessingState> = {};
+  if (isRecord(value.nodes)) {
+    for (const [id, rawNode] of Object.entries(value.nodes).slice(0, MAX_RUN_NODES)) {
+      const node = sanitizeNodeProcessingState(rawNode);
+      if (id && node) nodes[id] = node;
+    }
+  }
+
+  const edges: Record<string, boolean> = {};
+  if (isRecord(value.edges)) {
+    for (const [id, animated] of Object.entries(value.edges).slice(0, MAX_RUN_NODES)) {
+      if (typeof animated === "boolean") edges[id] = animated;
+    }
+  }
+
+  const guardrailEdges: string[] = [];
+  if (Array.isArray(value.guardrailEdges)) {
+    for (const id of value.guardrailEdges.slice(0, MAX_RUN_NODES)) {
+      if (typeof id === "string" && !guardrailEdges.includes(id)) {
+        guardrailEdges.push(id);
+      }
+    }
+  }
+
+  const status =
+    typeof value.status === "string" &&
+    (GRAPH_RUN_STATUSES as readonly string[]).includes(value.status)
+      ? (value.status as GraphRunStatus)
+      : "idle";
+
+  return {
+    version: 1,
+    project,
+    runId: typeof value.runId === "string" ? asString(value.runId, "", 200) : null,
+    status,
+    startedAt:
+      typeof value.startedAt === "string"
+        ? asString(value.startedAt, "", 80)
+        : null,
+    finishedAt:
+      typeof value.finishedAt === "string"
+        ? asString(value.finishedAt, "", 80)
+        : null,
+    updatedAt:
+      typeof value.updatedAt === "string"
+        ? asString(value.updatedAt, "", 80)
+        : new Date().toISOString(),
+    waves,
+    nodes,
+    edges,
+    guardrailEdges,
+    ...(isRecord(value.memory)
+      ? { memory: sanitizeMemory(value.memory) }
+      : {}),
+    ...(typeof value.error === "string"
+      ? { error: asString(value.error) }
+      : {}),
+  };
+}
+
+/** Load the durable graph processing state for the canvas. */
+export async function loadProjectGraphState(
+  rawProject: string
+): Promise<GraphProcessingState> {
+  const paths = projectPaths(rawProject);
+  return withProjectLock(paths.project, async () => {
+    const doc = await readJson(paths.processingFile);
+    return sanitizeGraphProcessingState(doc, paths.project);
+  });
+}
+
+/** Persist the durable graph processing state for the canvas. */
+export async function saveProjectGraphState(
+  rawProject: string,
+  state: GraphProcessingState
+): Promise<GraphProcessingState> {
+  const paths = projectPaths(rawProject);
+  const sanitized = sanitizeGraphProcessingState(state, paths.project);
+  return withProjectLock(paths.project, async () => {
+    await writeJson(paths.processingFile, sanitized);
+    return sanitized;
   });
 }
 

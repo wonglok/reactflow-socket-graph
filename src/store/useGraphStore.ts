@@ -10,10 +10,10 @@ import {
 import type {
   GraphEdge,
   GraphNode,
+  GraphProcessingState,
   GuardrailDefinition,
   ManifestMemoryDefinition,
   ReactFlowGraphManifest,
-  RuntimeMemorySnapshot,
   SocketNodeData,
 } from "../types/graph";
 import type { Diagnostic } from "../syntax/graphSyntax";
@@ -25,25 +25,19 @@ import {
   removeWireFromSource,
 } from "../syntax/graphSyntax";
 import { createDefaultRuntime } from "../engine/GraphRuntime";
-import { cancelGraphTasks } from "../lib/graphControl";
 import { SAMPLE_SOURCE } from "../data/sampleSource";
 import {
   playDoneSound,
   prepareDoneSound,
   primeCompletionSound,
 } from "../lib/completionSound";
-import {
-  emptyRuntimeMemory,
-  loadProjectRuntime,
-  projectSlugForTitle,
-  saveProjectRuntime,
-  type RuntimeRunRecord,
-} from "../lib/runtimeDb";
+import { startGraphRun, stopGraphRun } from "../lib/graphRun";
+import { projectSlugForTitle } from "../lib/runtimeDb";
 
 const runtime = createDefaultRuntime();
 
-/** Active run's abort controller, used by stopGraph(). */
-let activeRunController: AbortController | null = null;
+/** Skip redundant polling applies while the backend state is unchanged. */
+let lastProcessingSignature = "";
 
 interface GraphStoreState {
   nodes: GraphNode[];
@@ -79,6 +73,8 @@ interface GraphStoreState {
   resetSource: () => void;
   relayout: () => void;
   exportManifest: () => ReactFlowGraphManifest;
+  /** Sync canvas node/edge/run state from the durable backend state. */
+  applyProcessingState: (state: GraphProcessingState) => void;
   runGraph: () => Promise<void>;
   stopGraph: () => void;
 }
@@ -254,6 +250,7 @@ export const useGraphStore = create<GraphStoreState>((set, get) => ({
 
   loadSource: (source) => {
     const parsed = parseGraphSource(source);
+    lastProcessingSignature = "";
     set({
       source,
       nodes: parsed.manifest.nodes,
@@ -270,11 +267,13 @@ export const useGraphStore = create<GraphStoreState>((set, get) => ({
   },
 
   setProjectId: (projectId) => {
+    lastProcessingSignature = "";
     set({ projectId: projectSlugForTitle(projectId) });
   },
 
   resetSource: () => {
     const parsed = parseGraphSource(SAMPLE_SOURCE);
+    lastProcessingSignature = "";
     set({
       source: SAMPLE_SOURCE,
       nodes: parsed.manifest.nodes,
@@ -292,6 +291,7 @@ export const useGraphStore = create<GraphStoreState>((set, get) => ({
 
   relayout: () => {
     const parsed = parseGraphSource(get().source);
+    lastProcessingSignature = "";
     set({
       nodes: parsed.manifest.nodes,
       edges: parsed.manifest.edges,
@@ -324,127 +324,113 @@ export const useGraphStore = create<GraphStoreState>((set, get) => ({
     };
   },
 
+  applyProcessingState: (processing) => {
+    const signature = `${processing.project}|${processing.runId ?? ""}|${
+      processing.status
+    }|${processing.updatedAt}`;
+    if (signature === lastProcessingSignature) return;
+    lastProcessingSignature = signature;
+
+    const previous = get();
+    const nextNodes = previous.nodes.map((node) => {
+      const nodeState = processing.nodes[node.id];
+      if (!nodeState) return node;
+      return {
+        ...node,
+        data: {
+          ...node.data,
+          status: nodeState.status,
+          error: nodeState.error,
+          lastOutputs: nodeState.lastOutputs,
+          thinkingTokens: nodeState.thinkingTokens,
+          outputTokens: nodeState.outputTokens,
+        },
+      };
+    });
+    const nextEdges = previous.edges.map((edge) => {
+      const animated = Boolean(processing.edges[edge.id]);
+      return edge.animated === animated ? edge : { ...edge, animated };
+    });
+    const guardrailEdgeIds: Record<string, boolean> = {};
+    for (const edgeId of processing.guardrailEdges) {
+      guardrailEdgeIds[edgeId] = true;
+    }
+    const isRunning = processing.status === "running";
+
+    set({
+      nodes: nextNodes,
+      edges: nextEdges,
+      isRunning,
+      executionWaves: processing.waves,
+      guardrailEdgeIds,
+      lastError: processing.error ?? null,
+    });
+
+    if (
+      previous.isRunning &&
+      !isRunning &&
+      processing.status === "success" &&
+      nextNodes.some(
+        (node) =>
+          node.data.handlerType === "end" &&
+          node.data.status === "success"
+      )
+    ) {
+      playDoneSound();
+    }
+  },
+
   runGraph: async () => {
     if (get().isRunning) return;
     // The run is started by a click, so unlock audio for the end chime now.
     primeCompletionSound();
     prepareDoneSound();
-    const manifest = get().exportManifest();
     const project = get().projectId;
-    const startedAt = new Date().toISOString();
-    const controller = new AbortController();
-    activeRunController = controller;
-
-    let persistenceReady = false;
-    let memorySnapshot: RuntimeMemorySnapshot = emptyRuntimeMemory();
-
-    const buildRun = (
-      status: "success" | "error",
-      message?: string
-    ): RuntimeRunRecord => ({
-      id:
-        typeof crypto !== "undefined" && "randomUUID" in crypto
-          ? crypto.randomUUID()
-          : `run-${Date.now()}`,
-      startedAt,
-      finishedAt: new Date().toISOString(),
-      status,
-      waves: get().executionWaves,
-      nodes: get().nodes.map((node) => ({
-        id: node.id,
-        label: node.data.label,
-        handlerType: node.data.handlerType,
-        ...(node.data.status ? { status: node.data.status } : {}),
-        ...(node.data.lastOutputs
-          ? { outputs: node.data.lastOutputs }
-          : {}),
-        ...(node.data.error ? { error: node.data.error } : {}),
-      })),
-      ...(message ? { error: message } : {}),
-    });
-
-    const persistRun = async (
-      status: "success" | "error",
-      message?: string
-    ) => {
-      if (!persistenceReady) return;
-      try {
-        await saveProjectRuntime(project, {
-          memory: memorySnapshot,
-          run: buildRun(status, message),
-        });
-      } catch (error) {
-        console.warn("Could not save runtime data:", error);
-      }
-    };
-
+    if (!project) return;
+    set({ lastError: null });
     try {
-      const plan = runtime.resolver.resolve(manifest);
-      set({
-        isRunning: true,
-        lastError: null,
-        executionWaves: plan.waves.map((wave) => wave.map((n) => n.id)),
-        guardrailEdgeIds: {},
-      });
-
-      // Load persisted typed memory for this project before execution.
-      try {
-        const stored = await loadProjectRuntime(project);
-        memorySnapshot = stored.memory;
-        persistenceReady = true;
-      } catch (error) {
-        console.warn("Runtime database unavailable:", error);
+      const state = await startGraphRun(project, get().source);
+      if (get().projectId === project) get().applyProcessingState(state);
+    } catch (error) {
+      if (get().projectId === project) {
+        set({
+          lastError: (error as Error).message,
+          isRunning: false,
+        });
       }
-
-      await runtime.execute(
-        manifest,
-        {
-          onNodeUpdate: (nodeId, patch) =>
-            get().updateNodeData(nodeId, patch),
-          onEdgeUpdate: (edgeId, animated) =>
-            get().setEdgeAnimated(edgeId, animated),
-          onEdgeGuardrailUpdate: (edgeId, running) =>
-            get().setEdgeGuardrailRunning(edgeId, running),
-          onMemorySnapshot: (snapshot) => {
-            memorySnapshot = snapshot;
-          },
-        },
-        controller.signal,
-        memorySnapshot,
-        project
-      );
-
-      // Chime only when a declared end node actually completed.
-      const finishedAtEnd = get().nodes.some(
-        (node) =>
-          node.data.handlerType === "end" &&
-          node.data.status === "success"
-      );
-      if (finishedAtEnd) {
-        playDoneSound();
-      }
-
-      await persistRun("success");
-    } catch (err) {
-      if (controller.signal.aborted) {
-        set({ lastError: null });
-      } else {
-        const message = (err as Error).message;
-        set({ lastError: message });
-        await persistRun("error", message);
-      }
-    } finally {
-      if (activeRunController === controller) activeRunController = null;
-      set({ isRunning: false });
     }
   },
 
   stopGraph: () => {
-    activeRunController?.abort();
     const project = get().projectId;
     if (!project) return;
-    void cancelGraphTasks(project).catch((error) => {
-      console.warn("Could not cancel graph tasks:", error);
-    });
+    set((state) => ({
+      isRunning: false,
+      guardrailEdgeIds: {},
+      nodes: state.nodes.map((node) =>
+        node.data.status === "running"
+          ? {
+              ...node,
+              data: {
+                ...node.data,
+                status: "cancelled" as const,
+                error: undefined,
+                thinkingTokens: undefined,
+                outputTokens: undefined,
+              },
+            }
+          : node
+      ),
+      edges: state.edges.map((edge) =>
+        edge.animated ? { ...edge, animated: false } : edge
+      ),
+    }));
+    void stopGraphRun(project)
+      .then((state) => {
+        if (get().projectId === project) get().applyProcessingState(state);
+      })
+      .catch((error) => {
+        console.warn("Could not stop graph run:", error);
+      });
   },
 }));

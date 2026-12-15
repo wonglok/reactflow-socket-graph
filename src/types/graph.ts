@@ -127,6 +127,39 @@ export interface RuntimeMemorySnapshot {
   keyValues: Record<string, Array<[unknown, unknown]>>;
 }
 
+export type GraphRunStatus = "idle" | "running" | "success" | "error" | "stopped";
+
+/** Durable per-node canvas state for the current/last backend run. */
+export interface GraphNodeProcessingState {
+  status?: NodeExecutionStatus;
+  lastOutputs?: Record<string, unknown>;
+  error?: string;
+  thinkingTokens?: number;
+  outputTokens?: number;
+}
+
+/**
+ * Durable processing state owned by the backend so the canvas can restore
+ * statuses, outputs, progress, and waves after a browser refresh.
+ */
+export interface GraphProcessingState {
+  version: 1;
+  project: string;
+  runId: string | null;
+  status: GraphRunStatus;
+  startedAt: string | null;
+  finishedAt: string | null;
+  updatedAt: string;
+  waves: string[][];
+  nodes: Record<string, GraphNodeProcessingState>;
+  /** Edge id -> animated flag while values travel along the edge. */
+  edges: Record<string, boolean>;
+  /** Edge ids currently being checked by a guardrail. */
+  guardrailEdges: string[];
+  memory?: RuntimeMemorySnapshot;
+  error?: string;
+}
+
 export interface RuntimeMemory {
   readonly collections: Map<string, RuntimeMemoryCollection>;
   readonly keyValues: Map<string, RuntimeMemoryKeyValue>;

@@ -114,7 +114,7 @@ export async function postEventStream<T>(
       (await response
         .json()
         .catch(() => ({} as { error?: string }))
-        .then((payload) => payload.error)) ??
+        .then((payload) => (payload as { error?: string }).error)) ??
         `Agent request failed (${response.status}).`
     );
   }
