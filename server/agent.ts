@@ -61,6 +61,30 @@ export interface AgentHistoryMessage {
   content: string;
 }
 
+export type AgentToolCallStatus =
+  | "preparing"
+  | "requested"
+  | "running"
+  | "completed"
+  | "failed"
+  | "rejected"
+  | "interrupted"
+  | "abandoned";
+
+/** One tool/agent/skill call observed in the session stream. */
+export interface AgentToolCall {
+  callId: string;
+  name: string;
+  kind?: string;
+  label?: string;
+  status: AgentToolCallStatus;
+  /** Streamed or final input, capped for display. */
+  inputText: string;
+  /** Latest progress output or final output, capped for display. */
+  outputText?: string;
+  error?: string;
+}
+
 /** Live token progress for one agent turn. */
 export interface AgentProgress {
   /** Characters of reasoning received so far. */
@@ -79,6 +103,8 @@ export interface AgentProgress {
   thinkingText: string;
   /** Accumulated visible output text streamed so far. */
   outputText: string;
+  /** Tool calls observed so far, in order of appearance. */
+  toolCalls: AgentToolCall[];
 }
 
 export type AgentProgressHandler = (progress: AgentProgress) => void;
@@ -149,6 +175,27 @@ function createClient(options: AgentRunOptions, mode: AgentMode): Client {
   });
 }
 
+const TOOL_TEXT_LIMIT = 4000;
+
+function capToolText(text: string): string {
+  if (text.length <= TOOL_TEXT_LIMIT) return text;
+  return `${text.slice(0, TOOL_TEXT_LIMIT)}\n… (truncated)`;
+}
+
+function appendToolDelta(current: string, delta: string): string {
+  if (current.length >= TOOL_TEXT_LIMIT) return current;
+  return capToolText(current + delta);
+}
+
+function formatToolValue(value: unknown): string {
+  if (typeof value === "string") return capToolText(value);
+  try {
+    return capToolText(JSON.stringify(value, null, 2) ?? String(value));
+  } catch {
+    return capToolText(String(value));
+  }
+}
+
 /** Stream a delivery's events into throttled token progress updates. */
 async function consumeProgress(
   delivery: Delivery<unknown>,
@@ -156,6 +203,7 @@ async function consumeProgress(
   onProgress: AgentProgressHandler
 ): Promise<void> {
   const partKinds = new Map<string, string>();
+  const toolCalls = new Map<string, AgentToolCall>();
   let thinkingChars = 0;
   let outputChars = 0;
   let thinkingText = "";
@@ -181,7 +229,32 @@ async function consumeProgress(
       estimated: !exact,
       thinkingText,
       outputText,
+      toolCalls: Array.from(toolCalls.values(), (call) => ({ ...call })),
     });
+  };
+
+  const ensureToolCall = (
+    callId: string,
+    patch: Partial<Omit<AgentToolCall, "callId">> = {}
+  ): AgentToolCall => {
+    let call = toolCalls.get(callId);
+    if (!call) {
+      call = {
+        callId,
+        name: patch.name ?? "tool",
+        status: patch.status ?? "preparing",
+        inputText: patch.inputText ?? "",
+      };
+      toolCalls.set(callId, call);
+    }
+    if (patch.name) call.name = patch.name;
+    if (patch.kind !== undefined) call.kind = patch.kind;
+    if (patch.label !== undefined) call.label = patch.label;
+    if (patch.status !== undefined) call.status = patch.status;
+    if (patch.inputText !== undefined) call.inputText = patch.inputText;
+    if (patch.outputText !== undefined) call.outputText = patch.outputText;
+    if (patch.error !== undefined) call.error = patch.error;
+    return call;
   };
 
   const events: AsyncIterable<SessionStreamEvent> = delivery.stream({ signal });
@@ -198,6 +271,61 @@ async function consumeProgress(
         outputText += delta;
       }
       emit();
+    } else if (event.type === "call.input") {
+      const { callId, name, kind, delta } = event.data;
+      const existing = toolCalls.get(callId);
+      ensureToolCall(callId, {
+        ...(name ? { name } : {}),
+        ...(kind ? { kind } : {}),
+        status: existing?.status ?? "preparing",
+        inputText: appendToolDelta(existing?.inputText ?? "", delta),
+      });
+      emit();
+    } else if (event.type === "call.requested") {
+      const { callId, capability, input, inputError } = event.data;
+      const existing = toolCalls.get(callId);
+      ensureToolCall(callId, {
+        name: capability.name ?? existing?.name ?? "tool",
+        kind: capability.kind,
+        ...(capability.label !== undefined
+          ? { label: capability.label }
+          : {}),
+        status:
+          existing && existing.status !== "preparing"
+            ? existing.status
+            : "requested",
+        ...(input !== undefined
+          ? { inputText: formatToolValue(input) }
+          : {}),
+        ...(inputError ? { error: inputError.message } : {}),
+      });
+      emit();
+    } else if (event.type === "call.started") {
+      ensureToolCall(event.data.callId, { status: "running" });
+      emit();
+    } else if (event.type === "call.progress") {
+      const { callId, output, label } = event.data;
+      const existing = toolCalls.get(callId);
+      ensureToolCall(callId, {
+        ...(label !== undefined ? { label } : {}),
+        status:
+          existing && existing.status !== "preparing"
+            ? existing.status
+            : "running",
+        outputText: formatToolValue(output),
+      });
+      emit();
+    } else if (event.type === "call.settled") {
+      const { callId, outcome, output, label, error } = event.data;
+      ensureToolCall(callId, {
+        ...(label !== undefined ? { label } : {}),
+        status: outcome,
+        ...(output !== undefined
+          ? { outputText: formatToolValue(output) }
+          : {}),
+        ...(error ? { error: error.message } : {}),
+      });
+      emit(true);
     } else if (event.type === "usage.recorded") {
       inputTokens += event.data.usage.inputTokens;
       outputTokens += event.data.usage.outputTokens;

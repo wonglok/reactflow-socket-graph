@@ -23,6 +23,28 @@ export interface AgentStatusResponse {
   error?: string;
 }
 
+export type AgentToolCallStatus =
+  | "preparing"
+  | "requested"
+  | "running"
+  | "completed"
+  | "failed"
+  | "rejected"
+  | "interrupted"
+  | "abandoned";
+
+/** One tool/agent/skill call observed in the session stream. */
+export interface AgentToolCall {
+  callId: string;
+  name: string;
+  kind?: string;
+  label?: string;
+  status: AgentToolCallStatus;
+  inputText: string;
+  outputText?: string;
+  error?: string;
+}
+
 /** Live token progress for one agent turn. */
 export interface AgentProgress {
   thinkingChars: number;
@@ -36,6 +58,8 @@ export interface AgentProgress {
   thinkingText?: string;
   /** Accumulated visible output text streamed so far. */
   outputText?: string;
+  /** Tool calls observed so far, in order of appearance. */
+  toolCalls?: AgentToolCall[];
 }
 
 export type AgentProgressHandler = (progress: AgentProgress) => void;

@@ -17,6 +17,7 @@ import {
   type AgentChatTurn,
   type AgentProgress,
   type AgentStatusResponse,
+  type AgentToolCall,
 } from "../lib/agentClient";
 import { useGraphStore } from "../store/useGraphStore";
 import { parseGraphSource } from "../syntax/graphSyntax";
@@ -68,6 +69,34 @@ function extractManifest(text: string): string | undefined {
 
 function visibleText(content: string): string {
   return content.replace(/```[^\n]*\n[\s\S]*?```/g, "").trim();
+}
+
+function indentBlock(text: string): string {
+  return text
+    .split("\n")
+    .map((line, index) => (index === 0 ? line : `     ${line}`))
+    .join("\n");
+}
+
+function formatToolCalls(calls: AgentToolCall[]): string {
+  return calls
+    .map((call, index) => {
+      const lines: string[] = [];
+      const label =
+        call.label && call.label !== call.name ? ` — ${call.label}` : "";
+      lines.push(`${index + 1}. ${call.name} [${call.status}]${label}`);
+      if (call.inputText.trim()) {
+        lines.push(`   input: ${indentBlock(call.inputText.trim())}`);
+      }
+      if (call.outputText?.trim()) {
+        lines.push(`   output: ${indentBlock(call.outputText.trim())}`);
+      }
+      if (call.error) {
+        lines.push(`   error: ${call.error}`);
+      }
+      return lines.join("\n");
+    })
+    .join("\n");
 }
 
 function ManifestResult({
@@ -214,11 +243,14 @@ export function AgentChatPanel({ onClose }: AgentChatPanelProps) {
     if (progress?.thinkingText) {
       parts.push(`Thinking:\n${progress.thinkingText}`);
     }
+    if (progress?.toolCalls?.length) {
+      parts.push(`Tool calls:\n${formatToolCalls(progress.toolCalls)}`);
+    }
     if (progress?.outputText) {
       parts.push(`Output:\n${progress.outputText}`);
     }
     return parts.join("\n\n");
-  }, [progress?.thinkingText, progress?.outputText]);
+  }, [progress]);
 
   useEffect(() => {
     const stream = streamRef.current;
