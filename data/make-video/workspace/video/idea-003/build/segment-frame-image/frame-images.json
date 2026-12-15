@@ -2,7 +2,7 @@
   "slug": "segment-frame-image",
   "video": "idea-003",
   "title": "The Covenant of the Rain — Segment Plan — Segment Frame Images",
-  "generatedAt": "2026-12-15T03:43:05.819Z",
+  "generatedAt": "2026-12-15T04:42:50.558Z",
   "sourceSegmentPlan": "./video/idea-003/build/segment-plan/index.html",
   "sourceSegmentPlanJson": "./video/idea-003/build/segment-plan/segment-plan.json",
   "resolution": "512 x 1024",
@@ -13,7 +13,7 @@
   "fallbackApiKeyEnv": "UNSLOTH_API_KEY",
   "artStyle": "high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.",
   "count": 14,
-  "imagesGenerated": 0,
+  "imagesGenerated": 5,
   "frames": [
     {
       "id": "seg-01",
@@ -61,15 +61,15 @@
         "video/idea-003/build/promotion-sheet/hero-01-precious-holy-spirit-dove.png",
         "video/idea-003/build/places/place-01-arid-valley-the-desert-ridge.png"
       ],
-      "image": null,
-      "imagePath": null,
-      "imageUrl": null,
-      "status": "generating",
-      "bytes": null,
-      "width": null,
-      "height": null,
-      "seed": null,
-      "server": null
+      "image": "seg-01-the-valley-without-rain.png",
+      "imagePath": "./video/idea-003/build/segment-frame-image/seg-01-the-valley-without-rain.png",
+      "imageUrl": "./seg-01-the-valley-without-rain.png",
+      "status": "verified",
+      "bytes": 1148725,
+      "width": 512,
+      "height": 1024,
+      "seed": 6764951547427691,
+      "server": "lok-macbookpro-m4.tail54627f.ts.net"
     },
     {
       "id": "seg-02",
@@ -126,15 +126,15 @@
         "video/idea-003/build/characters/clothes/clothes-noah-weathered-patriarch.png",
         "video/idea-003/build/places/place-01-arid-valley-the-desert-ridge.png"
       ],
-      "image": null,
-      "imagePath": null,
-      "imageUrl": null,
-      "status": "pending",
-      "bytes": null,
-      "width": null,
-      "height": null,
-      "seed": null,
-      "server": null
+      "image": "seg-02-the-builders-mallet.png",
+      "imagePath": "./video/idea-003/build/segment-frame-image/seg-02-the-builders-mallet.png",
+      "imageUrl": "./seg-02-the-builders-mallet.png",
+      "status": "verified",
+      "bytes": 1300706,
+      "width": 512,
+      "height": 1024,
+      "seed": 163997569372435,
+      "server": "lok-macbookpro-m4.tail54627f.ts.net"
     },
     {
       "id": "seg-03",
@@ -209,15 +209,15 @@
         "video/idea-003/build/characters/clothes/clothes-japheth-gentle-shepherd.png",
         "video/idea-003/build/places/place-01-arid-valley-the-desert-ridge.png"
       ],
-      "image": null,
-      "imagePath": null,
-      "imageUrl": null,
-      "status": "pending",
-      "bytes": null,
-      "width": null,
-      "height": null,
-      "seed": null,
-      "server": null
+      "image": "seg-03-pitch-and-pulley.png",
+      "imagePath": "./video/idea-003/build/segment-frame-image/seg-03-pitch-and-pulley.png",
+      "imageUrl": "./seg-03-pitch-and-pulley.png",
+      "status": "verified",
+      "bytes": 1370671,
+      "width": 512,
+      "height": 1024,
+      "seed": 2802898886334008,
+      "server": "lok-macbookpro-m4.tail54627f.ts.net"
     },
     {
       "id": "seg-04",
@@ -283,15 +283,15 @@
         "video/idea-003/build/places/place-01-arid-valley-the-desert-ridge.png",
         "video/idea-003/build/places/place-03-the-distant-city-walls.png"
       ],
-      "image": null,
-      "imagePath": null,
-      "imageUrl": null,
-      "status": "pending",
-      "bytes": null,
-      "width": null,
-      "height": null,
-      "seed": null,
-      "server": null
+      "image": "seg-04-the-skeptic-in-the-shade.png",
+      "imagePath": "./video/idea-003/build/segment-frame-image/seg-04-the-skeptic-in-the-shade.png",
+      "imageUrl": "./seg-04-the-skeptic-in-the-shade.png",
+      "status": "verified",
+      "bytes": 1427614,
+      "width": 512,
+      "height": 1024,
+      "seed": 1734772910609958,
+      "server": "lok-macbookpro-m4.tail54627f.ts.net"
     },
     {
       "id": "seg-05",
@@ -366,15 +366,15 @@
         "video/idea-003/build/characters/clothes/clothes-eldad-townsmann.png",
         "video/idea-003/build/places/place-03-the-distant-city-walls.png"
       ],
-      "image": null,
-      "imagePath": null,
-      "imageUrl": null,
-      "status": "pending",
-      "bytes": null,
-      "width": null,
-      "height": null,
-      "seed": null,
-      "server": null
+      "image": "seg-05-the-laughingstock.png",
+      "imagePath": "./video/idea-003/build/segment-frame-image/seg-05-the-laughingstock.png",
+      "imageUrl": "./seg-05-the-laughingstock.png",
+      "status": "verified",
+      "bytes": 1375456,
+      "width": 512,
+      "height": 1024,
+      "seed": 8681878268017097,
+      "server": "lok-macbookpro-m4.tail54627f.ts.net"
     },
     {
       "id": "seg-06",
@@ -434,7 +434,7 @@
       "image": null,
       "imagePath": null,
       "imageUrl": null,
-      "status": "pending",
+      "status": "generating",
       "bytes": null,
       "width": null,
       "height": null,
