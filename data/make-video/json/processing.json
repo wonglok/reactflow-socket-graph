@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "project": "make-video",
+  "runId": "81f778a5-4b03-4490-b111-e2d508fe86a7",
+  "status": "running",
+  "startedAt": "2026-12-15T01:22:55.763Z",
+  "finishedAt": null,
+  "updatedAt": "2026-12-15T01:23:09.611Z",
+  "waves": [
+    [
+      "start"
+    ],
+    [
+      "characters_clothes",
+      "characters_faces",
+      "places",
+      "promotion_sheet"
+    ],
+    [
+      "segment_plan"
+    ],
+    [
+      "overlays",
+      "segment_frame_images"
+    ],
+    [
+      "segment_videos"
+    ],
+    [
+      "lyrics_music"
+    ],
+    [
+      "final_render"
+    ],
+    [
+      "end"
+    ]
+  ],
+  "nodes": {
+    "start": {
+      "status": "success",
+      "lastOutputs": {
+        "trigger": true
+      },
+      "thinkingTokens": 0,
+      "outputTokens": 0
+    },
+    "promotion_sheet": {
+      "status": "running",
+      "thinkingTokens": 806,
+      "outputTokens": 1947
+    },
+    "characters_faces": {
+      "status": "running",
+      "thinkingTokens": 733,
+      "outputTokens": 1476
+    },
+    "characters_clothes": {
+      "status": "running",
+      "thinkingTokens": 607,
+      "outputTokens": 1853
+    },
+    "places": {
+      "status": "running",
+      "thinkingTokens": 411,
+      "outputTokens": 1552
+    },
+    "segment_plan": {
+      "status": "idle"
+    },
+    "segment_frame_images": {
+      "status": "idle"
+    },
+    "segment_videos": {
+      "status": "idle"
+    },
+    "lyrics_music": {
+      "status": "idle"
+    },
+    "overlays": {
+      "status": "idle"
+    },
+    "final_render": {
+      "status": "idle"
+    },
+    "end": {
+      "status": "idle"
+    }
+  },
+  "edges": {
+    "e:characters_clothes.clothes->segment_plan.clothes": false,
+    "e:characters_faces.faces->segment_plan.faces": false,
+    "e:final_render.finalVideo->end.result": false,
+    "e:lyrics_music.song->final_render.song": false,
+    "e:overlays.overlays->final_render.overlays": false,
+    "e:places.places->segment_plan.places": false,
+    "e:promotion_sheet.promotionSheet->segment_plan.promotionSheet": false,
+    "e:segment_frame_images.frameImages->segment_videos.frameImages": false,
+    "e:segment_plan.segmentPlan->overlays.segmentPlan": false,
+    "e:segment_plan.segmentPlan->segment_frame_images.segmentPlan": false,
+    "e:segment_plan.segmentPlan->segment_videos.segmentPlan": false,
+    "e:segment_videos.segmentVideos->final_render.segmentVideos": false,
+    "e:segment_videos.segmentVideos->lyrics_music.segmentPlan": false,
+    "e:start.trigger->characters_clothes.trigger": true,
+    "e:start.trigger->characters_faces.trigger": true,
+    "e:start.trigger->places.trigger": true,
+    "e:start.trigger->promotion_sheet.trigger": true
+  },
+  "guardrailEdges": [],
+  "memory": {
+    "collections": {},
+    "keyValues": {}
+  }
+}
