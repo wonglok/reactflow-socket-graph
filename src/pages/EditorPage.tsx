@@ -12,7 +12,6 @@ import {
 import {
   AlertCircle,
   ArrowLeft,
-  Bot,
   Code2,
   Database,
   FileJson,
@@ -203,18 +202,6 @@ export default function EditorPage() {
         </div>
 
         <div className="flex items-center gap-2">
-          <button
-            onClick={() => setShowSidebar(true)}
-            className={`flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
-              showSidebar
-                ? "border-orange-200 bg-orange-50 text-orange-700"
-                : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
-            }`}
-          >
-            <Bot className="h-3.5 w-3.5" />
-            Agent
-          </button>
-
           <button
             onClick={() => {
               setSidebarTab("source");

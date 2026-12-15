@@ -15,7 +15,7 @@ slug: start
 output:
   trigger: boolean
 agent:
-  Kick off the run -> @output.
+  Kick off the run -> @output.trigger.
 
 ### node: user_source
 label: User Context
@@ -25,7 +25,7 @@ input:
 output:
   userId: string
 agent:
-  Load user @config.user.userId -> @output.
+  Load user @config.user.userId -> @output.userId.
 
 ### node: profile_score
 label: Profile Score
@@ -35,7 +35,7 @@ input:
 output:
   points: number
 agent:
-  Read @user_source and score @input.userId with weight @config.scoring.weight -> @output.
+  Read @user_source and score @input.userId with weight @config.scoring.weight -> @output.points.
 
 ### node: activity_score
 label: Activity Score
@@ -45,7 +45,7 @@ input:
 output:
   points: number
 agent:
-  Read @user_source and score recent activity over @config.scoring.windowDays days -> @output.
+  Read @user_source and score recent activity over @config.scoring.windowDays days -> @output.points.
 
 ### node: sum_scores
 label: Aggregate Score
@@ -55,7 +55,7 @@ input:
 output:
   total: number
 agent:
-  Sum @input.values -> @output.
+  Sum @input.values -> @output.total.
 
 ### node: format_badge
 label: Format Badge
@@ -65,7 +65,7 @@ input:
 output:
   label: string
 agent:
-  Format @input.score with @config.badge.template and @sum_scores -> @output.
+  Format @input.score with @config.badge.template and @sum_scores -> @output.label.
 
 ### node: end
 label: End
