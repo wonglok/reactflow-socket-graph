@@ -1,14 +1,14 @@
 {
-  "slug": "covenant-of-the-rain-final-20261215-234804",
+  "slug": "covenant-of-the-rain-final-20261216-004638",
   "node": "final_render",
   "videoSlug": "idea-003",
   "title": "The Covenant of the Rain",
-  "generatedAt": "2026-12-15T15:48:06.483Z",
+  "generatedAt": "2026-12-15T16:46:41.349Z",
   "runtime": "typescript nodejs",
   "renderer": "ffmpeg",
-  "slugFile": "./covenant-of-the-rain-final-20261215-234804.mp4",
+  "slugFile": "./covenant-of-the-rain-final-20261216-004638.mp4",
   "file": "./final-output.mp4",
-  "publishedFile": "./output/covenant-of-the-rain-final-20261215-234804.mp4",
+  "publishedFile": "./output/covenant-of-the-rain-final-20261216-004638.mp4",
   "segmentDurationSeconds": 1.25,
   "segmentCount": 14,
   "totalDurationSeconds": 17.5,
@@ -22,11 +22,11 @@
   },
   "audioStream": {
     "codec": "aac",
-    "source": "video/idea-003/build/lyrics/covenant-of-the-rain-song-20261215-233947.mp3",
+    "source": "video/idea-003/build/lyrics/covenant-of-the-rain-song-20261216-002549.mp3",
     "note": "song trimmed to film length, 0.6s fade-in, 1.4s fade-out; per-clip ambience dropped in favour of the song bed"
   },
   "durationSeconds": 17.5,
-  "bytes": 7787102,
+  "bytes": 7787321,
   "sources": {
     "segmentVideos": "./video/idea-003/build/segment-video/index.html",
     "overlays": "./video/idea-003/build/overlays/index.html",

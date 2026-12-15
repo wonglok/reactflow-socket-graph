@@ -6,4 +6,8 @@ export default defineConfig({
   preset: "vercel",
   // server/api/agent.ts becomes /api/agent.
   serverDir: "server",
+  // index.html lives in ./html/index.html.
+  renderer: {
+    template: "./html/index.html",
+  },
 });

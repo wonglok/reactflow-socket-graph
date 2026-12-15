@@ -3,6 +3,7 @@ import {
   readFile,
   readdir,
   rename,
+  rm,
   stat,
   writeFile,
 } from "node:fs/promises";
@@ -844,6 +845,257 @@ export async function trashProject(
     project: paths.project,
     trashedTo: displayDirectory(target),
   };
+}
+
+export interface TrashItem {
+  /** Trash folder name inside data/.trash. */
+  id: string;
+  /** Original project slug recovered from the trash folder name. */
+  project: string;
+  title?: string;
+  description?: string;
+  /** When the project was moved to trash (ISO timestamp). */
+  deletedAt: string;
+  /** Display path, e.g. data/.trash/<id>. */
+  directory: string;
+  /** True when an active project with the same slug already exists. */
+  conflict: boolean;
+}
+
+export interface TrashOperationFailure {
+  id: string;
+  error: string;
+}
+
+const TRASH_FOLDER_PATTERN =
+  /^(.+)-(\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z)(?:-(\d+))?$/;
+
+function trashRootDirectory(): string {
+  return path.resolve(dataRoot(), ".trash");
+}
+
+function parseTrashFolderName(name: string): {
+  project: string;
+  deletedAt?: string;
+} {
+  const match = TRASH_FOLDER_PATTERN.exec(name);
+  if (!match) return { project: name };
+  const [, project, compact] = match;
+  // 2026-12-15T23-36-22-184Z -> 2026-12-15T23:36:22.184Z
+  const deletedAt = compact.replace(
+    /^(\d{4}-\d{2}-\d{2})T(\d{2})-(\d{2})-(\d{2})-(\d{3})Z$/,
+    "$1T$2:$3:$4.$5Z"
+  );
+  return { project, deletedAt };
+}
+
+function resolveTrashItem(id: string): { target: string } {
+  const root = trashRootDirectory();
+  if (
+    !id ||
+    id === "." ||
+    id === ".." ||
+    id.includes("/") ||
+    id.includes("\\") ||
+    path.basename(id) !== id
+  ) {
+    throw new JsonDbError("Invalid trash item id.");
+  }
+  const target = path.resolve(root, id);
+  if (path.dirname(target) !== root) {
+    throw new JsonDbError("Invalid trash item id.");
+  }
+  return { target };
+}
+
+async function pathExists(target: string): Promise<boolean> {
+  try {
+    await stat(target);
+    return true;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return false;
+    throw error;
+  }
+}
+
+async function readTrashJson(file: string): Promise<unknown | null> {
+  try {
+    return await readJson(file);
+  } catch {
+    return null;
+  }
+}
+
+/** List every project folder currently parked in data/.trash. */
+export async function listTrash(): Promise<TrashItem[]> {
+  const root = trashRootDirectory();
+
+  let entries;
+  try {
+    entries = await readdir(root, { withFileTypes: true });
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw error;
+  }
+
+  const items: TrashItem[] = [];
+
+  for (const entry of entries) {
+    if (!entry.isDirectory() || entry.name.startsWith(".")) continue;
+
+    const target = path.join(root, entry.name);
+    const parsed = parseTrashFolderName(entry.name);
+    const metadata = await readTrashJson(
+      path.join(target, "json", "metadata.json")
+    );
+    const manifest = await readTrashJson(
+      path.join(target, "json", "manifest.json")
+    );
+
+    let title =
+      isRecord(metadata) && typeof metadata.title === "string"
+        ? metadata.title
+        : undefined;
+    const description =
+      isRecord(metadata) && typeof metadata.description === "string"
+        ? metadata.description
+        : undefined;
+    if (
+      !title &&
+      isRecord(manifest) &&
+      typeof manifest.source === "string"
+    ) {
+      title = titleFromSource(manifest.source);
+    }
+
+    let deletedAt = parsed.deletedAt;
+    if (!deletedAt) {
+      try {
+        deletedAt = (await stat(target)).mtime.toISOString();
+      } catch {
+        deletedAt = new Date(0).toISOString();
+      }
+    }
+
+    const conflict = parsed.project
+      ? await pathExists(path.join(dataRoot(), parsed.project))
+      : false;
+
+    items.push({
+      id: entry.name,
+      project: parsed.project,
+      ...(title ? { title } : {}),
+      ...(description ? { description } : {}),
+      deletedAt,
+      directory: displayDirectory(target),
+      conflict,
+    });
+  }
+
+  items.sort(
+    (a, b) =>
+      b.deletedAt.localeCompare(a.deletedAt) || a.id.localeCompare(b.id)
+  );
+  return items;
+}
+
+/** Move trashed projects back to data/<project>. */
+export async function restoreTrashItems(
+  ids: string[]
+): Promise<{ restored: string[]; failed: TrashOperationFailure[] }> {
+  const restored: string[] = [];
+  const failed: TrashOperationFailure[] = [];
+  const root = dataRoot();
+
+  for (const rawId of ids) {
+    const id = typeof rawId === "string" ? rawId : "";
+    try {
+      const { target } = resolveTrashItem(id);
+      let info;
+      try {
+        info = await stat(target);
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+          throw new JsonDbError("Trash item not found.");
+        }
+        throw error;
+      }
+      if (!info.isDirectory()) {
+        throw new JsonDbError("Trash item is not a project folder.");
+      }
+
+      const parsed = parseTrashFolderName(id);
+      const project = normalizeProjectSlug(parsed.project);
+      if (!project) {
+        throw new JsonDbError(
+          "Could not determine the project folder for this trash item."
+        );
+      }
+      const destination = path.join(root, project);
+      const relative = path.relative(root, destination);
+      if (
+        !relative ||
+        relative.startsWith("..") ||
+        path.isAbsolute(relative)
+      ) {
+        throw new JsonDbError("Invalid project destination.");
+      }
+
+      await withProjectLock(project, async () => {
+        if (await pathExists(destination)) {
+          throw new JsonDbError(
+            `A project named "${project}" already exists. Rename or delete it before restoring.`
+          );
+        }
+        await rename(target, destination);
+      });
+
+      restored.push(id);
+    } catch (error) {
+      failed.push({
+        id,
+        error: error instanceof Error ? error.message : String(error),
+      });
+    }
+  }
+
+  return { restored, failed };
+}
+
+/** Permanently remove trashed project folders from disk. */
+export async function deleteTrashItems(
+  ids: string[]
+): Promise<{ deleted: string[]; failed: TrashOperationFailure[] }> {
+  const deleted: string[] = [];
+  const failed: TrashOperationFailure[] = [];
+
+  for (const rawId of ids) {
+    const id = typeof rawId === "string" ? rawId : "";
+    try {
+      const { target } = resolveTrashItem(id);
+      let info;
+      try {
+        info = await stat(target);
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+          throw new JsonDbError("Trash item not found.");
+        }
+        throw error;
+      }
+      if (!info.isDirectory()) {
+        throw new JsonDbError("Trash item is not a project folder.");
+      }
+      await rm(target, { recursive: true, force: false });
+      deleted.push(id);
+    } catch (error) {
+      failed.push({
+        id,
+        error: error instanceof Error ? error.message : String(error),
+      });
+    }
+  }
+
+  return { deleted, failed };
 }
 
 /** Projects that have at least one JSON document on disk. */

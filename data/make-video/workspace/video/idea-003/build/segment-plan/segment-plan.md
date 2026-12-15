@@ -4,6 +4,8 @@
 
 Each segment is generated at 1.5 s and trimmed to 1.25 s before being stitched together in ffmpeg, as required by `source/idea.md`.
 
+Atlases re-packed and validated 2026-12-15T16:22:14Z: 14 texture atlases at 1024 × 2048 px, 57 reference slots, every reference packed on a clean grid with 16 px gutters (nothing cropped, stretched, overlapped or duplicated), and every atlas prompt listing slot index, row, column, pixel position and pixel size — machine-readable record in `atlas-verification.json`.
+
 ## seg-01 · The Valley Without Rain
 
 *Act I — Scene 1: The Desert Ridge* · t = 0.0–1.25 s

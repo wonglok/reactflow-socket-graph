@@ -1,5 +1,6 @@
 import {
   postEventStream,
+  toStreamNetworkError,
   type AgentProgressHandler,
 } from "./agentClient";
 
@@ -42,11 +43,15 @@ export async function runHarnessNode(
     );
   }
 
-  const response = await fetch("/api/harness", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(request),
-    signal,
-  });
-  return readJson<HarnessRunResponse>(response);
+  try {
+    const response = await fetch("/api/harness", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(request),
+      signal,
+    });
+    return await readJson<HarnessRunResponse>(response);
+  } catch (error) {
+    throw toStreamNetworkError(error, signal);
+  }
 }
