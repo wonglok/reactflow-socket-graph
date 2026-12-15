@@ -113,22 +113,30 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
 
       {showTokens && (
         <div className="border-b border-slate-100 bg-sky-50/70 px-3.5 py-1.5">
+          <div className="mb-1 flex items-center gap-1.5 font-mono text-[10px] tabular-nums text-sky-700">
+            <span
+              className={`h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500 ${
+                data.status === "running" ? "animate-pulse" : ""
+              }`}
+            />
+            <span>thinking {thinkingTokens.toLocaleString()}</span>
+            <span className="text-sky-300">·</span>
+            <span>output {outputTokens.toLocaleString()}</span>
+            <span className="ml-auto text-[9px] text-sky-500/70">tokens</span>
+          </div>
           <textarea
             ref={streamRef}
             readOnly
             rows={2}
-            value={
-              streamText ||
-              (data.status === "running"
+            value={streamText}
+            placeholder={
+              data.status === "running"
                 ? "Waiting for thinking/output..."
-                : `thinking ${formatTokens(thinkingTokens)} · out ${formatTokens(
-                    outputTokens
-                  )}`)
+                : "No streamed thinking/output"
             }
-            placeholder="Waiting for thinking/output..."
             aria-label={`${data.label} thinking and output stream`}
             spellCheck={false}
-            className="block h-10 w-full resize-none overflow-y-auto whitespace-pre-wrap break-words bg-transparent font-mono text-[10px] leading-5 text-sky-800 outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="block h-10 w-full resize-none overflow-y-auto whitespace-pre-wrap break-words bg-transparent font-mono text-[10px] leading-5 text-sky-800 outline-none placeholder:text-sky-400 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           />
         </div>
       )}
@@ -261,13 +269,6 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
       )}
     </div>
   );
-}
-
-function formatTokens(value: number): string {
-  if (value >= 1000) {
-    return `${(value / 1000).toFixed(value >= 10000 ? 0 : 1)}k`;
-  }
-  return String(value);
 }
 
 function StatusPill({ status }: { status?: string }) {
