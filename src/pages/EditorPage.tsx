@@ -20,7 +20,6 @@ import {
   LayoutGrid,
   Layers,
   Play,
-  Plus,
   RotateCcw,
   X,
 } from "lucide-react";
@@ -70,7 +69,6 @@ export default function EditorPage() {
     onEdgesChange,
     onConnect,
     isValidConnection,
-    addNode,
     resetSource,
     relayout,
     exportManifest,
@@ -149,31 +147,6 @@ export default function EditorPage() {
       },
     };
   });
-
-  const handleAddBonusNode = () => {
-    const id = `bonus_${Date.now().toString().slice(-4)}`;
-    addNode({
-      id,
-      type: "socketNode",
-      position: { x: 0, y: 0 },
-      data: {
-        handlerType: "agent",
-        label: "Bonus Activity",
-        text:
-          "Score the user from @input.userId using a 10-day activity window " +
-          "and return the points -> @output.",
-        inputs: [
-          {
-            id: "userId",
-            label: "User ID",
-            kind: "string",
-            defaultValue: "usr_42",
-          },
-        ],
-        outputs: [{ id: "points", label: "Points", kind: "number" }],
-      },
-    });
-  };
 
   /** Arrange nodes by dependency layer, then center them at 100% zoom. */
   const handleAutoLayout = () => {
@@ -279,14 +252,6 @@ export default function EditorPage() {
           >
             <LayoutGrid className="h-3.5 w-3.5" />
             Auto Layout
-          </button>
-
-          <button
-            onClick={handleAddBonusNode}
-            className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            Add Score Node
           </button>
 
           <button

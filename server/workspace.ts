@@ -201,6 +201,8 @@ export async function listWorkspace(
     for (const entry of entries) {
       if (files.length >= MAX_FILES) return;
       if (entry.isSymbolicLink()) continue;
+      // Hide dotfiles and dot-directories (e.g. .DS_Store, .eve) in the GUI.
+      if (entry.name.startsWith(".")) continue;
 
       const relative = prefix ? `${prefix}/${entry.name}` : entry.name;
       const absolute = path.join(current, entry.name);
