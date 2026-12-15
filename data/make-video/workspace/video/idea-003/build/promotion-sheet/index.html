@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promotion Sheet — The Covenant of the Rain</title>
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;padding:1.25rem clamp(1rem,3vw,2.5rem) 3rem;background:#0b0e15;color:#e7edf7;
+       font:16px/1.55 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+  header.page{max-width:1180px;margin:0 auto 1.25rem}
+  h1{margin:.2rem 0 .3rem;font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.01em}
+  .kicker{color:#7d8fa8;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem;margin:0}
+  .lede{color:#a9b7cb;max-width:70ch;margin:.35rem 0 .8rem}
+  .stats{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 .2rem;padding:0;list-style:none}
+  .stats li{background:#141a26;border:1px solid #26314a;border-radius:.45rem;padding:.35rem .6rem;font-size:.8rem;color:#c3d0e2}
+  main{max-width:1180px;margin:0 auto}
+  .grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));margin:0;padding:0;list-style:none}
+  .card{background:#111722;border:1px solid #212c42;border-radius:.8rem;overflow:hidden;display:flex;flex-direction:column}
+  .shot{display:block;background:#080b11;aspect-ratio:1/1}
+  .shot img{display:block;width:100%;height:100%;object-fit:cover}
+  .shot.pending{display:grid;place-items:center;color:#5d6c85;font-size:.85rem;
+                background:repeating-linear-gradient(45deg,#0b0f17 0 14px,#0e131d 14px 28px)}
+  .meta{padding:.85rem .95rem 1rem}
+  .meta h3{margin:.45rem 0 .15rem;font-size:1.02rem;line-height:1.3}
+  .slug{margin:0 0 .55rem}
+  code{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:#0d1420;border:1px solid #1e2940;
+       border-radius:.3rem;padding:.08rem .3rem;color:#8fd0ff}
+  .badge{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+         padding:.2rem .45rem;border-radius:.3rem}
+  .badge.ok{background:#123524;color:#5fe1a0;border:1px solid #1d5c3c}
+  .badge.wait{background:#2a2410;color:#e8c558;border:1px solid #5c4c1d}
+  .badge.bad{background:#341212;color:#ff8a8a;border:1px solid #5c1d1d}
+  dl{display:grid;grid-template-columns:auto 1fr;gap:.15rem .7rem;margin:.2rem 0 0;font-size:.82rem}
+  dt{color:#7d8fa8}
+  dd{margin:0;color:#cbd6e6;overflow-wrap:anywhere}
+  details{margin-top:.6rem;border-top:1px solid #1c2536;padding-top:.5rem}
+  summary{cursor:pointer;color:#8fb8ff;font-size:.8rem}
+  .prompt{color:#9fb0c6;font-size:.78rem;white-space:pre-wrap;max-height:14rem;overflow:auto;margin:.45rem 0 0}
+  .err{color:#ff9a9a;font-size:.8rem}
+  footer{max-width:1180px;margin:1.6rem auto 0;color:#66788f;font-size:.78rem}
+</style>
+</head>
+<body>
+<main>
+<nav class="site-nav" aria-label="Build sections">
+  <style>
+    .site-nav{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;padding:.6rem .75rem;margin:0 0 1.1rem;background:#12161f;border:1px solid #273043;border-radius:.6rem;font:600 .78rem/1 "Inter",system-ui,sans-serif}
+    .site-nav a{color:#c9d4e6;text-decoration:none;padding:.34rem .6rem;border-radius:.35rem;white-space:nowrap}
+    .site-nav a:hover{background:#1e2739;color:#fff}
+    .site-nav a[aria-current="page"]{background:#2b6cf6;color:#fff}
+    .site-nav .brand{color:#8fa3bf;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-right:.4rem}
+    .site-nav .sep{color:#3a465c}
+  </style>
+  <span class="brand">Build</span>
+  <a href="../promotion-sheet/index.html">Promotion</a><span class="sep">·</span>
+  <a href="../characters/faces/index.html">Faces</a><span class="sep">·</span>
+  <a href="../characters/clothes/index.html">Clothes</a><span class="sep">·</span>
+  <a href="../places/index.html">Places</a><span class="sep">·</span>
+  <a href="../lyrics/index.html">Lyrics</a><span class="sep">·</span>
+  <a href="../segment-plan/index.html">Plan</a><span class="sep">·</span>
+  <a href="../segment-frame-image/index.html">Frames</a><span class="sep">·</span>
+  <a href="../segment-video/index.html">Segments</a><span class="sep">·</span>
+  <a href="../overlays/index.html">Overlays</a><span class="sep">·</span>
+  <a href="../lesson-learned/index.html">Lessons</a><span class="sep">·</span>
+  <a href="../../final-output/index.html">Final</a>
+</nav>
+
+<header class="page">
+  <p class="kicker">The Covenant of the Rain · idea-003</p>
+  <h1>Promotion Sheet</h1>
+  <p class="lede">Hero-unit promotional stills extracted from <code>source/idea.md</code> and the
+  promotion brief. Every image is generated with FLUX.3 Klein at 512 × 512, 16 steps, in one shared
+  stylized 3D CG feature-film art direction, then reviewed and QA'd before publishing.</p>
+  <ul class="stats">
+    <li>6 promotional items</li>
+    <li>1/6 generated</li>
+    <li>512 × 512 · 16 steps</li>
+    <li>server <code>lok-macbookpro-m4</code> → fallback <code>m1max64g-lok</code></li>
+  </ul>
+</header>
+<section class="grid">
+      <article class="card" id="hero-01-precious-holy-spirit-dove">
+        <a class="shot" href="./hero-01-precious-holy-spirit-dove.png" target="_blank" rel="noopener">
+          <img src="./hero-01-precious-holy-spirit-dove.png" alt="The Precious Sweet Holy Spirit (as Dove)" width="512" height="512" loading="lazy">
+        </a>
+        <div class="meta">
+          <span class="badge ok">done</span>
+          <h3>The Precious Sweet Holy Spirit (as Dove)</h3>
+          <p class="slug"><code>hero-01-precious-holy-spirit-dove</code></p>
+          <dl>
+            <dt>role</dt><dd>hero unit</dd>
+            <dt>source</dt><dd>idea.md → hero unit; script Scene 5</dd>
+            <dt>file</dt><dd><code>hero-01-precious-holy-spirit-dove.png</code></dd>
+            <dt>size</dt><dd>512 × 512</dd>
+            <dt>steps</dt><dd>16</dd>
+            <dt>bytes</dt><dd>606 KiB</dd>
+            <dt>server</dt><dd><code>lok-macbookpro-m4.tail54627f.ts.net</code></dd>
+          </dl>
+          <details><summary>prompt</summary><p class="prompt">Centred full-frame hero shot of a luminous white dove descending with its wings fully spread, rendered as a high-end 3D animated feature film still in a stylized 3D CG style. The bird reads with caricatured, appealing proportions and soft rounded sculpted forms; its plumage is made of simplified sculpted feather clumps with smooth rounded edges, and large dark expressive eyes catch glossy highlights. A gentle glow halos the body, softly wrapping the breast and wing tips. The dove floats against a deep warm-gold void of drifting light motes and volumetric haze, with the ghost of olive branches dissolving into shadow far below. A soft holy key light pours from directly overhead, rimming the feathers in amber and cool blue while every shadow keeps its own gentle colour. Shot on a 35mm cinematic lens with shallow depth of field, clean silhouette reading against the luminous haze, vibrant harmonious palette.
+
+Art direction: high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.
+The image contains no text, no captions, no watermarks and no lettering of any kind.</p></details>
+        </div>
+      </article>
+      <article class="card" id="hero-02-the-ark-on-the-desert-ridge">
+        <div class="shot pending"><span>generation failed</span></div>
+        <div class="meta">
+          <span class="badge bad">failed</span>
+          <h3>The Ark — A Sleeping Leviathan of Wood</h3>
+          <p class="slug"><code>hero-02-the-ark-on-the-desert-ridge</code></p>
+          <p class="err">gen-image exit 1</p>
+        </div>
+      </article>
+      <article class="card" id="hero-03-the-gathering-at-dusk">
+        <div class="shot pending"><span>generation failed</span></div>
+        <div class="meta">
+          <span class="badge bad">failed</span>
+          <h3>The Gathering of the Pairs</h3>
+          <p class="slug"><code>hero-03-the-gathering-at-dusk</code></p>
+          <p class="err">gen-image exit 1</p>
+        </div>
+      </article>
+      <article class="card" id="hero-04b-the-deluge-v2">
+        <div class="shot pending"><span>generation failed</span></div>
+        <div class="meta">
+          <span class="badge bad">failed</span>
+          <h3>The Deluge — Fountains of the Deep</h3>
+          <p class="slug"><code>hero-04b-the-deluge-v2</code></p>
+          <p class="err">gen-image exit 1</p>
+        </div>
+      </article>
+      <article class="card" id="hero-05-the-dove-and-the-olive-leaf">
+        <div class="shot pending"><span>generation failed</span></div>
+        <div class="meta">
+          <span class="badge bad">failed</span>
+          <h3>The Dove Returns with the Olive Leaf</h3>
+          <p class="slug"><code>hero-05-the-dove-and-the-olive-leaf</code></p>
+          <p class="err">gen-image exit 1</p>
+        </div>
+      </article>
+      <article class="card" id="hero-06-the-rainbow-covenant">
+        <div class="shot pending"><span>generation failed</span></div>
+        <div class="meta">
+          <span class="badge bad">failed</span>
+          <h3>The Covenant of the Rain</h3>
+          <p class="slug"><code>hero-06-the-rainbow-covenant</code></p>
+          <p class="err">gen-image exit 1</p>
+        </div>
+      </article>
+</section>
+<footer>Generated 2026-12-15T01:08:12.714Z · shared nav kept in sync via <code>video/_shared/build/_temp/nav.html</code></footer>
+</main>
+</body>
+</html>
