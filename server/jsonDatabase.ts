@@ -10,8 +10,10 @@ import path from "node:path";
 import type {
   GraphNodeProcessingState,
   GraphProcessingState,
+  GraphResumeState,
   GraphRunStatus,
   NodeExecutionStatus,
+  SocketValues,
 } from "../src/types/graph";
 
 /**
@@ -450,6 +452,66 @@ function sanitizeNodeProcessingState(
   return node;
 }
 
+function sanitizeGraphResumeState(value: unknown): GraphResumeState | undefined {
+  if (!isRecord(value)) return undefined;
+  const source = asString(value.source, "", 2_000_000);
+
+  const waves: string[][] = [];
+  if (Array.isArray(value.waves)) {
+    for (const wave of value.waves.slice(0, 200)) {
+      if (!Array.isArray(wave)) continue;
+      waves.push(
+        wave
+          .filter((id): id is string => typeof id === "string")
+          .slice(0, MAX_RUN_NODES)
+      );
+    }
+  }
+
+  const completedNodeIds: string[] = [];
+  if (Array.isArray(value.completedNodeIds)) {
+    for (const id of value.completedNodeIds.slice(0, MAX_RUN_NODES)) {
+      if (typeof id === "string" && !completedNodeIds.includes(id)) {
+        completedNodeIds.push(id);
+      }
+    }
+  }
+
+  const remainingNodeIds: string[] = [];
+  if (Array.isArray(value.remainingNodeIds)) {
+    for (const id of value.remainingNodeIds.slice(0, MAX_RUN_NODES)) {
+      if (typeof id === "string" && !remainingNodeIds.includes(id)) {
+        remainingNodeIds.push(id);
+      }
+    }
+  }
+
+  const completedOutputs: Record<string, SocketValues> = {};
+  if (isRecord(value.completedOutputs)) {
+    for (const [id, outputs] of Object.entries(value.completedOutputs).slice(
+      0,
+      MAX_RUN_NODES
+    )) {
+      if (id && isRecord(outputs)) {
+        completedOutputs[id] = outputs as SocketValues;
+      }
+    }
+  }
+
+  return {
+    runId: typeof value.runId === "string" ? asString(value.runId, "", 200) : null,
+    source,
+    savedAt: asString(value.savedAt, new Date().toISOString(), 80),
+    waves,
+    completedNodeIds,
+    completedOutputs,
+    remainingNodeIds,
+    ...(isRecord(value.memory)
+      ? { memory: sanitizeMemory(value.memory) }
+      : {}),
+  };
+}
+
 function sanitizeGraphProcessingState(
   value: unknown,
   project: string
@@ -498,6 +560,7 @@ function sanitizeGraphProcessingState(
     (GRAPH_RUN_STATUSES as readonly string[]).includes(value.status)
       ? (value.status as GraphRunStatus)
       : "idle";
+  const resume = sanitizeGraphResumeState(value.resume);
 
   return {
     version: 1,
@@ -526,6 +589,7 @@ function sanitizeGraphProcessingState(
     ...(typeof value.source === "string"
       ? { source: asString(value.source, "", 2_000_000) }
       : {}),
+    ...(resume ? { resume } : {}),
     ...(typeof value.error === "string"
       ? { error: asString(value.error) }
       : {}),

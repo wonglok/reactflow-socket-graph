@@ -343,6 +343,7 @@ export class ReactFlowGraphRuntime {
               status: "success",
               lastOutputs: result ?? {},
             });
+            callbacks?.onMemorySnapshot?.(memory.snapshot());
           } catch (err) {
             if (externalSignal?.aborted) {
               callbacks?.onNodeUpdate?.(node.id, {

@@ -7,6 +7,7 @@ import { parseGraphSource } from "../src/syntax/graphSyntax";
 import type {
   GraphNodeProcessingState,
   GraphProcessingState,
+  GraphResumeState,
   ReactFlowGraphManifest,
   RuntimeMemorySnapshot,
   SocketNodeData,
@@ -65,6 +66,49 @@ function requireProject(rawProject: string): string {
   return project;
 }
 
+/**
+ * Rebuild the backend resume checkpoint from the current processing state.
+ * It is kept on the processing state itself so Resume never depends on the
+ * browser or on an in-memory run object.
+ */
+function refreshResumeCheckpoint(
+  state: GraphProcessingState,
+  manifest?: ReactFlowGraphManifest
+): void {
+  if (!state.source) {
+    delete state.resume;
+    return;
+  }
+
+  const nodeIds = manifest
+    ? manifest.nodes.map((node) => node.id)
+    : Object.keys(state.nodes);
+  const completedNodeIds: string[] = [];
+  const completedOutputs: Record<string, SocketValues> = {};
+  const remainingNodeIds: string[] = [];
+
+  for (const nodeId of nodeIds) {
+    const nodeState = state.nodes[nodeId];
+    if (nodeState?.status === "success") {
+      completedNodeIds.push(nodeId);
+      completedOutputs[nodeId] = nodeState.lastOutputs ?? {};
+    } else {
+      remainingNodeIds.push(nodeId);
+    }
+  }
+
+  state.resume = {
+    runId: state.runId,
+    source: state.source,
+    savedAt: state.updatedAt,
+    waves: state.waves,
+    completedNodeIds,
+    completedOutputs,
+    remainingNodeIds,
+    ...(state.memory ? { memory: state.memory } : {}),
+  };
+}
+
 function updateNodeState(
   state: GraphProcessingState,
   nodeId: string,
@@ -99,6 +143,7 @@ function updateNodeState(
 
 function queuePersist(run: ActiveGraphRun): Promise<void> {
   run.state.updatedAt = new Date().toISOString();
+  refreshResumeCheckpoint(run.state, run.manifest);
   const snapshot = cloneState(run.state);
   cachedStates.set(run.project, snapshot);
   run.persistChain = run.persistChain
@@ -110,6 +155,15 @@ function queuePersist(run: ActiveGraphRun): Promise<void> {
       );
     });
   return run.persistChain;
+}
+
+/** Persist semantic state changes immediately (no debounce). */
+function persistNow(run: ActiveGraphRun): Promise<void> {
+  if (run.persistTimer) {
+    clearTimeout(run.persistTimer);
+    run.persistTimer = null;
+  }
+  return queuePersist(run);
 }
 
 function schedulePersist(run: ActiveGraphRun): void {
@@ -180,7 +234,17 @@ async function executeGraphRun(
     onNodeUpdate: (nodeId, patch) => {
       if (state.status !== "running") return;
       updateNodeState(state, nodeId, patch);
-      schedulePersist(run);
+      // Status/output/error changes are durable immediately; token counters
+      // can be throttled.
+      if (
+        "status" in patch ||
+        "lastOutputs" in patch ||
+        "error" in patch
+      ) {
+        void persistNow(run);
+      } else {
+        schedulePersist(run);
+      }
     },
     onEdgeUpdate: (edgeId, animated) => {
       if (state.status !== "running") return;
@@ -207,7 +271,7 @@ async function executeGraphRun(
       memorySnapshot = snapshot;
       state.memory = snapshot;
       state.updatedAt = new Date().toISOString();
-      if (state.status === "running") schedulePersist(run);
+      if (state.status === "running") void persistNow(run);
     },
   };
 
@@ -330,36 +394,87 @@ export async function getGraphProcessingState(
 
   let state = await loadProjectGraphState(project);
   if (state.status === "running") {
-    // A durable run can only be active in this process. If the server
-    // restarted mid-run, finalize the orphaned state instead of leaving the
-    // canvas stuck on "running" forever.
+    // A durable run can only be active in this process. If the backend
+    // restarted mid-run, preserve completed outputs and turn the saved run
+    // into a resumable paused checkpoint instead of a dead error state.
     const now = new Date().toISOString();
+    const source = state.resume?.source ?? state.source;
+    const savedOutputs = state.resume?.completedOutputs ?? {};
     const nodes: Record<string, GraphNodeProcessingState> = {};
     for (const [id, nodeState] of Object.entries(state.nodes)) {
-      if (nodeState.status === "running") {
+      if (
+        nodeState.status === "running" ||
+        nodeState.status === "cancelled"
+      ) {
         nodes[id] = {
           ...nodeState,
-          status: "error",
-          error: "Run was interrupted because the backend restarted.",
+          status: "paused",
+          error: undefined,
         };
+        delete nodes[id].error;
         delete nodes[id].thinkingTokens;
         delete nodes[id].outputTokens;
       } else {
         nodes[id] = nodeState;
+        if (
+          nodeState.status === "success" &&
+          !nodeState.lastOutputs &&
+          savedOutputs[id]
+        ) {
+          nodes[id] = { ...nodeState, lastOutputs: savedOutputs[id] };
+        }
       }
     }
     const edges: Record<string, boolean> = {};
     for (const edgeId of Object.keys(state.edges)) edges[edgeId] = false;
-    state = {
-      ...state,
-      status: "error",
-      error: "Run was interrupted because the backend restarted.",
-      finishedAt: now,
-      updatedAt: now,
-      nodes,
-      edges,
-      guardrailEdges: [],
-    };
+
+    let manifest: ReactFlowGraphManifest | undefined;
+    if (source?.trim()) {
+      try {
+        manifest = parseGraphSource(source).manifest;
+      } catch {
+        manifest = undefined;
+      }
+    }
+
+    if (source?.trim() && manifest) {
+      state = {
+        ...state,
+        status: "paused",
+        finishedAt: null,
+        updatedAt: now,
+        nodes,
+        edges,
+        guardrailEdges: [],
+        source,
+        ...(state.memory
+          ? {}
+          : state.resume?.memory
+          ? { memory: state.resume.memory }
+          : {}),
+      };
+      delete state.error;
+      refreshResumeCheckpoint(state, manifest);
+    } else {
+      const errorMessage = "Run was interrupted because the backend restarted.";
+      const failedNodes: Record<string, GraphNodeProcessingState> = {};
+      for (const [id, nodeState] of Object.entries(nodes)) {
+        failedNodes[id] =
+          nodeState.status === "paused"
+            ? { ...nodeState, status: "error", error: errorMessage }
+            : nodeState;
+      }
+      state = {
+        ...state,
+        status: "error",
+        error: errorMessage,
+        finishedAt: now,
+        updatedAt: now,
+        nodes: failedNodes,
+        edges,
+        guardrailEdges: [],
+      };
+    }
     try {
       await saveProjectGraphState(project, state);
     } catch (error) {
@@ -459,6 +574,7 @@ export async function startGraphRun(
       source,
       error: message,
     };
+    refreshResumeCheckpoint(failedState, manifest);
     await saveProjectGraphState(project, failedState);
     cachedStates.set(project, cloneState(failedState));
     return cloneState(failedState);
@@ -572,7 +688,8 @@ export async function resumeGraphRun(
     throw new JsonDbError("There is no paused graph run to resume.");
   }
 
-  let source = previous.source;
+  const savedResume = previous.resume;
+  let source = savedResume?.source ?? previous.source;
   if (!source?.trim()) {
     try {
       source = (await loadProjectRuntime(project)).source;
@@ -600,6 +717,7 @@ export async function resumeGraphRun(
     plan = runtime.resolver.resolve(manifest);
   } catch (error) {
     const message = (error as Error).message;
+    const previousMemory = savedResume?.memory ?? previous.memory;
     const failedState: GraphProcessingState = {
       ...previous,
       runId,
@@ -610,17 +728,27 @@ export async function resumeGraphRun(
       source,
       error: message,
     };
+    delete failedState.memory;
+    if (previousMemory) failedState.memory = previousMemory;
+    refreshResumeCheckpoint(failedState, manifest);
     await saveProjectGraphState(project, failedState);
     cachedStates.set(project, cloneState(failedState));
     return cloneState(failedState);
   }
 
+  const resumeOutputs = savedResume?.completedOutputs ?? {};
   const completedOutputs: Record<string, SocketValues> = {};
   const nodes: Record<string, GraphNodeProcessingState> = {};
   for (const node of manifest.nodes) {
     const old = previous.nodes[node.id];
-    if (old?.status === "success") {
-      const outputs = old.lastOutputs ?? {};
+    const hasSavedOutputs = Object.prototype.hasOwnProperty.call(
+      resumeOutputs,
+      node.id
+    );
+    if (hasSavedOutputs || old?.status === "success") {
+      const outputs = hasSavedOutputs
+        ? resumeOutputs[node.id] ?? {}
+        : old?.lastOutputs ?? {};
       completedOutputs[node.id] = outputs;
       nodes[node.id] = { status: "success", lastOutputs: outputs };
     } else {
@@ -628,6 +756,7 @@ export async function resumeGraphRun(
     }
   }
 
+  const previousMemory = savedResume?.memory ?? previous.memory;
   const state: GraphProcessingState = {
     version: 1,
     project,
@@ -640,7 +769,7 @@ export async function resumeGraphRun(
     nodes,
     edges: Object.fromEntries(manifest.edges.map((edge) => [edge.id, false])),
     guardrailEdges: [],
-    ...(previous.memory ? { memory: previous.memory } : {}),
+    ...(previousMemory ? { memory: previousMemory } : {}),
     source,
   };
 
@@ -654,7 +783,7 @@ export async function resumeGraphRun(
     persistTimer: null,
     persistChain: Promise.resolve(),
     done: Promise.resolve(),
-    ...(previous.memory ? { initialMemory: previous.memory } : {}),
+    ...(previousMemory ? { initialMemory: previousMemory } : {}),
     ...(Object.keys(completedOutputs).length > 0
       ? { completedOutputs }
       : {}),
