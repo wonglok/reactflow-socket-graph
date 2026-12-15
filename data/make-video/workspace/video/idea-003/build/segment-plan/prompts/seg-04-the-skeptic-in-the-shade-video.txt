@@ -1,0 +1,5 @@
+# seg-04 — The Skeptic in the Shade (image-to-video prompt)
+first frame ./segment-frame-image/seg-04-the-skeptic-in-the-shade.png
+resolution 576 x 1024 · seconds 1.5 · steps 10 · trimmed to 1.25s
+
+A slow dolly-in on a 35mm lens holds on Ham in the ark's shade as he drags the file down the saw teeth three times, each stroke ending with a small metallic rasp and a flick of his wrist. Fine sawdust drifts off the blade into the hot air. On the third stroke he stops, lifts his head and looks off toward the distant city walls; his eyes narrow, his jaw tightens and he lets out a short breath through his nose, then drops his gaze back to the saw. The camera settles tighter on his face as a bead of sweat runs at his temple, keeping his features, stubble, harness and charcoal tunic unchanged. Audio is the rasp of the file on steel, dry wind moving through the scaffolding, faint hammering behind him and a thin buzzing of insects, with no music.

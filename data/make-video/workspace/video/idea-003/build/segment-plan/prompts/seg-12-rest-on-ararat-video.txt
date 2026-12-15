@@ -1,0 +1,5 @@
+# seg-12 — Rest on Ararat (image-to-video prompt)
+first frame ./segment-frame-image/seg-12-rest-on-ararat.png
+resolution 576 x 1024 · seconds 1.5 · steps 10 · trimmed to 1.25s
+
+A majestic wide shot on a 35mm lens holds on the mountainside as the last of the floodwater drains away below the ridge, sheets of it sliding off the wet rock and vanishing into the mist. The ark settles a fraction lower on its shoulder with a long low groan of timber, and water streams from its hull in thin ropes. Veils of mist drift slowly across the valleys and lift as the pale gold morning light from the upper right grows and warms the peaks. The camera performs a very slow tilt up from the olive saplings in the foreground to the ark and the ridgeline, keeping the vessel's shape, the wet stone textures and the cool palette unchanged. Audio is trickling and draining water, a deep timber groan, a thin high mountain wind and distant birdsong, with no music.

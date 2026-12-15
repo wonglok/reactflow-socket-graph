@@ -1,0 +1,5 @@
+# seg-02 — The Builder's Mallet (image-to-video prompt)
+first frame ./segment-frame-image/seg-02-the-builders-mallet.png
+resolution 576 x 1024 · seconds 1.5 · steps 10 · trimmed to 1.25s
+
+A low-angle medium shot on a 35mm lens looking up along the ark's flank as Noah drives the mallet down twice in a slow, steady rhythm, the heavy head striking the peg with a deep wooden crack each time. Dust puffs out of the joint on every blow and drifts down past the scaffolding, and the timber walkway flexes slightly under his weight. Between strikes his shoulders rise and fall with a long breath and his jaw sets; a strand of his silver beard lifts in the dry breeze. The camera creeps forward in a slow dolly-in, ending tight on his hands and the peg as it seats flush, keeping his face, mantle, apron and the warm ochre timber completely consistent. Audio is two heavy mallet thuds, the creak and settle of gopher-wood, dry wind through the scaffolding and distant voices below, with no music.

@@ -1,0 +1,5 @@
+# seg-14 — The Promise Carried Up (image-to-video prompt)
+first frame ./segment-frame-image/seg-14-the-promise-carried-up.png
+resolution 576 x 1024 · seconds 1.5 · steps 10 · trimmed to 1.25s
+
+A luminous medium-wide shot on a 35mm lens follows the dove upward as it climbs with strong steady wingbeats, rising through the frame toward the arch of the rainbow. The bands of colour ripple and deepen as the bird passes in front of them, its feathers glowing translucent against the light and its small dark eye blinking once. Far below the valley shrinks away, the stream flashing silver and the animals reduced to specks. The camera cranes up with the bird and then eases into a hold, letting the dove settle into a final hovering beat against the rainbow, keeping its sculpted plumage, halo and the bright hopeful palette unchanged. Audio is a soft rush of wings, a warm rising musical swell and open sky wind, with no dialogue.

@@ -1,0 +1,12 @@
+# seg-11 — The Olive Leaf (start-frame image prompt)
+segment 11/14 · Act II — Scene 5: The Dove and the Promise
+resolution 576 x 1024 · steps 14 · mode text-to-image + references
+
+## start-frame image prompt
+An intimate medium close-up inside the timber hold of the ark, composed in portrait format. A white dove alights on Noah's outstretched forearm, gripping his wrist with small rounded feet and holding a fresh green olive leaf crosswise in its beak; the bird dominates the frame with caricatured appealing proportions, soft rounded sculpted plumage and large glossy expressive eyes catching bright highlights. Below it Noah's weathered hand and the rough hem of his undyed wool sleeve anchor the gesture. Behind them the ark's heavy sculpted gopher-wood ribs arch overhead in soft rounded beams with tactile grain, stout pegs and dark pitch seams, and long rows of simplified wooden stalls and rope-hung fodder nets recede into deep brown shadow. A single shaft of golden sunlight spears down from a high hatch, dust motes swimming in the beam and warm volumetric haze filling the rafters. Deep brown shadows keep gentle warm colour while cool blue leaks through the plank gaps. high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.
+
+## references (init = first hero/place entry, rest as --ref)
+hero	hero-05-the-dove-and-the-olive-leaf	../promotion-sheet/hero-05-the-dove-and-the-olive-leaf.png	hero unit — the dove with the olive leaf on Noah's forearm
+character-face	noah-weathered-patriarch	../characters/faces/noah-weathered-patriarch.png	character face — Noah receiving the dove
+character-clothes	clothes-noah-weathered-patriarch	../characters/clothes/clothes-noah-weathered-patriarch.png	character clothes — the undyed wool sleeve and apron in frame
+place	place-05-the-ark-interior-timber-hold	../places/place-05-the-ark-interior-timber-hold.png	place — the timber hold, light shaft and stalls

@@ -1,0 +1,11 @@
+# seg-14 — The Promise Carried Up (start-frame image prompt)
+segment 14/14 · Act III — Scene 6: The New World
+resolution 576 x 1024 · steps 14 · mode text-to-image + references
+
+## start-frame image prompt
+A luminous medium-wide shot of a white dove rising through the air toward a brilliant rainbow over a green valley, composed in portrait format. The dove climbs through the centre of the frame with its wings fully spread, built from caricatured appealing proportions, simplified sculpted feather clumps with smooth rounded edges and large dark expressive eyes catching glossy highlights, a gentle halo of light wrapping its breast and wing tips. Below and behind it the valley falls away in soft sculpted green hills, a bright silver stream and tiny scattered animals, with the rainbow sweeping from horizon to horizon in smooth saturated bands behind the bird. Clean post-storm sunlight breaks from the upper left, backlighting the wings into translucent gold, warm bounce light lifting the sodden earth far below, and luminous volumetric haze drifting through the air. Bright, hopeful palette of saturated rainbow colour, fresh green and pale gold with the dove as the clean bright silhouette. high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.
+
+## references (init = first hero/place entry, rest as --ref)
+hero	hero-01-precious-holy-spirit-dove	../promotion-sheet/hero-01-precious-holy-spirit-dove.png	hero unit — the dove ascending into the rainbow
+hero	hero-06-the-rainbow-covenant	../promotion-sheet/hero-06-the-rainbow-covenant.png	hero unit — the rainbow covenant and the renewed valley
+place	place-08-the-valley-of-the-rainbow	../places/place-08-the-valley-of-the-rainbow.png	place — the green valley below the ascending bird

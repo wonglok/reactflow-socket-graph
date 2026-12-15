@@ -1,0 +1,5 @@
+# seg-06 — A River of Mud (image-to-video prompt)
+first frame ./segment-frame-image/seg-06-a-river-of-mud.png
+resolution 576 x 1024 · seconds 1.5 · steps 10 · trimmed to 1.25s
+
+A low wide shot on a 35mm lens creeps forward across the cracked mud plates toward Ham as he crouches on the bank, turning the clod of dry earth over in his hands. He crushes it slowly between his fingers and lets the dust sift down through them; the grains drift sideways on the heat shimmer. He rises to his feet, dusts his palms against his thighs, and stands looking down the empty riverbed, his shoulders dropping as he exhales. High overhead the white dove glides slowly across the bleached sky, tilting a wing without ever flapping, and drifts out of the top of the frame. The camera settles behind Ham, holding his silhouette against the bleached horizon while the heat haze ripples the distance, keeping his charcoal tunic, harness and features unchanged. Audio is a thin dry wind, the faint crumble of baked earth, a distant slack rope knocking against a stone well rim and one hollow bird call from above, with no music.

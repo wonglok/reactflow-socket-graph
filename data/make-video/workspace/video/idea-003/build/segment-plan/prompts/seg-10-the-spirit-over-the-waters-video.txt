@@ -1,0 +1,5 @@
+# seg-10 — The Spirit Over the Waters (image-to-video prompt)
+first frame ./segment-frame-image/seg-10-the-spirit-over-the-waters.png
+resolution 576 x 1024 · seconds 1.5 · steps 10 · trimmed to 1.25s
+
+An ethereal medium shot on a 35mm lens holds just below the hovering dove as its wings beat in slow, deep strokes, each downbeat pushing a ring of light outward through the rain. Its feathers ruffle and settle, its head turns slowly to look down at the water, and the glow around its breast pulses gently brighter and softer. Below, the sea keeps heaving and spray lifts from the crests, drifting up through the frame as the rain thins slightly. The camera drifts in a very slow rise so the bird stays framed against the storm, keeping the dove's sculpted plumage, its halo and the cold palette completely unchanged. Audio is a soft hollow wind, distant waves and falling rain, with a single sustained low choral tone underneath and no music.

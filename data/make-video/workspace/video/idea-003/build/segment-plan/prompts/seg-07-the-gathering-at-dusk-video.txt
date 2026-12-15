@@ -1,0 +1,5 @@
+# seg-07 — The Gathering at Dusk (image-to-video prompt)
+first frame ./segment-frame-image/seg-07-the-gathering-at-dusk.png
+resolution 576 x 1024 · seconds 1.5 · steps 10 · trimmed to 1.25s
+
+A medium-wide shot on a 35mm lens holds low as the pairs of animals walk steadily toward the lowered boarding ramp, hooves and paws pressing soft prints into the dust in a slow unhurried procession. Japheth walks beside the small lamb with his palm resting on its head, stroking once, then lifts his face toward the glowing doorway and smiles faintly as the lamb trots ahead of him. Silhouetted birds spiral down through the violet sky and the golden dust drifts in long horizontal bands across the frame. The camera tracks gently forward and up the ramp, keeping the animals' sculpted fur, Japheth's face, sage robe and fleece vest, and the ark's amber-lit doorway consistent from the first frame. Audio is soft animal footfalls and breath, a low sheep bleat, faint wingbeats overhead and a warm evening breeze, with no music.

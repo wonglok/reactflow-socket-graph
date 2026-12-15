@@ -1,0 +1,5 @@
+# seg-03 — Pitch and Pulley (image-to-video prompt)
+first frame ./segment-frame-image/seg-03-pitch-and-pulley.png
+resolution 576 x 1024 · seconds 1.5 · steps 10 · trimmed to 1.25s
+
+A medium-wide three-quarter shot on a 35mm lens holds steady as the two brothers haul the pitch bucket hand over hand up the ark's flank, the rope creaking and slipping through their palms in short rhythmic pulls. The bucket rises past frame, thick black pitch sloshing and steaming, and a ribbon of vapour curls up into the sunlight. Shem keeps his eyes on the rope and only nods once; Japheth glances up at the rising bucket, his mouth tightening with effort, then plants his heels and pulls again. The camera drifts slowly upward with the bucket in a gentle tilt, keeping both men's faces, tunics, aprons and the ark's timber completely consistent from the first frame. Audio is a rasping rope, a squealing pulley wheel, the wet slosh of hot pitch, dry wind and the faint clatter of the work site below, with no music.

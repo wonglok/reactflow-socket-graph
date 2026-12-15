@@ -1,0 +1,5 @@
+# seg-09 — Fountains of the Deep (image-to-video prompt)
+first frame ./segment-frame-image/seg-09-fountains-of-the-deep.png
+resolution 576 x 1024 · seconds 1.5 · steps 10 · trimmed to 1.25s
+
+A wide shot on a 35mm lens pushes slowly toward the ark as the sea heaves beneath it, great sculpted waves rolling up and breaking into pale froth against its hull. The vessel rises and settles with each swell, its wet timbers streaming, and the single high window keeps its faint amber glow through the grey. Rain sheets across the frame in visible curtains and the storm light shaft in the upper third brightens and widens. A fork of lightning flares inside the cloud bank, and for a beat the whole sea is lit silver before the thunder rolls through. The camera holds steady on the ark's silhouette, keeping its proportions, the sealed hull and the cold palette consistent from the first frame. Audio is the roar of torrential rain, deep rolling thunder, heavy waves slamming timber and low wind, with no music.
