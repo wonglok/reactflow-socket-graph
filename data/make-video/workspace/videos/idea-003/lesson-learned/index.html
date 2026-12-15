@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lessons Learned — idea-003</title>
+<style>
+  :root { --bg:#0f1115; --fg:#e8ecf1; --muted:#9aa4b2; --accent:#7cc4ff; --card:#171a21; --line:#232833; --ok:#3ddc97; --warn:#ffd166; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--fg); line-height:1.55; }
+  nav.shared-nav { position:sticky; top:0; z-index:10; display:flex; flex-wrap:wrap; gap:6px; padding:10px 16px; background:rgba(20,23,30,.95); border-bottom:1px solid var(--line); backdrop-filter:blur(6px); }
+  nav.shared-nav a { color:var(--muted); text-decoration:none; font-size:13px; padding:5px 10px; border-radius:8px; }
+  nav.shared-nav a:hover { color:var(--fg); background:var(--line); }
+  nav.shared-nav a.active { color:#0f1115; background:var(--accent); font-weight:600; }
+  main { max-width:1000px; margin:0 auto; padding:28px 20px 64px; }
+  h1 { font-size:26px; margin:8px 0 4px; }
+  h2 { font-size:19px; margin:30px 0 10px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+  p.lead { color:var(--muted); margin-top:0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-top:14px; }
+  .card h3 { margin:0 0 4px; font-size:17px; }
+  .card p { color:var(--muted); font-size:13.5px; margin:6px 0 0; }
+  code { background:#232833; padding:1px 5px; border-radius:5px; font-size:12px; }
+  a.doc { color:var(--accent); text-decoration:none; font-size:13px; }
+  ul { color:var(--muted); font-size:13.5px; }
+  li { margin:4px 0; }
+  .ok { color:var(--ok); font-weight:600; }
+</style>
+</head>
+<body>
+<nav class="shared-nav">
+  <a href="../index.html">Home</a>
+  <a href="../source/idea.md">Idea</a>
+  <a href="../build/promotion-sheet/index.html">Promotion</a>
+  <a href="../build/characters/faces/index.html">Faces</a>
+  <a href="../build/characters/clothes/index.html">Clothes</a>
+  <a href="../build/places/index.html">Places</a>
+  <a href="../build/segment-plan/index.html">Segment Plan</a>
+  <a href="../build/segment-frame-image/index.html">Frames</a>
+  <a href="../build/segment-video/index.html">Videos</a>
+  <a href="../build/lyrics/index.html">Lyrics</a>
+  <a href="../build/overlays/index.html">Overlays</a>
+  <a href="./index.html" class="active">Lessons</a>
+  <a href="../build/final-output/index.html">Final Output</a>
+</nav>
+<main>
+  <h1>Lessons Learned — idea-003</h1>
+  <p class="lead">Read before writing any prompt or generating anything: what this project's pipeline accepts, what it rejects, and the numbers that came out of each step. Every markdown document here is written from a real run of the step it describes.</p>
+
+  <h2>Documents</h2>
+  <div class="card">
+    <h3>Audio — MiniMax-Music3</h3>
+    <p>Song mode, structured captions, vocal gender/timbre, lyric section tags, validation with <code>ffprobe</code> + listening. Re-run findings: new take = new slug, trim a quiet lead-in in the cut instead of re-generating, mlx-whisper SRT read-back proves the hook-first rule, ~21 min per take while sharing the GPU. <a class="doc" href="./audio.md">audio.md &rarr;</a></p>
+  </div>
+  <div class="card">
+    <h3>Images — FLUX.3 Klein</h3>
+    <p>Reference-to-image composition, ordered reference slots, the shared art style, resolutions per asset kind (512&times;512 faces, 576&times;1024 everything else), 16 steps at CFG 1, and the findings from the promotion sheet, faces, clothes and places steps. The step 2.1 completion re-run records the idempotent QA pass: 10/10 face portraits re-read at exactly 512&times;512, zero pixels regenerated. <a class="doc" href="./images.md">images.md &rarr;</a></p>
+  </div>
+  <div class="card">
+    <h3>Videos — LTX-2.5 image-to-video</h3>
+    <p>One continuous shot per segment, generate at ~1.5 s and trim to 1.25 s, present-tense motion-only prompts with audio direction, and the findings from the segment plan and segment video steps. <a class="doc" href="./videos.md">videos.md &rarr;</a></p>
+  </div>
+  <div class="card">
+    <h3>Overlays — step 8.0 (HTML + CSS &rarr; PNG)</h3>
+    <p>Author overlays as HTML+CSS, rasterise with headless Chrome at 2&times; and resample to 576&times;1024 with alpha; full-frame cards vs interface elements and their QA coverage windows; unique slugs, rejected revisions moved aside, index rebuilt after every overlay. <a class="doc" href="./overlays.md">overlays.md &rarr;</a></p>
+  </div>
+
+  <h2>Rules that keep being right</h2>
+  <ul>
+    <li class="ok">Never overwrite a generated asset: a new revision gets a new slug, and a rejected file is archived under <code>build/_temp/</code>.</li>
+    <li class="ok">QA every generated file — automated checks (dimensions, alpha, coverage, safe area) <b>and</b> a read by eye at full size. A file that only passed the automated pass is not accepted.</li>
+    <li class="ok">Update the step's <code>index.html</code> after every single generated asset, and keep the shared navigation menu on top of every index page.</li>
+    <li class="ok">Write shared temp files under <code>video/_shared/build/_temp</code> and video temp files under <code>video/&lt;videoID&gt;/build/_temp</code>.</li>
+    <li class="ok">Log progress to <code>build/_temp/monitor.log</code> after every 10% of the work.</li>
+    <li class="ok">Re-run a step's renderer for QA: it should re-measure what is already on disk and only re-render what is missing or failing.</li>
+  </ul>
+</main>
+</body>
+</html>
