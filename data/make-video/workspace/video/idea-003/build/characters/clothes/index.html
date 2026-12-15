@@ -1,168 +1,151 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Clothes — idea-003</title>
-    <style>
-      :root {
-        --ink:#0f1115; --panel:#161a21; --panel2:#1d222b; --line:#2a313d;
-        --dove:#f4f7fb; --muted:#9aa6b8; --gold:#ffdf66; --sky:#7cc4ff;
-        --leaf:#3ddc97; --teal:#16323f;
-      }
-      * { box-sizing:border-box; }
-      body { margin:0; background:var(--ink); color:var(--dove);
-        font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-      .topnav { position:sticky; top:0; z-index:10; display:flex; flex-wrap:wrap; gap:6px;
-        padding:12px 24px; background:rgba(15,17,21,.94); border-bottom:1px solid var(--line);
-        backdrop-filter:blur(8px); }
-      .topnav a { color:var(--muted); text-decoration:none; font-size:14px; font-weight:600;
-        padding:6px 12px; border-radius:999px; }
-      .topnav a:hover { color:var(--dove); background:var(--panel2); }
-      .topnav a.active { color:var(--ink); background:var(--sky); }
-      main { max-width:1200px; margin:0 auto; padding:40px 24px 80px; }
-      h1 { font-size:34px; margin:0 0 8px; }
-      .lede { color:var(--muted); max-width:820px; margin:0 0 8px; }
-      .lede code { color:var(--sky); }
-      .bar { margin:24px 0 8px; height:10px; border-radius:999px; background:var(--panel2); overflow:hidden; }
-      .bar > span { display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--sky),var(--leaf)); }
-      .stats { display:flex; justify-content:space-between; color:var(--muted); font-size:13px; }
-      h2 { margin:40px 0 16px; font-size:20px; }
-      .grid { display:grid; gap:24px; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); }
-      .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px; }
-      .thumb { aspect-ratio:1/1; border-radius:12px; overflow:hidden; background:var(--panel2);
-        display:flex; align-items:center; justify-content:center; }
-      .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
-      .placeholder { color:var(--muted); font-size:13px; }
-      .card h3 { font-size:16px; margin:14px 0 6px; }
-      .card code { color:var(--sky); font-size:12px; word-break:break-all; }
-      .outfit { color:var(--muted); font-size:13.5px; margin:8px 0; }
-      .meta { color:#6f7b8d; font-size:12px; margin:8px 0; }
-      .badge { display:inline-block; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; }
-      .badge.accept { color:var(--ink); background:var(--leaf); }
-      .badge.revise { color:var(--ink); background:var(--gold); }
-      .badge.pending { color:var(--muted); background:var(--panel2); border:1px solid var(--line); }
-      .stylebox { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px; color:var(--muted); font-size:14px; }
-      .stylebox strong { color:var(--dove); }
-    </style>
-  </head>
-  <body>
-<nav class="topnav">
-      <a href="../../index.html">Home</a>
-      <a href="../../idea/index.html">Idea</a>
-      <a href="../../promotion-sheet/index.html">Promotion</a>
-      <a href="../faces/index.html">Faces</a>
-      <a href="./index.html" class="active">Clothes</a>
-      <a href="../../places/index.html">Places</a>
-      <a href="../../segment-plan/index.html">Segment Plan</a>
-      <a href="../../segment-frame-image/index.html">Frames</a>
-      <a href="../../segment-video/index.html">Videos</a>
-      <a href="../../lyrics/index.html">Lyrics</a>
-      <a href="../../overlays/index.html">Overlays</a>
-      <a href="../../lesson-learned/index.html">Lessons</a>
-      <a href="../../final-output/index.html">Final Output</a>
-    </nav>
-    <main>
-      <h1>Clothes — idea-003</h1>
-      <p class="lede">Step 2.0 · wardrobe reference plates for <em>The Covenant of the Rain</em>. Each outfit is
-      displayed on a plain, headless display mannequin on a neutral studio backdrop so the garments read clearly
-      on their own as a costume reference — no character and no face. Source:
-      <code>./source/idea.md</code> → <code>./source/script.md</code>.</p>
-      <div class="bar"><span></span></div>
-      <div class="stats"><span>0 / 10 generated · 0 QA accepted</span><span>0% complete</span></div>
-
-      <h2>Wardrobe</h2>
-      <div class="grid">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Character Clothes — idea-003</title>
+<style>
+  :root { --bg:#0f1115; --fg:#e8ecf1; --muted:#9aa4b2; --accent:#7cc4ff; --card:#171a21; --line:#232833; --ok:#3ddc97; --no:#ff6b6b; --pend:#e5c07b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--fg); line-height:1.55; }
+  main { max-width:1080px; margin:0 auto; padding:22px 20px 64px; }
+  h1 { font-size:26px; margin:8px 0 4px; }
+  p.lead { color:var(--muted); margin-top:0; max-width:74ch; }
+  .bar { height:8px; background:var(--line); border-radius:99px; overflow:hidden; margin:14px 0 6px; }
+  .bar > i { display:block; height:100%; background:var(--accent); }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); margin-top:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; }
+  .card img { width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:9px; display:block; background:#0b0d11; }
+  .card .ph { width:100%; aspect-ratio:1/1; border-radius:9px; display:grid; place-items:center; border:1px dashed var(--line); color:var(--muted); font-size:13px; }
+  .card h3 { margin:10px 0 2px; font-size:16px; }
+  .card .slug { display:block; font-size:11.5px; color:var(--muted); font-weight:400; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .card .outfit { margin:6px 0 8px; color:var(--muted); font-size:13px; }
+  .card .meta, .card .link { margin:2px 0; font-size:12.5px; color:var(--muted); }
+  .card a { color:var(--accent); text-decoration:none; }
+  .card details { margin-top:6px; font-size:12px; color:var(--muted); }
+  .card details p { margin:6px 0 0; }
+  .stylebox { margin-top:26px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; color:var(--muted); font-size:13.5px; }
+  .stylebox strong { color:var(--fg); }
+  code { background:var(--line); padding:1px 5px; border-radius:5px; font-size:12px; }
+  .ok { color:var(--ok); font-weight:600; }
+  .no { color:var(--no); font-weight:600; }
+  .pend { color:var(--pend); font-weight:600; }
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Build sections">
+  <style>
+    .site-nav{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;padding:.6rem .75rem;margin:0 0 1.1rem;background:#12161f;border:1px solid #273043;border-radius:.6rem;font:600 .78rem/1 "Inter",system-ui,sans-serif}
+    .site-nav a{color:#c9d4e6;text-decoration:none;padding:.34rem .6rem;border-radius:.35rem;white-space:nowrap}
+    .site-nav a:hover{background:#1e2739;color:#fff}
+    .site-nav a[aria-current="page"]{background:#2b6cf6;color:#fff}
+    .site-nav .brand{color:#8fa3bf;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-right:.4rem}
+    .site-nav .sep{color:#3a465c}
+  </style>
+  <span class="brand">Build</span>
+  <a href="../../promotion-sheet/index.html">Promotion</a><span class="sep">·</span>
+  <a href="../../characters/faces/index.html">Faces</a><span class="sep">·</span>
+  <a href="./index.html" aria-current="page">Clothes</a><span class="sep">·</span>
+  <a href="../../places/index.html">Places</a><span class="sep">·</span>
+  <a href="../../lyrics/index.html">Lyrics</a><span class="sep">·</span>
+  <a href="../../segment-plan/index.html">Plan</a><span class="sep">·</span>
+  <a href="../../segment-frame-image/index.html">Frames</a><span class="sep">·</span>
+  <a href="../../segment-video/index.html">Segments</a><span class="sep">·</span>
+  <a href="../../overlays/index.html">Overlays</a><span class="sep">·</span>
+  <a href="../../lesson-learned/index.html">Lessons</a><span class="sep">·</span>
+  <a href="../../../final-output/index.html">Final</a>
+</nav>
+<main>
+  <h1>Character Clothes &mdash; idea-003</h1>
+  <p class="lead">Step 2.2 &mdash; one wardrobe reference plate per outfit in <em>The Covenant of the Rain</em>. Every outfit is presented on a plain, headless display mannequin on a neutral studio backdrop so the garments read clearly on their own as a costume reference &mdash; never on a character and never showing a face. FLUX.3 Klein on lok-macbookpro-m4 (fallback m1max64g-lok), 512&times;512, 16 steps, CFG 1. One unique slug per asset.</p>
+  <div class="bar"><i style="width:30%"></i></div>
+  <p class="meta">3 / 10 verified &middot; 4 rendered &mdash; 30% complete &middot; updated 2026-12-15T01:26:45.733Z</p>
+  <section class="grid">
     <article class="card">
-      <div class="thumb"><div class="placeholder">pending</div></div>
-      <h3>Noah — The Weathered Patriarch</h3>
-      <code>clothes-noah-weathered-patriarch.png</code>
-      <p class="outfit">Noah&#x27;s work clothes: coarse undyed oatmeal linen tunic with a deep V-neck and rolled sleeves, heavy dark-brown leather work apron on shoulder straps with a frayed hemp rope tie, short sand-coloured wool breeches, cross-strap leather sandals, and a weathered olive-green wool cloak draped over one shoulder.</p>
-      <p class="meta">headless mannequin · 512x512 · 16 steps · —</p>
-      <span class="badge pending">pending</span>
+      <img src="./clothes-noah-weathered-patriarch.png" alt="Noah — The Weathered Patriarch outfit on a headless mannequin" loading="lazy" />
+      <h3>Noah — The Weathered Patriarch <span class="slug">noah-weathered-patriarch</span></h3>
+      <p class="outfit">Noah's work clothes: coarse undyed oatmeal linen tunic with a deep V-neck and rolled sleeves, heavy dark-brown leather work apron on shoulder straps with a frayed hemp rope tie, short sand-coloured wool breeches, cross-strap leather sandals, and a weathered olive-green wool cloak draped over one shoulder.</p>
+      <p class="meta"><span class="ok">verified</span> &middot; 16 steps</p>
+      <p class="link"><a href="./clothes-noah-weathered-patriarch.png">clothes-noah-weathered-patriarch.png</a></p>
+      <details><summary>prompt</summary><p>Studio wardrobe reference plate of an ancient Hebrew patriarch's working outfit displayed on a plain headless display mannequin standing centred on a neutral seamless studio backdrop. The mannequin is a smooth, softly rounded, featureless dress form with no head and no face. The garments read clearly on their own: a coarse undyed oatmeal linen tunic with a deep V-neck and rolled sleeves, a heavy dark-brown leather work apron hung from shoulder straps with a frayed hemp rope tie, short loose sand-coloured wool breeches, and cross-strap leather sandals; a weathered olive-green wool cloak is draped over the left shoulder. Tactile, stylized materials with simplified sculpted folds and clumped creases. Warm studio key light from the upper left, soft global illumination, warm bounce light, gentle colour in the shadows, light atmospheric haze. 35mm cinematic lens, shallow depth of field, clean silhouette, vibrant harmonious palette. high-end 3D animated feature film still, stylized 3D CG render, ultra-detailed, 8k render.</p></details>
     </article>
     <article class="card">
-      <div class="thumb"><div class="placeholder">pending</div></div>
-      <h3>Naamah — The Protective Matriarch</h3>
-      <code>clothes-naamah-matriarch.png</code>
-      <p class="outfit">Naamah&#x27;s outfit: dusty-rose linen head wrap wound into a turban, long sand-beige under-tunic, oatmeal open-front shrug shawl with rolled sleeves, long grey canvas apron with two square pockets, ochre linen skirt to the ankles, and woven leather sandals.</p>
-      <p class="meta">headless mannequin · 512x512 · 16 steps · —</p>
-      <span class="badge pending">pending</span>
+      <img src="./clothes-naamah-matriarch.png" alt="Naamah — The Protective Matriarch outfit on a headless mannequin" loading="lazy" />
+      <h3>Naamah — The Protective Matriarch <span class="slug">naamah-matriarch</span></h3>
+      <p class="outfit">Naamah's outfit: dusty-rose linen head wrap wound into a turban, long sand-beige under-tunic, oatmeal open-front shrug shawl with rolled sleeves, long grey canvas apron with two square pockets, ochre linen skirt to the ankles, and woven leather sandals.</p>
+      <p class="meta"><span class="ok">verified</span> &middot; 16 steps</p>
+      <p class="link"><a href="./clothes-naamah-matriarch.png">clothes-naamah-matriarch.png</a></p>
+      <details><summary>prompt</summary><p>Studio wardrobe reference plate of an ancient Hebrew matriarch's outfit displayed on a plain headless display mannequin standing centred on a neutral seamless studio backdrop. The mannequin is a smooth, softly rounded, featureless dress form with no head and no face. The garments read clearly on their own: a dusty-rose linen head wrap wound into a soft turban resting on the neck of the form, a long sand-beige linen under-tunic with a lace-up neckline, an oatmeal open-front shrug shawl with rolled sleeves, a long grey canvas apron with two square patch pockets, an ochre linen skirt falling to the ankles, and woven leather sandals. Tactile, stylized materials with simplified sculpted folds and clumped creases. Warm studio key light from the upper left, soft global illumination, warm bounce light, gentle colour in the shadows, light atmospheric haze. 35mm cinematic lens, shallow depth of field, clean silhouette, vibrant harmonious palette. high-end 3D animated feature film still, stylized 3D CG render, ultra-detailed, 8k render.</p></details>
     </article>
     <article class="card">
-      <div class="thumb"><div class="placeholder">pending</div></div>
-      <h3>Shem — The Master Builder</h3>
-      <code>clothes-shem-master-builder.png</code>
-      <p class="outfit">Shem&#x27;s builder&#x27;s kit: undyed cream linen tunic with leather-laced throat, a builder&#x27;s tan leather apron with tool pockets, a wide red-brown woven sash, leather forearm bracers, a carpenter&#x27;s tool belt with a wooden mallet and chisel, linen head wrap, and leather sandals.</p>
-      <p class="meta">headless mannequin · 512x512 · 16 steps · —</p>
-      <span class="badge pending">pending</span>
+      <img src="./clothes-shem-master-builder.png" alt="Shem — The Master Builder outfit on a headless mannequin" loading="lazy" />
+      <h3>Shem — The Master Builder <span class="slug">shem-master-builder</span></h3>
+      <p class="outfit">Shem's builder's kit: undyed cream linen tunic with leather-laced throat, a builder's tan leather apron with tool pockets, a wide red-brown woven sash, leather forearm bracers, a carpenter's tool belt with a wooden mallet and chisel, linen head wrap, and leather sandals.</p>
+      <p class="meta"><span class="ok">verified</span> &middot; 16 steps</p>
+      <p class="link"><a href="./clothes-shem-master-builder.png">clothes-shem-master-builder.png</a></p>
+      <details><summary>prompt</summary><p>Studio wardrobe reference plate of an ancient Hebrew master builder's outfit displayed on a plain headless display mannequin standing centred on a neutral seamless studio backdrop. The mannequin is a smooth, softly rounded, featureless dress form with no head and no face. The garments read clearly on their own: an undyed cream linen tunic with a leather-laced throat, a builder's tan leather apron with stitched tool pockets, a wide red-brown woven wool sash knotted at the waist, leather forearm bracers, a heavy carpenter's tool belt hung with a wooden mallet and a chisel, a folded linen head wrap, and worn leather sandals. Tactile, stylized materials with simplified sculpted folds and clumped creases. Warm studio key light from the upper left, soft global illumination, warm bounce light, gentle colour in the shadows, light atmospheric haze. 35mm cinematic lens, shallow depth of field, clean silhouette, vibrant harmonious palette. high-end 3D animated feature film still, stylized 3D CG render, ultra-detailed, 8k render.</p></details>
     </article>
     <article class="card">
-      <div class="thumb"><div class="placeholder">pending</div></div>
-      <h3>Ham — The Restless Son</h3>
-      <code>clothes-ham-restless-son.png</code>
-      <p class="outfit">Ham&#x27;s outfit: dark charcoal sleeveless linen tunic with raw frayed hem, brown leather cross-strap chest harness with buckles, soft grey neck scarf, leather wrist wraps, pleated brown leather kilt skirt, grey wool trousers with fringed cuffs, and strappy leather sandals.</p>
-      <p class="meta">headless mannequin · 512x512 · 16 steps · —</p>
-      <span class="badge pending">pending</span>
+      <img src="./clothes-ham-restless-son.png" alt="Ham — The Restless Son outfit on a headless mannequin" loading="lazy" />
+      <h3>Ham — The Restless Son <span class="slug">ham-restless-son</span></h3>
+      <p class="outfit">Ham's outfit: dark charcoal sleeveless linen tunic with raw frayed hem, brown leather cross-strap chest harness with buckles, soft grey neck scarf, leather wrist wraps, pleated brown leather kilt skirt, grey wool trousers with fringed cuffs, and strappy leather sandals.</p>
+      <p class="meta"><span class="pend">generated &middot; awaiting QA</span> &middot; seed <code>8737771505060832</code> &middot; <code>512x512</code> &middot; 16 steps</p>
+      <p class="link"><a href="./clothes-ham-restless-son.png">clothes-ham-restless-son.png</a></p>
+      <details><summary>prompt</summary><p>Studio wardrobe reference plate of a young ancient Hebrew man's outfit displayed on a plain headless display mannequin standing centred on a neutral seamless studio backdrop. The mannequin is a smooth, softly rounded, featureless dress form with no head and no face. The garments read clearly on their own: a dark charcoal sleeveless linen tunic with a raw frayed hem, a brown leather cross-strap chest harness with metal buckles, a soft grey linen neck scarf, leather wrist wraps, a pleated brown leather kilt skirt, grey wool trousers with fringed ragged cuffs, and strappy leather sandals. Tactile, stylized materials with simplified sculpted folds and clumped creases. Warm studio key light from the upper left, soft global illumination, warm bounce light, gentle colour in the shadows, light atmospheric haze. 35mm cinematic lens, shallow depth of field, clean silhouette, vibrant harmonious palette. high-end 3D animated feature film still, stylized 3D CG render, ultra-detailed, 8k render.</p></details>
     </article>
     <article class="card">
-      <div class="thumb"><div class="placeholder">pending</div></div>
-      <h3>Japheth — The Gentle Shepherd</h3>
-      <code>clothes-japheth-gentle-shepherd.png</code>
-      <p class="outfit">Japheth&#x27;s outfit: soft sage-green linen robe with leather-laced collar, cream sheepskin-fleece vest, braided rope belt, slung canvas satchel, rolled bedroll, and worn leather sandals — a shepherd&#x27;s kit.</p>
-      <p class="meta">headless mannequin · 512x512 · 16 steps · —</p>
-      <span class="badge pending">pending</span>
+      <div class="ph">pending</div>
+      <h3>Japheth — The Gentle Shepherd <span class="slug">japheth-gentle-shepherd</span></h3>
+      <p class="outfit">Japheth's outfit: soft sage-green linen robe with leather-laced collar, cream sheepskin-fleece vest, braided rope belt, slung canvas satchel, rolled bedroll, and worn leather sandals — a shepherd's kit.</p>
+      <p class="meta"><span class="pend">pending</span> &middot; 16 steps</p>
+      <p class="link"><span>clothes-japheth-gentle-shepherd.png</span></p>
+      <details><summary>prompt</summary><p>Studio wardrobe reference plate of a young shepherd's outfit displayed on a plain headless display mannequin standing centred on a neutral seamless studio backdrop. The mannequin is a smooth, softly rounded, featureless dress form with no head and no face. The garments read clearly on their own: a soft sage-green linen robe with a leather-laced collar and wide sleeves, a cream sheepskin-fleece vest with hanging wool tufts, a braided rope belt, a slung canvas satchel, a small rolled wool bedroll, and worn leather sandals. Tactile, stylized materials with simplified sculpted folds and clumped creases, fluffy sculpted fleece clumps. Warm studio key light from the upper left, soft global illumination, warm bounce light, gentle colour in the shadows, light atmospheric haze. 35mm cinematic lens, shallow depth of field, clean silhouette, vibrant harmonious palette. high-end 3D animated feature film still, stylized 3D CG render, ultra-detailed, 8k render.</p></details>
     </article>
     <article class="card">
-      <div class="thumb"><div class="placeholder">pending</div></div>
-      <h3>Miriam — Wife of Shem</h3>
-      <code>clothes-miriam-wife-of-shem.png</code>
-      <p class="outfit">Miriam&#x27;s outfit: deep indigo-blue linen tunic dress with long sleeves, cream woven apron with a square pocket, brown leather belt with a small pouch, blue-grey head shawl, and leather sandals — grounded and resourceful.</p>
-      <p class="meta">headless mannequin · 512x512 · 16 steps · —</p>
-      <span class="badge pending">pending</span>
+      <div class="ph">pending</div>
+      <h3>Miriam — Wife of Shem <span class="slug">miriam-wife-of-shem</span></h3>
+      <p class="outfit">Miriam's outfit: deep indigo-blue linen tunic dress with long sleeves, cream woven apron with a square pocket, brown leather belt with a small pouch, blue-grey head shawl, and leather sandals — grounded and resourceful.</p>
+      <p class="meta"><span class="pend">pending</span> &middot; 16 steps</p>
+      <p class="link"><span>clothes-miriam-wife-of-shem.png</span></p>
+      <details><summary>prompt</summary><p>Studio wardrobe reference plate of an ancient Hebrew woman's outfit displayed on a plain headless display mannequin standing centred on a neutral seamless studio backdrop. The mannequin is a smooth, softly rounded, featureless dress form with no head and no face. The garments read clearly on their own: a deep indigo-blue linen tunic dress with long sleeves and a slightly flared skirt, a cream woven apron with a square pocket, a brown leather belt with a small pouch, a blue-grey linen head shawl draped over the shoulders, and simple leather sandals. Tactile, stylized materials with simplified sculpted folds and clumped creases. Warm studio key light from the upper left, soft global illumination, warm bounce light, gentle colour in the shadows, light atmospheric haze. 35mm cinematic lens, shallow depth of field, clean silhouette, vibrant harmonious palette. high-end 3D animated feature film still, stylized 3D CG render, ultra-detailed, 8k render.</p></details>
     </article>
     <article class="card">
-      <div class="thumb"><div class="placeholder">pending</div></div>
-      <h3>Keturah — Wife of Ham</h3>
-      <code>clothes-keturah-wife-of-ham.png</code>
-      <p class="outfit">Keturah&#x27;s outfit: terracotta wrap dress with cross-over bodice, mustard-yellow woven shawl, braided cord belt with wooden beads, terracotta head wrap, and leather sandals — warm and practical.</p>
-      <p class="meta">headless mannequin · 512x512 · 16 steps · —</p>
-      <span class="badge pending">pending</span>
+      <div class="ph">pending</div>
+      <h3>Keturah — Wife of Ham <span class="slug">keturah-wife-of-ham</span></h3>
+      <p class="outfit">Keturah's outfit: terracotta wrap dress with cross-over bodice, mustard-yellow woven shawl, braided cord belt with wooden beads, terracotta head wrap, and leather sandals — warm and practical.</p>
+      <p class="meta"><span class="pend">pending</span> &middot; 16 steps</p>
+      <p class="link"><span>clothes-keturah-wife-of-ham.png</span></p>
+      <details><summary>prompt</summary><p>Studio wardrobe reference plate of an ancient Hebrew woman's outfit displayed on a plain headless display mannequin standing centred on a neutral seamless studio backdrop. The mannequin is a smooth, softly rounded, featureless dress form with no head and no face. The garments read clearly on their own: a terracotta linen wrap dress with a cross-over bodice and a long skirt, a mustard-yellow woven shawl, a braided cord belt strung with small wooden beads, a terracotta head wrap, and leather sandals. Tactile, stylized materials with simplified sculpted folds and clumped creases. Warm studio key light from the upper left, soft global illumination, warm bounce light, gentle colour in the shadows, light atmospheric haze. 35mm cinematic lens, shallow depth of field, clean silhouette, vibrant harmonious palette. high-end 3D animated feature film still, stylized 3D CG render, ultra-detailed, 8k render.</p></details>
     </article>
     <article class="card">
-      <div class="thumb"><div class="placeholder">pending</div></div>
-      <h3>Zara — Wife of Japheth</h3>
-      <code>clothes-zara-wife-of-japheth.png</code>
-      <p class="outfit">Zara&#x27;s outfit: dusty-lilac long dress with a high laced neckline, pale sage-green sash, soft cream shawl with a fringed edge, a woven reed belt, and leather sandals — quiet and brave.</p>
-      <p class="meta">headless mannequin · 512x512 · 16 steps · —</p>
-      <span class="badge pending">pending</span>
+      <div class="ph">pending</div>
+      <h3>Zara — Wife of Japheth <span class="slug">zara-wife-of-japheth</span></h3>
+      <p class="outfit">Zara's outfit: dusty-lilac long dress with a high laced neckline, pale sage-green sash, soft cream shawl with a fringed edge, a woven reed belt, and leather sandals — quiet and brave.</p>
+      <p class="meta"><span class="pend">pending</span> &middot; 16 steps</p>
+      <p class="link"><span>clothes-zara-wife-of-japheth.png</span></p>
+      <details><summary>prompt</summary><p>Studio wardrobe reference plate of an ancient Hebrew woman's outfit displayed on a plain headless display mannequin standing centred on a neutral seamless studio backdrop. The mannequin is a smooth, softly rounded, featureless dress form with no head and no face. The garments read clearly on their own: a dusty-lilac linen long dress with a high laced neckline and long sleeves, a pale sage-green sash tied at the waist, a soft cream shawl with a fringed edge draped over the shoulders, a woven reed belt, and simple leather sandals. Tactile, stylized materials with simplified sculpted folds and clumped creases. Warm studio key light from the upper left, soft global illumination, warm bounce light, gentle colour in the shadows, light atmospheric haze. 35mm cinematic lens, shallow depth of field, clean silhouette, vibrant harmonious palette. high-end 3D animated feature film still, stylized 3D CG render, ultra-detailed, 8k render.</p></details>
     </article>
     <article class="card">
-      <div class="thumb"><div class="placeholder">pending</div></div>
-      <h3>Bala — The Mocking Townsman</h3>
-      <code>clothes-bala-townsman.png</code>
-      <p class="outfit">Bala&#x27;s city finery: deep-teal dyed tunic with gold embroidered trim, wide embroidered sash, layered bronze neck rings and stone-set jewellery, fine brushed wool skirt, and pointed soft leather slippers — flashy and arrogant.</p>
-      <p class="meta">headless mannequin · 512x512 · 16 steps · —</p>
-      <span class="badge pending">pending</span>
+      <div class="ph">pending</div>
+      <h3>Bala — The Mocking Townsman <span class="slug">bala-townsman</span></h3>
+      <p class="outfit">Bala's city finery: deep-teal dyed tunic with gold embroidered trim, wide embroidered sash, layered bronze neck rings and stone-set jewellery, fine brushed wool skirt, and pointed soft leather slippers — flashy and arrogant.</p>
+      <p class="meta"><span class="pend">pending</span> &middot; 16 steps</p>
+      <p class="link"><span>clothes-bala-townsman.png</span></p>
+      <details><summary>prompt</summary><p>Studio wardrobe reference plate of an ancient Mesopotamian city-dweller's wealthy outfit displayed on a plain headless display mannequin standing centred on a neutral seamless studio backdrop. The mannequin is a smooth, softly rounded, featureless dress form with no head and no face. The garments read clearly on their own: a deep-teal dyed linen tunic with gold embroidered trim, a wide embroidered sash with a geometric pattern, layered bronze neck rings and a stone-set pectoral ornament, a fine brushed-wool skirt panel, and pointed soft leather slippers. Luxurious tactile, stylized materials with simplified sculpted folds and clumped creases. Warm studio key light from the upper left, soft global illumination, warm bounce light, gentle colour in the shadows, light atmospheric haze. 35mm cinematic lens, shallow depth of field, clean silhouette, vibrant harmonious palette. high-end 3D animated feature film still, stylized 3D CG render, ultra-detailed, 8k render.</p></details>
     </article>
     <article class="card">
-      <div class="thumb"><div class="placeholder">pending</div></div>
-      <h3>Eldad — The Jeering Townsman</h3>
-      <code>clothes-eldad-townsmann.png</code>
-      <p class="outfit">Eldad&#x27;s city wear: rust-orange sleeved tunic with dark geometric embroidery, leather belt with a heavy bronze buckle, ochre patterned wrap sash, dark-brown skirt panel, arm rings, and leather sandals — loud and dismissive.</p>
-      <p class="meta">headless mannequin · 512x512 · 16 steps · —</p>
-      <span class="badge pending">pending</span>
+      <div class="ph">pending</div>
+      <h3>Eldad — The Jeering Townsman <span class="slug">eldad-townsmann</span></h3>
+      <p class="outfit">Eldad's city wear: rust-orange sleeved tunic with dark geometric embroidery, leather belt with a heavy bronze buckle, ochre patterned wrap sash, dark-brown skirt panel, arm rings, and leather sandals — loud and dismissive.</p>
+      <p class="meta"><span class="pend">pending</span> &middot; 16 steps</p>
+      <p class="link"><span>clothes-eldad-townsmann.png</span></p>
+      <details><summary>prompt</summary><p>Studio wardrobe reference plate of an ancient Mesopotamian town dweller's outfit displayed on a plain headless display mannequin standing centred on a neutral seamless studio backdrop. The mannequin is a smooth, softly rounded, featureless dress form with no head and no face. The garments read clearly on their own: a rust-orange linen tunic with dark geometric embroidery at the collar and cuffs, a sturdy leather belt with a heavy bronze buckle, an ochre patterned wrap sash, a dark-brown skirt panel, bronze arm rings, and leather sandals. Tactile, stylized materials with simplified sculpted folds and clumped creases. Warm studio key light from the upper left, soft global illumination, warm bounce light, gentle colour in the shadows, light atmospheric haze. 35mm cinematic lens, shallow depth of field, clean silhouette, vibrant harmonious palette. high-end 3D animated feature film still, stylized 3D CG render, ultra-detailed, 8k render.</p></details>
     </article>
-      </div>
-
-      <h2>Shared art style</h2>
-      <div class="stylebox">
-        <p><strong>high-end 3D animated feature film still, stylized 3D CG render. Soft rounded sculpted mannequin form, tactile stylized materials, simplified fabric folds and sculpted garment clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, gentle colour in the shadows. 35mm cinematic lens, shallow depth of field, vibrant harmonious colour palette, clean silhouette reads, ultra-detailed, 8k render.</strong></p>
-        <p>Presentation: plain, headless display mannequin standing on a neutral seamless studio backdrop,
-        centred full-length, so every garment reads on its own as a costume plate. Generation: FLUX.3 Klein
-        (<code>unsloth/flux-3-image-klein-GGUF</code>) · 512×512 · 16 steps · CFG 1.0. Primary server
-        <code>lok-macbookpro-m4.tail54627f.ts.net</code>; fallback <code>m1max64g-lok.tail54627f.ts.net</code>.</p>
-      </div>
-    </main>
-  </body>
+  </section>
+  <section class="stylebox">
+    <p><strong>Shared art style:</strong> high-end 3D animated feature film still, stylized 3D CG render. The mannequin is a soft rounded sculpted form with tactile, stylized materials, simplified fabric folds and sculpted garment clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle colour in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious colour palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+    <p>Generation: FLUX.3 Klein (<code>unsloth/flux-3-image-klein-GGUF</code>) &middot; 512&times;512 &middot; 16 steps &middot; CFG 1.0. Primary server <code>lok-macbookpro-m4.tail54627f.ts.net</code>; fallback <code>m1max64g-lok.tail54627f.ts.net</code>.</p>
+  </section>
+</main>
+</body>
 </html>

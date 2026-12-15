@@ -2,10 +2,10 @@
   "version": 1,
   "project": "make-video",
   "runId": "81f778a5-4b03-4490-b111-e2d508fe86a7",
-  "status": "running",
+  "status": "stopped",
   "startedAt": "2026-12-15T01:22:55.763Z",
-  "finishedAt": null,
-  "updatedAt": "2026-12-15T01:23:10.135Z",
+  "finishedAt": "2026-12-15T01:27:06.746Z",
+  "updatedAt": "2026-12-15T01:27:06.746Z",
   "waves": [
     [
       "start"
@@ -46,24 +46,21 @@
       "outputTokens": 0
     },
     "promotion_sheet": {
-      "status": "running",
-      "thinkingTokens": 806,
-      "outputTokens": 1947
+      "status": "cancelled"
     },
     "characters_faces": {
-      "status": "running",
-      "thinkingTokens": 878,
-      "outputTokens": 1476
+      "status": "success",
+      "lastOutputs": {
+        "faces": "./video/idea-003/build/characters/faces/index.html"
+      },
+      "thinkingTokens": 1568,
+      "outputTokens": 3616
     },
     "characters_clothes": {
-      "status": "running",
-      "thinkingTokens": 607,
-      "outputTokens": 2067
+      "status": "cancelled"
     },
     "places": {
-      "status": "running",
-      "thinkingTokens": 411,
-      "outputTokens": 1552
+      "status": "cancelled"
     },
     "segment_plan": {
       "status": "idle"
@@ -101,10 +98,10 @@
     "e:segment_plan.segmentPlan->segment_videos.segmentPlan": false,
     "e:segment_videos.segmentVideos->final_render.segmentVideos": false,
     "e:segment_videos.segmentVideos->lyrics_music.segmentPlan": false,
-    "e:start.trigger->characters_clothes.trigger": true,
-    "e:start.trigger->characters_faces.trigger": true,
-    "e:start.trigger->places.trigger": true,
-    "e:start.trigger->promotion_sheet.trigger": true
+    "e:start.trigger->characters_clothes.trigger": false,
+    "e:start.trigger->characters_faces.trigger": false,
+    "e:start.trigger->places.trigger": false,
+    "e:start.trigger->promotion_sheet.trigger": false
   },
   "guardrailEdges": [],
   "memory": {
