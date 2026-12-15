@@ -33,33 +33,43 @@
 </style>
 </head>
 <body>
-<nav class="site-nav" aria-label="Build sections">
-  <style>
-    .site-nav{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;padding:.6rem .75rem;margin:0 0 1.1rem;background:#12161f;border:1px solid #273043;border-radius:.6rem;font:600 .78rem/1 "Inter",system-ui,sans-serif}
-    .site-nav a{color:#c9d4e6;text-decoration:none;padding:.34rem .6rem;border-radius:.35rem;white-space:nowrap}
-    .site-nav a:hover{background:#1e2739;color:#fff}
-    .site-nav a[aria-current="page"]{background:#2b6cf6;color:#fff}
-    .site-nav .brand{color:#8fa3bf;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-right:.4rem}
-    .site-nav .sep{color:#3a465c}
-  </style>
-  <span class="brand">Build</span>
-  <a href="../../promotion-sheet/index.html">Promotion</a><span class="sep">·</span>
-  <a href="../../characters/faces/index.html">Faces</a><span class="sep">·</span>
-  <a href="./index.html" aria-current="page">Clothes</a><span class="sep">·</span>
-  <a href="../../places/index.html">Places</a><span class="sep">·</span>
-  <a href="../../lyrics/index.html">Lyrics</a><span class="sep">·</span>
-  <a href="../../segment-plan/index.html">Plan</a><span class="sep">·</span>
-  <a href="../../segment-frame-image/index.html">Frames</a><span class="sep">·</span>
-  <a href="../../segment-video/index.html">Segments</a><span class="sep">·</span>
-  <a href="../../overlays/index.html">Overlays</a><span class="sep">·</span>
-  <a href="../../lesson-learned/index.html">Lessons</a><span class="sep">·</span>
-  <a href="../../../final-output/index.html">Final</a>
+<style>
+  /* shared navigation menu (Graph Idea — make-video project) */
+  .site-nav{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;padding:.7rem 1.1rem;
+    background:linear-gradient(90deg,rgba(232,185,106,.14),rgba(111,199,225,.10));border:1px solid #273043;
+    border-radius:.6rem;margin:0 0 1.1rem}
+  .site-nav__brand{font-weight:700;letter-spacing:.02em;color:#e8b96a;white-space:nowrap}
+  .site-nav__list{display:flex;flex-wrap:wrap;gap:.35rem .5rem;list-style:none;margin:0;padding:0}
+  .site-nav__list a{display:inline-block;padding:.2rem .55rem;border-radius:999px;border:1px solid transparent;
+    text-decoration:none;color:#9aa7bd;font-size:.82rem}
+  .site-nav__list a:hover{color:#e7edf7;border-color:#273043;background:#12161f}
+  .site-nav__list a.is-active{color:#12101a;background:#e8b96a;border-color:#e8b96a;font-weight:600}
+  .site-nav__meta{margin-left:auto;color:#7d8fa8;font-size:.75rem}
+</style>
+<!-- shared navigation menu (Graph Idea — make-video project) -->
+<!-- tokens: ../../ = relative path to build/, current page = characters-clothes -->
+<nav class="site-nav" aria-label="Project navigation">
+  <span class="site-nav__brand">The Covenant of the Rain</span>
+  <ul class="site-nav__list">
+    <li><a href="../../promotion-sheet/index.html" data-nav="promotion-sheet">Promotion Sheet</a></li>
+    <li><a href="../../characters/faces/index.html" data-nav="characters-faces">Characters &middot; Faces</a></li>
+    <li><a href="../../characters/clothes/index.html" data-nav="characters-clothes" class="is-active" aria-current="page">Characters &middot; Clothes</a></li>
+    <li><a href="../../places/index.html" data-nav="places">Places</a></li>
+    <li><a href="../../segment-plan/index.html" data-nav="segment-plan">Segment Plan</a></li>
+    <li><a href="../../segment-frame-image/index.html" data-nav="segment-frame-image">Segment Frames</a></li>
+    <li><a href="../../segment-video/index.html" data-nav="segment-video">Segment Videos</a></li>
+    <li><a href="../../lyrics/index.html" data-nav="lyrics">Lyrics &amp; Music</a></li>
+    <li><a href="../../overlays/index.html" data-nav="overlays">Overlays</a></li>
+    <li><a href="../../lesson-learned/index.html" data-nav="lesson-learned">Lessons Learned</a></li>
+    <li><a href="../../../final-output/index.html" data-nav="final-output">Final Output</a></li>
+  </ul>
+  <span class="site-nav__meta">idea-003</span>
 </nav>
 <main>
   <h1>Character Clothes &mdash; idea-003</h1>
   <p class="lead">Step 2.2 &mdash; one wardrobe reference plate per outfit in <em>The Covenant of the Rain</em>. Every outfit is presented on a plain, headless display mannequin on a neutral studio backdrop so the garments read clearly on their own as a costume reference &mdash; never on a character and never showing a face. FLUX.3 Klein on lok-macbookpro-m4 (fallback m1max64g-lok), 512&times;512, 16 steps, CFG 1. One unique slug per asset.</p>
   <div class="bar"><i style="width:100%"></i></div>
-  <p class="meta">10 / 10 verified &middot; 10 rendered &mdash; 100% complete &middot; updated 2026-12-15T07:50:32.465Z</p>
+  <p class="meta">10 / 10 verified &middot; 10 rendered &mdash; 100% complete &middot; updated 2026-12-15T15:18:06.091Z</p>
   <section class="grid">
     <article class="card">
       <img src="./clothes-noah-weathered-patriarch.png" alt="Noah — The Weathered Patriarch outfit on a headless mannequin" loading="lazy" />

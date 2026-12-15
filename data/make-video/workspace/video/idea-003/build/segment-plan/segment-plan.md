@@ -312,4 +312,3 @@ Each segment is generated at 1.5 s and trimmed to 1.25 s before being stitched t
 **Video prompt (image-to-video):**
 
 > A slow vertical rise on a 35mm lens following the dove as it lifts off and climbs. The bird springs from the valley floor, wings snapping open, and ascends through the frame in a widening spiral, its glow intensifying with each beat until it reads as a small bright point inside the rainbow. Below, the green valley falls away, the stream catches the light and the family stays still, watching. The camera tilts with the climb and ends holding the rainbow and the bright speck at the top of frame. Audio is quick featherbeats receding, high clean wind, water trickling and the last echo of distant thunder; no music, no dialogue.
-

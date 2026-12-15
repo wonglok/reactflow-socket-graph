@@ -1,0 +1,75 @@
+{
+ "slug": "covenant-of-the-rain-song-20261215-233947",
+ "video": "idea-003",
+ "title": "The Covenant of the Rain",
+ "generatedAt": "2026-12-15T15:46:57Z",
+ "skill": "./skills/music-minimax-music/music-skill.md",
+ "sourceSegmentPlan": "./video/idea-003/build/segment-plan/index.html",
+ "sourceSegmentVideos": "./video/idea-003/build/segment-video/index.html",
+ "model": "audio-cpp/MiniMax-Music3-GGUF",
+ "server": "lok-macbookpro-m4.tail54627f.ts.net",
+ "mode": "song",
+ "hookFirst": true,
+ "requestedDurationSeconds": 30,
+ "durationSeconds": 29.953741,
+ "seed": 816533506,
+ "sampleRate": 44100,
+ "channels": 2,
+ "bitrateKbps": 192,
+ "loudnessLufs": "-13.9",
+ "peakDb": "-0.1",
+ "lyricsFile": "lyrics.txt",
+ "stylePromptFile": "style-prompt.txt",
+ "songFile": "covenant-of-the-rain-song-20261215-233947.mp3",
+ "songWavMaster": "../_temp/covenant-of-the-rain-song-20261215-233947.wav",
+ "masterWav": "video/idea-003/build/_temp/covenant-of-the-rain-song-20261215-233947.wav",
+ "songPath": "video/idea-003/build/lyrics/covenant-of-the-rain-song-20261215-233947.mp3",
+ "sections": [
+  {
+   "tag": "[Chorus]",
+   "lines": [
+    "Rainbow in the sky, hallelujah day",
+    "Every drop of rain is a promise on its way",
+    "Dance into the morning, sing into the sea",
+    "The covenant of the rain is a song for you and me"
+   ]
+  },
+  {
+   "tag": "[Verse]",
+   "lines": [
+    "Dust was on the valley floor",
+    "Hammer, peg and pitch and plank",
+    "People laughed outside the door",
+    "Still we built and still we thanked"
+   ]
+  },
+  {
+   "tag": "[Verse]",
+   "lines": [
+    "Then the fountains burst and poured",
+    "Forty days of falling rain",
+    "Dove came home with olive leaf",
+    "Morning broke in gold again"
+   ]
+  },
+  {
+   "tag": "[Chorus]",
+   "lines": [
+    "Rainbow in the sky, hallelujah day",
+    "Every drop of rain is a promise on its way",
+    "Dance into the morning, sing into the sea",
+    "The covenant of the rain is a song for you and me"
+   ]
+  },
+  {
+   "tag": "[Outro]",
+   "lines": [
+    "Sing it, sing it, the rain is a promise now"
+   ]
+  }
+ ],
+ "lyrics": "[Chorus]\nRainbow in the sky, hallelujah day\nEvery drop of rain is a promise on its way\nDance into the morning, sing into the sea\nThe covenant of the rain is a song for you and me\n\n[Verse]\nDust was on the valley floor\nHammer, peg and pitch and plank\nPeople laughed outside the door\nStill we built and still we thanked\n\n[Verse]\nThen the fountains burst and poured\nForty days of falling rain\nDove came home with olive leaf\nMorning broke in gold again\n\n[Chorus]\nRainbow in the sky, hallelujah day\nEvery drop of rain is a promise on its way\nDance into the morning, sing into the sea\nThe covenant of the rain is a song for you and me\n\n[Outro]\nSing it, sing it, the rain is a promise now",
+ "stylePrompt": "Global Metadata:\nGenre: Joyful cinematic gospel-pop with folk-pop bones. bpm is 112. key is C, and scale is major.\nEmotional progression: Opens straight into a bright, hand-clapping chorus hook, drops to a warm close storytelling verse, lifts again through a second verse, returns at full power for the final chorus, and resolves on one glowing outro line.\nListening scenario: The triumphant rainbow finale of a family animation, played over a wide green valley just after the storm.\nProduction profile: Wide stereo, warm analog saturation, bright acoustic strumming, crisp hand claps, deep natural drum room, cinematic string and horn swells, and a clean uncluttered mid-range so every word lands.\n\nVocal Details:\nVocal gender & timbre: Singer A (Female), a bright warm mezzo-soprano with a clear belting top and a sunny smiling tone.\nVocal style: Confident and joyful in the choruses, close-miked and gentle in the verses, opening into a full open belt on the final chorus and the outro.\nHarmony & backing vocals: A small gospel choir of \"ooh\" and \"aah\" pads under the verses, stacked thirds and hand-clap chants answering every chorus line, and a wordless choir tail on the outro.\nVocal FX: Bright plate reverb, light slapback on line endings, subtle stereo doubling in the choruses.\n\nArrangement:\nPrimary instruments: Bright strummed acoustic guitar, warm upright piano, gospel choir.\nSecondary instruments: Pizzicato and legato strings, French horn swells, tambourine, foot stomps and hand claps, round electric bass.\nSection progression: The chorus hits first at full arrangement with claps, choir and strings. Verse one strips back to acoustic guitar, piano and close vocals over a soft kick pulse. Verse two adds a legato string line and a rising tambourine. The final chorus returns at maximum energy with full choir, horns and cymbal washes. The outro drops to a single piano chord, one held vocal and a fading choir tail.\nGroove & percussion: Mid-tempo four-on-the-floor kick with snappy claps on two and four, tambourine eighths, and a round bass locking with the kick.",
+ "segmentCount": 14,
+ "videoDurationSeconds": 17.5
+}

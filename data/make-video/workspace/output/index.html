@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Output &middot; The Covenant of the Rain</title>
+<style>
+  :root{ --bg:#0e0c14; --panel:#171423; --panel2:#1f1b2e; --ink:#f3efe7; --muted:#a79fbd;
+    --gold:#e8b96a; --rain:#6fc7e1; --line:#2c2740; --ok:#7ddc9a; }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 15% -10%,#231d38 0%,var(--bg) 60%);color:var(--ink);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+  a{color:inherit}
+  .site-nav{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;padding:.7rem 1.1rem;
+    background:linear-gradient(90deg,rgba(232,185,106,.14),rgba(111,199,225,.10));border-bottom:1px solid var(--line);
+    position:sticky;top:0;backdrop-filter:blur(8px);z-index:10}
+  .site-nav__brand{font-weight:700;letter-spacing:.02em;color:var(--gold);white-space:nowrap}
+  .site-nav__list{display:flex;flex-wrap:wrap;gap:.35rem .5rem;list-style:none;margin:0;padding:0}
+  .site-nav__list a{display:inline-block;padding:.2rem .55rem;border-radius:999px;border:1px solid transparent;
+    text-decoration:none;color:var(--muted);font-size:.82rem}
+  .site-nav__list a:hover{color:var(--ink);border-color:var(--line);background:var(--panel)}
+  .site-nav__list a.is-active{color:#12101a;background:var(--gold);border-color:var(--gold);font-weight:600}
+  .site-nav__meta{margin-left:auto;color:var(--muted);font-size:.75rem}
+  header.page{padding:1.6rem 1.1rem .6rem;max-width:1400px;margin:0 auto}
+  header.page h1{margin:0 0 .3rem;font-size:1.65rem}
+  header.page p{margin:0;color:var(--muted);max-width:82ch}
+  .stage{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:1.2rem;padding:1.1rem;max-width:1400px;margin:0 auto}
+  @media (max-width:900px){.stage{grid-template-columns:1fr}}
+  .player{background:#000;border:1px solid var(--line);border-radius:14px;overflow:hidden;align-self:start}
+  .player video{display:block;width:100%;height:auto;aspect-ratio:576/1024;background:#000}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem;overflow:auto}
+  .panel h2{margin:.1rem 0 .6rem;font-size:1.05rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 .8rem}
+  .chip{font-size:.72rem;padding:.16rem .5rem;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .chip--ok{color:#0f1a12;background:var(--ok);border-color:var(--ok);font-weight:600}
+  .chip--slug{color:#0d1a20;background:var(--rain);border-color:var(--rain);font-weight:600}
+  .dl{display:flex;gap:.5rem;flex-wrap:wrap;font-size:.78rem;margin-bottom:.9rem}
+  .dl a{padding:.2rem .6rem;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--panel2)}
+  .dl a:hover{color:var(--ink);border-color:var(--gold)}
+  table{width:100%;border-collapse:collapse;font-size:.82rem}
+  th,td{text-align:left;padding:.4rem .45rem;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em}
+  td.num{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+  .muted{color:var(--muted)}
+  .sub{color:#f6f1e6}
+  code{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--rain)}
+  footer{padding:1.2rem 1.1rem 2.6rem;color:var(--muted);font-size:.78rem;max-width:1400px;margin:0 auto}
+</style>
+</head>
+<body>
+<!-- shared navigation menu (Graph Idea — make-video project) -->
+<nav class="site-nav" aria-label="Project navigation">
+  <span class="site-nav__brand">The Covenant of the Rain</span>
+  <ul class="site-nav__list">
+    <li><a href="../video/idea-003/build/promotion-sheet/index.html" data-nav="promotion-sheet">Promotion Sheet</a></li>
+    <li><a href="../video/idea-003/build/characters/faces/index.html" data-nav="characters-faces">Characters &middot; Faces</a></li>
+    <li><a href="../video/idea-003/build/characters/clothes/index.html" data-nav="characters-clothes">Characters &middot; Clothes</a></li>
+    <li><a href="../video/idea-003/build/places/index.html" data-nav="places">Places</a></li>
+    <li><a href="../video/idea-003/build/segment-plan/index.html" data-nav="segment-plan">Segment Plan</a></li>
+    <li><a href="../video/idea-003/build/segment-frame-image/index.html" data-nav="segment-frame-image">Segment Frames</a></li>
+    <li><a href="../video/idea-003/build/segment-video/index.html" data-nav="segment-video">Segment Videos</a></li>
+    <li><a href="../video/idea-003/build/lyrics/index.html" data-nav="lyrics">Lyrics &amp; Music</a></li>
+    <li><a href="../video/idea-003/build/overlays/index.html" data-nav="overlays">Overlays</a></li>
+    <li><a href="../video/idea-003/build/lesson-learned/index.html" data-nav="lesson-learned">Lessons Learned</a></li>
+    <li><a href="../video/idea-003/final-output/index.html" data-nav="final-output">Final Output</a></li>
+  </ul>
+  <span class="site-nav__meta">idea-003</span>
+</nav>
+
+<header class="page">
+  <h1>Final Output</h1>
+  <p>The finished film: all 14 segment clips trimmed to 1.25s each with ffmpeg, each segment's overlay subtitle plate composited onto its trim, and <em>The Covenant of the Rain</em> as the single audio bed &mdash; 17.50s, 576&times;1024 @ 24 fps (idea-003 / <code>covenant-of-the-rain-final-20261215-234804</code>).</p>
+</header>
+
+<main class="stage">
+  <div class="player">
+    <video controls preload="metadata" playsinline poster="../video/idea-003/build/segment-frame-image/seg-01-the-valley-without-rain.png" width="576" height="1024">
+      <source src="../video/idea-003/final-output/final-output.mp4" type="video/mp4">
+      Your browser cannot play this MP4 &mdash; <a href="../video/idea-003/final-output/final-output.mp4">download it</a>.
+    </video>
+  </div>
+  <section class="panel">
+    <h2>Render</h2>
+    <div class="chips">
+      <span class="chip chip--ok">published</span>
+      <span class="chip chip--slug">covenant-of-the-rain-final-20261215-234804</span>
+      <span class="chip">576&times;1024</span>
+      <span class="chip">24 fps</span>
+      <span class="chip">17.50s</span>
+      <span class="chip">7.43 MiB</span>
+      <span class="chip">h264 + aac</span>
+    </div>
+    <div class="dl">
+      <a href="../video/idea-003/final-output/final-output.mp4" download>download mp4</a>
+      <a href="./final-render.json">manifest</a>
+      <a href="../video/idea-003/build/lyrics/index.html">song</a>
+      <a href="../video/idea-003/build/overlays/index.html">overlays</a>
+    </div>
+    <h2>Timeline</h2>
+    <table>
+      <thead><tr><th>#</th><th>Beat</th><th>Time</th><th>Overlay subtitle</th></tr></thead>
+      <tbody>
+      <tr>
+        <td class="num">01</td>
+        <td><strong>The Valley Without Rain</strong><br><code>seg-01-the-valley-without-rain</code></td>
+        <td class="num">0.00s &rarr; 1.25s</td>
+        <td><span class="sub">&ldquo;Rainbow in the sky, hallelujah day&rdquo;</span><br><code>overlay-01-subtitle-the-valley-without-rain</code><br><span class="muted">subtitle &middot; 0.00s – 1.25s</span></td>
+      </tr>
+      <tr>
+        <td class="num">02</td>
+        <td><strong>The Builder's Mallet</strong><br><code>seg-02-the-builders-mallet</code></td>
+        <td class="num">1.25s &rarr; 2.50s</td>
+        <td><span class="sub">&ldquo;Every drop of rain is a promise on its way&rdquo;</span><br><code>overlay-02-subtitle-the-builders-mallet</code><br><span class="muted">subtitle &middot; 1.25s – 2.50s</span></td>
+      </tr>
+      <tr>
+        <td class="num">03</td>
+        <td><strong>Pitch and Pulley</strong><br><code>seg-03-pitch-and-pulley</code></td>
+        <td class="num">2.50s &rarr; 3.75s</td>
+        <td><span class="sub">&ldquo;Dance into the morning, sing into the sea&rdquo;</span><br><code>overlay-03-subtitle-pitch-and-pulley</code><br><span class="muted">subtitle &middot; 2.50s – 3.75s</span></td>
+      </tr>
+      <tr>
+        <td class="num">04</td>
+        <td><strong>The Skeptic in the Shade</strong><br><code>seg-04-the-skeptic-in-the-shade</code></td>
+        <td class="num">3.75s &rarr; 5.00s</td>
+        <td><span class="sub">&ldquo;The covenant of the rain is a song for you and me&rdquo;</span><br><code>overlay-04-subtitle-the-skeptic-in-the-shade</code><br><span class="muted">subtitle &middot; 3.75s – 5.00s</span></td>
+      </tr>
+      <tr>
+        <td class="num">05</td>
+        <td><strong>The Laughingstock</strong><br><code>seg-05-the-laughingstock</code></td>
+        <td class="num">5.00s &rarr; 6.25s</td>
+        <td><span class="sub">&ldquo;Dust was on the valley floor&rdquo;</span><br><code>overlay-05-subtitle-the-laughingstock</code><br><span class="muted">subtitle &middot; 5.00s – 6.25s</span></td>
+      </tr>
+      <tr>
+        <td class="num">06</td>
+        <td><strong>A River of Mud</strong><br><code>seg-06-a-river-of-mud</code></td>
+        <td class="num">6.25s &rarr; 7.50s</td>
+        <td><span class="sub">&ldquo;Hammer, peg and pitch and plank&rdquo;</span><br><code>overlay-06-subtitle-a-river-of-mud</code><br><span class="muted">subtitle &middot; 6.25s – 7.50s</span></td>
+      </tr>
+      <tr>
+        <td class="num">07</td>
+        <td><strong>The Gathering at Dusk</strong><br><code>seg-07-the-gathering-at-dusk</code></td>
+        <td class="num">7.50s &rarr; 8.75s</td>
+        <td><span class="sub">&ldquo;People laughed outside the door&rdquo;</span><br><code>overlay-07-subtitle-the-gathering-at-dusk</code><br><span class="muted">subtitle &middot; 7.50s – 8.75s</span></td>
+      </tr>
+      <tr>
+        <td class="num">08</td>
+        <td><strong>The Sealing</strong><br><code>seg-08-the-sealing</code></td>
+        <td class="num">8.75s &rarr; 10.00s</td>
+        <td><span class="sub">&ldquo;Still we built and still we thanked&rdquo;</span><br><code>overlay-08-subtitle-the-sealing</code><br><span class="muted">subtitle &middot; 8.75s – 10.00s</span></td>
+      </tr>
+      <tr>
+        <td class="num">09</td>
+        <td><strong>Fountains of the Deep</strong><br><code>seg-09-fountains-of-the-deep</code></td>
+        <td class="num">10.00s &rarr; 11.25s</td>
+        <td><span class="sub">&ldquo;Then the fountains burst and poured&rdquo;</span><br><code>overlay-09-subtitle-fountains-of-the-deep</code><br><span class="muted">subtitle &middot; 10.00s – 11.25s</span></td>
+      </tr>
+      <tr>
+        <td class="num">10</td>
+        <td><strong>The Spirit Over the Waters</strong><br><code>seg-10-the-spirit-over-the-waters</code></td>
+        <td class="num">11.25s &rarr; 12.50s</td>
+        <td><span class="sub">&ldquo;Forty days of falling rain&rdquo;</span><br><code>overlay-10-subtitle-the-spirit-over-the-waters</code><br><span class="muted">subtitle &middot; 11.25s – 12.50s</span></td>
+      </tr>
+      <tr>
+        <td class="num">11</td>
+        <td><strong>The Olive Leaf</strong><br><code>seg-11-the-olive-leaf</code></td>
+        <td class="num">12.50s &rarr; 13.75s</td>
+        <td><span class="sub">&ldquo;Dove came home with olive leaf&rdquo;</span><br><code>overlay-11-subtitle-the-olive-leaf</code><br><span class="muted">subtitle &middot; 12.50s – 13.75s</span></td>
+      </tr>
+      <tr>
+        <td class="num">12</td>
+        <td><strong>Rest on Ararat</strong><br><code>seg-12-rest-on-ararat</code></td>
+        <td class="num">13.75s &rarr; 15.00s</td>
+        <td><span class="sub">&ldquo;Morning broke in gold again&rdquo;</span><br><code>overlay-12-subtitle-rest-on-ararat</code><br><span class="muted">subtitle &middot; 13.75s – 15.00s</span></td>
+      </tr>
+      <tr>
+        <td class="num">13</td>
+        <td><strong>The Covenant of the Rain</strong><br><code>seg-13-the-covenant-of-the-rain</code></td>
+        <td class="num">15.00s &rarr; 16.25s</td>
+        <td><span class="sub">&ldquo;Rainbow in the sky, hallelujah day&rdquo;</span><br><code>overlay-13-subtitle-the-covenant-of-the-rain</code><br><span class="muted">subtitle &middot; 15.00s – 16.25s</span></td>
+      </tr>
+      <tr>
+        <td class="num">14</td>
+        <td><strong>The Promise Carried Up</strong><br><code>seg-14-the-promise-carried-up</code></td>
+        <td class="num">16.25s &rarr; 17.50s</td>
+        <td><span class="sub">&ldquo;Every drop of rain is a promise on its way&rdquo;</span><br><code>overlay-14-subtitle-the-promise-carried-up</code><br><span class="muted">subtitle &middot; 16.25s – 17.50s</span></td>
+      </tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+<footer>
+  <p>Slug <code>covenant-of-the-rain-final-20261215-234804</code> &middot; staged in <code>./video/idea-003/final-output</code> &middot; published to <code>./output</code> &middot; video temp work <code>./video/idea-003/build/_temp/final-render/covenant-of-the-rain-final-20261215-234804</code> &middot; shared temp <code>./video/_shared/build/_temp</code>.</p>
+  <p>Every segment video was trimmed to 1.25s with ffmpeg (30 frames at 24 fps), its subtitle plate composited with a 0.10s alpha fade in / 0.12s fade out, and the song bed trimmed to 0:17.50 with a 0.6s fade-in and a 1.4s fade-out. Rendered 2026-12-15T15:48:06.483Z.</p>
+</footer>
+</body>
+</html>

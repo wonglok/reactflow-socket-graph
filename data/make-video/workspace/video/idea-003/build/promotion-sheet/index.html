@@ -40,6 +40,8 @@
   .prompt{color:#9fb0c6;font-size:.78rem;white-space:pre-wrap;max-height:14rem;overflow:auto;margin:.45rem 0 0}
   .err{color:#ff9a9a;font-size:.8rem}
   footer{max-width:1180px;margin:1.6rem auto 0;color:#66788f;font-size:.78rem}
+  .artdir{margin:.2rem 0 .9rem;max-width:78ch}
+  .artdir .prompt{max-height:11rem}
   /* shared navigation menu (Graph Idea — make-video project) */
   .site-nav{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;padding:.7rem 1.1rem;
     background:linear-gradient(90deg,rgba(232,185,106,.14),rgba(111,199,225,.10));border:1px solid #273043;
@@ -56,7 +58,7 @@
 <body>
 <main>
 <!-- shared navigation menu (Graph Idea — make-video project) -->
-<!-- tokens: ../ = relative path to build/, promotion-sheet = slug of current page -->
+<!-- tokens: ../ = relative path to build/, {{ACTIVE}} = slug of current page -->
 <nav class="site-nav" aria-label="Project navigation">
   <span class="site-nav__brand">The Covenant of the Rain</span>
   <ul class="site-nav__list">
@@ -75,17 +77,19 @@
   <span class="site-nav__meta">idea-003</span>
 </nav>
 
+
 <header class="page">
   <p class="kicker">The Covenant of the Rain · idea-003</p>
   <h1>Promotion Sheet</h1>
   <p class="lede">Hero-unit promotional stills extracted from <code>source/idea.md</code> and the
   promotion brief. Every image is generated with FLUX.3 Klein at 512 × 512, 16 steps, in one shared
-  stylized 3D CG feature-film art direction, then reviewed and QA'd before publishing.</p>
+  stylized 3D CG feature-film art direction.</p>
+  <details class="artdir"><summary>shared art direction applied to every plate</summary><p class="prompt">high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.</p></details>
   <ul class="stats">
     <li>6 promotional items</li>
     <li>6/6 generated</li>
     <li>512 × 512 · 16 steps</li>
-    <li>server <code>lok-macbookpro-m4</code> → fallback <code>m1max64g-lok</code></li>
+    <li>server <code>lok-macbookpro-m4.tail54627f.ts.net</code> → fallback <code>m1max64g-lok.tail54627f.ts.net</code></li>
   </ul>
 </header>
 <section class="grid">
@@ -103,7 +107,8 @@
             <dt>file</dt><dd><code>hero-01-precious-holy-spirit-dove.png</code></dd>
             <dt>size</dt><dd>512 × 512</dd>
             <dt>steps</dt><dd>16</dd>
-            <dt>bytes</dt><dd>606 KiB</dd>
+            <dt>bytes</dt><dd>587 KiB</dd>
+            <dt>time</dt><dd>1402.3s</dd>
             <dt>server</dt><dd><code>lok-macbookpro-m4.tail54627f.ts.net</code></dd>
           </dl>
           <details><summary>prompt</summary><p class="prompt">Centred full-frame hero shot of a luminous white dove descending with its wings fully spread, rendered as a high-end 3D animated feature film still in a stylized 3D CG style. The bird reads with caricatured, appealing proportions and soft rounded sculpted forms; its plumage is made of simplified sculpted feather clumps with smooth rounded edges, and large dark expressive eyes catch glossy highlights. A gentle glow halos the body, softly wrapping the breast and wing tips. The dove floats against a deep warm-gold void of drifting light motes and volumetric haze, with the ghost of olive branches dissolving into shadow far below. A soft holy key light pours from directly overhead, rimming the feathers in amber and cool blue while every shadow keeps its own gentle colour. Shot on a 35mm cinematic lens with shallow depth of field, clean silhouette reading against the luminous haze, vibrant harmonious palette.
@@ -126,11 +131,11 @@ The image contains no text, no captions, no watermarks and no lettering of any k
             <dt>file</dt><dd><code>hero-02-the-ark-on-the-desert-ridge.png</code></dd>
             <dt>size</dt><dd>512 × 512</dd>
             <dt>steps</dt><dd>16</dd>
-            <dt>seed</dt><dd><code>771042963593963</code></dd>
-            <dt>bytes</dt><dd>608 KiB</dd>
+            <dt>bytes</dt><dd>673 KiB</dd>
+            <dt>time</dt><dd>32.4s</dd>
             <dt>server</dt><dd><code>lok-macbookpro-m4.tail54627f.ts.net</code></dd>
           </dl>
-          <details><summary>prompt</summary><p class="prompt">Wide three-quarter establishing shot of a colossal gopher-wood ark resting on the floor of an arid valley, rendered as a high-end 3D animated feature film still in a stylized 3D CG style. The enormous vessel dominates the left two thirds of the frame: a purely inanimate wooden structure with no face, no eyes, no mouth and no living creature features, built only of curved timber ribs, layered weathered planks, dark pitch seams and stout round pegs. Scaffolding bristles along its flank like fine ribs. The environment is cracked, dust-choked earth stretching toward low distant city walls, hazy with warm airborne grit. Late-afternoon sun strikes from the upper right, long soft shadows raking the valley floor while warm bounce light lifts the shaded hull and volumetric dust glows between the structures. Shot on a 35mm cinematic lens with shallow depth of field, crisp clean silhouette, vibrant harmonious palette.
+          <details><summary>prompt</summary><p class="prompt">Wide three-quarter establishing shot of a colossal gopher-wood ark resting on the floor of an arid valley, rendered as a high-end 3D animated feature film still in a stylized 3D CG style. The enormous vessel dominates the left two thirds of the frame, its curved ribs and layered planks styled as bold simplified sculpted forms with tactile weathered wood grain, dark pitch seams and stout round pegs. Scaffolding bristles along its flank like fine ribs. The environment is cracked, dust-choked earth stretching toward low distant city walls, hazy with warm airborne grit. Late-afternoon sun strikes from the upper right, long soft shadows raking the valley floor while warm bounce light lifts the shaded hull and volumetric dust glows between the structures. Shot on a 35mm cinematic lens with shallow depth of field, crisp clean silhouette, vibrant harmonious palette.
 
 Art direction: high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.
 The image contains no text, no captions, no watermarks and no lettering of any kind.</p></details>
@@ -150,8 +155,8 @@ The image contains no text, no captions, no watermarks and no lettering of any k
             <dt>file</dt><dd><code>hero-03-the-gathering-at-dusk.png</code></dd>
             <dt>size</dt><dd>512 × 512</dd>
             <dt>steps</dt><dd>16</dd>
-            <dt>seed</dt><dd><code>1810676456174746</code></dd>
-            <dt>bytes</dt><dd>623 KiB</dd>
+            <dt>bytes</dt><dd>610 KiB</dd>
+            <dt>time</dt><dd>32.5s</dd>
             <dt>server</dt><dd><code>lok-macbookpro-m4.tail54627f.ts.net</code></dd>
           </dl>
           <details><summary>prompt</summary><p class="prompt">Medium-wide hero shot of pairs of calm animals converging on a lowered wooden boarding ramp at dusk, rendered as a high-end 3D animated feature film still in a stylized 3D CG style. In the foreground left, two lions walk quietly beside two gazelles; on the right, wolves pace beside sheep, all with caricatured, appealing proportions, soft rounded sculpted bodies and simplified sculpted fur clumps. The ark's dark monolithic hull fills the background, glossy with backlit rim light. The sky is a bruised violet twilight, thick with warm floating dust and volumetric haze while silhouetted birds spiral downward in the upper frame. Low grazing light from the horizon rims every back in gold and fills the shadows with gentle colour. Shot on a 35mm cinematic lens with shallow depth of field, clean silhouette reads, vibrant harmonious palette.
@@ -174,11 +179,13 @@ The image contains no text, no captions, no watermarks and no lettering of any k
             <dt>file</dt><dd><code>hero-04b-the-deluge-v2.png</code></dd>
             <dt>size</dt><dd>512 × 512</dd>
             <dt>steps</dt><dd>16</dd>
-            <dt>seed</dt><dd><code>6807483104465049</code></dd>
-            <dt>bytes</dt><dd>640 KiB</dd>
+            <dt>seed</dt><dd><code>5816857721854617</code></dd>
+            <dt>bytes</dt><dd>632 KiB</dd>
+            <dt>time</dt><dd>32.3s</dd>
             <dt>server</dt><dd><code>lok-macbookpro-m4.tail54627f.ts.net</code></dd>
+            <dt>note</dt><dd>regenerated with a tightened prompt (colossal ark, no small boats, no people)</dd>
           </dl>
-          <details><summary>prompt</summary><p class="prompt">Dramatic wide hero shot of a blinding wall of rain closing over a lone colossal ark on an open waste of rising water, rendered as a high-end 3D animated feature film still in a stylized 3D CG style. The ark rides the centre-frame swell, its stylized sculpted ribs and sealed dark hull carved into soft rounded shapes. Churning sculpted waves roll in simplified, tactile forms with frothy crests, and an enormous shaft of storm light breaks through the churning overcast in the upper frame. Deep indigo storm cloud towers behind, veined with distant lightning, and heavy spray hangs in volumetric haze. Cold blue storm light strikes from behind the vessel while a warm amber lantern glow leaks from a single high window, giving the shadows a gentle warm colour. Shot on a 35mm cinematic lens with shallow depth of field, clean bold silhouette, vibrant harmonious palette.
+          <details><summary>prompt</summary><p class="prompt">Dramatic wide establishing shot of one colossal gopher-wood ark alone on a vast open waste of rising flood water, rendered as a high-end 3D animated feature film still in a stylized 3D CG style. The enormous vessel is the only subject, filling the centre of the frame and dwarfing the horizon, its massive sealed dark hull and stylized sculpted wooden ribs carved into soft rounded tactile shapes with simplified plank detail and stout round pegs. There are no people and no small boats anywhere in the scene. Churning sculpted waves roll in simplified tactile forms with frothy crests around the hull, and an enormous shaft of storm light breaks through the churning overcast in the upper frame. Deep indigo storm cloud towers behind, veined with distant lightning, and heavy spray hangs in volumetric haze. Cold blue storm light strikes from behind the vessel while a warm amber lantern glow leaks from a single high window, giving the shadows a gentle warm colour. Shot on a 35mm cinematic lens with shallow depth of field, clean bold silhouette, vibrant harmonious palette.
 
 Art direction: high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.
 The image contains no text, no captions, no watermarks and no lettering of any kind.</p></details>
@@ -198,8 +205,8 @@ The image contains no text, no captions, no watermarks and no lettering of any k
             <dt>file</dt><dd><code>hero-05-the-dove-and-the-olive-leaf.png</code></dd>
             <dt>size</dt><dd>512 × 512</dd>
             <dt>steps</dt><dd>16</dd>
-            <dt>seed</dt><dd><code>85606168126611</code></dd>
-            <dt>bytes</dt><dd>562 KiB</dd>
+            <dt>bytes</dt><dd>571 KiB</dd>
+            <dt>time</dt><dd>32.4s</dd>
             <dt>server</dt><dd><code>lok-macbookpro-m4.tail54627f.ts.net</code></dd>
           </dl>
           <details><summary>prompt</summary><p class="prompt">Intimate medium-close hero shot of a white dove alighting on an outstretched forearm, carrying a fresh green olive leaf in its beak, rendered as a high-end 3D animated feature film still in a stylized 3D CG style. The bird dominates the frame with caricatured, appealing proportions, soft rounded sculpted plumage and large glossy expressive eyes catching bright highlights. Below it, a weathered hand and the blurred hem of a coarse robe anchor the gesture. A single shaft of golden sunlight pierces a dark timber interior, dust motes swimming in the beam and warm volumetric haze behind. The key light is a soft top-right shaft that rims the bird in gold and spills gentle colour into the deep brown shadows. Shot on a 35mm cinematic lens with shallow depth of field, clean silhouette read, vibrant harmonious palette.
@@ -222,8 +229,8 @@ The image contains no text, no captions, no watermarks and no lettering of any k
             <dt>file</dt><dd><code>hero-06-the-rainbow-covenant.png</code></dd>
             <dt>size</dt><dd>512 × 512</dd>
             <dt>steps</dt><dd>16</dd>
-            <dt>seed</dt><dd><code>3413296228608319</code></dd>
-            <dt>bytes</dt><dd>686 KiB</dd>
+            <dt>bytes</dt><dd>667 KiB</dd>
+            <dt>time</dt><dd>32.5s</dd>
             <dt>server</dt><dd><code>lok-macbookpro-m4.tail54627f.ts.net</code></dd>
           </dl>
           <details><summary>prompt</summary><p class="prompt">Sweeping wide hero shot of a brilliant rainbow arching across a clearing sky over green mountain slopes, rendered as a high-end 3D animated feature film still in a stylized 3D CG style. In the lower third, a small group of robed figures stands together hand in hand, caricatured and softly rounded, dwarfed by the vast landscape; a scatter of stylized animals spills across the greening ground toward them. The rainbow sweeps from horizon to horizon in smooth, saturated bands, and the slopes read as tactile sculpted grass and rounded wet stone. Clean post-storm sunlight breaks from the upper left, casting long soft shadows, warm bounce light lifting the sodden earth, and luminous volumetric haze drifting through the valley. Shot on a 35mm cinematic lens with shallow depth of field, clean silhouette reads, vibrant harmonious palette.
@@ -233,7 +240,7 @@ The image contains no text, no captions, no watermarks and no lettering of any k
         </div>
       </article>
 </section>
-<footer>Generated 2026-12-15T03:21:42.841Z · 6/6 hero-unit plates · shared nav kept in sync via <code>video/_shared/build/nav-menu.html</code> (Promotion Sheet marked active)</footer>
+<footer>Generated 2026-12-15T10:46:08.561Z · 6/6 hero-unit plates · shared nav kept in sync via <code>video/_shared/build/nav-menu.html</code> (Promotion Sheet marked active)</footer>
 </main>
 </body>
 </html>

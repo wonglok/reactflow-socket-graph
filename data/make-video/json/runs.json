@@ -1,0 +1,297 @@
+{
+  "version": 1,
+  "project": "make-video",
+  "updatedAt": "2026-12-15T15:48:21.917Z",
+  "runs": [
+    {
+      "id": "857bcd91-4b25-4f98-86f6-737bef9974cc",
+      "startedAt": "2026-12-15T15:16:57.391Z",
+      "finishedAt": "2026-12-15T15:48:21.908Z",
+      "status": "success",
+      "waves": [
+        [
+          "start"
+        ],
+        [
+          "characters_clothes",
+          "characters_faces",
+          "places",
+          "promotion_sheet"
+        ],
+        [
+          "segment_plan"
+        ],
+        [
+          "overlays",
+          "segment_frame_images"
+        ],
+        [
+          "segment_videos"
+        ],
+        [
+          "lyrics_music"
+        ],
+        [
+          "final_render"
+        ],
+        [
+          "end"
+        ]
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Start",
+          "handlerType": "start",
+          "status": "success",
+          "outputs": {
+            "trigger": true
+          }
+        },
+        {
+          "id": "promotion_sheet",
+          "label": "Promotion Sheet",
+          "handlerType": "promotion-sheet",
+          "status": "success",
+          "outputs": {
+            "promotionSheet": "./video/idea-003/build/promotion-sheet/index.html"
+          }
+        },
+        {
+          "id": "characters_faces",
+          "label": "Character Faces",
+          "handlerType": "character-faces",
+          "status": "success",
+          "outputs": {
+            "faces": "./video/idea-003/build/characters/faces/index.html"
+          }
+        },
+        {
+          "id": "characters_clothes",
+          "label": "Character Clothes",
+          "handlerType": "character-clothes",
+          "status": "success",
+          "outputs": {
+            "clothes": "./video/idea-003/build/characters/clothes/index.html"
+          }
+        },
+        {
+          "id": "places",
+          "label": "Places",
+          "handlerType": "places",
+          "status": "success",
+          "outputs": {
+            "places": "./video/idea-003/build/places/index.html"
+          }
+        },
+        {
+          "id": "segment_plan",
+          "label": "Segment Plan",
+          "handlerType": "segment-plan",
+          "status": "success",
+          "outputs": {
+            "segmentPlan": "./video/idea-003/build/segment-plan/index.html"
+          }
+        },
+        {
+          "id": "segment_frame_images",
+          "label": "Segment Frame Images",
+          "handlerType": "segment-frame-images",
+          "status": "success",
+          "outputs": {
+            "frameImages": "./video/idea-003/build/segment-frame-image/index.html"
+          }
+        },
+        {
+          "id": "segment_videos",
+          "label": "Segment Videos",
+          "handlerType": "segment-videos",
+          "status": "success",
+          "outputs": {
+            "segmentVideos": "./video/idea-003/build/segment-video/index.html"
+          }
+        },
+        {
+          "id": "lyrics_music",
+          "label": "Lyrics and Music",
+          "handlerType": "lyrics-and-music",
+          "status": "success",
+          "outputs": {
+            "lyrics": "[Chorus]\nRainbow in the sky, hallelujah day\nEvery drop of rain is a promise on its way\nDance into the morning, sing into the sea\nThe covenant of the rain is a song for you and me\n\n[Verse]\nDust was on the valley floor\nHammer, peg and pitch and plank\nPeople laughed outside the door\nStill we built and still we thanked\n\n[Verse]\nThen the fountains burst and poured\nForty days of falling rain\nDove came home with olive leaf\nMorning broke in gold again\n\n[Chorus]\nRainbow in the sky, hallelujah day\nEvery drop of rain is a promise on its way\nDance into the morning, sing into the sea\nThe covenant of the rain is a song for you and me\n\n[Outro]\nSing it, sing it, the rain is a promise now",
+            "song": "video/idea-003/build/lyrics/covenant-of-the-rain-song-20261215-233947.mp3"
+          }
+        },
+        {
+          "id": "overlays",
+          "label": "Overlays",
+          "handlerType": "overlays",
+          "status": "success",
+          "outputs": {
+            "overlays": "./video/idea-003/build/overlays/index.html"
+          }
+        },
+        {
+          "id": "final_render",
+          "label": "Final Render",
+          "handlerType": "final-render",
+          "status": "success",
+          "outputs": {
+            "finalVideo": "./video/idea-003/final-output/final-output.mp4"
+          }
+        },
+        {
+          "id": "end",
+          "label": "End",
+          "handlerType": "end",
+          "status": "success",
+          "outputs": {}
+        }
+      ]
+    },
+    {
+      "id": "1d8a30f2-bdf9-4c4a-b1e6-b3d7ece0d591",
+      "startedAt": "2026-12-15T09:23:27.483Z",
+      "finishedAt": "2026-12-15T13:37:55.662Z",
+      "status": "success",
+      "waves": [
+        [
+          "start"
+        ],
+        [
+          "characters_clothes",
+          "characters_faces",
+          "places",
+          "promotion_sheet"
+        ],
+        [
+          "segment_plan"
+        ],
+        [
+          "overlays",
+          "segment_frame_images"
+        ],
+        [
+          "segment_videos"
+        ],
+        [
+          "lyrics_music"
+        ],
+        [
+          "final_render"
+        ],
+        [
+          "end"
+        ]
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Start",
+          "handlerType": "start",
+          "status": "success",
+          "outputs": {
+            "trigger": true
+          }
+        },
+        {
+          "id": "promotion_sheet",
+          "label": "Promotion Sheet",
+          "handlerType": "promotion-sheet",
+          "status": "success",
+          "outputs": {
+            "promotionSheet": "./video/idea-003/build/promotion-sheet/index.html"
+          }
+        },
+        {
+          "id": "characters_faces",
+          "label": "Character Faces",
+          "handlerType": "character-faces",
+          "status": "success",
+          "outputs": {
+            "faces": "./video/idea-003/build/characters/faces/index.html"
+          }
+        },
+        {
+          "id": "characters_clothes",
+          "label": "Character Clothes",
+          "handlerType": "character-clothes",
+          "status": "success",
+          "outputs": {
+            "clothes": "./video/idea-003/build/characters/clothes/index.html"
+          }
+        },
+        {
+          "id": "places",
+          "label": "Places",
+          "handlerType": "places",
+          "status": "success",
+          "outputs": {
+            "places": "./video/idea-003/build/places/index.html"
+          }
+        },
+        {
+          "id": "segment_plan",
+          "label": "Segment Plan",
+          "handlerType": "segment-plan",
+          "status": "success",
+          "outputs": {
+            "segmentPlan": "./video/idea-003/build/segment-plan/index.html"
+          }
+        },
+        {
+          "id": "segment_frame_images",
+          "label": "Segment Frame Images",
+          "handlerType": "segment-frame-images",
+          "status": "success",
+          "outputs": {
+            "frameImages": "./video/idea-003/build/segment-frame-image/index.html"
+          }
+        },
+        {
+          "id": "segment_videos",
+          "label": "Segment Videos",
+          "handlerType": "segment-videos",
+          "status": "success",
+          "outputs": {
+            "segmentVideos": "./video/idea-003/build/segment-video/index.html"
+          }
+        },
+        {
+          "id": "lyrics_music",
+          "label": "Lyrics and Music",
+          "handlerType": "lyrics-and-music",
+          "status": "success",
+          "outputs": {
+            "lyrics": "[Chorus]\nRainbow in the sky, hallelujah day\nEvery drop of rain is a promise on its way\nDance into the morning, sing into the sea\nThe covenant of the rain is a song for you and me\n\n[Verse]\nDust was on the valley floor\nHammer, peg and pitch and plank\nPeople laughed outside the door\nStill we built and still we thanked\n\n[Verse]\nThen the fountains burst and poured\nForty days of falling rain\nDove came home with olive leaf\nMorning broke in gold again\n\n[Chorus]\nRainbow in the sky, hallelujah day\nEvery drop of rain is a promise on its way\nDance into the morning, sing into the sea\nThe covenant of the rain is a song for you and me\n\n[Outro]\nSing it, sing it, the rain is a promise now",
+            "song": "./video/idea-003/build/lyrics/covenant-of-the-rain-song-20261215-132619.mp3"
+          }
+        },
+        {
+          "id": "overlays",
+          "label": "Overlays",
+          "handlerType": "overlays",
+          "status": "success",
+          "outputs": {
+            "overlays": "./video/idea-003/build/overlays/index.html"
+          }
+        },
+        {
+          "id": "final_render",
+          "label": "Final Render",
+          "handlerType": "final-render",
+          "status": "success",
+          "outputs": {
+            "finalVideo": "./video/idea-003/final-output/final-output.mp4"
+          }
+        },
+        {
+          "id": "end",
+          "label": "End",
+          "handlerType": "end",
+          "status": "success",
+          "outputs": {}
+        }
+      ]
+    }
+  ]
+}

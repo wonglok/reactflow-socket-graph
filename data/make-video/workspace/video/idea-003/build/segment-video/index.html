@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segment Videos &middot; The Covenant of the Rain</title>
+<style>
+  :root{
+    --bg:#0e0c14; --panel:#171423; --panel2:#1f1b2e; --ink:#f3efe7; --muted:#a79fbd;
+    --gold:#e8b96a; --rain:#6fc7e1; --line:#2c2740; --ok:#7ddc9a; --warn:#e6c35c; --bad:#ef7b7b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 15% -10%,#231d38 0%,var(--bg) 60%);color:var(--ink);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;}
+  a{color:inherit}
+  .site-nav{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;padding:.7rem 1.1rem;
+    background:linear-gradient(90deg,rgba(232,185,106,.14),rgba(111,199,225,.10));border-bottom:1px solid var(--line);
+    position:sticky;top:0;backdrop-filter:blur(8px);z-index:10}
+  .site-nav__brand{font-weight:700;letter-spacing:.02em;color:var(--gold);white-space:nowrap}
+  .site-nav__list{display:flex;flex-wrap:wrap;gap:.35rem .5rem;list-style:none;margin:0;padding:0}
+  .site-nav__list a{display:inline-block;padding:.2rem .55rem;border-radius:999px;border:1px solid transparent;
+    text-decoration:none;color:var(--muted);font-size:.82rem}
+  .site-nav__list a:hover{color:var(--ink);border-color:var(--line);background:var(--panel)}
+  .site-nav__list a.is-active{color:#12101a;background:var(--gold);border-color:var(--gold);font-weight:600}
+  .site-nav__meta{margin-left:auto;color:var(--muted);font-size:.75rem}
+  header.page{padding:1.6rem 1.1rem .6rem;max-width:1400px;margin:0 auto}
+  header.page h1{margin:0 0 .3rem;font-size:1.65rem}
+  header.page p{margin:0;color:var(--muted);max-width:78ch}
+  .progress{display:flex;align-items:center;gap:.6rem;margin-top:.9rem;font-size:.85rem;color:var(--muted)}
+  .progress__bar{flex:1;max-width:340px;height:8px;border-radius:99px;background:var(--panel2);overflow:hidden;border:1px solid var(--line)}
+  .progress__fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--rain))}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.1rem;padding:1.1rem;max-width:1400px;margin:0 auto}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:.85rem;display:flex;flex-direction:column;gap:.6rem}
+  .card__head{display:flex;gap:.6rem;align-items:baseline}
+  .card__num{color:var(--gold);font-variant-numeric:tabular-nums;font-size:.8rem}
+  .card__head h2{margin:0;font-size:1rem;line-height:1.3}
+  .card__act{margin:0;color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.05em}
+  .shot{display:block;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--line)}
+  .shot video{display:block;width:100%;height:auto;aspect-ratio:576/1024;background:#000}
+  .shot--pending{aspect-ratio:576/1024;display:grid;place-items:center;color:var(--muted);font-size:.85rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.3rem}
+  .chip{font-size:.68rem;padding:.15rem .5rem;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+  .chip--verified{color:#0f2016;background:var(--ok);border-color:var(--ok);font-weight:700}
+  .chip--pending,.chip--generating{color:#241d07;background:var(--warn);border-color:var(--warn);font-weight:700}
+  .chip--failed{color:#2a0f0f;background:var(--bad);border-color:var(--bad);font-weight:700}
+  .beat{margin:0;font-size:.84rem;color:#d8d1e8}
+  .meta{display:grid;grid-template-columns:auto 1fr;gap:.15rem .6rem;margin:0;font-size:.78rem;color:var(--muted)}
+  .meta dt{color:#8d85a6}
+  .meta dd{margin:0;word-break:break-word}
+  code{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--rain)}
+  details.prompt summary{cursor:pointer;color:var(--muted);font-size:.78rem}
+  details.prompt pre{white-space:pre-wrap;font:11.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#cfc8e3;
+    background:#100e19;border:1px solid var(--line);border-radius:8px;padding:.6rem;max-height:280px;overflow:auto}
+  .dl{display:flex;gap:.5rem;flex-wrap:wrap;font-size:.75rem}
+  .dl a{padding:.15rem .5rem;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--panel2)}
+  .dl a:hover{color:var(--ink);border-color:var(--gold)}
+  footer{padding:1.4rem 1.1rem 2.4rem;color:var(--muted);font-size:.78rem;max-width:1400px;margin:0 auto}
+</style>
+</head>
+<body>
+<!-- shared navigation menu (Graph Idea — make-video project) -->
+<!-- tokens: ../ = relative path to build/, {{ACTIVE}} = slug of current page -->
+<nav class="site-nav" aria-label="Project navigation">
+  <span class="site-nav__brand">The Covenant of the Rain</span>
+  <ul class="site-nav__list">
+    <li><a href="../promotion-sheet/index.html" data-nav="promotion-sheet">Promotion Sheet</a></li>
+    <li><a href="../characters/faces/index.html" data-nav="characters-faces">Characters &middot; Faces</a></li>
+    <li><a href="../characters/clothes/index.html" data-nav="characters-clothes">Characters &middot; Clothes</a></li>
+    <li><a href="../places/index.html" data-nav="places">Places</a></li>
+    <li><a href="../segment-plan/index.html" data-nav="segment-plan">Segment Plan</a></li>
+    <li><a href="../segment-frame-image/index.html" data-nav="segment-frame-image">Segment Frames</a></li>
+    <li><a href="../segment-video/index.html" data-nav="segment-video" class="is-active" aria-current="page">Segment Videos</a></li>
+    <li><a href="../lyrics/index.html" data-nav="lyrics">Lyrics &amp; Music</a></li>
+    <li><a href="../overlays/index.html" data-nav="overlays">Overlays</a></li>
+    <li><a href="../lesson-learned/index.html" data-nav="lesson-learned">Lessons Learned</a></li>
+    <li><a href="../../final-output/index.html" data-nav="final-output">Final Output</a></li>
+  </ul>
+  <span class="site-nav__meta">idea-003</span>
+</nav>
+
+
+<header class="page">
+  <h1>Segment Videos</h1>
+  <p>One LTX-2.5 image-to-video clip for each of the 14 segments of <strong>The Covenant of the Rain</strong>, animated from that segment's <a href="../segment-frame-image/index.html"><code>segment-frame-image</code></a> start frame with the segment's own <a href="../segment-plan/index.html"><code>segment-plan</code></a> video prompt. Portrait 576&times;1024, 14 steps, 1.5s generation, 24 fps, generated audio.</p>
+  <div class="progress">
+    <span>14/14 verified</span>
+    <span class="progress__bar"><span class="progress__fill" style="width:100%"></span></span>
+    <span>100%</span>
+  </div>
+</header>
+<main class="grid">
+      <article class="card" id="seg-01-the-valley-without-rain">
+        <header class="card__head">
+          <span class="card__num">01</span>
+          <h2>The Valley Without Rain</h2>
+        </header>
+        <p class="card__act">Act I — Scene 1: The Desert Ridge</p>
+        <div class="shot"><video controls preload="metadata" playsinline poster="./seg-01-the-valley-without-rain-poster.png" width="576" height="1024"><source src="./seg-01-the-valley-without-rain.mp4" type="video/mp4">Your browser cannot play this MP4 — <a href="./seg-01-the-valley-without-rain.mp4">download it</a>.</video></div>
+        <div class="chips"><span class="chip chip--verified">verified</span><span class="chip">576&times;1024</span><span class="chip">1.38s</span><span class="chip">257 KiB</span><span class="chip">seed 7805289576406818</span><span class="chip">lok-macbookpro-m4.tail54627f.ts.net</span></div>
+        <p class="beat">Open on a land with no water and an impossible wooden skeleton — the Holy Spirit watches.</p>
+        <dl class="meta">
+          <dt>Slug</dt><dd><code>seg-01-the-valley-without-rain</code></dd>
+          <dt>File</dt><dd><code>seg-01-the-valley-without-rain.mp4</code></dd>
+          <dt>Timing</dt><dd>0s &rarr; 1.25s (trim 1.25s)</dd>
+          <dt>Start frame</dt><dd><code>/Volumes/LokData/Clients/EffectNode/effectnode-ai/reactflow-socket-graph/data/make-video/workspace/video/idea-003/build/segment-frame-image/seg-01-the-valley-without-rain.png</code></dd>
+          <dt>Res / steps</dt><dd>576&times;1024 &middot; 14 steps &middot; 1.5s gen</dd>
+        </dl>
+        <div class="dl"><a href="./seg-01-the-valley-without-rain.mp4" download>download mp4</a><a href="../segment-frame-image/seg-01-the-valley-without-rain.png" target="_blank" rel="noopener">start frame</a><a href="./seg-01-the-valley-without-rain-poster.png" target="_blank" rel="noopener">poster</a><a href="./segment-videos.json">manifest</a></div>
+        <details class="prompt"><summary>Video prompt</summary><pre>A slow crane-down push-in on a 35mm lens drifting toward the half-built ark across the cracked valley floor. Heat shimmer ripples the horizon in long glassy waves while fine dust devils unwind and drift left to right across the bleached earth. On the scaffold crossbeam the white dove shifts its weight, turns its head toward the vessel and settles its folded wings with one slow flutter. Loose ropes and hanging planks sway with a faint creak, and warm grit streams past the lens as the camera settles low on the valley floor with the ark towering right of frame. Audio is dry desert wind hissing over stone, a distant rhythmic hammer strike, creaking scaffold rope and the faint feather rustle of the bird; no music, no dialogue.
+
+Stay faithful to the first frame's stylized 3D-animated-feature art direction, character identity, wardrobe, props and lighting direction. The clip contains no text, no subtitles, no captions, no watermarks and no lettering of any kind.</pre></details>
+      </article>
+
+      <article class="card" id="seg-02-the-builders-mallet">
+        <header class="card__head">
+          <span class="card__num">02</span>
+          <h2>The Builder's Mallet</h2>
+        </header>
+        <p class="card__act">Act I — Scene 1: The Desert Ridge</p>
+        <div class="shot"><video controls preload="metadata" playsinline poster="./seg-02-the-builders-mallet-poster.png" width="576" height="1024"><source src="./seg-02-the-builders-mallet.mp4" type="video/mp4">Your browser cannot play this MP4 — <a href="./seg-02-the-builders-mallet.mp4">download it</a>.</video></div>
+        <div class="chips"><span class="chip chip--verified">verified</span><span class="chip">576&times;1024</span><span class="chip">1.38s</span><span class="chip">425 KiB</span><span class="chip">seed 6462443492111930</span><span class="chip">lok-macbookpro-m4.tail54627f.ts.net</span></div>
+        <p class="beat">Noah drives the peg: faith as plain, repetitive labour.</p>
+        <dl class="meta">
+          <dt>Slug</dt><dd><code>seg-02-the-builders-mallet</code></dd>
+          <dt>File</dt><dd><code>seg-02-the-builders-mallet.mp4</code></dd>
+          <dt>Timing</dt><dd>1.25s &rarr; 2.5s (trim 1.25s)</dd>
+          <dt>Start frame</dt><dd><code>/Volumes/LokData/Clients/EffectNode/effectnode-ai/reactflow-socket-graph/data/make-video/workspace/video/idea-003/build/segment-frame-image/seg-02-the-builders-mallet.png</code></dd>
+          <dt>Res / steps</dt><dd>576&times;1024 &middot; 14 steps &middot; 1.5s gen</dd>
+        </dl>
+        <div class="dl"><a href="./seg-02-the-builders-mallet.mp4" download>download mp4</a><a href="../segment-frame-image/seg-02-the-builders-mallet.png" target="_blank" rel="noopener">start frame</a><a href="./seg-02-the-builders-mallet-poster.png" target="_blank" rel="noopener">poster</a><a href="./segment-videos.json">manifest</a></div>
+        <details class="prompt"><summary>Video prompt</summary><pre>A slow low-angle rise on a 35mm lens, the camera tilting up the scaffolding as the mallet swings. Noah drives the peg down with one heavy two-handed stroke, the mallet blurring through frame, then he pulls back and breathes, chest lifting, beard trembling as dust puffs from the joint and drifts through the light. The camera continues a small upward drift past his boots to his shoulders, ending tight on his braced stance against the bleached sky. Audio is three deep hollow wood thuds, the groan of stressed timber, hemp rope creaking, a short exhale and a dry high wind; no music, no dialogue.
+
+Stay faithful to the first frame's stylized 3D-animated-feature art direction, character identity, wardrobe, props and lighting direction. The clip contains no text, no subtitles, no captions, no watermarks and no lettering of any kind.</pre></details>
+      </article>
+
+      <article class="card" id="seg-03-pitch-and-pulley">
+        <header class="card__head">
+          <span class="card__num">03</span>
+          <h2>Pitch and Pulley</h2>
+        </header>
+        <p class="card__act">Act I — Scene 1: The Desert Ridge</p>
+        <div class="shot"><video controls preload="metadata" playsinline poster="./seg-03-pitch-and-pulley-poster.png" width="576" height="1024"><source src="./seg-03-pitch-and-pulley.mp4" type="video/mp4">Your browser cannot play this MP4 — <a href="./seg-03-pitch-and-pulley.mp4">download it</a>.</video></div>
+        <div class="chips"><span class="chip chip--verified">verified</span><span class="chip">576&times;1024</span><span class="chip">1.38s</span><span class="chip">445 KiB</span><span class="chip">seed 8846793869341680</span><span class="chip">lok-macbookpro-m4.tail54627f.ts.net</span></div>
+        <p class="beat">Shem and Japheth seal the seams — the quiet, unglamorous obedience.</p>
+        <dl class="meta">
+          <dt>Slug</dt><dd><code>seg-03-pitch-and-pulley</code></dd>
+          <dt>File</dt><dd><code>seg-03-pitch-and-pulley.mp4</code></dd>
+          <dt>Timing</dt><dd>2.5s &rarr; 3.75s (trim 1.25s)</dd>
+          <dt>Start frame</dt><dd><code>/Volumes/LokData/Clients/EffectNode/effectnode-ai/reactflow-socket-graph/data/make-video/workspace/video/idea-003/build/segment-frame-image/seg-03-pitch-and-pulley.png</code></dd>
+          <dt>Res / steps</dt><dd>576&times;1024 &middot; 14 steps &middot; 1.5s gen</dd>
+        </dl>
+        <div class="dl"><a href="./seg-03-pitch-and-pulley.mp4" download>download mp4</a><a href="../segment-frame-image/seg-03-pitch-and-pulley.png" target="_blank" rel="noopener">start frame</a><a href="./seg-03-pitch-and-pulley-poster.png" target="_blank" rel="noopener">poster</a><a href="./segment-videos.json">manifest</a></div>
+        <details class="prompt"><summary>Video prompt</summary><pre>A slow lateral dolly along the ark's flank on a 35mm lens, tracking with the rope as it climbs. Shem and Japheth haul in unison, shoulders rolling, feet skidding on the planking, the rope snapping taut, and the iron bucket swings out on the pulley, slopping dark pitch, thick steam curling upward into the sun. The camera pushes slightly closer as the bucket rises past the middle of frame and the two men lock their arms straight and hold. Audio is a squealing pulley wheel, straining hemp, boiling pitch bubbling, boots scraping on timber and two short gritted breaths; no music, no dialogue.
+
+Stay faithful to the first frame's stylized 3D-animated-feature art direction, character identity, wardrobe, props and lighting direction. The clip contains no text, no subtitles, no captions, no watermarks and no lettering of any kind.</pre></details>
+      </article>
+
+      <article class="card" id="seg-04-the-skeptic-in-the-shade">
+        <header class="card__head">
+          <span class="card__num">04</span>
+          <h2>The Skeptic in the Shade</h2>
+        </header>
+        <p class="card__act">Act I — Scene 1: The Desert Ridge</p>
+        <div class="shot"><video controls preload="metadata" playsinline poster="./seg-04-the-skeptic-in-the-shade-poster.png" width="576" height="1024"><source src="./seg-04-the-skeptic-in-the-shade.mp4" type="video/mp4">Your browser cannot play this MP4 — <a href="./seg-04-the-skeptic-in-the-shade.mp4">download it</a>.</video></div>
+        <div class="chips"><span class="chip chip--verified">verified</span><span class="chip">576&times;1024</span><span class="chip">1.38s</span><span class="chip">257 KiB</span><span class="chip">seed 3302428599265709</span><span class="chip">lok-macbookpro-m4.tail54627f.ts.net</span></div>
+        <p class="beat">Ham's doubt: the world as it is versus a sea that does not exist.</p>
+        <dl class="meta">
+          <dt>Slug</dt><dd><code>seg-04-the-skeptic-in-the-shade</code></dd>
+          <dt>File</dt><dd><code>seg-04-the-skeptic-in-the-shade.mp4</code></dd>
+          <dt>Timing</dt><dd>3.75s &rarr; 5s (trim 1.25s)</dd>
+          <dt>Start frame</dt><dd><code>/Volumes/LokData/Clients/EffectNode/effectnode-ai/reactflow-socket-graph/data/make-video/workspace/video/idea-003/build/segment-frame-image/seg-04-the-skeptic-in-the-shade.png</code></dd>
+          <dt>Res / steps</dt><dd>576&times;1024 &middot; 14 steps &middot; 1.5s gen</dd>
+        </dl>
+        <div class="dl"><a href="./seg-04-the-skeptic-in-the-shade.mp4" download>download mp4</a><a href="../segment-frame-image/seg-04-the-skeptic-in-the-shade.png" target="_blank" rel="noopener">start frame</a><a href="./seg-04-the-skeptic-in-the-shade-poster.png" target="_blank" rel="noopener">poster</a><a href="./segment-videos.json">manifest</a></div>
+        <details class="prompt"><summary>Video prompt</summary><pre>A slow push-in on a 35mm lens with a gentle rack focus from the saw blade in the foreground to the distant city walls on the right. Ham drags the iron file down the saw teeth in one long unhurried stroke, metal chattering, then lifts his eyes off the blade, tilts his head toward the horizon and lets his jaw tighten as he exhales through his nose. Heat shimmer trembles over the far walls and a drift of dust crosses the shade he sits in. Audio is the rhythmic rasp of the file on steel, a hot dry wind, faint far-off crowd murmur and one low muttered line delivered under the breath, &quot;For a sea that doesn't exist.&quot;; no music.
+
+Stay faithful to the first frame's stylized 3D-animated-feature art direction, character identity, wardrobe, props and lighting direction. The clip contains no text, no subtitles, no captions, no watermarks and no lettering of any kind.</pre></details>
+      </article>
+
+      <article class="card" id="seg-05-the-laughingstock">
+        <header class="card__head">
+          <span class="card__num">05</span>
+          <h2>The Laughingstock</h2>
+        </header>
+        <p class="card__act">Act I — Scene 1: The Desert Ridge</p>
+        <div class="shot"><video controls preload="metadata" playsinline poster="./seg-05-the-laughingstock-poster.png" width="576" height="1024"><source src="./seg-05-the-laughingstock.mp4" type="video/mp4">Your browser cannot play this MP4 — <a href="./seg-05-the-laughingstock.mp4">download it</a>.</video></div>
+        <div class="chips"><span class="chip chip--verified">verified</span><span class="chip">576&times;1024</span><span class="chip">1.38s</span><span class="chip">430 KiB</span><span class="chip">seed 1621647744068375</span><span class="chip">lok-macbookpro-m4.tail54627f.ts.net</span></div>
+        <p class="beat">The corrupt society mocks the work of faith.</p>
+        <dl class="meta">
+          <dt>Slug</dt><dd><code>seg-05-the-laughingstock</code></dd>
+          <dt>File</dt><dd><code>seg-05-the-laughingstock.mp4</code></dd>
+          <dt>Timing</dt><dd>5s &rarr; 6.25s (trim 1.25s)</dd>
+          <dt>Start frame</dt><dd><code>/Volumes/LokData/Clients/EffectNode/effectnode-ai/reactflow-socket-graph/data/make-video/workspace/video/idea-003/build/segment-frame-image/seg-05-the-laughingstock.png</code></dd>
+          <dt>Res / steps</dt><dd>576&times;1024 &middot; 14 steps &middot; 1.5s gen</dd>
+        </dl>
+        <div class="dl"><a href="./seg-05-the-laughingstock.mp4" download>download mp4</a><a href="../segment-frame-image/seg-05-the-laughingstock.png" target="_blank" rel="noopener">start frame</a><a href="./seg-05-the-laughingstock-poster.png" target="_blank" rel="noopener">poster</a><a href="./segment-videos.json">manifest</a></div>
+        <details class="prompt"><summary>Video prompt</summary><pre>A slow lateral tracking shot on a 35mm lens sliding across the perimeter crowd toward the two townsmen. Bala and Eldad step forward out of the line of onlookers, Bala lifting a hand to point at the hull while Eldad spreads both arms wide, and behind them heads turn, shoulders shake and the crowd rocks with laughter that sharpens into jeers. The camera keeps drifting right, ending on the pair from the side with the ark rising out of focus behind them. Audio is overlapping scornful laughter, scattered mocking claps, robes shifting on dust and a hot flat wind; no music, no dialogue beyond the laughter.
+
+Stay faithful to the first frame's stylized 3D-animated-feature art direction, character identity, wardrobe, props and lighting direction. The clip contains no text, no subtitles, no captions, no watermarks and no lettering of any kind.</pre></details>
+      </article>
+
+      <article class="card" id="seg-06-a-river-of-mud">
+        <header class="card__head">
+          <span class="card__num">06</span>
+          <h2>A River of Mud</h2>
+        </header>
+        <p class="card__act">Act I — Scene 1: The Desert Ridge</p>
+        <div class="shot"><video controls preload="metadata" playsinline poster="./seg-06-a-river-of-mud-poster.png" width="576" height="1024"><source src="./seg-06-a-river-of-mud.mp4" type="video/mp4">Your browser cannot play this MP4 — <a href="./seg-06-a-river-of-mud.mp4">download it</a>.</video></div>
+        <div class="chips"><span class="chip chip--verified">verified</span><span class="chip">576&times;1024</span><span class="chip">1.38s</span><span class="chip">225 KiB</span><span class="chip">seed 7865709835440269</span><span class="chip">lok-macbookpro-m4.tail54627f.ts.net</span></div>
+        <p class="beat">The land itself testifies against the promise — no water for a hundred leagues.</p>
+        <dl class="meta">
+          <dt>Slug</dt><dd><code>seg-06-a-river-of-mud</code></dd>
+          <dt>File</dt><dd><code>seg-06-a-river-of-mud.mp4</code></dd>
+          <dt>Timing</dt><dd>6.25s &rarr; 7.5s (trim 1.25s)</dd>
+          <dt>Start frame</dt><dd><code>/Volumes/LokData/Clients/EffectNode/effectnode-ai/reactflow-socket-graph/data/make-video/workspace/video/idea-003/build/segment-frame-image/seg-06-a-river-of-mud.png</code></dd>
+          <dt>Res / steps</dt><dd>576&times;1024 &middot; 14 steps &middot; 1.5s gen</dd>
+        </dl>
+        <div class="dl"><a href="./seg-06-a-river-of-mud.mp4" download>download mp4</a><a href="../segment-frame-image/seg-06-a-river-of-mud.png" target="_blank" rel="noopener">start frame</a><a href="./seg-06-a-river-of-mud-poster.png" target="_blank" rel="noopener">poster</a><a href="./segment-videos.json">manifest</a></div>
+        <details class="prompt"><summary>Video prompt</summary><pre>A slow tilt-up on a 35mm lens starting tight on the parched riverbed and rising with the bird. A thin ribbon of muddy water crawls a hand's width along the channel, curling and stalling in the cracked plates, while heat shimmer flexes above the mud and dry thorns tick against each other. The white dove glides in from the upper right, wings held wide, casts one soft-shadowed pass over the riverbed and exits frame left as the camera settles back down onto the empty wells. Audio is a low desert wind, a sparse drip of water on stone, a single slow wingbeat and faint heat-haze silence; no music, no dialogue.
+
+Stay faithful to the first frame's stylized 3D-animated-feature art direction, character identity, wardrobe, props and lighting direction. The clip contains no text, no subtitles, no captions, no watermarks and no lettering of any kind.</pre></details>
+      </article>
+
+      <article class="card" id="seg-07-the-gathering-at-dusk">
+        <header class="card__head">
+          <span class="card__num">07</span>
+          <h2>The Gathering at Dusk</h2>
+        </header>
+        <p class="card__act">Act II — Scene 2: The Gathering</p>
+        <div class="shot"><video controls preload="metadata" playsinline poster="./seg-07-the-gathering-at-dusk-poster.png" width="576" height="1024"><source src="./seg-07-the-gathering-at-dusk.mp4" type="video/mp4">Your browser cannot play this MP4 — <a href="./seg-07-the-gathering-at-dusk.mp4">download it</a>.</video></div>
+        <div class="chips"><span class="chip chip--verified">verified</span><span class="chip">576&times;1024</span><span class="chip">1.38s</span><span class="chip">286 KiB</span><span class="chip">seed 2338619241740433</span><span class="chip">lok-macbookpro-m4.tail54627f.ts.net</span></div>
+        <p class="beat">The pairs arrive; the family shepherds creation aboard.</p>
+        <dl class="meta">
+          <dt>Slug</dt><dd><code>seg-07-the-gathering-at-dusk</code></dd>
+          <dt>File</dt><dd><code>seg-07-the-gathering-at-dusk.mp4</code></dd>
+          <dt>Timing</dt><dd>7.5s &rarr; 8.75s (trim 1.25s)</dd>
+          <dt>Start frame</dt><dd><code>/Volumes/LokData/Clients/EffectNode/effectnode-ai/reactflow-socket-graph/data/make-video/workspace/video/idea-003/build/segment-frame-image/seg-07-the-gathering-at-dusk.png</code></dd>
+          <dt>Res / steps</dt><dd>576&times;1024 &middot; 14 steps &middot; 1.5s gen</dd>
+        </dl>
+        <div class="dl"><a href="./seg-07-the-gathering-at-dusk.mp4" download>download mp4</a><a href="../segment-frame-image/seg-07-the-gathering-at-dusk.png" target="_blank" rel="noopener">start frame</a><a href="./seg-07-the-gathering-at-dusk-poster.png" target="_blank" rel="noopener">poster</a><a href="./segment-videos.json">manifest</a></div>
+        <details class="prompt"><summary>Video prompt</summary><pre>A slow crane-up and pull-back on a 35mm lens through the dusk dust. Pairs of animals walk up the lowered ramp in an unhurried stream, hooves and paws knocking on the planks, fur and manes lifting in the breeze, while Japheth leans out from the doorway and beckons the next pair through with a small sweep of his hand. Warm lantern light flickers across the hull, dust rises and turns gold, silhouetted birds spiral down in the upper frame and the camera lifts to show the whole column disappearing into the dark doorway. Audio is hoofbeats on timber, soft bleats and lowing, a low crowd of animal breath, dusk insects and a warm violet wind; no music, no dialogue.
+
+Stay faithful to the first frame's stylized 3D-animated-feature art direction, character identity, wardrobe, props and lighting direction. The clip contains no text, no subtitles, no captions, no watermarks and no lettering of any kind.</pre></details>
+      </article>
+
+      <article class="card" id="seg-08-the-sealing">
+        <header class="card__head">
+          <span class="card__num">08</span>
+          <h2>The Sealing</h2>
+        </header>
+        <p class="card__act">Act II — Scene 3: The Sealing</p>
+        <div class="shot"><video controls preload="metadata" playsinline poster="./seg-08-the-sealing-poster.png" width="576" height="1024"><source src="./seg-08-the-sealing.mp4" type="video/mp4">Your browser cannot play this MP4 — <a href="./seg-08-the-sealing.mp4">download it</a>.</video></div>
+        <div class="chips"><span class="chip chip--verified">verified</span><span class="chip">576&times;1024</span><span class="chip">1.38s</span><span class="chip">337 KiB</span><span class="chip">seed 608095428417470</span><span class="chip">lok-macbookpro-m4.tail54627f.ts.net</span></div>
+        <p class="beat">The door closes; judgement and mercy in the same gesture.</p>
+        <dl class="meta">
+          <dt>Slug</dt><dd><code>seg-08-the-sealing</code></dd>
+          <dt>File</dt><dd><code>seg-08-the-sealing.mp4</code></dd>
+          <dt>Timing</dt><dd>8.75s &rarr; 10s (trim 1.25s)</dd>
+          <dt>Start frame</dt><dd><code>/Volumes/LokData/Clients/EffectNode/effectnode-ai/reactflow-socket-graph/data/make-video/workspace/video/idea-003/build/segment-frame-image/seg-08-the-sealing.png</code></dd>
+          <dt>Res / steps</dt><dd>576&times;1024 &middot; 14 steps &middot; 1.5s gen</dd>
+        </dl>
+        <div class="dl"><a href="./seg-08-the-sealing.mp4" download>download mp4</a><a href="../segment-frame-image/seg-08-the-sealing.png" target="_blank" rel="noopener">start frame</a><a href="./seg-08-the-sealing-poster.png" target="_blank" rel="noopener">poster</a><a href="./segment-videos.json">manifest</a></div>
+        <details class="prompt"><summary>Video prompt</summary><pre>A slow push-in on a 35mm lens locked on the ark's great door as it closes. Noah leans his full weight into the beam, boots braced, the heavy door swings through its arc and slams home, the seam narrowing to a bright line of lantern light that pinches shut and dies. Dust jumps from the frame, a brace drops into place with a jolt and the first heavy raindrops begin to smack the hull outside, running down the wood in dark threads. The camera holds on the sealed seam, breathing with a small handheld tremor. Audio is a deep booming wood thud, iron brace clang, straining timber, then rising rain and a low rolling wind; no music, no dialogue.
+
+Stay faithful to the first frame's stylized 3D-animated-feature art direction, character identity, wardrobe, props and lighting direction. The clip contains no text, no subtitles, no captions, no watermarks and no lettering of any kind.</pre></details>
+      </article>
+
+      <article class="card" id="seg-09-fountains-of-the-deep">
+        <header class="card__head">
+          <span class="card__num">09</span>
+          <h2>Fountains of the Deep</h2>
+        </header>
+        <p class="card__act">Act II — Scene 3: The Sealing</p>
+        <div class="shot"><video controls preload="metadata" playsinline poster="./seg-09-fountains-of-the-deep-poster.png" width="576" height="1024"><source src="./seg-09-fountains-of-the-deep.mp4" type="video/mp4">Your browser cannot play this MP4 — <a href="./seg-09-fountains-of-the-deep.mp4">download it</a>.</video></div>
+        <div class="chips"><span class="chip chip--verified">verified</span><span class="chip">576&times;1024</span><span class="chip">1.38s</span><span class="chip">244 KiB</span><span class="chip">seed 744690862210352</span><span class="chip">lok-macbookpro-m4.tail54627f.ts.net</span></div>
+        <p class="beat">The world returns to water — de-creation.</p>
+        <dl class="meta">
+          <dt>Slug</dt><dd><code>seg-09-fountains-of-the-deep</code></dd>
+          <dt>File</dt><dd><code>seg-09-fountains-of-the-deep.mp4</code></dd>
+          <dt>Timing</dt><dd>10s &rarr; 11.25s (trim 1.25s)</dd>
+          <dt>Start frame</dt><dd><code>/Volumes/LokData/Clients/EffectNode/effectnode-ai/reactflow-socket-graph/data/make-video/workspace/video/idea-003/build/segment-frame-image/seg-09-fountains-of-the-deep.png</code></dd>
+          <dt>Res / steps</dt><dd>576&times;1024 &middot; 14 steps &middot; 1.5s gen</dd>
+        </dl>
+        <div class="dl"><a href="./seg-09-fountains-of-the-deep.mp4" download>download mp4</a><a href="../segment-frame-image/seg-09-fountains-of-the-deep.png" target="_blank" rel="noopener">start frame</a><a href="./seg-09-fountains-of-the-deep-poster.png" target="_blank" rel="noopener">poster</a><a href="./segment-videos.json">manifest</a></div>
+        <details class="prompt"><summary>Video prompt</summary><pre>A slow tilt-up on a 35mm lens from the churning swell to the storm itself. The ark climbs a wave, pitches nose-down and slams into the trough, spray bursting over the sealed hull while rain slashes across frame in hard silver sheets. Wave crests curl and break in sequence toward the camera, the sky strobes with distant lightning and an enormous shaft of storm light widens through the overcast above the vessel. The camera rolls slightly with the swell and ends high, looking down the wall of rain. Audio is roaring downpour, deep concussive thunder, hissing spray and groaning timber; no music, no dialogue.
+
+Stay faithful to the first frame's stylized 3D-animated-feature art direction, character identity, wardrobe, props and lighting direction. The clip contains no text, no subtitles, no captions, no watermarks and no lettering of any kind.</pre></details>
+      </article>
+
+      <article class="card" id="seg-10-the-spirit-over-the-waters">
+        <header class="card__head">
+          <span class="card__num">10</span>
+          <h2>The Spirit Over the Waters</h2>
+        </header>
+        <p class="card__act">Act II — Scene 4: The Receding Waters</p>
+        <div class="shot"><video controls preload="metadata" playsinline poster="./seg-10-the-spirit-over-the-waters-poster.png" width="576" height="1024"><source src="./seg-10-the-spirit-over-the-waters.mp4" type="video/mp4">Your browser cannot play this MP4 — <a href="./seg-10-the-spirit-over-the-waters.mp4">download it</a>.</video></div>
+        <div class="chips"><span class="chip chip--verified">verified</span><span class="chip">576&times;1024</span><span class="chip">1.38s</span><span class="chip">224 KiB</span><span class="chip">seed 1495351486155775</span><span class="chip">lok-macbookpro-m4.tail54627f.ts.net</span></div>
+        <p class="beat">The Holy Spirit hovers over the deep, as at the first creation.</p>
+        <dl class="meta">
+          <dt>Slug</dt><dd><code>seg-10-the-spirit-over-the-waters</code></dd>
+          <dt>File</dt><dd><code>seg-10-the-spirit-over-the-waters.mp4</code></dd>
+          <dt>Timing</dt><dd>11.25s &rarr; 12.5s (trim 1.25s)</dd>
+          <dt>Start frame</dt><dd><code>/Volumes/LokData/Clients/EffectNode/effectnode-ai/reactflow-socket-graph/data/make-video/workspace/video/idea-003/build/segment-frame-image/seg-10-the-spirit-over-the-waters.png</code></dd>
+          <dt>Res / steps</dt><dd>576&times;1024 &middot; 14 steps &middot; 1.5s gen</dd>
+        </dl>
+        <div class="dl"><a href="./seg-10-the-spirit-over-the-waters.mp4" download>download mp4</a><a href="../segment-frame-image/seg-10-the-spirit-over-the-waters.png" target="_blank" rel="noopener">start frame</a><a href="./seg-10-the-spirit-over-the-waters-poster.png" target="_blank" rel="noopener">poster</a><a href="./segment-videos.json">manifest</a></div>
+        <details class="prompt"><summary>Video prompt</summary><pre>A slow rising camera move on a 35mm lens, lifting with the dove as it hovers over the waste of water. The bird beats its wings in one long slow cycle, hovering in place, its glow pulsing and haloing against the grey storm, and drifting spray passes beneath it as the swell rolls and settles. The camera tilts gently and rolls a few degrees so the horizon steadies, holding the bird centred against the light breaking through the overcast. Audio is a wide wind over open water, two soft wingbeats, hissing rain thinning to drizzle and a low sustained shimmer tone; no music, no dialogue.
+
+Stay faithful to the first frame's stylized 3D-animated-feature art direction, character identity, wardrobe, props and lighting direction. The clip contains no text, no subtitles, no captions, no watermarks and no lettering of any kind.</pre></details>
+      </article>
+
+      <article class="card" id="seg-11-the-olive-leaf">
+        <header class="card__head">
+          <span class="card__num">11</span>
+          <h2>The Olive Leaf</h2>
+        </header>
+        <p class="card__act">Act II — Scene 5: The Dove and the Promise</p>
+        <div class="shot"><video controls preload="metadata" playsinline poster="./seg-11-the-olive-leaf-poster.png" width="576" height="1024"><source src="./seg-11-the-olive-leaf.mp4" type="video/mp4">Your browser cannot play this MP4 — <a href="./seg-11-the-olive-leaf.mp4">download it</a>.</video></div>
+        <div class="chips"><span class="chip chip--verified">verified</span><span class="chip">576&times;1024</span><span class="chip">1.38s</span><span class="chip">218 KiB</span><span class="chip">seed 5099848171691532</span><span class="chip">lok-macbookpro-m4.tail54627f.ts.net</span></div>
+        <p class="beat">The first sign of new life — hope returns in a bird's beak.</p>
+        <dl class="meta">
+          <dt>Slug</dt><dd><code>seg-11-the-olive-leaf</code></dd>
+          <dt>File</dt><dd><code>seg-11-the-olive-leaf.mp4</code></dd>
+          <dt>Timing</dt><dd>12.5s &rarr; 13.75s (trim 1.25s)</dd>
+          <dt>Start frame</dt><dd><code>/Volumes/LokData/Clients/EffectNode/effectnode-ai/reactflow-socket-graph/data/make-video/workspace/video/idea-003/build/segment-frame-image/seg-11-the-olive-leaf.png</code></dd>
+          <dt>Res / steps</dt><dd>576&times;1024 &middot; 14 steps &middot; 1.5s gen</dd>
+        </dl>
+        <div class="dl"><a href="./seg-11-the-olive-leaf.mp4" download>download mp4</a><a href="../segment-frame-image/seg-11-the-olive-leaf.png" target="_blank" rel="noopener">start frame</a><a href="./seg-11-the-olive-leaf-poster.png" target="_blank" rel="noopener">poster</a><a href="./segment-videos.json">manifest</a></div>
+        <details class="prompt"><summary>Video prompt</summary><pre>A slow dolly-in on a 35mm lens through the shaft of light in the timber hold. The dove lands on the outstretched forearm with a soft settling of feathers, folds its wings, dips its head and releases the olive leaf, which trembles and swings from its beak. The weathered hand steadies, fingers closing gently, and dust motes drift through the warm beam while the deep brown hold breathes with the hull's slow roll. The camera ends tight on the bird and the leaf. Audio is a whisper of plumage, one long exhale, timber creaking and muffled rain drumming on the hull above; no music, no dialogue.
+
+Stay faithful to the first frame's stylized 3D-animated-feature art direction, character identity, wardrobe, props and lighting direction. The clip contains no text, no subtitles, no captions, no watermarks and no lettering of any kind.</pre></details>
+      </article>
+
+      <article class="card" id="seg-12-rest-on-ararat">
+        <header class="card__head">
+          <span class="card__num">12</span>
+          <h2>Rest on Ararat</h2>
+        </header>
+        <p class="card__act">Act II — Scene 4: The Receding Waters</p>
+        <div class="shot"><video controls preload="metadata" playsinline poster="./seg-12-rest-on-ararat-poster.png" width="576" height="1024"><source src="./seg-12-rest-on-ararat.mp4" type="video/mp4">Your browser cannot play this MP4 — <a href="./seg-12-rest-on-ararat.mp4">download it</a>.</video></div>
+        <div class="chips"><span class="chip chip--verified">verified</span><span class="chip">576&times;1024</span><span class="chip">1.38s</span><span class="chip">307 KiB</span><span class="chip">seed 3082600730827030</span><span class="chip">lok-macbookpro-m4.tail54627f.ts.net</span></div>
+        <p class="beat">The waters withdraw; the ark comes to rest.</p>
+        <dl class="meta">
+          <dt>Slug</dt><dd><code>seg-12-rest-on-ararat</code></dd>
+          <dt>File</dt><dd><code>seg-12-rest-on-ararat.mp4</code></dd>
+          <dt>Timing</dt><dd>13.75s &rarr; 15s (trim 1.25s)</dd>
+          <dt>Start frame</dt><dd><code>/Volumes/LokData/Clients/EffectNode/effectnode-ai/reactflow-socket-graph/data/make-video/workspace/video/idea-003/build/segment-frame-image/seg-12-rest-on-ararat.png</code></dd>
+          <dt>Res / steps</dt><dd>576&times;1024 &middot; 14 steps &middot; 1.5s gen</dd>
+        </dl>
+        <div class="dl"><a href="./seg-12-rest-on-ararat.mp4" download>download mp4</a><a href="../segment-frame-image/seg-12-rest-on-ararat.png" target="_blank" rel="noopener">start frame</a><a href="./seg-12-rest-on-ararat-poster.png" target="_blank" rel="noopener">poster</a><a href="./segment-videos.json">manifest</a></div>
+        <details class="prompt"><summary>Video prompt</summary><pre>A slow pull-back and tilt-down on a 35mm lens as the floodwater drains away. Sheets of water slide off the rock shoulder in silver veils, exposing wet stone, gravel and scattered olive saplings, and the ark settles onto the ridge with a long grinding groan, its hull ticking as it comes to rest. Wind-driven mist tears apart across the peaks, a few raindrops still fall past the lens and far below the water line keeps sinking. The camera ends wide, holding the vessel on the mountainside. Audio is draining water, lapping shallows, deep timber groans, a cold high wind and thinning rain; no music, no dialogue.
+
+Stay faithful to the first frame's stylized 3D-animated-feature art direction, character identity, wardrobe, props and lighting direction. The clip contains no text, no subtitles, no captions, no watermarks and no lettering of any kind.</pre></details>
+      </article>
+
+      <article class="card" id="seg-13-the-covenant-of-the-rain">
+        <header class="card__head">
+          <span class="card__num">13</span>
+          <h2>The Covenant of the Rain</h2>
+        </header>
+        <p class="card__act">Act III — Scene 6: The New World</p>
+        <div class="shot"><video controls preload="metadata" playsinline poster="./seg-13-the-covenant-of-the-rain-poster.png" width="576" height="1024"><source src="./seg-13-the-covenant-of-the-rain.mp4" type="video/mp4">Your browser cannot play this MP4 — <a href="./seg-13-the-covenant-of-the-rain.mp4">download it</a>.</video></div>
+        <div class="chips"><span class="chip chip--verified">verified</span><span class="chip">576&times;1024</span><span class="chip">1.38s</span><span class="chip">492 KiB</span><span class="chip">seed 3087144804805720</span><span class="chip">lok-macbookpro-m4.tail54627f.ts.net</span></div>
+        <p class="beat">The rainbow: the covenant set in the clouds over a renewed world.</p>
+        <dl class="meta">
+          <dt>Slug</dt><dd><code>seg-13-the-covenant-of-the-rain</code></dd>
+          <dt>File</dt><dd><code>seg-13-the-covenant-of-the-rain.mp4</code></dd>
+          <dt>Timing</dt><dd>15s &rarr; 16.25s (trim 1.25s)</dd>
+          <dt>Start frame</dt><dd><code>/Volumes/LokData/Clients/EffectNode/effectnode-ai/reactflow-socket-graph/data/make-video/workspace/video/idea-003/build/segment-frame-image/seg-13-the-covenant-of-the-rain.png</code></dd>
+          <dt>Res / steps</dt><dd>576&times;1024 &middot; 14 steps &middot; 1.5s gen</dd>
+        </dl>
+        <div class="dl"><a href="./seg-13-the-covenant-of-the-rain.mp4" download>download mp4</a><a href="../segment-frame-image/seg-13-the-covenant-of-the-rain.png" target="_blank" rel="noopener">start frame</a><a href="./seg-13-the-covenant-of-the-rain-poster.png" target="_blank" rel="noopener">poster</a><a href="./segment-videos.json">manifest</a></div>
+        <details class="prompt"><summary>Video prompt</summary><pre>A slow crane-up on a 35mm lens lifting off the reunited family into the clearing sky. The robed figures turn their heads upward one after another, shoulders relaxing, and animals shift and settle at their feet while wet grass glitters. The rainbow brightens across frame, its bands sharpening as the last clouds break apart, and clean sunlight sweeps over the green valley, lifting steam off the sodden ground. The camera rises until the whole arch is inside the frame and the people stand small at the bottom edge. Audio is a soft post-storm wind, running stream water, distant bird calls, lowing animals and a shimmering sustained ambience; no music, no dialogue.
+
+Stay faithful to the first frame's stylized 3D-animated-feature art direction, character identity, wardrobe, props and lighting direction. The clip contains no text, no subtitles, no captions, no watermarks and no lettering of any kind.</pre></details>
+      </article>
+
+      <article class="card" id="seg-14-the-promise-carried-up">
+        <header class="card__head">
+          <span class="card__num">14</span>
+          <h2>The Promise Carried Up</h2>
+        </header>
+        <p class="card__act">Act III — Scene 6: The New World</p>
+        <div class="shot"><video controls preload="metadata" playsinline poster="./seg-14-the-promise-carried-up-poster.png" width="576" height="1024"><source src="./seg-14-the-promise-carried-up.mp4" type="video/mp4">Your browser cannot play this MP4 — <a href="./seg-14-the-promise-carried-up.mp4">download it</a>.</video></div>
+        <div class="chips"><span class="chip chip--verified">verified</span><span class="chip">576&times;1024</span><span class="chip">1.38s</span><span class="chip">246 KiB</span><span class="chip">seed 1340806426290219</span><span class="chip">lok-macbookpro-m4.tail54627f.ts.net</span></div>
+        <p class="beat">Closing beat — the dove rises into the rainbow; the sign is given.</p>
+        <dl class="meta">
+          <dt>Slug</dt><dd><code>seg-14-the-promise-carried-up</code></dd>
+          <dt>File</dt><dd><code>seg-14-the-promise-carried-up.mp4</code></dd>
+          <dt>Timing</dt><dd>16.25s &rarr; 17.5s (trim 1.25s)</dd>
+          <dt>Start frame</dt><dd><code>/Volumes/LokData/Clients/EffectNode/effectnode-ai/reactflow-socket-graph/data/make-video/workspace/video/idea-003/build/segment-frame-image/seg-14-the-promise-carried-up.png</code></dd>
+          <dt>Res / steps</dt><dd>576&times;1024 &middot; 14 steps &middot; 1.5s gen</dd>
+        </dl>
+        <div class="dl"><a href="./seg-14-the-promise-carried-up.mp4" download>download mp4</a><a href="../segment-frame-image/seg-14-the-promise-carried-up.png" target="_blank" rel="noopener">start frame</a><a href="./seg-14-the-promise-carried-up-poster.png" target="_blank" rel="noopener">poster</a><a href="./segment-videos.json">manifest</a></div>
+        <details class="prompt"><summary>Video prompt</summary><pre>A slow vertical rise on a 35mm lens following the dove as it lifts off and climbs. The bird springs from the valley floor, wings snapping open, and ascends through the frame in a widening spiral, its glow intensifying with each beat until it reads as a small bright point inside the rainbow. Below, the green valley falls away, the stream catches the light and the family stays still, watching. The camera tilts with the climb and ends holding the rainbow and the bright speck at the top of frame. Audio is quick featherbeats receding, high clean wind, water trickling and the last echo of distant thunder; no music, no dialogue.
+
+Stay faithful to the first frame's stylized 3D-animated-feature art direction, character identity, wardrobe, props and lighting direction. The clip contains no text, no subtitles, no captions, no watermarks and no lettering of any kind.</pre></details>
+      </article>
+</main>
+<footer>
+  <p>Resolution 576&times;1024 &middot; 14 steps &middot; 1.5s per clip &middot; image-to-video from each segment start frame &middot; primary <code>lok-macbookpro-m4.tail54627f.ts.net</code> (REMOTE_UNSLOTH_API_KEY), fallback <code>m1max64g-lok.tail54627f.ts.net</code> (UNSLOTH_API_KEY).</p>
+  <p>Verification: all 14 clips re-checked against the current <a href="../segment-plan/index.html"><code>segment-plan</code></a> prompts and <a href="../segment-frame-image/index.html"><code>segment-frame-image</code></a> start frames (h264 576&times;1024 @ 24 fps + AAC audio, 1.375s each); each card's poster is a local frame extracted from its own clip.</p>
+  <p>Manifest: <a href="./segment-videos.json"><code>segment-videos.json</code></a> &middot; skill <code>./skills/video-ltx2.5/video-skill.md</code> &middot; updated 2026-12-15T15:38:53.104Z</p>
+</footer>
+</body>
+</html>
