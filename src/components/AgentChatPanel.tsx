@@ -34,12 +34,6 @@ interface ChatMessage {
   applied?: boolean;
 }
 
-const PROMPTS = [
-  "Add a guardrail to the last edge",
-  "Add a node that summarizes the result",
-  "Explain what this manifest does",
-];
-
 function nextId(): string {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 }
@@ -393,31 +387,6 @@ export function AgentChatPanel({ onClose }: AgentChatPanelProps) {
         ref={listRef}
         className="min-h-0 flex-1 space-y-3 overflow-auto bg-slate-50 px-3 py-3"
       >
-        {messages.length === 0 && (
-          <div className="rounded-lg border border-slate-200 bg-white p-3">
-            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-700">
-              <Sparkles className="h-3.5 w-3.5 text-orange-500" />
-              Edit the graph by chatting
-            </div>
-            <p className="mt-1.5 text-[11px] leading-5 text-slate-500">
-              The agent sees the current manifest. Ask for a change and it
-              returns a complete manifest you can apply with one click.
-            </p>
-            <div className="mt-2.5 flex flex-wrap gap-1.5">
-              {PROMPTS.map((prompt) => (
-                <button
-                  key={prompt}
-                  type="button"
-                  onClick={() => setInput(prompt)}
-                  className="rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[10px] text-slate-600 transition hover:border-orange-200 hover:bg-orange-50 hover:text-orange-700"
-                >
-                  {prompt}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
         {messages.map((message) => {
           const isUser = message.role === "user";
           const isSystem = message.role === "system";
