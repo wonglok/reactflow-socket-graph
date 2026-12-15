@@ -1,10 +1,12 @@
 import { spawn } from "node:child_process";
 import {
+  cp,
   lstat,
   mkdir,
   readFile,
   readdir,
   realpath,
+  rename,
   rm,
   stat,
   writeFile,
@@ -35,6 +37,7 @@ export interface WorkspaceListing {
   project: string;
   directory: string;
   files: WorkspaceFile[];
+  folders: string[];
 }
 
 function displayPath(directory: string): string {
@@ -187,12 +190,18 @@ export async function listWorkspace(
     await stat(directory);
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") {
-      return { project, directory: displayPath(directory), files: [] };
+      return {
+        project,
+        directory: displayPath(directory),
+        files: [],
+        folders: [],
+      };
     }
     throw error;
   }
 
   const files: WorkspaceFile[] = [];
+  const folders: string[] = [];
 
   const walk = async (current: string, prefix: string): Promise<void> => {
     if (files.length >= MAX_FILES) return;
@@ -208,6 +217,7 @@ export async function listWorkspace(
       const absolute = path.join(current, entry.name);
 
       if (entry.isDirectory()) {
+        folders.push(relative);
         await walk(absolute, relative);
         continue;
       }
@@ -225,7 +235,8 @@ export async function listWorkspace(
   await walk(directory, "");
 
   files.sort((a, b) => a.path.localeCompare(b.path));
-  return { project, directory: displayPath(directory), files };
+  folders.sort((a, b) => a.localeCompare(b));
+  return { project, directory: displayPath(directory), files, folders };
 }
 
 export interface WorkspaceUpload {
@@ -389,6 +400,363 @@ export async function deleteWorkspacePath(
   }
 
   return { ...(await listWorkspace(project)), deleted: relativePath };
+}
+
+function normalizeFolderPath(raw: string | null | undefined): string {
+  const value = String(raw ?? "")
+    .replace(/\\/g, "/")
+    .trim()
+    .replace(/^\.\/+/, "")
+    .replace(/^\/+|\/+$/g, "");
+  if (!value) return "";
+  return safeWorkspacePath(value);
+}
+
+async function pathExists(target: string): Promise<boolean> {
+  try {
+    await lstat(target);
+    return true;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return false;
+    throw error;
+  }
+}
+
+async function resolveWorkspaceEntry(
+  workspaceRoot: string,
+  rawPath: string
+): Promise<{ relative: string; absolute: string }> {
+  const relative = safeWorkspacePath(rawPath);
+  const absolute = path.join(workspaceRoot, relative);
+  try {
+    const info = await lstat(absolute);
+    if (info.isSymbolicLink()) {
+      throw new JsonDbError(`Refusing to operate on symlink "${relative}".`);
+    }
+  } catch (error) {
+    if (error instanceof JsonDbError) throw error;
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+      throw new JsonDbError(`Workspace item "${relative}" was not found.`);
+    }
+    throw error;
+  }
+  await assertInsideWorkspace(workspaceRoot, path.dirname(absolute));
+  return { relative, absolute };
+}
+
+async function resolveDestinationFolder(
+  workspaceRoot: string,
+  rawDestination: string | null | undefined
+): Promise<{ relative: string; absolute: string }> {
+  const relative = normalizeFolderPath(rawDestination);
+  const absolute = relative ? path.join(workspaceRoot, relative) : workspaceRoot;
+  try {
+    const info = await lstat(absolute);
+    if (!info.isDirectory() || info.isSymbolicLink()) {
+      throw new JsonDbError(
+        `Destination "${relative || "/"}" is not a folder.`
+      );
+    }
+  } catch (error) {
+    if (error instanceof JsonDbError) throw error;
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+      throw new JsonDbError(
+        `Destination folder "${relative || "/"}" does not exist.`
+      );
+    }
+    throw error;
+  }
+  await assertInsideWorkspace(workspaceRoot, absolute);
+  return { relative, absolute };
+}
+
+/** Copy files/folders into a destination folder inside the workspace. */
+export async function copyWorkspacePaths(
+  rawProject: string,
+  rawPaths: string[],
+  rawDestination: string
+): Promise<WorkspaceListing & { copied: number }> {
+  const { project, directory } = workspacePaths(rawProject);
+  if (!Array.isArray(rawPaths) || rawPaths.length === 0) {
+    throw new JsonDbError("Select at least one item to copy.");
+  }
+
+  const destination = await resolveDestinationFolder(
+    directory,
+    rawDestination
+  );
+  const targets = new Set<string>();
+  const prepared: Array<{
+    source: string;
+    target: string;
+    relative: string;
+  }> = [];
+
+  for (const rawPath of rawPaths) {
+    const entry = await resolveWorkspaceEntry(directory, String(rawPath));
+    const name = path.basename(entry.absolute);
+    const targetRelative = destination.relative
+      ? `${destination.relative}/${name}`
+      : name;
+    const targetAbsolute = path.join(directory, targetRelative);
+
+    if (targetRelative === entry.relative) {
+      throw new JsonDbError(
+        `"${entry.relative}" is already in that folder.`
+      );
+    }
+    if (targetRelative.startsWith(`${entry.relative}/`)) {
+      throw new JsonDbError(
+        `Cannot copy "${entry.relative}" into itself.`
+      );
+    }
+    if (targets.has(targetRelative)) {
+      throw new JsonDbError(
+        `Duplicate destination "${targetRelative}".`
+      );
+    }
+    targets.add(targetRelative);
+    if (await pathExists(targetAbsolute)) {
+      throw new JsonDbError(`"${targetRelative}" already exists.`);
+    }
+
+    prepared.push({
+      source: entry.absolute,
+      target: targetAbsolute,
+      relative: targetRelative,
+    });
+  }
+
+  for (const item of prepared) {
+    await cp(item.source, item.target, {
+      recursive: true,
+      force: false,
+      errorOnExist: true,
+    });
+  }
+
+  return { ...(await listWorkspace(project)), copied: prepared.length };
+}
+
+/** Move files/folders into a destination folder inside the workspace. */
+export async function moveWorkspacePaths(
+  rawProject: string,
+  rawPaths: string[],
+  rawDestination: string
+): Promise<WorkspaceListing & { moved: number }> {
+  const { project, directory } = workspacePaths(rawProject);
+  if (!Array.isArray(rawPaths) || rawPaths.length === 0) {
+    throw new JsonDbError("Select at least one item to move.");
+  }
+
+  const destination = await resolveDestinationFolder(
+    directory,
+    rawDestination
+  );
+  const targets = new Set<string>();
+  const prepared: Array<{
+    source: string;
+    target: string;
+    relative: string;
+  }> = [];
+
+  for (const rawPath of rawPaths) {
+    const entry = await resolveWorkspaceEntry(directory, String(rawPath));
+    const name = path.basename(entry.absolute);
+    const targetRelative = destination.relative
+      ? `${destination.relative}/${name}`
+      : name;
+    const targetAbsolute = path.join(directory, targetRelative);
+
+    if (targetRelative === entry.relative) {
+      throw new JsonDbError(
+        `"${entry.relative}" is already in that folder.`
+      );
+    }
+    if (targetRelative.startsWith(`${entry.relative}/`)) {
+      throw new JsonDbError(
+        `Cannot move "${entry.relative}" into itself.`
+      );
+    }
+    if (targets.has(targetRelative)) {
+      throw new JsonDbError(
+        `Duplicate destination "${targetRelative}".`
+      );
+    }
+    targets.add(targetRelative);
+    if (await pathExists(targetAbsolute)) {
+      throw new JsonDbError(`"${targetRelative}" already exists.`);
+    }
+
+    prepared.push({
+      source: entry.absolute,
+      target: targetAbsolute,
+      relative: targetRelative,
+    });
+  }
+
+  for (const item of prepared) {
+    await rename(item.source, item.target);
+  }
+
+  return { ...(await listWorkspace(project)), moved: prepared.length };
+}
+
+export interface WorkspaceRenameItem {
+  path: string;
+  newName: string;
+}
+
+/** Rename files/folders in batch; supports name swaps via a temp phase. */
+export async function renameWorkspacePaths(
+  rawProject: string,
+  items: WorkspaceRenameItem[]
+): Promise<WorkspaceListing & { renamed: number }> {
+  const { project, directory } = workspacePaths(rawProject);
+  if (!Array.isArray(items) || items.length === 0) {
+    throw new JsonDbError("Select at least one item to rename.");
+  }
+
+  const sourcePaths = new Set<string>();
+  const targetPaths = new Set<string>();
+  const prepared: Array<{
+    source: string;
+    sourceRelative: string;
+    target: string;
+    targetRelative: string;
+  }> = [];
+
+  for (const item of items) {
+    const newName = String(item?.newName ?? "").trim();
+    if (
+      !newName ||
+      newName === "." ||
+      newName === ".." ||
+      newName.includes("/") ||
+      newName.includes("\\") ||
+      newName.includes("\0")
+    ) {
+      throw new JsonDbError(`Invalid new name "${newName}".`);
+    }
+
+    const entry = await resolveWorkspaceEntry(directory, String(item.path));
+    if (sourcePaths.has(entry.relative)) {
+      throw new JsonDbError(`Duplicate selection "${entry.relative}".`);
+    }
+    sourcePaths.add(entry.relative);
+
+    const parent = path.dirname(entry.relative);
+    const targetRelative =
+      parent === "." ? newName : `${parent}/${newName}`;
+    if (targetPaths.has(targetRelative)) {
+      throw new JsonDbError(`Duplicate new name "${targetRelative}".`);
+    }
+    targetPaths.add(targetRelative);
+
+    prepared.push({
+      source: entry.absolute,
+      sourceRelative: entry.relative,
+      target: path.join(directory, targetRelative),
+      targetRelative,
+    });
+  }
+
+  for (const item of prepared) {
+    if (item.targetRelative === item.sourceRelative) continue;
+    const exists = await pathExists(item.target);
+    if (exists && !sourcePaths.has(item.targetRelative)) {
+      throw new JsonDbError(`"${item.targetRelative}" already exists.`);
+    }
+  }
+
+  const tempRenames: Array<{
+    from: string;
+    temp: string;
+    target: string;
+  }> = [];
+  for (const [index, item] of prepared.entries()) {
+    if (item.targetRelative === item.sourceRelative) continue;
+    const parent = path.dirname(item.source);
+    const temp = path.join(
+      parent,
+      `.rename-${process.pid}-${Date.now()}-${index}-${Math.random()
+        .toString(36)
+        .slice(2, 8)}`
+    );
+    await rename(item.source, temp);
+    tempRenames.push({ from: item.source, temp, target: item.target });
+  }
+
+  for (const item of tempRenames) {
+    await rename(item.temp, item.target);
+  }
+
+  return { ...(await listWorkspace(project)), renamed: tempRenames.length };
+}
+
+/** Delete multiple files/folders from the workspace. */
+export async function deleteWorkspacePaths(
+  rawProject: string,
+  rawPaths: string[]
+): Promise<WorkspaceListing & { deleted: string[] }> {
+  const { project, directory } = workspacePaths(rawProject);
+  if (!Array.isArray(rawPaths) || rawPaths.length === 0) {
+    throw new JsonDbError("Select at least one item to delete.");
+  }
+
+  const entries: Array<{ relative: string; absolute: string }> = [];
+  const seen = new Set<string>();
+  for (const rawPath of rawPaths) {
+    const entry = await resolveWorkspaceEntry(directory, String(rawPath));
+    if (seen.has(entry.relative)) continue;
+    seen.add(entry.relative);
+    entries.push(entry);
+  }
+
+  // Delete deepest paths first so nested selections do not fail.
+  entries.sort((a, b) => b.relative.length - a.relative.length);
+  for (const entry of entries) {
+    await rm(entry.absolute, { recursive: true, force: false });
+  }
+
+  return {
+    ...(await listWorkspace(project)),
+    deleted: entries.map((entry) => entry.relative),
+  };
+}
+
+/** Create a folder inside the workspace (used by the explorer). */
+export async function createWorkspaceFolder(
+  rawProject: string,
+  rawPath: string
+): Promise<WorkspaceListing & { created: string }> {
+  const { project, directory } = workspacePaths(rawProject);
+  const relative = normalizeFolderPath(rawPath);
+  if (!relative) {
+    throw new JsonDbError("A folder name is required.");
+  }
+
+  const absolute = path.join(directory, relative);
+  if (await pathExists(absolute)) {
+    throw new JsonDbError(`Folder "${relative}" already exists.`);
+  }
+  const parent = path.dirname(absolute);
+  try {
+    const info = await lstat(parent);
+    if (!info.isDirectory() || info.isSymbolicLink()) {
+      throw new JsonDbError("Parent path is not a folder.");
+    }
+  } catch (error) {
+    if (error instanceof JsonDbError) throw error;
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+      throw new JsonDbError("Parent folder does not exist.");
+    }
+    throw error;
+  }
+  await assertInsideWorkspace(directory, parent);
+  await mkdir(absolute);
+
+  return { ...(await listWorkspace(project)), created: relative };
 }
 
 const MIME_TYPES: Record<string, string> = {

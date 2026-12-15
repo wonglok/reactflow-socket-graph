@@ -4,12 +4,18 @@ import {
 } from "../jsonDatabase";
 import {
   MAX_UPLOAD_BYTES,
+  copyWorkspacePaths,
+  createWorkspaceFolder,
   deleteWorkspacePath,
+  deleteWorkspacePaths,
   extractWorkspaceZip,
   listWorkspace,
+  moveWorkspacePaths,
   readWorkspaceFile,
+  renameWorkspacePaths,
   saveWorkspaceFiles,
   workspaceMimeType,
+  type WorkspaceRenameItem,
   type WorkspaceUpload,
 } from "../workspace";
 import path from "node:path";
@@ -44,9 +50,10 @@ function errorStatus(error: unknown): number {
 
 /**
  * Workspace storage for one project.
- * GET    /api/workspace?project=id            -> list files
+ * GET    /api/workspace?project=id            -> list files/folders
  * GET    /api/workspace?project=id&path=...   -> download a file
- * POST   /api/workspace                       -> upload files/folder/zip
+ * POST   /api/workspace                       -> upload files/folder/zip (multipart)
+ *        /api/workspace (JSON)                -> copy/move/rename/delete/mkdir
  * DELETE /api/workspace?project=id&path=...   -> delete a file or folder
  */
 export default defineHandler(async (event) => {
@@ -93,11 +100,66 @@ export default defineHandler(async (event) => {
     return json(
       {
         error:
-          "Use GET to list/download, POST to upload, or DELETE to remove.",
+          "Use GET to list/download, POST to upload or run file actions, or DELETE to remove.",
       },
       405,
       { Allow: "GET, POST, DELETE" }
     );
+  }
+
+  const contentType = event.req.headers.get("content-type") ?? "";
+  if (contentType.includes("application/json")) {
+    let body: Record<string, unknown>;
+    try {
+      body = (await event.req.json()) as Record<string, unknown>;
+    } catch {
+      return json({ error: "Request body must be valid JSON." }, 400);
+    }
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return json({ error: "Request body must be a JSON object." }, 400);
+    }
+
+    const project =
+      typeof body.project === "string" ? body.project.trim() : "";
+    const action = typeof body.action === "string" ? body.action : "";
+    const paths = Array.isArray(body.paths)
+      ? body.paths.filter((item): item is string => typeof item === "string")
+      : [];
+    const destination =
+      typeof body.destination === "string" ? body.destination : "";
+    const pathValue = typeof body.path === "string" ? body.path : "";
+    const renames: WorkspaceRenameItem[] = Array.isArray(body.renames)
+      ? body.renames
+          .filter(
+            (item): item is Record<string, unknown> =>
+              typeof item === "object" && item !== null
+          )
+          .map((item) => ({
+            path: typeof item.path === "string" ? item.path : "",
+            newName: typeof item.newName === "string" ? item.newName : "",
+          }))
+      : [];
+
+    try {
+      if (action === "copy") {
+        return json(await copyWorkspacePaths(project, paths, destination));
+      }
+      if (action === "move") {
+        return json(await moveWorkspacePaths(project, paths, destination));
+      }
+      if (action === "rename") {
+        return json(await renameWorkspacePaths(project, renames));
+      }
+      if (action === "delete") {
+        return json(await deleteWorkspacePaths(project, paths));
+      }
+      if (action === "mkdir") {
+        return json(await createWorkspaceFolder(project, pathValue));
+      }
+      return json({ error: `Unknown workspace action "${action}".` }, 400);
+    } catch (error) {
+      return json({ error: (error as Error).message }, errorStatus(error));
+    }
   }
 
   const contentLength = Number(

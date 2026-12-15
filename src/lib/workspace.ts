@@ -8,6 +8,7 @@ export interface WorkspaceListing {
   project: string;
   directory: string;
   files: WorkspaceFile[];
+  folders?: string[];
 }
 
 export interface WorkspaceUploadEntry {
@@ -108,6 +109,76 @@ export async function openWorkspaceFolder(
     directory: string;
     command: string;
   }>(response);
+}
+
+async function postWorkspaceAction<T>(
+  body: Record<string, unknown>,
+  signal?: AbortSignal
+): Promise<T> {
+  const response = await fetch("/api/workspace", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal,
+  });
+  return readJson<T>(response);
+}
+
+export async function copyWorkspacePaths(
+  project: string,
+  paths: string[],
+  destination: string,
+  signal?: AbortSignal
+): Promise<WorkspaceListing & { copied: number }> {
+  return postWorkspaceAction(
+    { project, action: "copy", paths, destination },
+    signal
+  );
+}
+
+export async function moveWorkspacePaths(
+  project: string,
+  paths: string[],
+  destination: string,
+  signal?: AbortSignal
+): Promise<WorkspaceListing & { moved: number }> {
+  return postWorkspaceAction(
+    { project, action: "move", paths, destination },
+    signal
+  );
+}
+
+export async function renameWorkspacePaths(
+  project: string,
+  renames: Array<{ path: string; newName: string }>,
+  signal?: AbortSignal
+): Promise<WorkspaceListing & { renamed: number }> {
+  return postWorkspaceAction(
+    { project, action: "rename", renames },
+    signal
+  );
+}
+
+export async function deleteWorkspacePaths(
+  project: string,
+  paths: string[],
+  signal?: AbortSignal
+): Promise<WorkspaceListing & { deleted: string[] }> {
+  return postWorkspaceAction(
+    { project, action: "delete", paths },
+    signal
+  );
+}
+
+export async function createWorkspaceFolder(
+  project: string,
+  path: string,
+  signal?: AbortSignal
+): Promise<WorkspaceListing & { created: string }> {
+  return postWorkspaceAction(
+    { project, action: "mkdir", path },
+    signal
+  );
 }
 
 export function workspaceFileUrl(project: string, filePath: string): string {
