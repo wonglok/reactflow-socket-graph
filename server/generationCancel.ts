@@ -12,9 +12,6 @@ const DEFAULT_KEY_ENVS = ["REMOTE_UNSLOTH_API_KEY", "UNSLOTH_API_KEY"];
 // SIGINTing the local skill process and letting its handler send the cancel.
 const CANCEL_KINDS = ["image", "video"] as const;
 
-const GENERATION_SCRIPT_PATTERN =
-  /(?:^|\/)(?:image-flux-ai\/execution-code\.ts|video-ltx2\.5\/code\.ts|music-minimax-music\/code\.ts)(?:\s|$)/;
-
 
 
 function parseConfigValue(raw: string): string | undefined {
@@ -256,30 +253,104 @@ export async function cancelProjectGenerations(
   return report;
 }
 
-interface RunningScript {
+interface RunningProcess {
   pid: number;
+  ppid: number;
   command: string;
 }
 
-async function processWorkingDirectory(pid: number): Promise<string | null> {
+function isPathInside(child: string, parent: string): boolean {
+  const relative = path.relative(parent, child);
+  return (
+    relative === "" ||
+    (!relative.startsWith("..") && !path.isAbsolute(relative))
+  );
+}
+
+async function listProcesses(): Promise<RunningProcess[]> {
+  let psOutput: string;
   try {
-    return await readlink(`/proc/${pid}/cwd`);
+    const { stdout } = await execFileAsync(
+      "ps",
+      ["-axo", "pid=,ppid=,command="],
+      { maxBuffer: 4 * 1024 * 1024 }
+    );
+    psOutput = stdout;
   } catch {
-    // Not Linux; try macOS lsof.
+    return [];
   }
+
+  const processes: RunningProcess[] = [];
+  for (const line of psOutput.split(/\r?\n/)) {
+    const match = line.match(/^\s*(\d+)\s+(\d+)\s+(.+)$/);
+    if (!match) continue;
+    const pid = Number(match[1]);
+    const ppid = Number(match[2]);
+    const command = match[3];
+    if (!Number.isInteger(pid) || pid <= 0) continue;
+    processes.push({ pid, ppid: Number.isInteger(ppid) ? ppid : 0, command });
+  }
+  return processes;
+}
+
+/** Resolve working directories in one pass on macOS and per-pid on Linux. */
+async function workingDirectories(pids: number[]): Promise<Map<number, string>> {
+  const cwds = new Map<number, string>();
+  if (pids.length === 0) return cwds;
+  const pidSet = new Set(pids);
+
+  if (process.platform === "linux") {
+    await Promise.all(
+      pids.map(async (pid) => {
+        try {
+          cwds.set(pid, await readlink(`/proc/${pid}/cwd`));
+        } catch {
+          // Process exited or is not readable.
+        }
+      })
+    );
+    return cwds;
+  }
+
   try {
     const { stdout } = await execFileAsync(
       "lsof",
-      ["-a", "-p", String(pid), "-d", "cwd", "-Fn"],
-      { maxBuffer: 256 * 1024 }
+      ["-a", "-d", "cwd", "-Fn"],
+      { maxBuffer: 8 * 1024 * 1024 }
     );
-    const line = stdout
-      .split(/\r?\n/)
-      .find((candidate) => candidate.startsWith("n"));
-    return line ? line.slice(1) : null;
+    let currentPid: number | null = null;
+    for (const line of stdout.split(/\r?\n/)) {
+      if (line.startsWith("p")) {
+        const pid = Number(line.slice(1));
+        currentPid =
+          Number.isInteger(pid) && pidSet.has(pid) ? pid : null;
+      } else if (line.startsWith("n") && currentPid !== null) {
+        cwds.set(currentPid, line.slice(1));
+      }
+    }
   } catch {
-    return null;
+    // Fall back to per-pid lsof below for any missing entries.
   }
+
+  const missing = pids.filter((pid) => !cwds.has(pid));
+  await Promise.all(
+    missing.slice(0, 40).map(async (pid) => {
+      try {
+        const { stdout } = await execFileAsync(
+          "lsof",
+          ["-a", "-p", String(pid), "-d", "cwd", "-Fn"],
+          { maxBuffer: 256 * 1024 }
+        );
+        const line = stdout
+          .split(/\r?\n/)
+          .find((candidate) => candidate.startsWith("n"));
+        if (line) cwds.set(pid, line.slice(1));
+      } catch {
+        // Process exited or lsof could not inspect it.
+      }
+    })
+  );
+  return cwds;
 }
 
 function projectWorkspaceRoot(project: string): string {
@@ -290,60 +361,120 @@ function projectWorkspaceRoot(project: string): string {
   );
 }
 
+function protectedProcessIds(processes: RunningProcess[]): Set<number> {
+  const byPid = new Map(processes.map((entry) => [entry.pid, entry]));
+  const protectedIds = new Set<number>([1]);
+  let pid = process.pid;
+  for (let depth = 0; depth < 64 && pid > 1; depth++) {
+    protectedIds.add(pid);
+    const parent = byPid.get(pid)?.ppid;
+    if (!parent || parent === pid) break;
+    pid = parent;
+  }
+  return protectedIds;
+}
+
+function commandRunsWorkspaceScript(command: string, workspace: string): boolean {
+  if (!command.includes(workspace)) return false;
+  // Absolute script/executable inside the workspace, e.g.
+  //   node /.../data/<project>/workspace/skills/image-flux-ai/execution-code.ts
+  const escapedWorkspace = workspace.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const absoluteScript = new RegExp(
+    `${escapedWorkspace}[^\\s"'\\\\]+\\.(?:ts|tsx|js|mjs|cjs|py|sh)\\b`
+  );
+  if (absoluteScript.test(command)) return true;
+  // Shell wrappers that cd/use a skill directory and run a skill script.
+  return (
+    /(?:image-flux-ai|video-ltx2\.5|music-minimax-music)/.test(command) &&
+    /skills[\\/]/.test(command) &&
+    /\.(?:ts|tsx|js|mjs|cjs|py|sh)\b/.test(command)
+  );
+}
+
 /**
- * Find music/image/video skill CLI processes running inside the project
- * workspace and send them SIGINT so their own cancel handlers can run.
+ * Every live process running inside the project workspace (or running a script
+ * from it). This includes image/video/music skill CLIs, tools spawned by node
+ * agents, and orphaned generators from an interrupted Eve session.
+ */
+async function projectProcessIds(project: string): Promise<number[]> {
+  const workspace = projectWorkspaceRoot(project);
+  const processes = await listProcesses();
+  if (processes.length === 0) return [];
+  const protectedIds = protectedProcessIds(processes);
+
+  const candidates = processes.filter((entry) => {
+    if (entry.pid <= 1 || protectedIds.has(entry.pid)) return false;
+    return true;
+  });
+  const cwds = await workingDirectories(candidates.map((entry) => entry.pid));
+  const targets: number[] = [];
+
+  for (const entry of candidates) {
+    const cwd = cwds.get(entry.pid);
+    const inWorkspaceCwd = cwd
+      ? isPathInside(path.resolve(cwd), workspace)
+      : false;
+    if (
+      inWorkspaceCwd ||
+      commandRunsWorkspaceScript(entry.command, workspace)
+    ) {
+      targets.push(entry.pid);
+    }
+  }
+  return targets;
+}
+
+export function isProcessAlive(pid: number): boolean {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (error) {
+    return (error as NodeJS.ErrnoException).code === "EPERM";
+  }
+}
+
+export function signalProcesses(
+  pids: number[],
+  signal: NodeJS.Signals
+): number[] {
+  const signaled: number[] = [];
+  for (const pid of pids) {
+    try {
+      process.kill(pid, signal);
+      signaled.push(pid);
+    } catch {
+      // The process already exited.
+    }
+  }
+  return signaled;
+}
+
+/**
+ * Send SIGINT to every process working in the project workspace so skill
+ * cancel handlers (music/video) can send job-specific cancels before exit.
  */
 export async function interruptProjectGenerationProcesses(
   rawProject: string
 ): Promise<{ interrupted: number; pids: number[] }> {
   const project = normalizeProjectSlug(rawProject);
   if (!project) return { interrupted: 0, pids: [] };
-  const workspace = projectWorkspaceRoot(project);
-
-  let psOutput: string;
-  try {
-    const { stdout } = await execFileAsync(
-      "ps",
-      ["-axo", "pid=,command="],
-      { maxBuffer: 4 * 1024 * 1024 }
-    );
-    psOutput = stdout;
-  } catch {
-    return { interrupted: 0, pids: [] };
-  }
-
-  const candidates: RunningScript[] = [];
-  for (const line of psOutput.split(/\r?\n/)) {
-    const match = line.match(/^\s*(\d+)\s+(.+)$/);
-    if (!match) continue;
-    const pid = Number(match[1]);
-    const command = match[2];
-    if (!Number.isInteger(pid) || pid <= 0 || pid === process.pid) continue;
-    if (!GENERATION_SCRIPT_PATTERN.test(command)) continue;
-    candidates.push({ pid, command });
-  }
-
-  const targets: number[] = [];
-  for (const candidate of candidates) {
-    if (candidate.command.includes(workspace)) {
-      targets.push(candidate.pid);
-      continue;
-    }
-    const cwd = await processWorkingDirectory(candidate.pid);
-    if (cwd && path.resolve(cwd) === workspace) {
-      targets.push(candidate.pid);
-    }
-  }
-
-  const pids: number[] = [];
-  for (const pid of targets) {
-    try {
-      process.kill(pid, "SIGINT");
-      pids.push(pid);
-    } catch {
-      // The process already exited.
-    }
-  }
+  const targets = await projectProcessIds(project);
+  const pids = signalProcesses(targets, "SIGINT");
   return { interrupted: pids.length, pids };
+}
+
+/**
+ * Re-scan the workspace and force-stop anything still running there. Used
+ * after SIGINT/session cancellation as a final guarantee that generation
+ * processes do not survive Pause or Stop.
+ */
+export async function terminateProjectGenerationProcesses(
+  rawProject: string,
+  signal: NodeJS.Signals = "SIGTERM"
+): Promise<{ terminated: number; pids: number[] }> {
+  const project = normalizeProjectSlug(rawProject);
+  if (!project) return { terminated: 0, pids: [] };
+  const targets = await projectProcessIds(project);
+  const pids = signalProcesses(targets, signal);
+  return { terminated: pids.length, pids };
 }

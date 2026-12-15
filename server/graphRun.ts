@@ -45,6 +45,35 @@ interface ActiveGraphRun {
 
 const activeRuns = new Map<string, ActiveGraphRun>();
 const cachedStates = new Map<string, GraphProcessingState>();
+const pendingCancellations = new Map<string, Promise<void>>();
+
+/** Register in-flight cleanup so a new run waits for old processes to die. */
+function trackProjectCancellation(
+  project: string,
+  task: Promise<unknown>,
+  context: string
+): Promise<void> {
+  const settled = task
+    .then(() => undefined)
+    .catch((error) => {
+      console.warn(
+        `[graph-run] Could not cancel backend work ${context} "${project}":`,
+        error
+      );
+    });
+  pendingCancellations.set(project, settled);
+  void settled.finally(() => {
+    if (pendingCancellations.get(project) === settled) {
+      pendingCancellations.delete(project);
+    }
+  });
+  return settled;
+}
+
+async function waitForPendingCancellation(project: string): Promise<void> {
+  const task = pendingCancellations.get(project);
+  if (task) await Promise.race([task, delay(10000)]);
+}
 
 function emptyMemorySnapshot(): RuntimeMemorySnapshot {
   return { collections: {}, keyValues: {} };
@@ -526,6 +555,10 @@ export async function startGraphRun(
       throw new JsonDbError("The graph is already running for this project.");
     }
   }
+  await waitForPendingCancellation(project);
+  if (activeRuns.has(project)) {
+    throw new JsonDbError("The graph is already running for this project.");
+  }
 
   const source = typeof options.source === "string" ? options.source : "";
   if (!source.trim()) {
@@ -636,6 +669,13 @@ export async function pauseGraphRun(
   const now = new Date().toISOString();
   active.abortReason = "paused";
   active.controller.abort();
+  // Start stopping generation processes immediately, before waiting on
+  // persistence or agent teardown.
+  const cancelTask = trackProjectCancellation(
+    project,
+    cancelProjectWork(project),
+    "while pausing"
+  );
   active.state.status = "paused";
   active.state.finishedAt = null;
   active.state.updatedAt = now;
@@ -656,13 +696,6 @@ export async function pauseGraphRun(
     }
   }
   await flushPersist(active);
-
-  const cancelTask = cancelProjectWork(project).catch((error) => {
-    console.warn(
-      `[graph-run] Could not cancel backend work while pausing "${project}":`,
-      error
-    );
-  });
   await Promise.race([active.done, delay(5000)]);
   await cancelTask;
 
@@ -681,6 +714,10 @@ export async function resumeGraphRun(
     if (activeRuns.has(project)) {
       throw new JsonDbError("The graph is already running for this project.");
     }
+  }
+  await waitForPendingCancellation(project);
+  if (activeRuns.has(project)) {
+    throw new JsonDbError("The graph is already running for this project.");
   }
 
   const previous = await getGraphProcessingState(project);
@@ -803,10 +840,16 @@ export async function stopGraphRun(
   const project = requireProject(rawProject);
   const active = activeRuns.get(project);
   let state: GraphProcessingState;
+  let cancelTask: Promise<void>;
 
   if (active) {
     active.abortReason = "stop";
     active.controller.abort();
+    cancelTask = trackProjectCancellation(
+      project,
+      cancelProjectWork(project),
+      "while stopping"
+    );
     active.state.status = "stopped";
     active.state.finishedAt = new Date().toISOString();
     active.state.updatedAt = active.state.finishedAt;
@@ -827,13 +870,14 @@ export async function stopGraphRun(
     state = cloneState(active.state);
   } else {
     state = await getGraphProcessingState(project);
+    cancelTask = trackProjectCancellation(
+      project,
+      cancelProjectWork(project),
+      "while stopping"
+    );
   }
 
-  try {
-    await cancelProjectWork(project);
-  } catch (error) {
-    console.warn(`[graph-run] Could not cancel backend work for "${project}":`, error);
-  }
+  await cancelTask;
 
   const current =
     activeRuns.get(project)?.state ?? cachedStates.get(project) ?? state;
