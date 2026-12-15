@@ -2,7 +2,7 @@
   "slug": "overlays",
   "video": "idea-003",
   "title": "The Covenant of the Rain",
-  "generatedAt": "2026-12-15T03:42:10.796Z",
+  "generatedAt": "2026-12-15T07:55:18.686Z",
   "artStyle": "high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.",
   "plate": {
     "width": 576,
@@ -27,15 +27,7 @@
       "layout": "card",
       "file": "overlay-01-title-the-covenant-of-the-rain.png",
       "art": "../_temp/overlays-art/overlay-01-title-the-covenant-of-the-rain.png",
-      "status": "done",
-      "segments": [
-        "seg-01"
-      ],
-      "startSeconds": 0,
-      "endSeconds": 1.25,
-      "segmentTitles": [
-        "The Valley Without Rain"
-      ]
+      "status": "done"
     },
     {
       "slug": "overlay-02-act-i-the-desert-ridge",
@@ -48,15 +40,7 @@
       "layout": "card",
       "file": "overlay-02-act-i-the-desert-ridge.png",
       "art": "../_temp/overlays-art/overlay-02-act-i-the-desert-ridge.png",
-      "status": "done",
-      "segments": [
-        "seg-01"
-      ],
-      "startSeconds": 0,
-      "endSeconds": 1.25,
-      "segmentTitles": [
-        "The Valley Without Rain"
-      ]
+      "status": "done"
     },
     {
       "slug": "overlay-03-act-ii-the-flood-and-the-promise",
@@ -69,15 +53,7 @@
       "layout": "card",
       "file": "overlay-03-act-ii-the-flood-and-the-promise.png",
       "art": "../_temp/overlays-art/overlay-03-act-ii-the-flood-and-the-promise.png",
-      "status": "done",
-      "segments": [
-        "seg-07"
-      ],
-      "startSeconds": 7.5,
-      "endSeconds": 8.75,
-      "segmentTitles": [
-        "The Gathering at Dusk"
-      ]
+      "status": "done"
     },
     {
       "slug": "overlay-04-act-iii-the-new-world",
@@ -90,15 +66,7 @@
       "layout": "card",
       "file": "overlay-04-act-iii-the-new-world.png",
       "art": "../_temp/overlays-art/overlay-04-act-iii-the-new-world.png",
-      "status": "done",
-      "segments": [
-        "seg-13"
-      ],
-      "startSeconds": 15,
-      "endSeconds": 16.25,
-      "segmentTitles": [
-        "The Covenant of the Rain"
-      ]
+      "status": "done"
     },
     {
       "slug": "overlay-05-verse-genesis-6-14",
@@ -111,15 +79,7 @@
       "layout": "card",
       "file": "overlay-05-verse-genesis-6-14.png",
       "art": "../_temp/overlays-art/overlay-05-verse-genesis-6-14.png",
-      "status": "done",
-      "segments": [
-        "seg-02"
-      ],
-      "startSeconds": 1.25,
-      "endSeconds": 2.5,
-      "segmentTitles": [
-        "The Builder's Mallet"
-      ]
+      "status": "done"
     },
     {
       "slug": "overlay-06-verse-genesis-7-11",
@@ -132,15 +92,7 @@
       "layout": "card",
       "file": "overlay-06-verse-genesis-7-11.png",
       "art": "../_temp/overlays-art/overlay-06-verse-genesis-7-11.png",
-      "status": "done",
-      "segments": [
-        "seg-09"
-      ],
-      "startSeconds": 10,
-      "endSeconds": 11.25,
-      "segmentTitles": [
-        "Fountains of the Deep"
-      ]
+      "status": "done"
     },
     {
       "slug": "overlay-07-verse-genesis-8-11",
@@ -153,15 +105,7 @@
       "layout": "card",
       "file": "overlay-07-verse-genesis-8-11.png",
       "art": "../_temp/overlays-art/overlay-07-verse-genesis-8-11.png",
-      "status": "done",
-      "segments": [
-        "seg-11"
-      ],
-      "startSeconds": 12.5,
-      "endSeconds": 13.75,
-      "segmentTitles": [
-        "The Olive Leaf"
-      ]
+      "status": "done"
     },
     {
       "slug": "overlay-08-verse-genesis-9-13",
@@ -174,15 +118,7 @@
       "layout": "card",
       "file": "overlay-08-verse-genesis-9-13.png",
       "art": "../_temp/overlays-art/overlay-08-verse-genesis-9-13.png",
-      "status": "done",
-      "segments": [
-        "seg-13"
-      ],
-      "startSeconds": 15,
-      "endSeconds": 16.25,
-      "segmentTitles": [
-        "The Covenant of the Rain"
-      ]
+      "status": "done"
     },
     {
       "slug": "overlay-09-end-card-the-covenant",
@@ -195,15 +131,7 @@
       "layout": "card",
       "file": "overlay-09-end-card-the-covenant.png",
       "art": "../_temp/overlays-art/overlay-09-end-card-the-covenant.png",
-      "status": "done",
-      "segments": [
-        "seg-14"
-      ],
-      "startSeconds": 16.25,
-      "endSeconds": 17.5,
-      "segmentTitles": [
-        "The Promise Carried Up"
-      ]
+      "status": "done"
     },
     {
       "slug": "overlay-10-lower-third-noah-weathered-patriarch",
@@ -216,17 +144,7 @@
       "layout": "lower-third",
       "file": "overlay-10-lower-third-noah-weathered-patriarch.png",
       "art": "../_temp/overlays-art/overlay-10-lower-third-noah-weathered-patriarch.png",
-      "status": "done",
-      "segments": [
-        "seg-02",
-        "seg-03"
-      ],
-      "startSeconds": 1.25,
-      "endSeconds": 3.75,
-      "segmentTitles": [
-        "The Builder's Mallet",
-        "Pitch and Pulley"
-      ]
+      "status": "done"
     },
     {
       "slug": "overlay-11-lower-third-the-precious-holy-spirit",
@@ -239,17 +157,7 @@
       "layout": "lower-third",
       "file": "overlay-11-lower-third-the-precious-holy-spirit.png",
       "art": "../_temp/overlays-art/overlay-11-lower-third-the-precious-holy-spirit.png",
-      "status": "done",
-      "segments": [
-        "seg-10",
-        "seg-11"
-      ],
-      "startSeconds": 11.25,
-      "endSeconds": 13.75,
-      "segmentTitles": [
-        "The Spirit Over the Waters",
-        "The Olive Leaf"
-      ]
+      "status": "done"
     }
   ]
 }
