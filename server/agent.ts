@@ -37,6 +37,61 @@ const HARNESS_INSTRUCTIONS = [
 const MODEL_LABEL =
   process.env.EVE_MODEL_LABEL?.trim() || "deepseek/deepseek-v4.1-flash";
 
+/** Live eve sessions keyed by project, so stop-graph can cancel them. */
+const activeSessionsByProject = new Map<string, Set<ClientSession>>();
+
+function projectSessionKey(projectId: string): string {
+  return projectId.trim().toLowerCase();
+}
+
+function registerActiveSession(
+  projectId: string | undefined,
+  session: ClientSession
+): void {
+  const key = projectId?.trim() ? projectSessionKey(projectId) : "";
+  if (!key) return;
+  let set = activeSessionsByProject.get(key);
+  if (!set) {
+    set = new Set();
+    activeSessionsByProject.set(key, set);
+  }
+  set.add(session);
+}
+
+function unregisterActiveSession(
+  projectId: string | undefined,
+  session: ClientSession
+): void {
+  const key = projectId?.trim() ? projectSessionKey(projectId) : "";
+  if (!key) return;
+  const set = activeSessionsByProject.get(key);
+  if (!set) return;
+  set.delete(session);
+  if (set.size === 0) activeSessionsByProject.delete(key);
+}
+
+/**
+ * Request cooperative cancellation of every active eve session for a project.
+ * Cancelling a session stops its turn, working tasks, and sandbox commands.
+ */
+export async function cancelProjectAgentSessions(
+  projectId: string
+): Promise<{ total: number; cancelled: number }> {
+  const key = projectSessionKey(projectId);
+  const sessions = key ? activeSessionsByProject.get(key) : undefined;
+  if (!sessions || sessions.size === 0) {
+    return { total: 0, cancelled: 0 };
+  }
+  const list = Array.from(sessions);
+  const results = await Promise.allSettled(
+    list.map((session) => session.cancel())
+  );
+  return {
+    total: list.length,
+    cancelled: results.filter((result) => result.status === "fulfilled").length,
+  };
+}
+
 export type AgentErrorKind = "aborted" | "failed";
 
 export class AgentRunError extends Error {
@@ -361,6 +416,7 @@ async function runEveAgent(
       message: prompt,
       signal,
     });
+    registerActiveSession(options.projectId, session);
 
     const progressTask = options.onProgress
       ? consumeProgress(delivery, signal, options.onProgress).catch(
@@ -382,11 +438,19 @@ async function runEveAgent(
       };
     } finally {
       if (progressTask) await progressTask;
+      if (signal.aborted) {
+        // Give the graph-cancel endpoint a moment to SIGINT local generation
+        // scripts so their job-specific cancel handlers can run before the
+        // sandbox tears the process group down.
+        await new Promise((resolve) => setTimeout(resolve, 1400));
+        await session.cancel().catch(() => undefined);
+      }
       // Retire the one-shot session; ignore cleanup failures.
       await session
         .end()
         .then((control) => control.result())
         .catch(() => undefined);
+      unregisterActiveSession(options.projectId, session);
     }
   } catch (error) {
     if (error instanceof AgentRunError) throw error;

@@ -25,6 +25,7 @@ import {
   removeWireFromSource,
 } from "../syntax/graphSyntax";
 import { createDefaultRuntime } from "../engine/GraphRuntime";
+import { cancelGraphTasks } from "../lib/graphControl";
 import { SAMPLE_SOURCE } from "../data/sampleSource";
 import {
   playDoneSound,
@@ -440,5 +441,10 @@ export const useGraphStore = create<GraphStoreState>((set, get) => ({
 
   stopGraph: () => {
     activeRunController?.abort();
+    const project = get().projectId;
+    if (!project) return;
+    void cancelGraphTasks(project).catch((error) => {
+      console.warn("Could not cancel graph tasks:", error);
+    });
   },
 }));

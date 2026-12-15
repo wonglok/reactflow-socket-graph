@@ -63,3 +63,17 @@ export async function acknowledgeGraphControl(
   });
   return readJson<GraphControlState>(response);
 }
+
+/** Stop server-side agent sessions and music/image/video generation tasks. */
+export async function cancelGraphTasks(
+  project: string,
+  signal?: AbortSignal
+): Promise<{ ok: boolean; project: string }> {
+  const response = await fetch("/api/graph-cancel", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ project }),
+    signal,
+  });
+  return readJson<{ ok: boolean; project: string }>(response);
+}
