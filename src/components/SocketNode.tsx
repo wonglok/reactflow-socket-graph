@@ -72,14 +72,50 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
       ? "Stopped — no streamed thinking/output."
       : "Not started yet.";
   const streamRef = useRef<HTMLTextAreaElement | null>(null);
+  const streamScrollFrame = useRef<number | null>(null);
 
   useEffect(() => {
     const element = streamRef.current;
     if (!element) return;
-    element.scrollTo({
-      top: element.scrollHeight,
-      behavior: "smooth",
-    });
+
+    if (streamScrollFrame.current !== null) {
+      cancelAnimationFrame(streamScrollFrame.current);
+      streamScrollFrame.current = null;
+    }
+
+    if (!displayedStreamText) {
+      element.scrollTop = 0;
+      return;
+    }
+
+    const startTop = element.scrollTop;
+    const targetTop = Math.max(0, element.scrollHeight - element.clientHeight);
+    if (targetTop <= startTop + 0.5) return;
+
+    // Native smooth scrolling finishes in roughly 350ms; slow it to 0.3x
+    // speed with a custom animation.
+    const duration = 1200;
+    const startedAt = performance.now();
+
+    const step = (now: number) => {
+      const progress = Math.min(1, (now - startedAt) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      element.scrollTop = startTop + (targetTop - startTop) * eased;
+      if (progress < 1) {
+        streamScrollFrame.current = requestAnimationFrame(step);
+      } else {
+        streamScrollFrame.current = null;
+      }
+    };
+
+    streamScrollFrame.current = requestAnimationFrame(step);
+
+    return () => {
+      if (streamScrollFrame.current !== null) {
+        cancelAnimationFrame(streamScrollFrame.current);
+        streamScrollFrame.current = null;
+      }
+    };
   }, [displayedStreamText, data.status]);
 
   const nodeSuggestions = nodes
@@ -146,7 +182,7 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
           placeholder={streamPlaceholder}
           aria-label={`${data.label} thinking and output stream`}
           spellCheck={false}
-          className="block h-[42px] w-full resize-none overflow-y-auto scroll-smooth whitespace-pre-wrap break-words rounded-md border border-slate-300 bg-gradient-to-b from-slate-100 via-slate-50 to-slate-200 px-1.5 font-mono text-[10px] leading-5 text-slate-700 shadow-[inset_0_1px_2px_rgba(100,116,139,0.18)] outline-none placeholder:text-slate-400 focus:border-slate-400 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="block h-[42px] w-full resize-none overflow-y-auto whitespace-pre-wrap break-words rounded-md border border-slate-300 bg-gradient-to-b from-slate-100 via-slate-50 to-slate-200 px-1.5 font-mono text-[10px] leading-5 text-slate-700 shadow-[inset_0_1px_2px_rgba(100,116,139,0.18)] outline-none placeholder:text-slate-400 focus:border-slate-400 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         />
       </div>
 
