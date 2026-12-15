@@ -413,6 +413,7 @@ function emptyGraphProcessingState(project: string): GraphProcessingState {
 const GRAPH_RUN_STATUSES: readonly GraphRunStatus[] = [
   "idle",
   "running",
+  "paused",
   "success",
   "error",
   "stopped",
@@ -424,6 +425,7 @@ const NODE_EXECUTION_STATUSES: readonly NodeExecutionStatus[] = [
   "success",
   "error",
   "cancelled",
+  "paused",
 ];
 
 function sanitizeNodeProcessingState(
@@ -520,6 +522,9 @@ function sanitizeGraphProcessingState(
     guardrailEdges,
     ...(isRecord(value.memory)
       ? { memory: sanitizeMemory(value.memory) }
+      : {}),
+    ...(typeof value.source === "string"
+      ? { source: asString(value.source, "", 2_000_000) }
       : {}),
     ...(typeof value.error === "string"
       ? { error: asString(value.error) }

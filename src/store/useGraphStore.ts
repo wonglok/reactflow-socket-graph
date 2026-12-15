@@ -11,6 +11,7 @@ import type {
   GraphEdge,
   GraphNode,
   GraphProcessingState,
+  GraphRunStatus,
   GuardrailDefinition,
   ManifestMemoryDefinition,
   ReactFlowGraphManifest,
@@ -31,7 +32,12 @@ import {
   prepareDoneSound,
   primeCompletionSound,
 } from "../lib/completionSound";
-import { startGraphRun, stopGraphRun } from "../lib/graphRun";
+import {
+  pauseGraphRun,
+  resumeGraphRun,
+  startGraphRun,
+  stopGraphRun,
+} from "../lib/graphRun";
 import { projectSlugForTitle } from "../lib/runtimeDb";
 
 const runtime = createDefaultRuntime();
@@ -52,6 +58,7 @@ interface GraphStoreState {
   projectId: string;
   sourceDiagnostics: Diagnostic[];
   isRunning: boolean;
+  runStatus: GraphRunStatus;
   lastError: string | null;
   executionWaves: string[][];
   /** Edge ids whose guardrail agent is currently checking a value. */
@@ -76,6 +83,8 @@ interface GraphStoreState {
   /** Sync canvas node/edge/run state from the durable backend state. */
   applyProcessingState: (state: GraphProcessingState) => void;
   runGraph: () => Promise<void>;
+  pauseGraph: () => void;
+  resumeGraph: () => void;
   stopGraph: () => void;
 }
 
@@ -144,6 +153,7 @@ export const useGraphStore = create<GraphStoreState>((set, get) => ({
   projectId: projectSlugForTitle(initial.manifest.title ?? null),
   sourceDiagnostics: initial.diagnostics,
   isRunning: false,
+  runStatus: "idle",
   lastError: null,
   executionWaves: [],
   guardrailEdgeIds: {},
@@ -260,6 +270,8 @@ export const useGraphStore = create<GraphStoreState>((set, get) => ({
       memory: parsed.manifest.memory ?? emptyMemory(),
       graphTitle: parsed.manifest.title ?? null,
       sourceDiagnostics: parsed.diagnostics,
+      isRunning: false,
+      runStatus: "idle",
       lastError: null,
       executionWaves: [],
       guardrailEdgeIds: {},
@@ -283,6 +295,8 @@ export const useGraphStore = create<GraphStoreState>((set, get) => ({
       memory: parsed.manifest.memory ?? emptyMemory(),
       graphTitle: parsed.manifest.title ?? null,
       sourceDiagnostics: parsed.diagnostics,
+      isRunning: false,
+      runStatus: "idle",
       lastError: null,
       executionWaves: [],
       guardrailEdgeIds: {},
@@ -361,6 +375,7 @@ export const useGraphStore = create<GraphStoreState>((set, get) => ({
       nodes: nextNodes,
       edges: nextEdges,
       isRunning,
+      runStatus: processing.status,
       executionWaves: processing.waves,
       guardrailEdgeIds,
       lastError: processing.error ?? null,
@@ -393,12 +408,53 @@ export const useGraphStore = create<GraphStoreState>((set, get) => ({
       if (get().projectId === project) get().applyProcessingState(state);
     } catch (error) {
       if (get().projectId === project) {
-        set({
-          lastError: (error as Error).message,
-          isRunning: false,
-        });
+        set({ lastError: (error as Error).message });
       }
     }
+  },
+
+  pauseGraph: () => {
+    const project = get().projectId;
+    if (!project) return;
+    set((state) => ({
+      isRunning: false,
+      runStatus: "paused",
+      guardrailEdgeIds: {},
+      nodes: state.nodes.map((node) =>
+        node.data.status === "running"
+          ? {
+              ...node,
+              data: {
+                ...node.data,
+                status: "paused" as const,
+                error: undefined,
+                thinkingTokens: undefined,
+                outputTokens: undefined,
+              },
+            }
+          : node
+      ),
+      edges: state.edges.map((edge) =>
+        edge.animated ? { ...edge, animated: false } : edge
+      ),
+    }));
+    void pauseGraphRun(project).catch((error) => {
+      console.warn("Could not pause graph run:", error);
+    });
+  },
+
+  resumeGraph: () => {
+    const project = get().projectId;
+    if (!project) return;
+    void resumeGraphRun(project)
+      .then((state) => {
+        if (get().projectId === project) get().applyProcessingState(state);
+      })
+      .catch((error) => {
+        if (get().projectId === project) {
+          set({ lastError: (error as Error).message });
+        }
+      });
   },
 
   stopGraph: () => {
@@ -406,6 +462,7 @@ export const useGraphStore = create<GraphStoreState>((set, get) => ({
     if (!project) return;
     set((state) => ({
       isRunning: false,
+      runStatus: "stopped",
       guardrailEdgeIds: {},
       nodes: state.nodes.map((node) =>
         node.data.status === "running"
@@ -425,12 +482,8 @@ export const useGraphStore = create<GraphStoreState>((set, get) => ({
         edge.animated ? { ...edge, animated: false } : edge
       ),
     }));
-    void stopGraphRun(project)
-      .then((state) => {
-        if (get().projectId === project) get().applyProcessingState(state);
-      })
-      .catch((error) => {
-        console.warn("Could not stop graph run:", error);
-      });
+    void stopGraphRun(project).catch((error) => {
+      console.warn("Could not stop graph run:", error);
+    });
   },
 }));

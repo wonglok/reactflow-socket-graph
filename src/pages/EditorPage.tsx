@@ -18,7 +18,9 @@ import {
   FolderOpen,
   LayoutGrid,
   Layers,
+  Pause,
   Play,
+  RotateCcw,
   Square,
   X,
 } from "lucide-react";
@@ -67,6 +69,7 @@ export default function EditorPage() {
     loadSource,
     setProjectId,
     isRunning,
+    runStatus,
     lastError,
     executionWaves,
     guardrailEdgeIds,
@@ -78,6 +81,8 @@ export default function EditorPage() {
     exportManifest,
     applyProcessingState,
     runGraph,
+    pauseGraph,
+    resumeGraph,
     stopGraph,
   } = useGraphStore();
 
@@ -351,21 +356,49 @@ export default function EditorPage() {
           <ClockWidget />
 
           {isRunning ? (
-            <button
-              onClick={stopGraph}
-              className="flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-1.5 text-xs font-semibold text-white shadow-md shadow-rose-600/20 transition hover:bg-rose-500"
-            >
-              <Square className="h-3 w-3 fill-current" />
-              Stop Graph
-            </button>
+            <>
+              <button
+                onClick={pauseGraph}
+                title="Pause the running graph"
+                className="flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800 transition hover:bg-amber-100"
+              >
+                <Pause className="h-3.5 w-3.5 fill-current" />
+                Pause Graph
+              </button>
+              <button
+                onClick={stopGraph}
+                title="Stop the running graph and cancel its generation tasks"
+                className="flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-1.5 text-xs font-semibold text-white shadow-md shadow-rose-600/20 transition hover:bg-rose-500"
+              >
+                <Square className="h-3 w-3 fill-current" />
+                Stop Graph
+              </button>
+            </>
           ) : (
-            <button
-              onClick={runGraph}
-              className="flex items-center gap-1.5 rounded-lg bg-sky-600 px-4 py-1.5 text-xs font-semibold text-white shadow-md shadow-sky-600/20 transition hover:bg-sky-500"
-            >
-              <Play className="h-3.5 w-3.5 fill-current" />
-              Run Graph
-            </button>
+            <>
+              {runStatus === "paused" && (
+                <button
+                  onClick={resumeGraph}
+                  title="Resume from the paused node"
+                  className="flex items-center gap-1.5 rounded-lg bg-sky-600 px-4 py-1.5 text-xs font-semibold text-white shadow-md shadow-sky-600/20 transition hover:bg-sky-500"
+                >
+                  <Play className="h-3.5 w-3.5 fill-current" />
+                  Resume
+                </button>
+              )}
+              <button
+                onClick={runGraph}
+                title="Clear previous run state and start from the beginning"
+                className={
+                  runStatus === "paused"
+                    ? "flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+                    : "flex items-center gap-1.5 rounded-lg bg-sky-600 px-4 py-1.5 text-xs font-semibold text-white shadow-md shadow-sky-600/20 transition hover:bg-sky-500"
+                }
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                Start from Scratch
+              </button>
+            </>
           )}
         </div>
       </header>

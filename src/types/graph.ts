@@ -23,7 +23,8 @@ export type NodeExecutionStatus =
   | "running"
   | "success"
   | "error"
-  | "cancelled";
+  | "cancelled"
+  | "paused";
 
 export interface SocketNodeData extends Record<string, unknown> {
   handlerType: string;
@@ -127,7 +128,13 @@ export interface RuntimeMemorySnapshot {
   keyValues: Record<string, Array<[unknown, unknown]>>;
 }
 
-export type GraphRunStatus = "idle" | "running" | "success" | "error" | "stopped";
+export type GraphRunStatus =
+  | "idle"
+  | "running"
+  | "paused"
+  | "success"
+  | "error"
+  | "stopped";
 
 /** Durable per-node canvas state for the current/last backend run. */
 export interface GraphNodeProcessingState {
@@ -157,6 +164,8 @@ export interface GraphProcessingState {
   /** Edge ids currently being checked by a guardrail. */
   guardrailEdges: string[];
   memory?: RuntimeMemorySnapshot;
+  /** Manifest source captured for this run and used when resuming. */
+  source?: string;
   error?: string;
 }
 

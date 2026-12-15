@@ -1,6 +1,8 @@
 import { defineHandler } from "nitro";
 import {
   getGraphProcessingState,
+  pauseGraphRun,
+  resumeGraphRun,
   startGraphRun,
   stopGraphRun,
 } from "../graphRun";
@@ -99,15 +101,33 @@ export default defineHandler(async (event) => {
   }
 
   const action =
-    body.action === "stop" ? "stop" : body.action === "run" ? "run" : "";
+    body.action === "stop"
+      ? "stop"
+      : body.action === "pause"
+        ? "pause"
+        : body.action === "resume"
+          ? "resume"
+          : body.action === "run"
+            ? "run"
+            : "";
 
   try {
     if (action === "stop") {
       return json(await stopGraphRun(rawProject));
     }
+    if (action === "pause") {
+      return json(await pauseGraphRun(rawProject));
+    }
+    if (action === "resume") {
+      return json(
+        await resumeGraphRun(rawProject, {
+          baseUrl: requestOrigin(event),
+        })
+      );
+    }
     if (action !== "run") {
       return json(
-        { error: 'Provide "action": "run" or "action": "stop".' },
+        { error: 'Provide "action": "run", "pause", "resume", or "stop".' },
         400
       );
     }

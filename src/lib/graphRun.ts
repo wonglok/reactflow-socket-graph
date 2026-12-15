@@ -49,3 +49,29 @@ export async function stopGraphRun(
   });
   return readJson<GraphProcessingState>(response);
 }
+
+export async function pauseGraphRun(
+  project: string,
+  signal?: AbortSignal
+): Promise<GraphProcessingState> {
+  const response = await fetch("/api/graph-run", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ project, action: "pause" }),
+    signal,
+  });
+  return readJson<GraphProcessingState>(response);
+}
+
+export async function resumeGraphRun(
+  project: string,
+  signal?: AbortSignal
+): Promise<GraphProcessingState> {
+  const response = await fetch("/api/graph-run", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ project, action: "resume" }),
+    signal,
+  });
+  return readJson<GraphProcessingState>(response);
+}

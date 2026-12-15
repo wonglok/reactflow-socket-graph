@@ -28,6 +28,14 @@ export interface RuntimeCallbacks {
   onMemorySnapshot?: (snapshot: RuntimeMemorySnapshot) => void;
 }
 
+export interface ExecuteOptions {
+  /**
+   * Outputs of nodes that already completed before a pause. Those nodes are
+   * skipped and their outputs feed downstream wires.
+   */
+  completedOutputs?: Record<string, SocketValues>;
+}
+
 export interface GuardrailCheckRequest {
   guardrail: GuardrailDefinition;
   value: unknown;
@@ -140,7 +148,8 @@ export class ReactFlowGraphRuntime {
     callbacks?: RuntimeCallbacks,
     externalSignal?: AbortSignal,
     initialMemory?: RuntimeMemorySnapshot,
-    projectId = ""
+    projectId = "",
+    options?: ExecuteOptions
   ): Promise<Map<string, SocketValues>> {
     const plan = this.resolver.resolve(manifest);
     const guardrailMap = new Map(
@@ -150,7 +159,13 @@ export class ReactFlowGraphRuntime {
       ])
     );
     const memory = createRuntimeMemory(manifest.memory, initialMemory);
+    const completedOutputs = options?.completedOutputs ?? {};
+    const isCompleted = (nodeId: string) =>
+      Object.prototype.hasOwnProperty.call(completedOutputs, nodeId);
     const outputsMap = new Map<string, SocketValues>();
+    for (const [nodeId, outputs] of Object.entries(completedOutputs)) {
+      outputsMap.set(nodeId, outputs);
+    }
     const abortController = new AbortController();
     const guardrailChecker =
       this.dependencies.checkGuardrail ?? checkGuardrail;
@@ -168,6 +183,7 @@ export class ReactFlowGraphRuntime {
     }
 
     for (const node of manifest.nodes) {
+      if (isCompleted(node.id)) continue;
       callbacks?.onNodeUpdate?.(node.id, {
         status: "idle",
         error: undefined,
@@ -190,6 +206,9 @@ export class ReactFlowGraphRuntime {
           if (abortController.signal.aborted) {
             throw new Error("Graph execution stopped.");
           }
+          // Resumed nodes that already completed are skipped; their outputs
+          // are already in outputsMap.
+          if (isCompleted(node.id)) return;
           const { handlerType, inputs: inputSockets } = node.data;
           // Every node inherits the manifest's top-level config; node-scoped
           // entries and node-level keys override inherited ones.
