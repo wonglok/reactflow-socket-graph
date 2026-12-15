@@ -145,6 +145,18 @@ export interface GraphNodeProcessingState {
   outputTokens?: number;
 }
 
+/** Durable backend checkpoint needed to resume a paused/interrupted run. */
+export interface GraphResumeState {
+  runId: string | null;
+  source: string;
+  savedAt: string;
+  waves: string[][];
+  completedNodeIds: string[];
+  completedOutputs: Record<string, SocketValues>;
+  remainingNodeIds: string[];
+  memory?: RuntimeMemorySnapshot;
+}
+
 /**
  * Durable processing state owned by the backend so the canvas can restore
  * statuses, outputs, progress, and waves after a browser refresh.
@@ -166,6 +178,8 @@ export interface GraphProcessingState {
   memory?: RuntimeMemorySnapshot;
   /** Manifest source captured for this run and used when resuming. */
   source?: string;
+  /** Backend-maintained resume checkpoint, persisted on every state change. */
+  resume?: GraphResumeState;
   error?: string;
 }
 
