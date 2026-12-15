@@ -1,312 +1,889 @@
 {
-  "slug": "segment-plan",
-  "video": "idea-003",
-  "title": "The Covenant of the Rain — Segment Plan",
-  "generatedAt": "2026-12-15T09:20:00.000Z",
-  "sourceIdea": "./video/idea-003/source/idea.md",
-  "sourceScript": "./video/idea-003/source/script.md",
-  "sourceContext": "./video/idea-003/source/context.md",
-  "heroUnit": "The Precious Sweet Holy Spirit (as Dove)",
-  "artStyle": "high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.",
-  "timing": {
-    "segmentCount": 14,
-    "generationSeconds": 1.5,
-    "trimmedSeconds": 1.25,
-    "totalTrimmedSeconds": 17.5,
-    "minDurationSeconds": 15,
-    "meetsMinimum": true,
-    "marginSeconds": 2.5,
-    "note": "14 segments x 1.25s trimmed = 17.5s finished song, 2.5s longer than the 15s minimum. Each clip is generated at 1.5s and trimmed to 1.25s before the ffmpeg stitch."
+ "slug": "segment-plan",
+ "video": "idea-003",
+ "title": "The Covenant of the Rain — Segment Plan",
+ "generatedAt": "2026-12-15T03:07:36Z",
+ "sourceIdea": "./video/idea-003/source/idea.md",
+ "sourceScript": "./video/idea-003/source/script.md",
+ "sourceContext": "./video/idea-003/source/context.md",
+ "heroUnit": "The Precious Sweet Holy Spirit (as Dove)",
+ "artStyle": "high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.",
+ "timing": {
+  "segmentCount": 14,
+  "generationSeconds": 1.5,
+  "trimmedSeconds": 1.25,
+  "totalTrimmedSeconds": 17.5,
+  "minDurationSeconds": 15,
+  "meetsMinimum": true,
+  "marginSeconds": 2.5,
+  "note": "14 segments x 1.25s trimmed = 17.5s finished song, 2.5s longer than the 15s minimum. Each clip is generated at 1.5s and trimmed to 1.25s before the ffmpeg stitch."
+ },
+ "settings": {
+  "frameImage": {
+   "resolution": "512 x 1024",
+   "steps": 14,
+   "server": "lok-macbookpro-m4.tail54627f.ts.net",
+   "fallbackServer": "m1max64g-lok.tail54627f.ts.net"
   },
-  "settings": {
-    "frameImage": { "resolution": "576 x 1024", "steps": 14, "server": "lok-macbookpro-m4.tail54627f.ts.net", "fallbackServer": "m1max64g-lok.tail54627f.ts.net" },
-    "video": { "resolution": "576 x 1024", "seconds": 1.5, "steps": 10, "mode": "image-to-video", "skill": "./skills/video-ltx2.5/video-skill.md" }
-  },
-  "referenceLibrary": {
-    "heroUnits": [
-      { "slug": "hero-01-precious-holy-spirit-dove", "title": "The Precious Sweet Holy Spirit (as Dove)", "file": "hero-01-precious-holy-spirit-dove.png", "path": "../promotion-sheet/hero-01-precious-holy-spirit-dove.png" },
-      { "slug": "hero-02-the-ark-on-the-desert-ridge", "title": "The Ark — A Sleeping Leviathan of Wood", "file": "hero-02-the-ark-on-the-desert-ridge.png", "path": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png" },
-      { "slug": "hero-03-the-gathering-at-dusk", "title": "The Gathering of the Pairs", "file": "hero-03-the-gathering-at-dusk.png", "path": "../promotion-sheet/hero-03-the-gathering-at-dusk.png" },
-      { "slug": "hero-04b-the-deluge-v2", "title": "The Deluge — Fountains of the Deep", "file": "hero-04b-the-deluge-v2.png", "path": "../promotion-sheet/hero-04b-the-deluge-v2.png" },
-      { "slug": "hero-05-the-dove-and-the-olive-leaf", "title": "The Dove Returns with the Olive Leaf", "file": "hero-05-the-dove-and-the-olive-leaf.png", "path": "../promotion-sheet/hero-05-the-dove-and-the-olive-leaf.png" },
-      { "slug": "hero-06-the-rainbow-covenant", "title": "The Covenant of the Rain", "file": "hero-06-the-rainbow-covenant.png", "path": "../promotion-sheet/hero-06-the-rainbow-covenant.png" }
-    ],
-    "characters": [
-      { "slug": "noah-weathered-patriarch", "name": "Noah", "face": "../characters/faces/noah-weathered-patriarch.png", "clothes": "../characters/clothes/clothes-noah-weathered-patriarch.png" },
-      { "slug": "naamah-protective-matriarch", "name": "Naamah", "face": "../characters/faces/naamah-protective-matriarch.png", "clothes": "../characters/clothes/clothes-naamah-matriarch.png" },
-      { "slug": "shem-methodical-firstborn", "name": "Shem", "face": "../characters/faces/shem-methodical-firstborn.png", "clothes": "../characters/clothes/clothes-shem-master-builder.png" },
-      { "slug": "ham-restless-skeptic", "name": "Ham", "face": "../characters/faces/ham-restless-skeptic.png", "clothes": "../characters/clothes/clothes-ham-restless-son.png" },
-      { "slug": "japheth-gentle-youngest", "name": "Japheth", "face": "../characters/faces/japheth-gentle-youngest.png", "clothes": "../characters/clothes/clothes-japheth-gentle-shepherd.png" },
-      { "slug": "miriam-steadfast-wife", "name": "Miriam", "face": "../characters/faces/miriam-steadfast-wife.png", "clothes": "../characters/clothes/clothes-miriam-wife-of-shem.png" },
-      { "slug": "keturah-warm-hearted-wife", "name": "Keturah", "face": "../characters/faces/keturah-warm-hearted-wife.png", "clothes": "../characters/clothes/clothes-keturah-wife-of-ham.png" },
-      { "slug": "zara-quiet-brave-wife", "name": "Zara", "face": "../characters/faces/zara-quiet-brave-wife.png", "clothes": "../characters/clothes/clothes-zara-wife-of-japheth.png" },
-      { "slug": "bala-mocking-townsman", "name": "Bala", "face": "../characters/faces/bala-mocking-townsman.png", "clothes": "../characters/clothes/clothes-bala-townsman.png" },
-      { "slug": "eldad-jeering-townsman", "name": "Eldad", "face": "../characters/faces/eldad-jeering-townsman.png", "clothes": "../characters/clothes/clothes-eldad-townsmann.png" }
-    ],
-    "places": [
-      { "slug": "place-01-arid-valley-the-desert-ridge", "title": "The Desert Ridge — The Arid Valley", "path": "../places/place-01-arid-valley-the-desert-ridge.png" },
-      { "slug": "place-02-the-dried-riverbed-and-dry-wells", "title": "The Dried Riverbed & Dry Wells", "path": "../places/place-02-the-dried-riverbed-and-dry-wells.png" },
-      { "slug": "place-03-the-distant-city-walls", "title": "The Distant City Walls of the Valley", "path": "../places/place-03-the-distant-city-walls.png" },
-      { "slug": "place-04-the-boarding-plain-at-dusk", "title": "The Boarding Plain at Dusk", "path": "../places/place-04-the-boarding-plain-at-dusk.png" },
-      { "slug": "place-05-the-ark-interior-timber-hold", "title": "The Ark Interior — The Timber Hold", "path": "../places/place-05-the-ark-interior-timber-hold.png" },
-      { "slug": "place-06-the-open-waste-of-floodwaters", "title": "The Open Waste of Floodwaters", "path": "../places/place-06-the-open-waste-of-floodwaters.png" },
-      { "slug": "place-07-the-mountains-of-ararat", "title": "The Mountains of Ararat", "path": "../places/place-07-the-mountains-of-ararat.png" },
-      { "slug": "place-08-the-valley-of-the-rainbow", "title": "The Valley of the Rainbow — The New World", "path": "../places/place-08-the-valley-of-the-rainbow.png" }
-    ]
-  },
-  "segments": [
-    {
-      "id": "seg-01",
-      "index": 1,
-      "slug": "seg-01-the-valley-without-rain",
-      "title": "The Valley Without Rain",
-      "act": "Act I — Scene 1: The Desert Ridge",
-      "beat": "Open on a land with no water and an impossible wooden skeleton — the Holy Spirit watches.",
-      "startSeconds": 0,
-      "endSeconds": 1.25,
-      "startFramePrompt": "A sweeping vertical wide establishing shot of a vast arid valley under a bleached white sky, composed in portrait format. Cracked, dust-choked earth spreads in bold simplified sculpted plates from the bottom of the frame toward a hazy horizon, and not a drop of water is anywhere in sight. In the left middle ground the colossal ribbed skeleton of a gopher-wood ark rises from the valley floor, its curved timbers and layered planks built as soft rounded sculpted forms with tactile weathered wood grain, dark glossy pitch seams and stout round pegs, ringed by slender bamboo scaffolding that bristles along its flank like fine ribs. In the upper third, perched on a scaffold crossbeam, a single luminous white dove sits with folded wings, its plumage built from simplified sculpted feather clumps and its dark eye catching one glossy highlight. A relentless high sun strikes from the upper left, raking long soft shadows toward the camera while warm bounce light lifts the shaded underside of the hull and warm airborne dust glows in wide volumetric shafts between the structures. Muted terracotta, bone and dusty-gold palette with a clean bold silhouette against the pale sky. ",
-      "references": [
-        { "kind": "hero", "slug": "hero-02-the-ark-on-the-desert-ridge", "name": "The Ark — A Sleeping Leviathan of Wood", "path": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png", "role": "hero unit — the colossal gopher-wood ark on the desert ridge" },
-        { "kind": "hero", "slug": "hero-01-precious-holy-spirit-dove", "name": "The Precious Sweet Holy Spirit (as Dove)", "path": "../promotion-sheet/hero-01-precious-holy-spirit-dove.png", "role": "hero unit — the luminous white dove perched above the work site" },
-        { "kind": "place", "slug": "place-01-arid-valley-the-desert-ridge", "name": "The Desert Ridge — The Arid Valley", "path": "../places/place-01-arid-valley-the-desert-ridge.png", "role": "place — the cracked valley and the ark scaffolding" }
-      ],
-      "videoPrompt": "Shot as a slow vertical crane lift on a 35mm cinematic lens, starting low on the cracked valley floor and rising past the towering gopher-wood ribs of the half-built ark into the bleached sky. Heat shimmer ripples across the dust-choked ground, fine grit drifts sideways on a dry wind, and the bamboo scaffolding creaks faintly as the camera climbs past it. High in the upper frame the white dove perched on the crossbeam turns its head slowly toward the horizon, blinks once, then settles its folded wings tighter against its body. The camera eases into a gentle hold as the bird's sculpted feathers ruffle in the hot breeze, keeping the dove's identity, the ark's warm ochre timber and the dusty palette completely unchanged. Audio is dry desert wind, a low wooden creak from the scaffolding and three distant mallet thuds carrying across the valley, with no music."
-    },
-    {
-      "id": "seg-02",
-      "index": 2,
-      "slug": "seg-02-the-builders-mallet",
-      "title": "The Builder's Mallet",
-      "act": "Act I — Scene 1: The Desert Ridge",
-      "beat": "Noah drives the peg: faith as plain, repetitive labour.",
-      "startSeconds": 1.25,
-      "endSeconds": 2.5,
-      "startFramePrompt": "An upward-looking medium shot from the valley floor toward high timber scaffolding on the flank of the colossal half-built ark, composed in portrait format. Noah, a weathered patriarch in his later years with a thick silver-streaked beard braided loosely at the chin, deep-set eyes beneath heavy brows and a coarse undyed wool mantle, stands braced on the walkway in the upper two thirds of the frame with both hands wrapped around the shaft of a heavy wooden mallet raised above his right shoulder. He wears his working clothes: an oatmeal linen tunic with a deep V-neck and rolled sleeves, a heavy dark-brown leather apron hung on shoulder straps with a frayed hemp rope tie, and cross-strap leather sandals. A fat wooden peg waits upright in a joint of gopher-wood beams beside his boots. The ark's curved ribs and layered planks fill the left of the frame as soft rounded sculpted forms with tactile grain and dark pitch seams, while bleached sky and drifting dust haze open to the right. Hard high sunlight from the upper left rims Noah's shoulders and beard in gold, and warm bounce light lifts the shaded timber beneath the walkway. ",
-      "references": [
-        { "kind": "hero", "slug": "hero-02-the-ark-on-the-desert-ridge", "name": "The Ark — A Sleeping Leviathan of Wood", "path": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png", "role": "hero unit — the ark's ribbed hull and scaffolding" },
-        { "kind": "character-face", "slug": "noah-weathered-patriarch", "name": "Noah", "path": "../characters/faces/noah-weathered-patriarch.png", "role": "character face — Noah's weathered patriarch features" },
-        { "kind": "character-clothes", "slug": "clothes-noah-weathered-patriarch", "name": "Noah — work clothes", "path": "../characters/clothes/clothes-noah-weathered-patriarch.png", "role": "character clothes — oatmeal tunic, leather apron, olive cloak" },
-        { "kind": "place", "slug": "place-01-arid-valley-the-desert-ridge", "name": "The Desert Ridge — The Arid Valley", "path": "../places/place-01-arid-valley-the-desert-ridge.png", "role": "place — the valley work site" }
-      ],
-      "videoPrompt": "A low-angle medium shot on a 35mm lens looking up along the ark's flank as Noah drives the mallet down twice in a slow, steady rhythm, the heavy head striking the peg with a deep wooden crack each time. Dust puffs out of the joint on every blow and drifts down past the scaffolding, and the timber walkway flexes slightly under his weight. Between strikes his shoulders rise and fall with a long breath and his jaw sets; a strand of his silver beard lifts in the dry breeze. The camera creeps forward in a slow dolly-in, ending tight on his hands and the peg as it seats flush, keeping his face, mantle, apron and the warm ochre timber completely consistent. Audio is two heavy mallet thuds, the creak and settle of gopher-wood, dry wind through the scaffolding and distant voices below, with no music."
-    },
-    {
-      "id": "seg-03",
-      "index": 3,
-      "slug": "seg-03-pitch-and-pulley",
-      "title": "Pitch and Pulley",
-      "act": "Act I — Scene 1: The Desert Ridge",
-      "beat": "Shem and Japheth seal the seams — the quiet, unglamorous obedience.",
-      "startSeconds": 2.5,
-      "endSeconds": 3.75,
-      "startFramePrompt": "A medium-wide three-quarter shot of two young men hauling a rope-and-pulley bucket of dark boiling pitch up the flank of the colossal half-built ark, composed in portrait format. On the left Shem, the methodical eldest son in his early thirties with a calm even-featured face, close-cropped dark beard and a strip of undyed linen tied across his brow, leans back against the rope with both fists wrapped around it; he wears a cream linen tunic with a leather-laced throat, a tan builder's apron with stitched tool pockets and a wide red-brown woven sash. On the right Japheth, the slender youngest son with sandy curls, freckles and wide open eyes, braces his feet and pulls alongside him in a soft sage-green robe under a cream sheepskin-fleece vest with a braided rope belt. Between them a heavy iron bucket swings on the pulley, brimming with black pitch, thick steam curling off its surface. Behind them the ark's layered planks and stout pegs rise as soft rounded sculpted forms, with warm dust haze and bleached sky beyond. Hard midday sun from the upper left carves clean shadows across their arms while warm bounce light lifts the shaded timber. ",
-      "references": [
-        { "kind": "hero", "slug": "hero-02-the-ark-on-the-desert-ridge", "name": "The Ark — A Sleeping Leviathan of Wood", "path": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png", "role": "hero unit — the ark hull being sealed" },
-        { "kind": "character-face", "slug": "shem-methodical-firstborn", "name": "Shem", "path": "../characters/faces/shem-methodical-firstborn.png", "role": "character face — Shem, eldest son" },
-        { "kind": "character-clothes", "slug": "clothes-shem-master-builder", "name": "Shem — builder's kit", "path": "../characters/clothes/clothes-shem-master-builder.png", "role": "character clothes — apron, tool belt, head wrap" },
-        { "kind": "character-face", "slug": "japheth-gentle-youngest", "name": "Japheth", "path": "../characters/faces/japheth-gentle-youngest.png", "role": "character face — Japheth, youngest son" },
-        { "kind": "character-clothes", "slug": "clothes-japheth-gentle-shepherd", "name": "Japheth — shepherd's kit", "path": "../characters/clothes/clothes-japheth-gentle-shepherd.png", "role": "character clothes — sage robe, fleece vest, rope belt" },
-        { "kind": "place", "slug": "place-01-arid-valley-the-desert-ridge", "name": "The Desert Ridge — The Arid Valley", "path": "../places/place-01-arid-valley-the-desert-ridge.png", "role": "place — the ark flank and work site" }
-      ],
-      "videoPrompt": "A medium-wide three-quarter shot on a 35mm lens holds steady as the two brothers haul the pitch bucket hand over hand up the ark's flank, the rope creaking and slipping through their palms in short rhythmic pulls. The bucket rises past frame, thick black pitch sloshing and steaming, and a ribbon of vapour curls up into the sunlight. Shem keeps his eyes on the rope and only nods once; Japheth glances up at the rising bucket, his mouth tightening with effort, then plants his heels and pulls again. The camera drifts slowly upward with the bucket in a gentle tilt, keeping both men's faces, tunics, aprons and the ark's timber completely consistent from the first frame. Audio is a rasping rope, a squealing pulley wheel, the wet slosh of hot pitch, dry wind and the faint clatter of the work site below, with no music."
-    },
-    {
-      "id": "seg-04",
-      "index": 4,
-      "slug": "seg-04-the-skeptic-in-the-shade",
-      "title": "The Skeptic in the Shade",
-      "act": "Act I — Scene 1: The Desert Ridge",
-      "beat": "Ham's doubt: the world as it is versus a sea that does not exist.",
-      "startSeconds": 3.75,
-      "endSeconds": 5.0,
-      "startFramePrompt": "A medium close-up of Ham seated on a wooden crate in the slanted shade of the ark's ribs, composed in portrait format. He is a broad-shouldered man in his late twenties with a restless handsome face, dark tousled hair, short stubble and sharp evaluating eyes; he leans forward with one elbow on his knee, dragging a worn iron file down the teeth of a long saw laid across his thigh. He wears a dark charcoal sleeveless linen tunic with a raw frayed hem, a brown leather cross-strap chest harness with buckles, a soft grey neck scarf, leather wrist wraps and grey wool trousers with fringed cuffs. Behind his shoulder the ark's curved timbers fall away into shadow, and far off to the right, softened by warm dust haze, the rose-and-ochre walls and squat towers of the distant city shimmer in the heat. Hard afternoon sunlight from the upper left cuts a bright wedge across his forearm and the saw blade, while the shade he sits in keeps cool blue-grey tones and a warm bounce of colour on his cheek. ",
-      "references": [
-        { "kind": "hero", "slug": "hero-02-the-ark-on-the-desert-ridge", "name": "The Ark — A Sleeping Leviathan of Wood", "path": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png", "role": "hero unit — the ark ribs casting the shade" },
-        { "kind": "character-face", "slug": "ham-restless-skeptic", "name": "Ham", "path": "../characters/faces/ham-restless-skeptic.png", "role": "character face — Ham, restless skeptic" },
-        { "kind": "character-clothes", "slug": "clothes-ham-restless-son", "name": "Ham — the restless son's outfit", "path": "../characters/clothes/clothes-ham-restless-son.png", "role": "character clothes — charcoal sleeveless tunic, harness, wraps" },
-        { "kind": "place", "slug": "place-01-arid-valley-the-desert-ridge", "name": "The Desert Ridge — The Arid Valley", "path": "../places/place-01-arid-valley-the-desert-ridge.png", "role": "place — the ark work site in the valley" },
-        { "kind": "place", "slug": "place-03-the-distant-city-walls", "name": "The Distant City Walls of the Valley", "path": "../places/place-03-the-distant-city-walls.png", "role": "place — the far city walls Ham stares toward" }
-      ],
-      "videoPrompt": "A slow dolly-in on a 35mm lens holds on Ham in the ark's shade as he drags the file down the saw teeth three times, each stroke ending with a small metallic rasp and a flick of his wrist. Fine sawdust drifts off the blade into the hot air. On the third stroke he stops, lifts his head and looks off toward the distant city walls; his eyes narrow, his jaw tightens and he lets out a short breath through his nose, then drops his gaze back to the saw. The camera settles tighter on his face as a bead of sweat runs at his temple, keeping his features, stubble, harness and charcoal tunic unchanged. Audio is the rasp of the file on steel, dry wind moving through the scaffolding, faint hammering behind him and a thin buzzing of insects, with no music."
-    },
-    {
-      "id": "seg-05",
-      "index": 5,
-      "slug": "seg-05-the-laughingstock",
-      "title": "The Laughingstock",
-      "act": "Act I — Scene 1: The Desert Ridge",
-      "beat": "The corrupt society mocks the work of faith.",
-      "startSeconds": 5.0,
-      "endSeconds": 6.25,
-      "startFramePrompt": "A medium-wide two-shot of two wealthy townsmen standing at the dusty perimeter of the ark work site, composed in portrait format. On the left Bala, a prosperous self-satisfied man in his fifties with a heavy-jawed face, an oiled grey-streaked beard and hooded confident eyes, stands chest out with one hand raised to point off-frame; he wears a deep-teal dyed tunic with gold embroidered trim, a wide patterned sash, layered bronze neck rings and a fine brushed-wool skirt. On the right Eldad, a dapper smug man in his forties with a narrow well-kept face, a neatly trimmed moustache and one eyebrow lifted, folds his arms in a rust-orange tunic with dark geometric embroidery, a heavy bronze belt buckle and an ochre wrap sash. Behind them a small crowd of simplified robed townsfolk gathers in silhouette, and the enormous dark hull of the half-built ark rises across the background. Warm afternoon sunlight rakes in from the right, glowing on their shoulders and jewellery, throwing long soft shadows across the dust while warm bounce light fills the shaded folds. ",
-      "references": [
-        { "kind": "hero", "slug": "hero-02-the-ark-on-the-desert-ridge", "name": "The Ark — A Sleeping Leviathan of Wood", "path": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png", "role": "hero unit — the ark looming behind the crowd" },
-        { "kind": "character-face", "slug": "bala-mocking-townsman", "name": "Bala", "path": "../characters/faces/bala-mocking-townsman.png", "role": "character face — Bala, the mocking townsman" },
-        { "kind": "character-clothes", "slug": "clothes-bala-townsman", "name": "Bala — city finery", "path": "../characters/clothes/clothes-bala-townsman.png", "role": "character clothes — teal tunic with gold trim, bronze jewellery" },
-        { "kind": "character-face", "slug": "eldad-jeering-townsman", "name": "Eldad", "path": "../characters/faces/eldad-jeering-townsman.png", "role": "character face — Eldad, the jeering townsman" },
-        { "kind": "character-clothes", "slug": "clothes-eldad-townsmann", "name": "Eldad — city wear", "path": "../characters/clothes/clothes-eldad-townsmann.png", "role": "character clothes — rust tunic with embroidery, ochre sash" },
-        { "kind": "place", "slug": "place-03-the-distant-city-walls", "name": "The Distant City Walls of the Valley", "path": "../places/place-03-the-distant-city-walls.png", "role": "place — the city these townsmen come from" }
-      ],
-      "videoPrompt": "A medium-wide two-shot on a 35mm lens holds steady as Bala throws his head back and laughs, one arm sweeping out to point at the half-built ark, his brass rings flashing. Eldad smirks, lifts one eyebrow and leans toward him to mutter something, then both turn their heads to look at the vessel. Behind them the small crowd shifts and murmurs, a few shoulders shaking with laughter, dust lifting around their sandals. The camera pushes in a fraction and settles on the two men's faces as Bala's laugh fades into a dismissive wave, keeping their faces, jewellery, embroidered tunics and the ark's dark silhouette completely consistent. Audio is coarse male laughter, low murmuring townsfolk, a scuff of sandals on dust and dry wind, with no music."
-    },
-    {
-      "id": "seg-06",
-      "index": 6,
-      "slug": "seg-06-a-river-of-mud",
-      "title": "A River of Mud",
-      "act": "Act I — Scene 1: The Desert Ridge",
-      "beat": "The land itself testifies against the promise — no water for a hundred leagues.",
-      "startSeconds": 6.25,
-      "endSeconds": 7.5,
-      "startFramePrompt": "A low wide shot looking down the length of a parched riverbed that cuts through a bleached desert valley, composed in portrait format. The riverbed is a ribbon of cracked curling mud plates rendered as tactile simplified sculpted forms, with one last glossy puddle at the very centre of the frame. In the middle distance Ham, the restless middle son in a dark charcoal sleeveless tunic with a brown leather cross-strap harness and a grey neck scarf, crouches on the bank with both hands cupped around a fistful of dry cracked earth, his head bowed. Two stylized stone-ringed wells stand dry and empty on the far bank, their buckets tipped over and their ropes slack, and a lone withered tree leans across the empty channel with rounded boulders and sculpted thorn scrub in clean silhouette. Late-morning sun strikes from the upper left, cracking hard highlight across the mud plate edges while cool gentle blue sits in the deep shadowed undercuts and warm bounce light lifts the pale dust. Hazy volumetric heat shimmer drifts along the horizon, and high above it, small and pale against the bleached sky, a single white dove circles on still wings, its plumage simplified sculpted feather clumps catching one bright highlight. ",
-      "references": [
-        { "kind": "hero", "slug": "hero-01-precious-holy-spirit-dove", "name": "The Precious Sweet Holy Spirit (as Dove)", "path": "../promotion-sheet/hero-01-precious-holy-spirit-dove.png", "role": "hero unit — the white dove circling above the parched valley" },
-        { "kind": "character-face", "slug": "ham-restless-skeptic", "name": "Ham", "path": "../characters/faces/ham-restless-skeptic.png", "role": "character face — Ham at the dry riverbed" },
-        { "kind": "character-clothes", "slug": "clothes-ham-restless-son", "name": "Ham — the restless son's outfit", "path": "../characters/clothes/clothes-ham-restless-son.png", "role": "character clothes — charcoal tunic, harness, neck scarf" },
-        { "kind": "place", "slug": "place-02-the-dried-riverbed-and-dry-wells", "name": "The Dried Riverbed & Dry Wells", "path": "../places/place-02-the-dried-riverbed-and-dry-wells.png", "role": "place — the parched riverbed, dry wells and heat shimmer" }
-      ],
-      "videoPrompt": "A low wide shot on a 35mm lens creeps forward across the cracked mud plates toward Ham as he crouches on the bank, turning the clod of dry earth over in his hands. He crushes it slowly between his fingers and lets the dust sift down through them; the grains drift sideways on the heat shimmer. He rises to his feet, dusts his palms against his thighs, and stands looking down the empty riverbed, his shoulders dropping as he exhales. High overhead the white dove glides slowly across the bleached sky, tilting a wing without ever flapping, and drifts out of the top of the frame. The camera settles behind Ham, holding his silhouette against the bleached horizon while the heat haze ripples the distance, keeping his charcoal tunic, harness and features unchanged. Audio is a thin dry wind, the faint crumble of baked earth, a distant slack rope knocking against a stone well rim and one hollow bird call from above, with no music."
-    },
-    {
-      "id": "seg-07",
-      "index": 7,
-      "slug": "seg-07-the-gathering-at-dusk",
-      "title": "The Gathering at Dusk",
-      "act": "Act II — Scene 2: The Gathering",
-      "beat": "The pairs arrive; the family shepherds creation aboard.",
-      "startSeconds": 7.5,
-      "endSeconds": 8.75,
-      "startFramePrompt": "A medium-wide hero shot of a broad earth plain at dusk where pairs of calm animals converge on a long lowered wooden boarding ramp, composed in portrait format. In the lower foreground two lions walk quietly beside two gazelles and two wolves pace beside two sheep, all built with caricatured appealing proportions, soft rounded sculpted bodies and simplified sculpted fur clumps. On the ramp Japheth, the slender youngest son with sandy curls and freckles, walks with one hand resting on the head of a small lamb; he wears a soft sage-green linen robe with a leather-laced collar, a cream sheepskin-fleece vest, a braided rope belt and worn sandals. The ark's dark monolithic hull looms across the background, its planks glossy with backlit rim light and its open doorway glowing warm amber. The sky is a bruised violet twilight thick with floating golden dust and volumetric haze, while silhouetted birds spiral down through the upper frame. Low grazing light from the horizon rims every animal's back in gold and spills gentle warm colour into the shadows. ",
-      "references": [
-        { "kind": "hero", "slug": "hero-03-the-gathering-at-dusk", "name": "The Gathering of the Pairs", "path": "../promotion-sheet/hero-03-the-gathering-at-dusk.png", "role": "hero unit — the pairs converging on the boarding ramp at dusk" },
-        { "kind": "hero", "slug": "hero-02-the-ark-on-the-desert-ridge", "name": "The Ark — A Sleeping Leviathan of Wood", "path": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png", "role": "hero unit — the ark hull and its amber-lit doorway" },
-        { "kind": "character-face", "slug": "japheth-gentle-youngest", "name": "Japheth", "path": "../characters/faces/japheth-gentle-youngest.png", "role": "character face — Japheth leading the animals aboard" },
-        { "kind": "character-clothes", "slug": "clothes-japheth-gentle-shepherd", "name": "Japheth — shepherd's kit", "path": "../characters/clothes/clothes-japheth-gentle-shepherd.png", "role": "character clothes — sage robe, fleece vest, rope belt" },
-        { "kind": "place", "slug": "place-04-the-boarding-plain-at-dusk", "name": "The Boarding Plain at Dusk", "path": "../places/place-04-the-boarding-plain-at-dusk.png", "role": "place — the dusk plain and the lowered boarding ramp" }
-      ],
-      "videoPrompt": "A medium-wide shot on a 35mm lens holds low as the pairs of animals walk steadily toward the lowered boarding ramp, hooves and paws pressing soft prints into the dust in a slow unhurried procession. Japheth walks beside the small lamb with his palm resting on its head, stroking once, then lifts his face toward the glowing doorway and smiles faintly as the lamb trots ahead of him. Silhouetted birds spiral down through the violet sky and the golden dust drifts in long horizontal bands across the frame. The camera tracks gently forward and up the ramp, keeping the animals' sculpted fur, Japheth's face, sage robe and fleece vest, and the ark's amber-lit doorway consistent from the first frame. Audio is soft animal footfalls and breath, a low sheep bleat, faint wingbeats overhead and a warm evening breeze, with no music."
-    },
-    {
-      "id": "seg-08",
-      "index": 8,
-      "slug": "seg-08-the-sealing",
-      "title": "The Sealing",
-      "act": "Act II — Scene 3: The Sealing",
-      "beat": "The door closes; judgement and mercy in the same gesture.",
-      "startSeconds": 8.75,
-      "endSeconds": 10.0,
-      "startFramePrompt": "A dramatic medium shot of Noah standing in the open doorway of the colossal ark as the first storm breaks overhead, composed in portrait format. Noah, the weathered patriarch with his silver-streaked braided beard and deep-set eyes, fills the doorway with one hand braced on the door frame and the other on the heavy timber; he wears his oatmeal linen tunic, dark-brown leather work apron and the olive-green wool cloak thrown over one shoulder. Beyond him the sky has gone to towering indigo storm cloud, veined with distant lightning, and the last warm light of day is being swallowed. The ark's dark sealed hull sweeps across the lower frame in bold rounded sculpted forms, wet planks catching cold blue highlights and dark pitch seams glistening. Rain hangs as fine volumetric haze in the air, and a single amber lantern burns behind his shoulder inside the hold. Cold storm light strikes from behind him, rimming his shoulders and beard, while the warm lantern glow spills colour into the shadowed timber. ",
-      "references": [
-        { "kind": "hero", "slug": "hero-04b-the-deluge-v2", "name": "The Deluge — Fountains of the Deep", "path": "../promotion-sheet/hero-04b-the-deluge-v2.png", "role": "hero unit — the storm and the sealed ark" },
-        { "kind": "character-face", "slug": "noah-weathered-patriarch", "name": "Noah", "path": "../characters/faces/noah-weathered-patriarch.png", "role": "character face — Noah closing the door" },
-        { "kind": "character-clothes", "slug": "clothes-noah-weathered-patriarch", "name": "Noah — work clothes", "path": "../characters/clothes/clothes-noah-weathered-patriarch.png", "role": "character clothes — tunic, leather apron, olive cloak" },
-        { "kind": "place", "slug": "place-06-the-open-waste-of-floodwaters", "name": "The Open Waste of Floodwaters", "path": "../places/place-06-the-open-waste-of-floodwaters.png", "role": "place — the storm over the rising floodwaters" }
-      ],
-      "videoPrompt": "A dramatic medium shot on a 35mm lens holds on the open doorway as the first heavy raindrops strike the deck, throwing up small dark spatters across the wet planks. Noah tips his head back and looks up into the blackening sky, rain running down his face and beard; his jaw works once, and he exhales slowly. Then he steps back into the hold and hauls the great timber door closed, the heavy slab swinging with a deep groan and settling into its frame with a solid boom, sealing the warm lantern light inside. The camera eases in as the last sliver of storm light disappears, keeping Noah's face, cloak and the wet ark timber unchanged. Audio is the sudden roar of heavy rain, a low rumble of thunder, the groan of the door and its final boom, with no music."
-    },
-    {
-      "id": "seg-09",
-      "index": 9,
-      "slug": "seg-09-fountains-of-the-deep",
-      "title": "Fountains of the Deep",
-      "act": "Act II — Scene 3: The Sealing",
-      "beat": "The world returns to water — de-creation.",
-      "startSeconds": 10.0,
-      "endSeconds": 11.25,
-      "startFramePrompt": "A dramatic wide hero shot across an endless waste of rising floodwater, composed in portrait format. The lone colossal ark rides the centre of the frame, its stylized sculpted ribs and sealed dark hull carved into soft rounded shapes, dwarfed by the heaving sea. Churning waves roll in simplified tactile forms with frothy stylized crests and translucent spray, sweeping diagonally through the lower frame, and an enormous shaft of storm light breaks through the churning overcast in the upper third. Towering indigo storm clouds loom behind, veined with distant lightning, and heavy rain hangs as fine volumetric haze across the water. Cold blue storm light strikes from behind the vessel while warm amber lantern glow leaks from one high window, granting the shadows a gentle warm colour. The palette is deep indigo, slate and cold silver with a single warm accent, and the composition keeps a clean bold silhouette of the ark against the sky. ",
-      "references": [
-        { "kind": "hero", "slug": "hero-04b-the-deluge-v2", "name": "The Deluge — Fountains of the Deep", "path": "../promotion-sheet/hero-04b-the-deluge-v2.png", "role": "hero unit — the ark riding the deluge under the storm" },
-        { "kind": "place", "slug": "place-06-the-open-waste-of-floodwaters", "name": "The Open Waste of Floodwaters", "path": "../places/place-06-the-open-waste-of-floodwaters.png", "role": "place — the endless floodwater and storm sky" }
-      ],
-      "videoPrompt": "A wide shot on a 35mm lens pushes slowly toward the ark as the sea heaves beneath it, great sculpted waves rolling up and breaking into pale froth against its hull. The vessel rises and settles with each swell, its wet timbers streaming, and the single high window keeps its faint amber glow through the grey. Rain sheets across the frame in visible curtains and the storm light shaft in the upper third brightens and widens. A fork of lightning flares inside the cloud bank, and for a beat the whole sea is lit silver before the thunder rolls through. The camera holds steady on the ark's silhouette, keeping its proportions, the sealed hull and the cold palette consistent from the first frame. Audio is the roar of torrential rain, deep rolling thunder, heavy waves slamming timber and low wind, with no music."
-    },
-    {
-      "id": "seg-10",
-      "index": 10,
-      "slug": "seg-10-the-spirit-over-the-waters",
-      "title": "The Spirit Over the Waters",
-      "act": "Act II — Scene 4: The Receding Waters",
-      "beat": "The Holy Spirit hovers over the deep, as at the first creation.",
-      "startSeconds": 11.25,
-      "endSeconds": 12.5,
-      "startFramePrompt": "An ethereal medium hero shot of a luminous white dove hovering above a waste of floodwater, composed in portrait format. The dove dominates the upper centre of the frame with its wings fully spread, built from caricatured appealing proportions, simplified sculpted feather clumps with smooth rounded edges and large dark expressive eyes catching glossy highlights; a gentle halo of light wraps its breast and wing tips. Far below in the lower third the sea churns in simplified tactile wave forms with pale froth, and the dark distant shape of the ark rides the swell near the horizon. Heavy rain falls as fine volumetric haze and cold blue storm light rakes the water, while a soft holy key light pours down from directly overhead, rimming the bird's feathers in amber and cool blue. Deep indigo, slate and cold silver palette with the dove as the single bright accent against the gloom. ",
-      "references": [
-        { "kind": "hero", "slug": "hero-01-precious-holy-spirit-dove", "name": "The Precious Sweet Holy Spirit (as Dove)", "path": "../promotion-sheet/hero-01-precious-holy-spirit-dove.png", "role": "hero unit — the luminous dove, the Holy Spirit" },
-        { "kind": "hero", "slug": "hero-04b-the-deluge-v2", "name": "The Deluge — Fountains of the Deep", "path": "../promotion-sheet/hero-04b-the-deluge-v2.png", "role": "hero unit — the stormed sea and the distant ark" },
-        { "kind": "place", "slug": "place-06-the-open-waste-of-floodwaters", "name": "The Open Waste of Floodwaters", "path": "../places/place-06-the-open-waste-of-floodwaters.png", "role": "place — the open floodwaters below the bird" }
-      ],
-      "videoPrompt": "An ethereal medium shot on a 35mm lens holds just below the hovering dove as its wings beat in slow, deep strokes, each downbeat pushing a ring of light outward through the rain. Its feathers ruffle and settle, its head turns slowly to look down at the water, and the glow around its breast pulses gently brighter and softer. Below, the sea keeps heaving and spray lifts from the crests, drifting up through the frame as the rain thins slightly. The camera drifts in a very slow rise so the bird stays framed against the storm, keeping the dove's sculpted plumage, its halo and the cold palette completely unchanged. Audio is a soft hollow wind, distant waves and falling rain, with a single sustained low choral tone underneath and no music."
-    },
-    {
-      "id": "seg-11",
-      "index": 11,
-      "slug": "seg-11-the-olive-leaf",
-      "title": "The Olive Leaf",
-      "act": "Act II — Scene 5: The Dove and the Promise",
-      "beat": "The first sign of new life — hope returns in a bird's beak.",
-      "startSeconds": 12.5,
-      "endSeconds": 13.75,
-      "startFramePrompt": "An intimate medium close-up inside the timber hold of the ark, composed in portrait format. A white dove alights on Noah's outstretched forearm, gripping his wrist with small rounded feet and holding a fresh green olive leaf crosswise in its beak; the bird dominates the frame with caricatured appealing proportions, soft rounded sculpted plumage and large glossy expressive eyes catching bright highlights. Below it Noah's weathered hand and the rough hem of his undyed wool sleeve anchor the gesture. Behind them the ark's heavy sculpted gopher-wood ribs arch overhead in soft rounded beams with tactile grain, stout pegs and dark pitch seams, and long rows of simplified wooden stalls and rope-hung fodder nets recede into deep brown shadow. A single shaft of golden sunlight spears down from a high hatch, dust motes swimming in the beam and warm volumetric haze filling the rafters. Deep brown shadows keep gentle warm colour while cool blue leaks through the plank gaps. ",
-      "references": [
-        { "kind": "hero", "slug": "hero-05-the-dove-and-the-olive-leaf", "name": "The Dove Returns with the Olive Leaf", "path": "../promotion-sheet/hero-05-the-dove-and-the-olive-leaf.png", "role": "hero unit — the dove with the olive leaf on Noah's forearm" },
-        { "kind": "character-face", "slug": "noah-weathered-patriarch", "name": "Noah", "path": "../characters/faces/noah-weathered-patriarch.png", "role": "character face — Noah receiving the dove" },
-        { "kind": "character-clothes", "slug": "clothes-noah-weathered-patriarch", "name": "Noah — work clothes", "path": "../characters/clothes/clothes-noah-weathered-patriarch.png", "role": "character clothes — the undyed wool sleeve and apron in frame" },
-        { "kind": "place", "slug": "place-05-the-ark-interior-timber-hold", "name": "The Ark Interior — The Timber Hold", "path": "../places/place-05-the-ark-interior-timber-hold.png", "role": "place — the timber hold, light shaft and stalls" }
-      ],
-      "videoPrompt": "An intimate medium close-up on a 35mm lens holds on the outstretched forearm as the dove settles its wings against its body, shifting its grip twice and steadying itself. The green olive leaf trembles in its beak, and the bird tilts its head to look up along the arm toward the face off-frame above. Noah's weathered hand stays rock-steady, fingers opening a fraction as he exhales, and dust motes drift slowly through the golden shaft of light behind them. The camera creeps in a fraction on a slow dolly, ending tight on the leaf and the bird's glossy eye, keeping the dove's plumage, Noah's sleeve and the warm timber interior consistent from the first frame. Audio is a soft rustle of feathers, a quiet human breath, the creak of the hull and low dripping water somewhere in the hold, with no music."
-    },
-    {
-      "id": "seg-12",
-      "index": 12,
-      "slug": "seg-12-rest-on-ararat",
-      "title": "Rest on Ararat",
-      "act": "Act II — Scene 4: The Receding Waters",
-      "beat": "The waters withdraw; the ark comes to rest.",
-      "startSeconds": 13.75,
-      "endSeconds": 15.0,
-      "startFramePrompt": "A majestic wide landscape shot of jagged mountain peaks breaking free of receding floodwaters, composed in portrait format. In the centre middle distance the great ark rests wedged on a rocky shoulder, its sculpted wooden hull simplified into bold rounded forms and glistening wet. Layered mountain ridges recede in clean sculpted silhouettes, their wet stone surfaces reflecting the sky, and thin veils of mist cling in the valleys below; a few stylized olive saplings cling to a slope in the foreground with leaves beaded with water. Cool early-morning light breaks from the upper right, rimming the peaks in pale gold, while a soft rainbow haze of drifting spray hangs in the air and warm bounce light lifts the shaded rock faces. The palette is pale slate-blue, wet stone grey and soft gold, with the dark ark as a clean bold silhouette against the mist. ",
-      "references": [
-        { "kind": "hero", "slug": "hero-02-the-ark-on-the-desert-ridge", "name": "The Ark — A Sleeping Leviathan of Wood", "path": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png", "role": "hero unit — the ark at rest on the rock shoulder" },
-        { "kind": "place", "slug": "place-07-the-mountains-of-ararat", "name": "The Mountains of Ararat", "path": "../places/place-07-the-mountains-of-ararat.png", "role": "place — the peaks, mist and olive saplings of Ararat" }
-      ],
-      "videoPrompt": "A majestic wide shot on a 35mm lens holds on the mountainside as the last of the floodwater drains away below the ridge, sheets of it sliding off the wet rock and vanishing into the mist. The ark settles a fraction lower on its shoulder with a long low groan of timber, and water streams from its hull in thin ropes. Veils of mist drift slowly across the valleys and lift as the pale gold morning light from the upper right grows and warms the peaks. The camera performs a very slow tilt up from the olive saplings in the foreground to the ark and the ridgeline, keeping the vessel's shape, the wet stone textures and the cool palette unchanged. Audio is trickling and draining water, a deep timber groan, a thin high mountain wind and distant birdsong, with no music."
-    },
-    {
-      "id": "seg-13",
-      "index": 13,
-      "slug": "seg-13-the-covenant-of-the-rain",
-      "title": "The Covenant of the Rain",
-      "act": "Act III — Scene 6: The New World",
-      "beat": "The rainbow: the covenant set in the clouds over a renewed world.",
-      "startSeconds": 15.0,
-      "endSeconds": 16.25,
-      "startFramePrompt": "A sweeping wide hero shot of a lush green valley freshly emerged from the flood, crowned by a brilliant rainbow arching across a clearing sky, composed in portrait format. Rounded green hills roll away in soft sculpted forms, threaded by a bright silver stream and dotted with simplified sculpted trees and wet boulder outcrops. In the lower third Noah, the weathered patriarch in his oatmeal linen tunic, dark-brown leather apron and olive-green cloak, stands with Naamah, the strong-boned matriarch in a dusty-rose head wrap, sand-beige under-tunic and oatmeal shrug shawl, their hands clasped, both lifted small in the vast landscape; a scatter of stylized animals spills across the greening grass around them. The rainbow sweeps from horizon to horizon in smooth saturated bands glowing against soft luminous clouds. Clean post-storm sunlight breaks from the upper left, casting long soft shadows, warm bounce light lifting the sodden earth, and luminous volumetric haze drifting through the valley. ",
-      "references": [
-        { "kind": "hero", "slug": "hero-06-the-rainbow-covenant", "name": "The Covenant of the Rain", "path": "../promotion-sheet/hero-06-the-rainbow-covenant.png", "role": "hero unit — the rainbow covenant over the renewed valley" },
-        { "kind": "character-face", "slug": "noah-weathered-patriarch", "name": "Noah", "path": "../characters/faces/noah-weathered-patriarch.png", "role": "character face — Noah standing in the covenant" },
-        { "kind": "character-clothes", "slug": "clothes-noah-weathered-patriarch", "name": "Noah — work clothes", "path": "../characters/clothes/clothes-noah-weathered-patriarch.png", "role": "character clothes — tunic, apron, olive cloak" },
-        { "kind": "character-face", "slug": "naamah-protective-matriarch", "name": "Naamah", "path": "../characters/faces/naamah-protective-matriarch.png", "role": "character face — Naamah beside Noah" },
-        { "kind": "character-clothes", "slug": "clothes-naamah-matriarch", "name": "Naamah — the matriarch's outfit", "path": "../characters/clothes/clothes-naamah-matriarch.png", "role": "character clothes — head wrap, under-tunic, shrug shawl" },
-        { "kind": "place", "slug": "place-08-the-valley-of-the-rainbow", "name": "The Valley of the Rainbow — The New World", "path": "../places/place-08-the-valley-of-the-rainbow.png", "role": "place — the green valley, stream and rainbow sky" }
-      ],
-      "videoPrompt": "A sweeping wide shot on a 35mm lens rises slowly through the valley as the rainbow brightens band by band against the clearing clouds, its colours intensifying across the whole sky. Below, Noah and Naamah lift their faces and turn to look up, their clasped hands tightening, their cloaks and shawls stirring in the fresh breeze. Around them the animals spill across the wet grass, a lamb bolting a few steps and a pair of birds lifting off, and steam rises from the sodden earth into the light. The camera cranes gently upward and settles with the rainbow filling the upper frame, keeping both faces, their garments and the green palette consistent from the first frame. Audio is a fresh breeze through wet grass, soft animal calls, a trickle of running water and a warm sustained musical swell, with no dialogue."
-    },
-    {
-      "id": "seg-14",
-      "index": 14,
-      "slug": "seg-14-the-promise-carried-up",
-      "title": "The Promise Carried Up",
-      "act": "Act III — Scene 6: The New World",
-      "beat": "Closing beat — the dove rises into the rainbow; the sign is given.",
-      "startSeconds": 16.25,
-      "endSeconds": 17.5,
-      "startFramePrompt": "A luminous medium-wide shot of a white dove rising through the air toward a brilliant rainbow over a green valley, composed in portrait format. The dove climbs through the centre of the frame with its wings fully spread, built from caricatured appealing proportions, simplified sculpted feather clumps with smooth rounded edges and large dark expressive eyes catching glossy highlights, a gentle halo of light wrapping its breast and wing tips. Below and behind it the valley falls away in soft sculpted green hills, a bright silver stream and tiny scattered animals, with the rainbow sweeping from horizon to horizon in smooth saturated bands behind the bird. Clean post-storm sunlight breaks from the upper left, backlighting the wings into translucent gold, warm bounce light lifting the sodden earth far below, and luminous volumetric haze drifting through the air. Bright, hopeful palette of saturated rainbow colour, fresh green and pale gold with the dove as the clean bright silhouette. ",
-      "references": [
-        { "kind": "hero", "slug": "hero-01-precious-holy-spirit-dove", "name": "The Precious Sweet Holy Spirit (as Dove)", "path": "../promotion-sheet/hero-01-precious-holy-spirit-dove.png", "role": "hero unit — the dove ascending into the rainbow" },
-        { "kind": "hero", "slug": "hero-06-the-rainbow-covenant", "name": "The Covenant of the Rain", "path": "../promotion-sheet/hero-06-the-rainbow-covenant.png", "role": "hero unit — the rainbow covenant and the renewed valley" },
-        { "kind": "place", "slug": "place-08-the-valley-of-the-rainbow", "name": "The Valley of the Rainbow — The New World", "path": "../places/place-08-the-valley-of-the-rainbow.png", "role": "place — the green valley below the ascending bird" }
-      ],
-      "videoPrompt": "A luminous medium-wide shot on a 35mm lens follows the dove upward as it climbs with strong steady wingbeats, rising through the frame toward the arch of the rainbow. The bands of colour ripple and deepen as the bird passes in front of them, its feathers glowing translucent against the light and its small dark eye blinking once. Far below the valley shrinks away, the stream flashing silver and the animals reduced to specks. The camera cranes up with the bird and then eases into a hold, letting the dove settle into a final hovering beat against the rainbow, keeping its sculpted plumage, halo and the bright hopeful palette unchanged. Audio is a soft rush of wings, a warm rising musical swell and open sky wind, with no dialogue."
-    }
+  "video": {
+   "resolution": "576 x 1024",
+   "seconds": 1.5,
+   "steps": 10,
+   "mode": "image-to-video",
+   "skill": "./skills/video-ltx2.5/video-skill.md"
+  }
+ },
+ "referenceLibrary": {
+  "heroUnits": [
+   {
+    "slug": "hero-01-precious-holy-spirit-dove",
+    "title": "The Precious Sweet Holy Spirit (as Dove)",
+    "file": "hero-01-precious-holy-spirit-dove.png",
+    "path": "../promotion-sheet/hero-01-precious-holy-spirit-dove.png"
+   },
+   {
+    "slug": "hero-02-the-ark-on-the-desert-ridge",
+    "title": "The Ark — A Sleeping Leviathan of Wood",
+    "file": "hero-02-the-ark-on-the-desert-ridge.png",
+    "path": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png"
+   },
+   {
+    "slug": "hero-03-the-gathering-at-dusk",
+    "title": "The Gathering of the Pairs",
+    "file": "hero-03-the-gathering-at-dusk.png",
+    "path": "../promotion-sheet/hero-03-the-gathering-at-dusk.png"
+   },
+   {
+    "slug": "hero-04b-the-deluge-v2",
+    "title": "The Deluge — Fountains of the Deep",
+    "file": "hero-04b-the-deluge-v2.png",
+    "path": "../promotion-sheet/hero-04b-the-deluge-v2.png"
+   },
+   {
+    "slug": "hero-05-the-dove-and-the-olive-leaf",
+    "title": "The Dove Returns with the Olive Leaf",
+    "file": "hero-05-the-dove-and-the-olive-leaf.png",
+    "path": "../promotion-sheet/hero-05-the-dove-and-the-olive-leaf.png"
+   },
+   {
+    "slug": "hero-06-the-rainbow-covenant",
+    "title": "The Covenant of the Rain",
+    "file": "hero-06-the-rainbow-covenant.png",
+    "path": "../promotion-sheet/hero-06-the-rainbow-covenant.png"
+   }
+  ],
+  "characters": [
+   {
+    "slug": "noah-weathered-patriarch",
+    "name": "Noah",
+    "face": "../characters/faces/noah-weathered-patriarch.png",
+    "clothes": "../characters/clothes/clothes-noah-weathered-patriarch.png"
+   },
+   {
+    "slug": "naamah-protective-matriarch",
+    "name": "Naamah",
+    "face": "../characters/faces/naamah-protective-matriarch.png",
+    "clothes": "../characters/clothes/clothes-naamah-matriarch.png"
+   },
+   {
+    "slug": "shem-methodical-firstborn",
+    "name": "Shem",
+    "face": "../characters/faces/shem-methodical-firstborn.png",
+    "clothes": "../characters/clothes/clothes-shem-master-builder.png"
+   },
+   {
+    "slug": "ham-restless-skeptic",
+    "name": "Ham",
+    "face": "../characters/faces/ham-restless-skeptic.png",
+    "clothes": "../characters/clothes/clothes-ham-restless-son.png"
+   },
+   {
+    "slug": "japheth-gentle-youngest",
+    "name": "Japheth",
+    "face": "../characters/faces/japheth-gentle-youngest.png",
+    "clothes": "../characters/clothes/clothes-japheth-gentle-shepherd.png"
+   },
+   {
+    "slug": "miriam-steadfast-wife",
+    "name": "Miriam",
+    "face": "../characters/faces/miriam-steadfast-wife.png",
+    "clothes": "../characters/clothes/clothes-miriam-wife-of-shem.png"
+   },
+   {
+    "slug": "keturah-warm-hearted-wife",
+    "name": "Keturah",
+    "face": "../characters/faces/keturah-warm-hearted-wife.png",
+    "clothes": "../characters/clothes/clothes-keturah-wife-of-ham.png"
+   },
+   {
+    "slug": "zara-quiet-brave-wife",
+    "name": "Zara",
+    "face": "../characters/faces/zara-quiet-brave-wife.png",
+    "clothes": "../characters/clothes/clothes-zara-wife-of-japheth.png"
+   },
+   {
+    "slug": "bala-mocking-townsman",
+    "name": "Bala",
+    "face": "../characters/faces/bala-mocking-townsman.png",
+    "clothes": "../characters/clothes/clothes-bala-townsman.png"
+   },
+   {
+    "slug": "eldad-jeering-townsman",
+    "name": "Eldad",
+    "face": "../characters/faces/eldad-jeering-townsman.png",
+    "clothes": "../characters/clothes/clothes-eldad-townsmann.png"
+   }
+  ],
+  "places": [
+   {
+    "slug": "place-01-arid-valley-the-desert-ridge",
+    "title": "The Desert Ridge — The Arid Valley",
+    "path": "../places/place-01-arid-valley-the-desert-ridge.png"
+   },
+   {
+    "slug": "place-02-the-dried-riverbed-and-dry-wells",
+    "title": "The Dried Riverbed & Dry Wells",
+    "path": "../places/place-02-the-dried-riverbed-and-dry-wells.png"
+   },
+   {
+    "slug": "place-03-the-distant-city-walls",
+    "title": "The Distant City Walls of the Valley",
+    "path": "../places/place-03-the-distant-city-walls.png"
+   },
+   {
+    "slug": "place-04-the-boarding-plain-at-dusk",
+    "title": "The Boarding Plain at Dusk",
+    "path": "../places/place-04-the-boarding-plain-at-dusk.png"
+   },
+   {
+    "slug": "place-05-the-ark-interior-timber-hold",
+    "title": "The Ark Interior — The Timber Hold",
+    "path": "../places/place-05-the-ark-interior-timber-hold.png"
+   },
+   {
+    "slug": "place-06-the-open-waste-of-floodwaters",
+    "title": "The Open Waste of Floodwaters",
+    "path": "../places/place-06-the-open-waste-of-floodwaters.png"
+   },
+   {
+    "slug": "place-07-the-mountains-of-ararat",
+    "title": "The Mountains of Ararat",
+    "path": "../places/place-07-the-mountains-of-ararat.png"
+   },
+   {
+    "slug": "place-08-the-valley-of-the-rainbow",
+    "title": "The Valley of the Rainbow — The New World",
+    "path": "../places/place-08-the-valley-of-the-rainbow.png"
+   }
   ]
+ },
+ "segments": [
+  {
+   "id": "seg-01",
+   "index": 1,
+   "slug": "seg-01-the-valley-without-rain",
+   "title": "The Valley Without Rain",
+   "act": "Act I — Scene 1: The Desert Ridge",
+   "beat": "Open on a land with no water and an impossible wooden skeleton — the Holy Spirit watches.",
+   "startSeconds": 0,
+   "endSeconds": 1.25,
+   "startFramePrompt": "A sweeping vertical wide establishing shot of a vast arid valley under a bleached white sky, composed in portrait format. Cracked, dust-choked earth spreads in bold simplified sculpted plates from the bottom of the frame toward a hazy horizon, and not a drop of water is anywhere in sight. In the left middle ground the colossal ribbed skeleton of a gopher-wood ark rises from the valley floor, its curved timbers and layered planks built as soft rounded sculpted forms with tactile weathered wood grain, dark glossy pitch seams and stout round pegs, ringed by slender bamboo scaffolding that bristles along its flank like fine ribs. On the highest walkway a small weathered patriarch stands with one hand braced on a fresh timber, a heavy mallet hanging at his side, dwarfed by the vessel he is building. In the upper third, perched on a scaffold crossbeam, a single luminous white dove sits with folded wings, its plumage built from simplified sculpted feather clumps and its dark eye catching one glossy highlight. A relentless high sun strikes from the upper left, raking long soft shadows toward the camera while warm bounce light lifts the shaded underside of the hull and warm airborne dust glows in wide volumetric shafts between the structures. Muted terracotta, bone and dusty-gold palette with a clean bold silhouette against the pale sky. ",
+   "references": [
+    {
+     "kind": "hero",
+     "slug": "hero-02-the-ark-on-the-desert-ridge",
+     "name": "The Ark — A Sleeping Leviathan of Wood",
+     "path": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png",
+     "role": "hero unit — the colossal gopher-wood ark on the desert ridge"
+    },
+    {
+     "kind": "hero",
+     "slug": "hero-01-precious-holy-spirit-dove",
+     "name": "The Precious Sweet Holy Spirit (as Dove)",
+     "path": "../promotion-sheet/hero-01-precious-holy-spirit-dove.png",
+     "role": "hero unit — the luminous white dove perched above the work site"
+    },
+    {
+     "kind": "place",
+     "slug": "place-01-arid-valley-the-desert-ridge",
+     "name": "The Desert Ridge — The Arid Valley",
+     "path": "../places/place-01-arid-valley-the-desert-ridge.png",
+     "role": "place — the cracked valley and the ark scaffolding"
+    },
+    {
+     "kind": "character-face",
+     "slug": "noah-weathered-patriarch",
+     "name": "Noah",
+     "path": "../characters/faces/noah-weathered-patriarch.png",
+     "role": "character face — Noah, the small figure on the high walkway"
+    },
+    {
+     "kind": "character-clothes",
+     "slug": "clothes-noah-weathered-patriarch",
+     "name": "Noah — work clothes",
+     "path": "../characters/clothes/clothes-noah-weathered-patriarch.png",
+     "role": "character clothes — tunic, leather apron and olive cloak read at distance"
+    }
+   ],
+   "videoPrompt": "Shot as a slow vertical crane lift on a 35mm cinematic lens, starting low on the cracked valley floor and rising past the towering gopher-wood ribs of the half-built ark into the bleached sky. Heat shimmer ripples across the dust-choked ground, fine grit drifts sideways on a dry wind, and the bamboo scaffolding creaks faintly as the camera climbs past it, and the small figure on the high walkway shifts his weight and lifts his chin toward the horizon. High in the upper frame the white dove perched on the crossbeam turns its head slowly toward the horizon, blinks once, then settles its folded wings tighter against its body. The camera eases into a gentle hold as the bird's sculpted feathers ruffle in the hot breeze, keeping the dove's identity, the ark's warm ochre timber and the dusty palette completely unchanged. Audio is dry desert wind, a low wooden creak from the scaffolding and three distant mallet thuds carrying across the valley, with no music."
+  },
+  {
+   "id": "seg-02",
+   "index": 2,
+   "slug": "seg-02-the-builders-mallet",
+   "title": "The Builder's Mallet",
+   "act": "Act I — Scene 1: The Desert Ridge",
+   "beat": "Noah drives the peg: faith as plain, repetitive labour.",
+   "startSeconds": 1.25,
+   "endSeconds": 2.5,
+   "startFramePrompt": "An upward-looking medium shot from the valley floor toward high timber scaffolding on the flank of the colossal half-built ark, composed in portrait format. Noah, a weathered patriarch in his later years with a thick silver-streaked beard braided loosely at the chin, deep-set eyes beneath heavy brows and a coarse undyed wool mantle, stands braced on the walkway in the upper two thirds of the frame with both hands wrapped around the shaft of a heavy wooden mallet raised above his right shoulder. He wears his working clothes: an oatmeal linen tunic with a deep V-neck and rolled sleeves, a heavy dark-brown leather apron hung on shoulder straps with a frayed hemp rope tie, and cross-strap leather sandals. A fat wooden peg waits upright in a joint of gopher-wood beams beside his boots. The ark's curved ribs and layered planks fill the left of the frame as soft rounded sculpted forms with tactile grain and dark pitch seams, while bleached sky and drifting dust haze open to the right. Hard high sunlight from the upper left rims Noah's shoulders and beard in gold, and warm bounce light lifts the shaded timber beneath the walkway. ",
+   "references": [
+    {
+     "kind": "hero",
+     "slug": "hero-02-the-ark-on-the-desert-ridge",
+     "name": "The Ark — A Sleeping Leviathan of Wood",
+     "path": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png",
+     "role": "hero unit — the ark's ribbed hull and scaffolding"
+    },
+    {
+     "kind": "character-face",
+     "slug": "noah-weathered-patriarch",
+     "name": "Noah",
+     "path": "../characters/faces/noah-weathered-patriarch.png",
+     "role": "character face — Noah's weathered patriarch features"
+    },
+    {
+     "kind": "character-clothes",
+     "slug": "clothes-noah-weathered-patriarch",
+     "name": "Noah — work clothes",
+     "path": "../characters/clothes/clothes-noah-weathered-patriarch.png",
+     "role": "character clothes — oatmeal tunic, leather apron, olive cloak"
+    },
+    {
+     "kind": "place",
+     "slug": "place-01-arid-valley-the-desert-ridge",
+     "name": "The Desert Ridge — The Arid Valley",
+     "path": "../places/place-01-arid-valley-the-desert-ridge.png",
+     "role": "place — the valley work site"
+    }
+   ],
+   "videoPrompt": "A low-angle medium shot on a 35mm lens looking up along the ark's flank as Noah drives the mallet down twice in a slow, steady rhythm, the heavy head striking the peg with a deep wooden crack each time. Dust puffs out of the joint on every blow and drifts down past the scaffolding, and the timber walkway flexes slightly under his weight. Between strikes his shoulders rise and fall with a long breath and his jaw sets; a strand of his silver beard lifts in the dry breeze. The camera creeps forward in a slow dolly-in, ending tight on his hands and the peg as it seats flush, keeping his face, mantle, apron and the warm ochre timber completely consistent. Audio is two heavy mallet thuds, the creak and settle of gopher-wood, dry wind through the scaffolding and distant voices below, with no music."
+  },
+  {
+   "id": "seg-03",
+   "index": 3,
+   "slug": "seg-03-pitch-and-pulley",
+   "title": "Pitch and Pulley",
+   "act": "Act I — Scene 1: The Desert Ridge",
+   "beat": "Shem and Japheth seal the seams — the quiet, unglamorous obedience.",
+   "startSeconds": 2.5,
+   "endSeconds": 3.75,
+   "startFramePrompt": "A medium-wide three-quarter shot of two young men hauling a rope-and-pulley bucket of dark boiling pitch up the flank of the colossal half-built ark, composed in portrait format. On the left Shem, the methodical eldest son in his early thirties with a calm even-featured face, close-cropped dark beard and a strip of undyed linen tied across his brow, leans back against the rope with both fists wrapped around it; he wears a cream linen tunic with a leather-laced throat, a tan builder's apron with stitched tool pockets and a wide red-brown woven sash. On the right Japheth, the slender youngest son with sandy curls, freckles and wide open eyes, braces his feet and pulls alongside him in a soft sage-green robe under a cream sheepskin-fleece vest with a braided rope belt. Between them a heavy iron bucket swings on the pulley, brimming with black pitch, thick steam curling off its surface. Behind them the ark's layered planks and stout pegs rise as soft rounded sculpted forms, with warm dust haze and bleached sky beyond. Hard midday sun from the upper left carves clean shadows across their arms while warm bounce light lifts the shaded timber. ",
+   "references": [
+    {
+     "kind": "hero",
+     "slug": "hero-02-the-ark-on-the-desert-ridge",
+     "name": "The Ark — A Sleeping Leviathan of Wood",
+     "path": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png",
+     "role": "hero unit — the ark hull being sealed"
+    },
+    {
+     "kind": "character-face",
+     "slug": "shem-methodical-firstborn",
+     "name": "Shem",
+     "path": "../characters/faces/shem-methodical-firstborn.png",
+     "role": "character face — Shem, eldest son"
+    },
+    {
+     "kind": "character-clothes",
+     "slug": "clothes-shem-master-builder",
+     "name": "Shem — builder's kit",
+     "path": "../characters/clothes/clothes-shem-master-builder.png",
+     "role": "character clothes — apron, tool belt, head wrap"
+    },
+    {
+     "kind": "character-face",
+     "slug": "japheth-gentle-youngest",
+     "name": "Japheth",
+     "path": "../characters/faces/japheth-gentle-youngest.png",
+     "role": "character face — Japheth, youngest son"
+    },
+    {
+     "kind": "character-clothes",
+     "slug": "clothes-japheth-gentle-shepherd",
+     "name": "Japheth — shepherd's kit",
+     "path": "../characters/clothes/clothes-japheth-gentle-shepherd.png",
+     "role": "character clothes — sage robe, fleece vest, rope belt"
+    },
+    {
+     "kind": "place",
+     "slug": "place-01-arid-valley-the-desert-ridge",
+     "name": "The Desert Ridge — The Arid Valley",
+     "path": "../places/place-01-arid-valley-the-desert-ridge.png",
+     "role": "place — the ark flank and work site"
+    }
+   ],
+   "videoPrompt": "A medium-wide three-quarter shot on a 35mm lens holds steady as the two brothers haul the pitch bucket hand over hand up the ark's flank, the rope creaking and slipping through their palms in short rhythmic pulls. The bucket rises past frame, thick black pitch sloshing and steaming, and a ribbon of vapour curls up into the sunlight. Shem keeps his eyes on the rope and only nods once; Japheth glances up at the rising bucket, his mouth tightening with effort, then plants his heels and pulls again. The camera drifts slowly upward with the bucket in a gentle tilt, keeping both men's faces, tunics, aprons and the ark's timber completely consistent from the first frame. Audio is a rasping rope, a squealing pulley wheel, the wet slosh of hot pitch, dry wind and the faint clatter of the work site below, with no music."
+  },
+  {
+   "id": "seg-04",
+   "index": 4,
+   "slug": "seg-04-the-skeptic-in-the-shade",
+   "title": "The Skeptic in the Shade",
+   "act": "Act I — Scene 1: The Desert Ridge",
+   "beat": "Ham's doubt: the world as it is versus a sea that does not exist.",
+   "startSeconds": 3.75,
+   "endSeconds": 5.0,
+   "startFramePrompt": "A medium close-up of Ham seated on a wooden crate in the slanted shade of the ark's ribs, composed in portrait format. He is a broad-shouldered man in his late twenties with a restless handsome face, dark tousled hair, short stubble and sharp evaluating eyes; he leans forward with one elbow on his knee, dragging a worn iron file down the teeth of a long saw laid across his thigh. He wears a dark charcoal sleeveless linen tunic with a raw frayed hem, a brown leather cross-strap chest harness with buckles, a soft grey neck scarf, leather wrist wraps and grey wool trousers with fringed cuffs. Behind his shoulder the ark's curved timbers fall away into shadow, and far off to the right, softened by warm dust haze, the rose-and-ochre walls and squat towers of the distant city shimmer in the heat. Hard afternoon sunlight from the upper left cuts a bright wedge across his forearm and the saw blade, while the shade he sits in keeps cool blue-grey tones and a warm bounce of colour on his cheek. ",
+   "references": [
+    {
+     "kind": "hero",
+     "slug": "hero-02-the-ark-on-the-desert-ridge",
+     "name": "The Ark — A Sleeping Leviathan of Wood",
+     "path": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png",
+     "role": "hero unit — the ark ribs casting the shade"
+    },
+    {
+     "kind": "character-face",
+     "slug": "ham-restless-skeptic",
+     "name": "Ham",
+     "path": "../characters/faces/ham-restless-skeptic.png",
+     "role": "character face — Ham, restless skeptic"
+    },
+    {
+     "kind": "character-clothes",
+     "slug": "clothes-ham-restless-son",
+     "name": "Ham — the restless son's outfit",
+     "path": "../characters/clothes/clothes-ham-restless-son.png",
+     "role": "character clothes — charcoal sleeveless tunic, harness, wraps"
+    },
+    {
+     "kind": "place",
+     "slug": "place-01-arid-valley-the-desert-ridge",
+     "name": "The Desert Ridge — The Arid Valley",
+     "path": "../places/place-01-arid-valley-the-desert-ridge.png",
+     "role": "place — the ark work site in the valley"
+    },
+    {
+     "kind": "place",
+     "slug": "place-03-the-distant-city-walls",
+     "name": "The Distant City Walls of the Valley",
+     "path": "../places/place-03-the-distant-city-walls.png",
+     "role": "place — the far city walls Ham stares toward"
+    }
+   ],
+   "videoPrompt": "A slow dolly-in on a 35mm lens holds on Ham in the ark's shade as he drags the file down the saw teeth three times, each stroke ending with a small metallic rasp and a flick of his wrist. Fine sawdust drifts off the blade into the hot air. On the third stroke he stops, lifts his head and looks off toward the distant city walls; his eyes narrow, his jaw tightens and he lets out a short breath through his nose, then drops his gaze back to the saw. The camera settles tighter on his face as a bead of sweat runs at his temple, keeping his features, stubble, harness and charcoal tunic unchanged. Audio is the rasp of the file on steel, dry wind moving through the scaffolding, faint hammering behind him and a thin buzzing of insects, with no music."
+  },
+  {
+   "id": "seg-05",
+   "index": 5,
+   "slug": "seg-05-the-laughingstock",
+   "title": "The Laughingstock",
+   "act": "Act I — Scene 1: The Desert Ridge",
+   "beat": "The corrupt society mocks the work of faith.",
+   "startSeconds": 5.0,
+   "endSeconds": 6.25,
+   "startFramePrompt": "A medium-wide two-shot of two wealthy townsmen standing at the dusty perimeter of the ark work site, composed in portrait format. On the left Bala, a prosperous self-satisfied man in his fifties with a heavy-jawed face, an oiled grey-streaked beard and hooded confident eyes, stands chest out with one hand raised to point off-frame; he wears a deep-teal dyed tunic with gold embroidered trim, a wide patterned sash, layered bronze neck rings and a fine brushed-wool skirt. On the right Eldad, a dapper smug man in his forties with a narrow well-kept face, a neatly trimmed moustache and one eyebrow lifted, folds his arms in a rust-orange tunic with dark geometric embroidery, a heavy bronze belt buckle and an ochre wrap sash. Behind them a small crowd of simplified robed townsfolk gathers in silhouette, and the enormous dark hull of the half-built ark rises across the background. Warm afternoon sunlight rakes in from the right, glowing on their shoulders and jewellery, throwing long soft shadows across the dust while warm bounce light fills the shaded folds. ",
+   "references": [
+    {
+     "kind": "hero",
+     "slug": "hero-02-the-ark-on-the-desert-ridge",
+     "name": "The Ark — A Sleeping Leviathan of Wood",
+     "path": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png",
+     "role": "hero unit — the ark looming behind the crowd"
+    },
+    {
+     "kind": "character-face",
+     "slug": "bala-mocking-townsman",
+     "name": "Bala",
+     "path": "../characters/faces/bala-mocking-townsman.png",
+     "role": "character face — Bala, the mocking townsman"
+    },
+    {
+     "kind": "character-clothes",
+     "slug": "clothes-bala-townsman",
+     "name": "Bala — city finery",
+     "path": "../characters/clothes/clothes-bala-townsman.png",
+     "role": "character clothes — teal tunic with gold trim, bronze jewellery"
+    },
+    {
+     "kind": "character-face",
+     "slug": "eldad-jeering-townsman",
+     "name": "Eldad",
+     "path": "../characters/faces/eldad-jeering-townsman.png",
+     "role": "character face — Eldad, the jeering townsman"
+    },
+    {
+     "kind": "character-clothes",
+     "slug": "clothes-eldad-townsmann",
+     "name": "Eldad — city wear",
+     "path": "../characters/clothes/clothes-eldad-townsmann.png",
+     "role": "character clothes — rust tunic with embroidery, ochre sash"
+    },
+    {
+     "kind": "place",
+     "slug": "place-03-the-distant-city-walls",
+     "name": "The Distant City Walls of the Valley",
+     "path": "../places/place-03-the-distant-city-walls.png",
+     "role": "place — the city these townsmen come from"
+    }
+   ],
+   "videoPrompt": "A medium-wide two-shot on a 35mm lens holds steady as Bala throws his head back and laughs, one arm sweeping out to point at the half-built ark, his brass rings flashing. Eldad smirks, lifts one eyebrow and leans toward him to mutter something, then both turn their heads to look at the vessel. Behind them the small crowd shifts and murmurs, a few shoulders shaking with laughter, dust lifting around their sandals. The camera pushes in a fraction and settles on the two men's faces as Bala's laugh fades into a dismissive wave, keeping their faces, jewellery, embroidered tunics and the ark's dark silhouette completely consistent. Audio is coarse male laughter, low murmuring townsfolk, a scuff of sandals on dust and dry wind, with no music."
+  },
+  {
+   "id": "seg-06",
+   "index": 6,
+   "slug": "seg-06-a-river-of-mud",
+   "title": "A River of Mud",
+   "act": "Act I — Scene 1: The Desert Ridge",
+   "beat": "The land itself testifies against the promise — no water for a hundred leagues.",
+   "startSeconds": 6.25,
+   "endSeconds": 7.5,
+   "startFramePrompt": "A low wide shot looking down the length of a parched riverbed that cuts through a bleached desert valley, composed in portrait format. The riverbed is a ribbon of cracked curling mud plates rendered as tactile simplified sculpted forms, with one last glossy puddle at the very centre of the frame. In the middle distance Ham, the restless middle son in a dark charcoal sleeveless tunic with a brown leather cross-strap harness and a grey neck scarf, crouches on the bank with both hands cupped around a fistful of dry cracked earth, his head bowed. Two stylized stone-ringed wells stand dry and empty on the far bank, their buckets tipped over and their ropes slack, and a lone withered tree leans across the empty channel with rounded boulders and sculpted thorn scrub in clean silhouette. Late-morning sun strikes from the upper left, cracking hard highlight across the mud plate edges while cool gentle blue sits in the deep shadowed undercuts and warm bounce light lifts the pale dust. Hazy volumetric heat shimmer drifts along the horizon, and high above it, small and pale against the bleached sky, a single white dove circles on still wings, its plumage simplified sculpted feather clumps catching one bright highlight. ",
+   "references": [
+    {
+     "kind": "hero",
+     "slug": "hero-01-precious-holy-spirit-dove",
+     "name": "The Precious Sweet Holy Spirit (as Dove)",
+     "path": "../promotion-sheet/hero-01-precious-holy-spirit-dove.png",
+     "role": "hero unit — the white dove circling above the parched valley"
+    },
+    {
+     "kind": "character-face",
+     "slug": "ham-restless-skeptic",
+     "name": "Ham",
+     "path": "../characters/faces/ham-restless-skeptic.png",
+     "role": "character face — Ham at the dry riverbed"
+    },
+    {
+     "kind": "character-clothes",
+     "slug": "clothes-ham-restless-son",
+     "name": "Ham — the restless son's outfit",
+     "path": "../characters/clothes/clothes-ham-restless-son.png",
+     "role": "character clothes — charcoal tunic, harness, neck scarf"
+    },
+    {
+     "kind": "place",
+     "slug": "place-02-the-dried-riverbed-and-dry-wells",
+     "name": "The Dried Riverbed & Dry Wells",
+     "path": "../places/place-02-the-dried-riverbed-and-dry-wells.png",
+     "role": "place — the parched riverbed, dry wells and heat shimmer"
+    }
+   ],
+   "videoPrompt": "A low wide shot on a 35mm lens creeps forward across the cracked mud plates toward Ham as he crouches on the bank, turning the clod of dry earth over in his hands. He crushes it slowly between his fingers and lets the dust sift down through them; the grains drift sideways on the heat shimmer. He rises to his feet, dusts his palms against his thighs, and stands looking down the empty riverbed, his shoulders dropping as he exhales. High overhead the white dove glides slowly across the bleached sky, tilting a wing without ever flapping, and drifts out of the top of the frame. The camera settles behind Ham, holding his silhouette against the bleached horizon while the heat haze ripples the distance, keeping his charcoal tunic, harness and features unchanged. Audio is a thin dry wind, the faint crumble of baked earth, a distant slack rope knocking against a stone well rim and one hollow bird call from above, with no music."
+  },
+  {
+   "id": "seg-07",
+   "index": 7,
+   "slug": "seg-07-the-gathering-at-dusk",
+   "title": "The Gathering at Dusk",
+   "act": "Act II — Scene 2: The Gathering",
+   "beat": "The pairs arrive; the family shepherds creation aboard.",
+   "startSeconds": 7.5,
+   "endSeconds": 8.75,
+   "startFramePrompt": "A medium-wide hero shot of a broad earth plain at dusk where pairs of calm animals converge on a long lowered wooden boarding ramp, composed in portrait format. In the lower foreground two lions walk quietly beside two gazelles and two wolves pace beside two sheep, all built with caricatured appealing proportions, soft rounded sculpted bodies and simplified sculpted fur clumps. On the ramp Japheth, the slender youngest son with sandy curls and freckles, walks with one hand resting on the head of a small lamb; he wears a soft sage-green linen robe with a leather-laced collar, a cream sheepskin-fleece vest, a braided rope belt and worn sandals. The ark's dark monolithic hull looms across the background, its planks glossy with backlit rim light and its open doorway glowing warm amber. The sky is a bruised violet twilight thick with floating golden dust and volumetric haze, while silhouetted birds spiral down through the upper frame. Low grazing light from the horizon rims every animal's back in gold and spills gentle warm colour into the shadows. ",
+   "references": [
+    {
+     "kind": "hero",
+     "slug": "hero-03-the-gathering-at-dusk",
+     "name": "The Gathering of the Pairs",
+     "path": "../promotion-sheet/hero-03-the-gathering-at-dusk.png",
+     "role": "hero unit — the pairs converging on the boarding ramp at dusk"
+    },
+    {
+     "kind": "hero",
+     "slug": "hero-02-the-ark-on-the-desert-ridge",
+     "name": "The Ark — A Sleeping Leviathan of Wood",
+     "path": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png",
+     "role": "hero unit — the ark hull and its amber-lit doorway"
+    },
+    {
+     "kind": "character-face",
+     "slug": "japheth-gentle-youngest",
+     "name": "Japheth",
+     "path": "../characters/faces/japheth-gentle-youngest.png",
+     "role": "character face — Japheth leading the animals aboard"
+    },
+    {
+     "kind": "character-clothes",
+     "slug": "clothes-japheth-gentle-shepherd",
+     "name": "Japheth — shepherd's kit",
+     "path": "../characters/clothes/clothes-japheth-gentle-shepherd.png",
+     "role": "character clothes — sage robe, fleece vest, rope belt"
+    },
+    {
+     "kind": "place",
+     "slug": "place-04-the-boarding-plain-at-dusk",
+     "name": "The Boarding Plain at Dusk",
+     "path": "../places/place-04-the-boarding-plain-at-dusk.png",
+     "role": "place — the dusk plain and the lowered boarding ramp"
+    }
+   ],
+   "videoPrompt": "A medium-wide shot on a 35mm lens holds low as the pairs of animals walk steadily toward the lowered boarding ramp, hooves and paws pressing soft prints into the dust in a slow unhurried procession. Japheth walks beside the small lamb with his palm resting on its head, stroking once, then lifts his face toward the glowing doorway and smiles faintly as the lamb trots ahead of him. Silhouetted birds spiral down through the violet sky and the golden dust drifts in long horizontal bands across the frame. The camera tracks gently forward and up the ramp, keeping the animals' sculpted fur, Japheth's face, sage robe and fleece vest, and the ark's amber-lit doorway consistent from the first frame. Audio is soft animal footfalls and breath, a low sheep bleat, faint wingbeats overhead and a warm evening breeze, with no music."
+  },
+  {
+   "id": "seg-08",
+   "index": 8,
+   "slug": "seg-08-the-sealing",
+   "title": "The Sealing",
+   "act": "Act II — Scene 3: The Sealing",
+   "beat": "The door closes; judgement and mercy in the same gesture.",
+   "startSeconds": 8.75,
+   "endSeconds": 10.0,
+   "startFramePrompt": "A dramatic medium shot of Noah standing in the open doorway of the colossal ark as the first storm breaks overhead, composed in portrait format. Noah, the weathered patriarch with his silver-streaked braided beard and deep-set eyes, fills the doorway with one hand braced on the door frame and the other on the heavy timber; he wears his oatmeal linen tunic, dark-brown leather work apron and the olive-green wool cloak thrown over one shoulder. Beyond him the sky has gone to towering indigo storm cloud, veined with distant lightning, and the last warm light of day is being swallowed. The ark's dark sealed hull sweeps across the lower frame in bold rounded sculpted forms, wet planks catching cold blue highlights and dark pitch seams glistening. Rain hangs as fine volumetric haze in the air, and a single amber lantern burns behind his shoulder inside the hold. Cold storm light strikes from behind him, rimming his shoulders and beard, while the warm lantern glow spills colour into the shadowed timber. ",
+   "references": [
+    {
+     "kind": "hero",
+     "slug": "hero-04b-the-deluge-v2",
+     "name": "The Deluge — Fountains of the Deep",
+     "path": "../promotion-sheet/hero-04b-the-deluge-v2.png",
+     "role": "hero unit — the storm and the sealed ark"
+    },
+    {
+     "kind": "character-face",
+     "slug": "noah-weathered-patriarch",
+     "name": "Noah",
+     "path": "../characters/faces/noah-weathered-patriarch.png",
+     "role": "character face — Noah closing the door"
+    },
+    {
+     "kind": "character-clothes",
+     "slug": "clothes-noah-weathered-patriarch",
+     "name": "Noah — work clothes",
+     "path": "../characters/clothes/clothes-noah-weathered-patriarch.png",
+     "role": "character clothes — tunic, leather apron, olive cloak"
+    },
+    {
+     "kind": "place",
+     "slug": "place-06-the-open-waste-of-floodwaters",
+     "name": "The Open Waste of Floodwaters",
+     "path": "../places/place-06-the-open-waste-of-floodwaters.png",
+     "role": "place — the storm over the rising floodwaters"
+    }
+   ],
+   "videoPrompt": "A dramatic medium shot on a 35mm lens holds on the open doorway as the first heavy raindrops strike the deck, throwing up small dark spatters across the wet planks. Noah tips his head back and looks up into the blackening sky, rain running down his face and beard; his jaw works once, and he exhales slowly. Then he steps back into the hold and hauls the great timber door closed, the heavy slab swinging with a deep groan and settling into its frame with a solid boom, sealing the warm lantern light inside. The camera eases in as the last sliver of storm light disappears, keeping Noah's face, cloak and the wet ark timber unchanged. Audio is the sudden roar of heavy rain, a low rumble of thunder, the groan of the door and its final boom, with no music."
+  },
+  {
+   "id": "seg-09",
+   "index": 9,
+   "slug": "seg-09-fountains-of-the-deep",
+   "title": "Fountains of the Deep",
+   "act": "Act II — Scene 3: The Sealing",
+   "beat": "The world returns to water — de-creation.",
+   "startSeconds": 10.0,
+   "endSeconds": 11.25,
+   "startFramePrompt": "A dramatic wide hero shot across an endless waste of rising floodwater, composed in portrait format. The lone colossal ark rides the centre of the frame, its stylized sculpted ribs and sealed dark hull carved into soft rounded shapes, dwarfed by the heaving sea. On the small high stern deck a lone silhouette clings to the rail, cloak whipping out in the gale, giving the enormous vessel its human measure. Churning waves roll in simplified tactile forms with frothy stylized crests and translucent spray, sweeping diagonally through the lower frame, and an enormous shaft of storm light breaks through the churning overcast in the upper third. Towering indigo storm clouds loom behind, veined with distant lightning, and heavy rain hangs as fine volumetric haze across the water. Cold blue storm light strikes from behind the vessel while warm amber lantern glow leaks from one high window, granting the shadows a gentle warm colour. The palette is deep indigo, slate and cold silver with a single warm accent, and the composition keeps a clean bold silhouette of the ark against the sky. ",
+   "references": [
+    {
+     "kind": "hero",
+     "slug": "hero-04b-the-deluge-v2",
+     "name": "The Deluge — Fountains of the Deep",
+     "path": "../promotion-sheet/hero-04b-the-deluge-v2.png",
+     "role": "hero unit — the ark riding the deluge under the storm"
+    },
+    {
+     "kind": "place",
+     "slug": "place-06-the-open-waste-of-floodwaters",
+     "name": "The Open Waste of Floodwaters",
+     "path": "../places/place-06-the-open-waste-of-floodwaters.png",
+     "role": "place — the endless floodwater and storm sky"
+    },
+    {
+     "kind": "character-face",
+     "slug": "japheth-gentle-youngest",
+     "name": "Japheth",
+     "path": "../characters/faces/japheth-gentle-youngest.png",
+     "role": "character face — Japheth, the small silhouette on the stern deck"
+    },
+    {
+     "kind": "character-clothes",
+     "slug": "clothes-japheth-gentle-shepherd",
+     "name": "Japheth — shepherd's kit",
+     "path": "../characters/clothes/clothes-japheth-gentle-shepherd.png",
+     "role": "character clothes — sage robe and rope belt read against the storm"
+    }
+   ],
+   "videoPrompt": "A wide shot on a 35mm lens pushes slowly toward the ark as the sea heaves beneath it, great sculpted waves rolling up and breaking into pale froth against its hull. The vessel rises and settles with each swell, its wet timbers streaming, the small figure on the stern deck bracing against the rail as spray bursts over the bow, and the single high window keeps its faint amber glow through the grey. Rain sheets across the frame in visible curtains and the storm light shaft in the upper third brightens and widens. A fork of lightning flares inside the cloud bank, and for a beat the whole sea is lit silver before the thunder rolls through. The camera holds steady on the ark's silhouette, keeping its proportions, the sealed hull and the cold palette consistent from the first frame. Audio is the roar of torrential rain, deep rolling thunder, heavy waves slamming timber and low wind, with no music."
+  },
+  {
+   "id": "seg-10",
+   "index": 10,
+   "slug": "seg-10-the-spirit-over-the-waters",
+   "title": "The Spirit Over the Waters",
+   "act": "Act II — Scene 4: The Receding Waters",
+   "beat": "The Holy Spirit hovers over the deep, as at the first creation.",
+   "startSeconds": 11.25,
+   "endSeconds": 12.5,
+   "startFramePrompt": "An ethereal medium hero shot of a luminous white dove hovering above a waste of floodwater, composed in portrait format. The dove dominates the upper centre of the frame with its wings fully spread, built from caricatured appealing proportions, simplified sculpted feather clumps with smooth rounded edges and large dark expressive eyes catching glossy highlights; a gentle halo of light wraps its breast and wing tips. Far below in the lower third the sea churns in simplified tactile wave forms with pale froth, and the dark wet shape of the ark fills the left edge of the frame, its open window framing the weathered face and lifted releasing hand of a silver-bearded patriarch. Heavy rain falls as fine volumetric haze and cold blue storm light rakes the water, while a soft holy key light pours down from directly overhead, rimming the bird's feathers in amber and cool blue. Deep indigo, slate and cold silver palette with the dove as the single bright accent against the gloom. ",
+   "references": [
+    {
+     "kind": "hero",
+     "slug": "hero-01-precious-holy-spirit-dove",
+     "name": "The Precious Sweet Holy Spirit (as Dove)",
+     "path": "../promotion-sheet/hero-01-precious-holy-spirit-dove.png",
+     "role": "hero unit — the luminous dove, the Holy Spirit"
+    },
+    {
+     "kind": "hero",
+     "slug": "hero-04b-the-deluge-v2",
+     "name": "The Deluge — Fountains of the Deep",
+     "path": "../promotion-sheet/hero-04b-the-deluge-v2.png",
+     "role": "hero unit — the stormed sea and the distant ark"
+    },
+    {
+     "kind": "place",
+     "slug": "place-06-the-open-waste-of-floodwaters",
+     "name": "The Open Waste of Floodwaters",
+     "path": "../places/place-06-the-open-waste-of-floodwaters.png",
+     "role": "place — the open floodwaters below the bird"
+    },
+    {
+     "kind": "character-face",
+     "slug": "noah-weathered-patriarch",
+     "name": "Noah",
+     "path": "../characters/faces/noah-weathered-patriarch.png",
+     "role": "character face — Noah at the ark window, watching the dove"
+    },
+    {
+     "kind": "character-clothes",
+     "slug": "clothes-noah-weathered-patriarch",
+     "name": "Noah — work clothes",
+     "path": "../characters/clothes/clothes-noah-weathered-patriarch.png",
+     "role": "character clothes — apron strap and olive cloak at the window"
+    }
+   ],
+   "videoPrompt": "An ethereal medium shot on a 35mm lens holds just below the hovering dove as its wings beat in slow, deep strokes, each downbeat pushing a ring of light outward through the rain. Its feathers ruffle and settle, its head turns slowly to look down at the water, and the glow around its breast pulses gently brighter and softer. Below, the sea keeps heaving and spray lifts from the crests, drifting up through the frame as the rain thins slightly, while in the ark window the old man's raised hand lowers and his beard stirs in the wind as he follows the bird with his eyes. The camera drifts in a very slow rise so the bird stays framed against the storm, keeping the dove's sculpted plumage, its halo and the cold palette completely unchanged. Audio is a soft hollow wind, distant waves and falling rain, with a single sustained low choral tone underneath and no music."
+  },
+  {
+   "id": "seg-11",
+   "index": 11,
+   "slug": "seg-11-the-olive-leaf",
+   "title": "The Olive Leaf",
+   "act": "Act II — Scene 5: The Dove and the Promise",
+   "beat": "The first sign of new life — hope returns in a bird's beak.",
+   "startSeconds": 12.5,
+   "endSeconds": 13.75,
+   "startFramePrompt": "An intimate medium close-up inside the timber hold of the ark, composed in portrait format. A white dove alights on Noah's outstretched forearm, gripping his wrist with small rounded feet and holding a fresh green olive leaf crosswise in its beak; the bird dominates the frame with caricatured appealing proportions, soft rounded sculpted plumage and large glossy expressive eyes catching bright highlights. Below it Noah's weathered hand and the rough hem of his undyed wool sleeve anchor the gesture. Behind them the ark's heavy sculpted gopher-wood ribs arch overhead in soft rounded beams with tactile grain, stout pegs and dark pitch seams, and long rows of simplified wooden stalls and rope-hung fodder nets recede into deep brown shadow. A single shaft of golden sunlight spears down from a high hatch, dust motes swimming in the beam and warm volumetric haze filling the rafters. Deep brown shadows keep gentle warm colour while cool blue leaks through the plank gaps. ",
+   "references": [
+    {
+     "kind": "hero",
+     "slug": "hero-05-the-dove-and-the-olive-leaf",
+     "name": "The Dove Returns with the Olive Leaf",
+     "path": "../promotion-sheet/hero-05-the-dove-and-the-olive-leaf.png",
+     "role": "hero unit — the dove with the olive leaf on Noah's forearm"
+    },
+    {
+     "kind": "character-face",
+     "slug": "noah-weathered-patriarch",
+     "name": "Noah",
+     "path": "../characters/faces/noah-weathered-patriarch.png",
+     "role": "character face — Noah receiving the dove"
+    },
+    {
+     "kind": "character-clothes",
+     "slug": "clothes-noah-weathered-patriarch",
+     "name": "Noah — work clothes",
+     "path": "../characters/clothes/clothes-noah-weathered-patriarch.png",
+     "role": "character clothes — the undyed wool sleeve and apron in frame"
+    },
+    {
+     "kind": "place",
+     "slug": "place-05-the-ark-interior-timber-hold",
+     "name": "The Ark Interior — The Timber Hold",
+     "path": "../places/place-05-the-ark-interior-timber-hold.png",
+     "role": "place — the timber hold, light shaft and stalls"
+    }
+   ],
+   "videoPrompt": "An intimate medium close-up on a 35mm lens holds on the outstretched forearm as the dove settles its wings against its body, shifting its grip twice and steadying itself. The green olive leaf trembles in its beak, and the bird tilts its head to look up along the arm toward the face off-frame above. Noah's weathered hand stays rock-steady, fingers opening a fraction as he exhales, and dust motes drift slowly through the golden shaft of light behind them. The camera creeps in a fraction on a slow dolly, ending tight on the leaf and the bird's glossy eye, keeping the dove's plumage, Noah's sleeve and the warm timber interior consistent from the first frame. Audio is a soft rustle of feathers, a quiet human breath, the creak of the hull and low dripping water somewhere in the hold, with no music."
+  },
+  {
+   "id": "seg-12",
+   "index": 12,
+   "slug": "seg-12-rest-on-ararat",
+   "title": "Rest on Ararat",
+   "act": "Act II — Scene 4: The Receding Waters",
+   "beat": "The waters withdraw; the ark comes to rest.",
+   "startSeconds": 13.75,
+   "endSeconds": 15.0,
+   "startFramePrompt": "A majestic wide landscape shot of jagged mountain peaks breaking free of receding floodwaters, composed in portrait format. In the centre middle distance the great ark rests wedged on a rocky shoulder, its sculpted wooden hull simplified into bold rounded forms and glistening wet. On the dark wet rock of the near foreground two small figures have come down the gangway — a weathered silver-bearded patriarch and a woman in a shawl beside him — both dwarfed by the hull, their faces lifted to the peaks. Layered mountain ridges recede in clean sculpted silhouettes, their wet stone surfaces reflecting the sky, and thin veils of mist cling in the valleys below; a few stylized olive saplings cling to a slope in the foreground with leaves beaded with water. Cool early-morning light breaks from the upper right, rimming the peaks in pale gold, while a soft rainbow haze of drifting spray hangs in the air and warm bounce light lifts the shaded rock faces. The palette is pale slate-blue, wet stone grey and soft gold, with the dark ark as a clean bold silhouette against the mist. ",
+   "references": [
+    {
+     "kind": "hero",
+     "slug": "hero-02-the-ark-on-the-desert-ridge",
+     "name": "The Ark — A Sleeping Leviathan of Wood",
+     "path": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png",
+     "role": "hero unit — the ark at rest on the rock shoulder"
+    },
+    {
+     "kind": "place",
+     "slug": "place-07-the-mountains-of-ararat",
+     "name": "The Mountains of Ararat",
+     "path": "../places/place-07-the-mountains-of-ararat.png",
+     "role": "place — the peaks, mist and olive saplings of Ararat"
+    },
+    {
+     "kind": "character-face",
+     "slug": "noah-weathered-patriarch",
+     "name": "Noah",
+     "path": "../characters/faces/noah-weathered-patriarch.png",
+     "role": "character face — Noah stepping onto the rock shoulder"
+    },
+    {
+     "kind": "character-clothes",
+     "slug": "clothes-noah-weathered-patriarch",
+     "name": "Noah — work clothes",
+     "path": "../characters/clothes/clothes-noah-weathered-patriarch.png",
+     "role": "character clothes — tunic, leather apron, olive cloak"
+    },
+    {
+     "kind": "character-face",
+     "slug": "naamah-protective-matriarch",
+     "name": "Naamah",
+     "path": "../characters/faces/naamah-protective-matriarch.png",
+     "role": "character face — Naamah beside Noah"
+    },
+    {
+     "kind": "character-clothes",
+     "slug": "clothes-naamah-matriarch",
+     "name": "Naamah — the matriarch's outfit",
+     "path": "../characters/clothes/clothes-naamah-matriarch.png",
+     "role": "character clothes — head wrap and shrug shawl"
+    }
+   ],
+   "videoPrompt": "A majestic wide shot on a 35mm lens holds on the mountainside as the last of the floodwater drains away below the ridge, sheets of it sliding off the wet rock and vanishing into the mist. The ark settles a fraction lower on its shoulder with a long low groan of timber, and water streams from its hull in thin ropes. The two figures on the rock take a few slow steps forward, the woman's shawl stirring in the wind while the old man's cloak settles and he lifts his face to the ridgeline. Veils of mist drift slowly across the valleys and lift as the pale gold morning light from the upper right grows and warms the peaks. The camera performs a very slow tilt up from the olive saplings in the foreground to the ark and the ridgeline, keeping the vessel's shape, the wet stone textures and the cool palette unchanged. Audio is trickling and draining water, a deep timber groan, a thin high mountain wind and distant birdsong, with no music."
+  },
+  {
+   "id": "seg-13",
+   "index": 13,
+   "slug": "seg-13-the-covenant-of-the-rain",
+   "title": "The Covenant of the Rain",
+   "act": "Act III — Scene 6: The New World",
+   "beat": "The rainbow: the covenant set in the clouds over a renewed world.",
+   "startSeconds": 15.0,
+   "endSeconds": 16.25,
+   "startFramePrompt": "A sweeping wide hero shot of a lush green valley freshly emerged from the flood, crowned by a brilliant rainbow arching across a clearing sky, composed in portrait format. Rounded green hills roll away in soft sculpted forms, threaded by a bright silver stream and dotted with simplified sculpted trees and wet boulder outcrops. In the lower third Noah, the weathered patriarch in his oatmeal linen tunic, dark-brown leather apron and olive-green cloak, stands with Naamah, the strong-boned matriarch in a dusty-rose head wrap, sand-beige under-tunic and oatmeal shrug shawl, their hands clasped, both lifted small in the vast landscape; a scatter of stylized animals spills across the greening grass around them. The rainbow sweeps from horizon to horizon in smooth saturated bands glowing against soft luminous clouds. Clean post-storm sunlight breaks from the upper left, casting long soft shadows, warm bounce light lifting the sodden earth, and luminous volumetric haze drifting through the valley. ",
+   "references": [
+    {
+     "kind": "hero",
+     "slug": "hero-06-the-rainbow-covenant",
+     "name": "The Covenant of the Rain",
+     "path": "../promotion-sheet/hero-06-the-rainbow-covenant.png",
+     "role": "hero unit — the rainbow covenant over the renewed valley"
+    },
+    {
+     "kind": "character-face",
+     "slug": "noah-weathered-patriarch",
+     "name": "Noah",
+     "path": "../characters/faces/noah-weathered-patriarch.png",
+     "role": "character face — Noah standing in the covenant"
+    },
+    {
+     "kind": "character-clothes",
+     "slug": "clothes-noah-weathered-patriarch",
+     "name": "Noah — work clothes",
+     "path": "../characters/clothes/clothes-noah-weathered-patriarch.png",
+     "role": "character clothes — tunic, apron, olive cloak"
+    },
+    {
+     "kind": "character-face",
+     "slug": "naamah-protective-matriarch",
+     "name": "Naamah",
+     "path": "../characters/faces/naamah-protective-matriarch.png",
+     "role": "character face — Naamah beside Noah"
+    },
+    {
+     "kind": "character-clothes",
+     "slug": "clothes-naamah-matriarch",
+     "name": "Naamah — the matriarch's outfit",
+     "path": "../characters/clothes/clothes-naamah-matriarch.png",
+     "role": "character clothes — head wrap, under-tunic, shrug shawl"
+    },
+    {
+     "kind": "place",
+     "slug": "place-08-the-valley-of-the-rainbow",
+     "name": "The Valley of the Rainbow — The New World",
+     "path": "../places/place-08-the-valley-of-the-rainbow.png",
+     "role": "place — the green valley, stream and rainbow sky"
+    }
+   ],
+   "videoPrompt": "A sweeping wide shot on a 35mm lens rises slowly through the valley as the rainbow brightens band by band against the clearing clouds, its colours intensifying across the whole sky. Below, Noah and Naamah lift their faces and turn to look up, their clasped hands tightening, their cloaks and shawls stirring in the fresh breeze. Around them the animals spill across the wet grass, a lamb bolting a few steps and a pair of birds lifting off, and steam rises from the sodden earth into the light. The camera cranes gently upward and settles with the rainbow filling the upper frame, keeping both faces, their garments and the green palette consistent from the first frame. Audio is a fresh breeze through wet grass, soft animal calls, a trickle of running water and a warm sustained musical swell, with no dialogue."
+  },
+  {
+   "id": "seg-14",
+   "index": 14,
+   "slug": "seg-14-the-promise-carried-up",
+   "title": "The Promise Carried Up",
+   "act": "Act III — Scene 6: The New World",
+   "beat": "Closing beat — the dove rises into the rainbow; the sign is given.",
+   "startSeconds": 16.25,
+   "endSeconds": 17.5,
+   "startFramePrompt": "A luminous medium-wide shot of a white dove rising through the air toward a brilliant rainbow over a green valley, composed in portrait format. The dove climbs through the centre of the frame with its wings fully spread, built from caricatured appealing proportions, simplified sculpted feather clumps with smooth rounded edges and large dark expressive eyes catching glossy highlights, a gentle halo of light wrapping its breast and wing tips. Below and behind it the valley falls away in soft sculpted green hills, a bright silver stream and tiny scattered animals, with the rainbow sweeping from horizon to horizon in smooth saturated bands behind the bird. In the near foreground meadow three women stand close together with their faces lifted to the sky, shawls and head wraps stirring, tiny against the hills. Clean post-storm sunlight breaks from the upper left, backlighting the wings into translucent gold, warm bounce light lifting the sodden earth far below, and luminous volumetric haze drifting through the air. Bright, hopeful palette of saturated rainbow colour, fresh green and pale gold with the dove as the clean bright silhouette. ",
+   "references": [
+    {
+     "kind": "hero",
+     "slug": "hero-01-precious-holy-spirit-dove",
+     "name": "The Precious Sweet Holy Spirit (as Dove)",
+     "path": "../promotion-sheet/hero-01-precious-holy-spirit-dove.png",
+     "role": "hero unit — the dove ascending into the rainbow"
+    },
+    {
+     "kind": "hero",
+     "slug": "hero-06-the-rainbow-covenant",
+     "name": "The Covenant of the Rain",
+     "path": "../promotion-sheet/hero-06-the-rainbow-covenant.png",
+     "role": "hero unit — the rainbow covenant and the renewed valley"
+    },
+    {
+     "kind": "place",
+     "slug": "place-08-the-valley-of-the-rainbow",
+     "name": "The Valley of the Rainbow — The New World",
+     "path": "../places/place-08-the-valley-of-the-rainbow.png",
+     "role": "place — the green valley below the ascending bird"
+    },
+    {
+     "kind": "character-face",
+     "slug": "miriam-steadfast-wife",
+     "name": "Miriam",
+     "path": "../characters/faces/miriam-steadfast-wife.png",
+     "role": "character face — Miriam in the foreground meadow"
+    },
+    {
+     "kind": "character-clothes",
+     "slug": "clothes-miriam-wife-of-shem",
+     "name": "Miriam — the steadfast wife's outfit",
+     "path": "../characters/clothes/clothes-miriam-wife-of-shem.png",
+     "role": "character clothes — layered linen and head wrap"
+    },
+    {
+     "kind": "character-face",
+     "slug": "keturah-warm-hearted-wife",
+     "name": "Keturah",
+     "path": "../characters/faces/keturah-warm-hearted-wife.png",
+     "role": "character face — Keturah beside Miriam"
+    },
+    {
+     "kind": "character-clothes",
+     "slug": "clothes-keturah-wife-of-ham",
+     "name": "Keturah — the warm-hearted wife's outfit",
+     "path": "../characters/clothes/clothes-keturah-wife-of-ham.png",
+     "role": "character clothes — warm ochre shawl"
+    },
+    {
+     "kind": "character-face",
+     "slug": "zara-quiet-brave-wife",
+     "name": "Zara",
+     "path": "../characters/faces/zara-quiet-brave-wife.png",
+     "role": "character face — Zara, the quiet brave wife"
+    },
+    {
+     "kind": "character-clothes",
+     "slug": "clothes-zara-wife-of-japheth",
+     "name": "Zara — the quiet brave wife's outfit",
+     "path": "../characters/clothes/clothes-zara-wife-of-japheth.png",
+     "role": "character clothes — sage wrap and apron"
+    }
+   ],
+   "videoPrompt": "A luminous medium-wide shot on a 35mm lens follows the dove upward as it climbs with strong steady wingbeats, rising through the frame toward the arch of the rainbow. The bands of colour ripple and deepen as the bird passes in front of them, its feathers glowing translucent against the light and its small dark eye blinking once. Far below the valley shrinks away, the stream flashing silver and the animals reduced to specks, while the three women in the foreground meadow lift their faces and one raises a hand to shade her eyes as they follow the bird. The camera cranes up with the bird and then eases into a hold, letting the dove settle into a final hovering beat against the rainbow, keeping its sculpted plumage, halo and the bright hopeful palette unchanged. Audio is a soft rush of wings, a warm rising musical swell and open sky wind, with no dialogue."
+  }
+ ]
 }
