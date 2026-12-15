@@ -5,7 +5,7 @@
   "status": "running",
   "startedAt": "2026-12-15T01:22:55.763Z",
   "finishedAt": null,
-  "updatedAt": "2026-12-15T01:23:09.611Z",
+  "updatedAt": "2026-12-15T01:23:10.135Z",
   "waves": [
     [
       "start"
@@ -52,13 +52,13 @@
     },
     "characters_faces": {
       "status": "running",
-      "thinkingTokens": 733,
+      "thinkingTokens": 878,
       "outputTokens": 1476
     },
     "characters_clothes": {
       "status": "running",
       "thinkingTokens": 607,
-      "outputTokens": 1853
+      "outputTokens": 2067
     },
     "places": {
       "status": "running",
