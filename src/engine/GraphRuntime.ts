@@ -348,6 +348,8 @@ export class ReactFlowGraphRuntime {
             callbacks?.onNodeUpdate?.(node.id, {
               status: "success",
               lastOutputs: result ?? {},
+              thinkingText: undefined,
+              outputText: undefined,
             });
             callbacks?.onMemorySnapshot?.(memory.snapshot());
           } catch (err) {

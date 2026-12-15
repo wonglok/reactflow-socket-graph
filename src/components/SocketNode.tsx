@@ -53,6 +53,10 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
   ]
     .filter(Boolean)
     .join("\n");
+  // Streaming text is shown while the node is active; idle and completed
+  // nodes keep the placeholder so their height stays stable for auto-layout.
+  const displayedStreamText =
+    data.status === "success" ? "" : streamText;
   const streamPlaceholder =
     data.status === "running"
       ? "Waiting for thinking/output..."
@@ -76,7 +80,7 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
       top: element.scrollHeight,
       behavior: "smooth",
     });
-  }, [streamText, data.status]);
+  }, [displayedStreamText, data.status]);
 
   const nodeSuggestions = nodes
     .filter((node) => node.id !== id)
@@ -138,7 +142,7 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
           ref={streamRef}
           readOnly
           rows={2}
-          value={streamText}
+          value={displayedStreamText}
           placeholder={streamPlaceholder}
           aria-label={`${data.label} thinking and output stream`}
           spellCheck={false}
