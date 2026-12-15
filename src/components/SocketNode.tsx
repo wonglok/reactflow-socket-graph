@@ -53,13 +53,20 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
   ]
     .filter(Boolean)
     .join("\n");
-  const showTokens =
-    !isStart &&
-    !isEnd &&
-    (streamText.length > 0 ||
-      thinkingTokens > 0 ||
-      outputTokens > 0 ||
-      data.status === "running");
+  const streamPlaceholder =
+    data.status === "running"
+      ? "Waiting for thinking/output..."
+      : data.status === "success"
+      ? isStart || isEnd
+        ? "Completed."
+        : "Completed — no streamed thinking/output."
+      : data.status === "error"
+      ? "Failed — no streamed thinking/output."
+      : data.status === "paused"
+      ? "Paused — no streamed thinking/output."
+      : data.status === "cancelled"
+      ? "Stopped — no streamed thinking/output."
+      : "Not started yet.";
   const streamRef = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
@@ -115,35 +122,29 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
         <StatusPill status={data.status} />
       </div>
 
-      {showTokens && (
-        <div className="border-b border-slate-200 bg-gradient-to-b from-slate-50 via-slate-100 to-slate-200/80 px-3.5 py-1.5">
-          <div className="mb-1 flex items-center gap-1.5 font-mono text-[10px] tabular-nums text-slate-600">
-            <span
-              className={`h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400 ${
-                data.status === "running" ? "animate-pulse" : ""
-              }`}
-            />
-            <span>thinking {thinkingTokens.toLocaleString()}</span>
-            <span className="text-slate-400">·</span>
-            <span>output {outputTokens.toLocaleString()}</span>
-            <span className="ml-auto text-[9px] text-slate-400">tokens</span>
-          </div>
-          <textarea
-            ref={streamRef}
-            readOnly
-            rows={2}
-            value={streamText}
-            placeholder={
-              data.status === "running"
-                ? "Waiting for thinking/output..."
-                : "No streamed thinking/output"
-            }
-            aria-label={`${data.label} thinking and output stream`}
-            spellCheck={false}
-            className="block h-[42px] w-full resize-none overflow-y-auto scroll-smooth whitespace-pre-wrap break-words rounded-md border border-slate-300 bg-gradient-to-b from-slate-100 via-slate-50 to-slate-200 px-1.5 font-mono text-[10px] leading-5 text-slate-700 shadow-[inset_0_1px_2px_rgba(100,116,139,0.18)] outline-none placeholder:text-slate-400 focus:border-slate-400 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      <div className="border-b border-slate-200 bg-gradient-to-b from-slate-50 via-slate-100 to-slate-200/80 px-3.5 py-1.5">
+        <div className="mb-1 flex items-center gap-1.5 font-mono text-[10px] tabular-nums text-slate-600">
+          <span
+            className={`h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400 ${
+              data.status === "running" ? "animate-pulse" : ""
+            }`}
           />
+          <span>thinking {thinkingTokens.toLocaleString()}</span>
+          <span className="text-slate-400">·</span>
+          <span>output {outputTokens.toLocaleString()}</span>
+          <span className="ml-auto text-[9px] text-slate-400">tokens</span>
         </div>
-      )}
+        <textarea
+          ref={streamRef}
+          readOnly
+          rows={2}
+          value={streamText}
+          placeholder={streamPlaceholder}
+          aria-label={`${data.label} thinking and output stream`}
+          spellCheck={false}
+          className="block h-[42px] w-full resize-none overflow-y-auto scroll-smooth whitespace-pre-wrap break-words rounded-md border border-slate-300 bg-gradient-to-b from-slate-100 via-slate-50 to-slate-200 px-1.5 font-mono text-[10px] leading-5 text-slate-700 shadow-[inset_0_1px_2px_rgba(100,116,139,0.18)] outline-none placeholder:text-slate-400 focus:border-slate-400 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        />
+      </div>
 
       {/* Editable text body, or a run control for start/end nodes */}
       {isStart || isEnd ? (
