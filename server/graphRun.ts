@@ -1,20 +1,20 @@
+import { fork, type ChildProcess } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import {
-  ReactFlowGraphRuntime,
-  type RuntimeCallbacks,
-} from "../src/engine/GraphRuntime";
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { DependencyResolver } from "../src/engine/DependencyResolver";
+import { SocketTypeSystem } from "../src/engine/SocketTypeSystem";
 import { parseGraphSource } from "../src/syntax/graphSyntax";
 import type {
   GraphNodeProcessingState,
   GraphProcessingState,
-  GraphResumeState,
   ReactFlowGraphManifest,
   RuntimeMemorySnapshot,
   SocketNodeData,
   SocketValues,
 } from "../src/types/graph";
 import { cancelProjectWork } from "./graphCancel";
-import { createServerGraphRuntime } from "./graphNodeRuntime";
 import {
   JsonDbError,
   loadProjectGraphState,
@@ -29,23 +29,46 @@ import {
 interface ActiveGraphRun {
   project: string;
   runId: string;
-  controller: AbortController;
   abortReason: "stop" | "paused" | null;
   state: GraphProcessingState;
   manifest: ReactFlowGraphManifest;
+  /** Child process hosting the graph workflow runtime. */
+  child: ChildProcess | null;
+  childExited: boolean;
+  workerStarted: boolean;
+  readyTimer: ReturnType<typeof setTimeout> | null;
+  /** True once a terminal transition (success/error/pause/stop) began. */
+  finishing: boolean;
+  cleaned: boolean;
   persistTimer: ReturnType<typeof setTimeout> | null;
   persistChain: Promise<void>;
-  /** Resolves once execution and cleanup have finished. */
+  /** Resolves once the worker process is gone and cleanup completed. */
   done: Promise<void>;
-  /** Initial memory for a resumed run (defaults to stored memory.json). */
-  initialMemory?: RuntimeMemorySnapshot;
-  /** Completed node outputs to skip/reuse when resuming. */
+  resolveDone: () => void;
+}
+
+interface GraphWorkerStartPayload {
+  project: string;
+  manifest: ReactFlowGraphManifest;
+  baseUrl?: string;
+  memory: RuntimeMemorySnapshot;
   completedOutputs?: Record<string, SocketValues>;
 }
+
+type GraphWorkerMessage =
+  | { type: "ready" }
+  | { type: "node"; nodeId: string; patch: Partial<SocketNodeData> }
+  | { type: "edge"; edgeId: string; animated: boolean }
+  | { type: "guardrail"; edgeId: string; running: boolean }
+  | { type: "memory"; snapshot: RuntimeMemorySnapshot }
+  | { type: "completed" }
+  | { type: "failed"; error?: string }
+  | { type: "aborted" };
 
 const activeRuns = new Map<string, ActiveGraphRun>();
 const cachedStates = new Map<string, GraphProcessingState>();
 const pendingCancellations = new Map<string, Promise<void>>();
+const dependencyResolver = new DependencyResolver(new SocketTypeSystem());
 
 /** Register in-flight cleanup so a new run waits for old processes to die. */
 function trackProjectCancellation(
@@ -101,6 +124,34 @@ function requireProject(rawProject: string): string {
     throw new JsonDbError("A valid project id is required.");
   }
   return project;
+}
+
+function findAppRoot(): string {
+  const starts: string[] = [];
+  try {
+    const here = path.dirname(fileURLToPath(import.meta.url));
+    starts.push(here);
+  } catch {
+    // Fall back to cwd.
+  }
+  starts.push(process.cwd());
+
+  for (const start of starts) {
+    let directory = path.resolve(start);
+    for (let depth = 0; depth < 8; depth++) {
+      if (
+        existsSync(path.join(directory, "package.json")) &&
+        existsSync(path.join(directory, "server", "graphWorkerLauncher.mjs")) &&
+        existsSync(path.join(directory, "server", "graphWorker.ts"))
+      ) {
+        return directory;
+      }
+      const parent = path.dirname(directory);
+      if (parent === directory) break;
+      directory = parent;
+    }
+  }
+  return process.cwd();
 }
 
 /**
@@ -267,168 +318,293 @@ async function persistRunRecord(
   }
 }
 
-async function executeGraphRun(
-  run: ActiveGraphRun,
-  runtime: ReactFlowGraphRuntime
-): Promise<void> {
-  const { project, state, controller, manifest } = run;
-  let persistenceReady = false;
-  let memorySnapshot: RuntimeMemorySnapshot = emptyMemorySnapshot();
+function createActiveRun(
+  base: Omit<
+    ActiveGraphRun,
+    | "child"
+    | "childExited"
+    | "workerStarted"
+    | "readyTimer"
+    | "finishing"
+    | "cleaned"
+    | "persistTimer"
+    | "persistChain"
+    | "done"
+    | "resolveDone"
+    | "abortReason"
+  >
+): ActiveGraphRun {
+  let resolveDone!: () => void;
+  const done = new Promise<void>((resolve) => {
+    resolveDone = resolve;
+  });
+  return {
+    ...base,
+    abortReason: null,
+    child: null,
+    childExited: false,
+    workerStarted: false,
+    readyTimer: null,
+    finishing: false,
+    cleaned: false,
+    persistTimer: null,
+    persistChain: Promise.resolve(),
+    done,
+    resolveDone,
+  };
+}
 
-  const callbacks: RuntimeCallbacks = {
-    onNodeUpdate: (nodeId, patch) => {
-      if (state.status !== "running") return;
-      updateNodeState(state, nodeId, patch);
-      // Status/output/error changes are durable immediately; token counters
-      // can be throttled.
+function cleanupRun(run: ActiveGraphRun): void {
+  if (run.cleaned) return;
+  run.cleaned = true;
+  if (run.readyTimer) {
+    clearTimeout(run.readyTimer);
+    run.readyTimer = null;
+  }
+  if (run.persistTimer) {
+    clearTimeout(run.persistTimer);
+    run.persistTimer = null;
+  }
+  cachedStates.set(run.project, cloneState(run.state));
+  if (activeRuns.get(run.project)?.runId === run.runId) {
+    activeRuns.delete(run.project);
+  }
+  run.child = null;
+  run.resolveDone();
+}
+
+async function stopWorkerProcess(
+  run: ActiveGraphRun,
+  graceMs: number
+): Promise<void> {
+  const child = run.child;
+  if (!child) return;
+  if (
+    run.childExited ||
+    child.exitCode !== null ||
+    child.signalCode !== null
+  ) {
+    return;
+  }
+
+  await new Promise<void>((resolve) => {
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(killTimer);
+      resolve();
+    };
+    child.once("exit", finish);
+    try {
+      child.kill("SIGTERM");
+    } catch {
+      finish();
+      return;
+    }
+    const killTimer = setTimeout(() => {
+      if (settled) return;
+      try {
+        child.kill("SIGKILL");
+      } catch {
+        // Already gone.
+      }
+      setTimeout(finish, 200);
+    }, graceMs);
+  });
+}
+
+async function completeWorkerRun(run: ActiveGraphRun): Promise<void> {
+  if (run.finishing) return;
+  run.finishing = true;
+  const { state } = run;
+  state.status = "success";
+  state.finishedAt = new Date().toISOString();
+  state.updatedAt = state.finishedAt;
+  delete state.error;
+  state.guardrailEdges = [];
+  for (const edgeId of Object.keys(state.edges)) {
+    state.edges[edgeId] = false;
+  }
+  await flushPersist(run);
+  await persistRunRecord(run, "success");
+  await stopWorkerProcess(run, 500);
+  cleanupRun(run);
+}
+
+async function failWorkerRun(
+  run: ActiveGraphRun,
+  message: string
+): Promise<void> {
+  if (run.finishing) return;
+  run.finishing = true;
+  const { state } = run;
+  const now = new Date().toISOString();
+  state.status = "error";
+  state.error = message;
+  state.finishedAt = now;
+  state.updatedAt = now;
+  state.guardrailEdges = [];
+  for (const edgeId of Object.keys(state.edges)) {
+    state.edges[edgeId] = false;
+  }
+  for (const nodeState of Object.values(state.nodes)) {
+    if (nodeState.status === "running") {
+      nodeState.status = "error";
+      nodeState.error = message;
+      delete nodeState.thinkingTokens;
+      delete nodeState.outputTokens;
+      delete nodeState.thinkingText;
+      delete nodeState.outputText;
+    }
+  }
+  await flushPersist(run);
+  await persistRunRecord(run, "error", message);
+  await stopWorkerProcess(run, 500);
+  cleanupRun(run);
+}
+
+function launchExecution(
+  run: ActiveGraphRun,
+  payload: GraphWorkerStartPayload
+): void {
+  const appRoot = findAppRoot();
+  const launcher = path.join(appRoot, "server", "graphWorkerLauncher.mjs");
+
+  let child: ChildProcess;
+  try {
+    child = fork(launcher, [], {
+      cwd: appRoot,
+      env: { ...process.env, GRAPH_APP_ROOT: appRoot },
+      serialization: "advanced",
+      stdio: ["ignore", "pipe", "pipe", "ipc"],
+    });
+  } catch (error) {
+    void failWorkerRun(
+      run,
+      `Could not start graph worker: ${(error as Error).message}`
+    );
+    return;
+  }
+
+  run.child = child;
+  child.stdout?.on("data", () => undefined);
+  child.stderr?.setEncoding("utf8");
+  child.stderr?.on("data", (chunk: string) => {
+    const text = String(chunk).trim();
+    if (text) console.warn(`[graph-worker] ${text}`);
+  });
+
+  run.readyTimer = setTimeout(() => {
+    if (run.finishing || run.workerStarted) return;
+    void failWorkerRun(run, "Graph worker did not start in time.");
+  }, 30000);
+
+  const sendStart = () => {
+    if (run.finishing || run.workerStarted || !run.child) return;
+    if (run.readyTimer) {
+      clearTimeout(run.readyTimer);
+      run.readyTimer = null;
+    }
+    run.workerStarted = true;
+    try {
+      child.send({ type: "start", payload });
+    } catch (error) {
+      void failWorkerRun(
+        run,
+        `Could not send workflow to graph worker: ${(error as Error).message}`
+      );
+    }
+  };
+
+  child.on("message", (raw: unknown) => {
+    if (run.finishing || run.cleaned) return;
+    const message = raw as GraphWorkerMessage;
+    if (!message || typeof message !== "object") return;
+
+    if (message.type === "ready") {
+      sendStart();
+      return;
+    }
+    if (message.type === "completed") {
+      void completeWorkerRun(run);
+      return;
+    }
+    if (message.type === "failed") {
+      void failWorkerRun(
+        run,
+        message.error || "Graph worker failed."
+      );
+      return;
+    }
+    if (message.type === "aborted") {
+      if (!run.abortReason) {
+        void failWorkerRun(run, "Graph worker aborted unexpectedly.");
+      }
+      return;
+    }
+
+    const { state } = run;
+    if (state.status !== "running") return;
+
+    if (message.type === "node") {
+      updateNodeState(state, message.nodeId, message.patch);
       if (
-        "status" in patch ||
-        "lastOutputs" in patch ||
-        "error" in patch
+        "status" in message.patch ||
+        "lastOutputs" in message.patch ||
+        "error" in message.patch
       ) {
         void persistNow(run);
       } else {
         schedulePersist(run);
       }
-    },
-    onEdgeUpdate: (edgeId, animated) => {
-      if (state.status !== "running") return;
-      if (state.edges[edgeId] === animated) return;
-      state.edges[edgeId] = animated;
+      return;
+    }
+    if (message.type === "edge") {
+      if (state.edges[message.edgeId] === message.animated) return;
+      state.edges[message.edgeId] = message.animated;
       state.updatedAt = new Date().toISOString();
       schedulePersist(run);
-    },
-    onEdgeGuardrailUpdate: (edgeId, running) => {
-      if (state.status !== "running") return;
-      if (running) {
-        if (!state.guardrailEdges.includes(edgeId)) {
-          state.guardrailEdges.push(edgeId);
+      return;
+    }
+    if (message.type === "guardrail") {
+      if (message.running) {
+        if (!state.guardrailEdges.includes(message.edgeId)) {
+          state.guardrailEdges.push(message.edgeId);
         }
       } else {
         state.guardrailEdges = state.guardrailEdges.filter(
-          (id) => id !== edgeId
+          (id) => id !== message.edgeId
         );
       }
       state.updatedAt = new Date().toISOString();
       schedulePersist(run);
-    },
-    onMemorySnapshot: (snapshot) => {
-      memorySnapshot = snapshot;
-      state.memory = snapshot;
+      return;
+    }
+    if (message.type === "memory") {
+      state.memory = message.snapshot;
       state.updatedAt = new Date().toISOString();
-      if (state.status === "running") void persistNow(run);
-    },
-  };
+      void persistNow(run);
+    }
+  });
 
-  try {
-    if (run.initialMemory) {
-      memorySnapshot = run.initialMemory;
-      state.memory = memorySnapshot;
-      persistenceReady = true;
-    } else {
-      try {
-        const stored = await loadProjectRuntime(project);
-        memorySnapshot = stored.memory;
-        state.memory = memorySnapshot;
-        persistenceReady = true;
-        schedulePersist(run);
-      } catch (error) {
-        console.warn(`[graph-run] Runtime database unavailable for "${project}":`, error);
-      }
+  child.on("error", (error) => {
+    console.warn(`[graph-run] Worker error for "${run.project}":`, error);
+    if (!run.finishing) {
+      void failWorkerRun(run, `Graph worker error: ${error.message}`);
     }
+  });
 
-    await runtime.execute(
-      manifest,
-      callbacks,
-      controller.signal,
-      memorySnapshot,
-      project,
-      run.completedOutputs
-        ? { completedOutputs: run.completedOutputs }
-        : undefined
-    );
-
-    if (
-      controller.signal.aborted ||
-      state.status === "stopped" ||
-      state.status === "paused"
-    ) {
-      throw new Error("Graph execution stopped.");
+  child.on("exit", (code, signal) => {
+    run.childExited = true;
+    if (run.readyTimer) {
+      clearTimeout(run.readyTimer);
+      run.readyTimer = null;
     }
-
-    state.status = "success";
-    state.finishedAt = new Date().toISOString();
-    state.updatedAt = state.finishedAt;
-    delete state.error;
-    state.guardrailEdges = [];
-    for (const edgeId of Object.keys(state.edges)) {
-      state.edges[edgeId] = false;
-    }
-    await flushPersist(run);
-    if (persistenceReady) await persistRunRecord(run, "success");
-  } catch (error) {
-    state.finishedAt = new Date().toISOString();
-    state.updatedAt = state.finishedAt;
-    state.guardrailEdges = [];
-    for (const edgeId of Object.keys(state.edges)) {
-      state.edges[edgeId] = false;
-    }
-
-    if (run.abortReason === "paused") {
-      state.status = "paused";
-      state.finishedAt = null;
-      delete state.error;
-      for (const nodeState of Object.values(state.nodes)) {
-        if (
-          nodeState.status === "running" ||
-          nodeState.status === "cancelled"
-        ) {
-          nodeState.status = "paused";
-          delete nodeState.error;
-          delete nodeState.thinkingTokens;
-          delete nodeState.outputTokens;
-          delete nodeState.thinkingText;
-          delete nodeState.outputText;
-        }
-      }
-      await flushPersist(run);
-    } else if (
-      run.abortReason === "stop" ||
-      controller.signal.aborted ||
-      state.status === "stopped"
-    ) {
-      state.status = "stopped";
-      delete state.error;
-      for (const nodeState of Object.values(state.nodes)) {
-        if (nodeState.status === "running") {
-          nodeState.status = "cancelled";
-          delete nodeState.error;
-          delete nodeState.thinkingTokens;
-          delete nodeState.outputTokens;
-          delete nodeState.thinkingText;
-          delete nodeState.outputText;
-        }
-      }
-      await flushPersist(run);
-    } else {
-      const message = (error as Error).message;
-      state.status = "error";
-      state.error = message;
-      await flushPersist(run);
-      if (persistenceReady) await persistRunRecord(run, "error", message);
-    }
-  } finally {
-    if (run.persistTimer) {
-      clearTimeout(run.persistTimer);
-      run.persistTimer = null;
-    }
-    await run.persistChain.catch(() => undefined);
-    const snapshot = cloneState(state);
-    cachedStates.set(project, snapshot);
-    if (activeRuns.get(project)?.runId === run.runId) {
-      activeRuns.delete(project);
-    }
-  }
+    if (run.finishing || run.cleaned) return;
+    const reason = signal ? `signal ${signal}` : `code ${code}`;
+    void failWorkerRun(run, `Graph worker exited unexpectedly (${reason}).`);
+  });
 }
 
 export async function getGraphProcessingState(
@@ -443,9 +619,9 @@ export async function getGraphProcessingState(
 
   let state = await loadProjectGraphState(project);
   if (state.status === "running") {
-    // A durable run can only be active in this process. If the backend
-    // restarted mid-run, preserve completed outputs and turn the saved run
-    // into a resumable paused checkpoint instead of a dead error state.
+    // A durable run can only be active while this backend (and its worker) is
+    // alive. If the backend restarted mid-run, preserve completed outputs and
+    // turn the saved run into a resumable paused checkpoint.
     const now = new Date().toISOString();
     const source = state.resume?.source ?? state.source;
     const savedOutputs = state.resume?.completedOutputs ?? {};
@@ -554,18 +730,6 @@ async function waitForAbortingRun(project: string): Promise<void> {
   }
 }
 
-function launchExecution(
-  run: ActiveGraphRun,
-  runtime: ReactFlowGraphRuntime
-): void {
-  run.done = executeGraphRun(run, runtime).catch((error) => {
-    console.error(
-      `[graph-run] Run "${run.runId}" crashed for "${run.project}":`,
-      error
-    );
-  });
-}
-
 export async function startGraphRun(
   rawProject: string,
   options: StartGraphRunOptions
@@ -594,7 +758,6 @@ export async function startGraphRun(
     throw new JsonDbError((error as Error).message || "Invalid manifest source.");
   }
   const manifest = parsed.manifest;
-  const runtime = createServerGraphRuntime(options.baseUrl);
   const now = new Date().toISOString();
   const runId = randomUUID();
 
@@ -607,7 +770,7 @@ export async function startGraphRun(
 
   let plan;
   try {
-    plan = runtime.resolver.resolve(manifest);
+    plan = dependencyResolver.resolve(manifest);
   } catch (error) {
     const message = (error as Error).message;
     const failedState: GraphProcessingState = {
@@ -635,6 +798,16 @@ export async function startGraphRun(
     return cloneState(failedState);
   }
 
+  let initialMemory: RuntimeMemorySnapshot = emptyMemorySnapshot();
+  try {
+    initialMemory = (await loadProjectRuntime(project)).memory;
+  } catch (error) {
+    console.warn(
+      `[graph-run] Runtime database unavailable for "${project}":`,
+      error
+    );
+  }
+
   const state: GraphProcessingState = {
     version: 1,
     project,
@@ -649,25 +822,26 @@ export async function startGraphRun(
     ),
     edges: Object.fromEntries(manifest.edges.map((edge) => [edge.id, false])),
     guardrailEdges: [],
+    memory: initialMemory,
     source,
   };
 
-  const run: ActiveGraphRun = {
+  const run = createActiveRun({
     project,
     runId,
-    controller: new AbortController(),
-    abortReason: null,
     state,
     manifest,
-    persistTimer: null,
-    persistChain: Promise.resolve(),
-    done: Promise.resolve(),
-  };
+  });
 
   activeRuns.set(project, run);
   cachedStates.set(project, cloneState(state));
   await flushPersist(run);
-  launchExecution(run, runtime);
+  launchExecution(run, {
+    project,
+    manifest,
+    ...(options.baseUrl ? { baseUrl: options.baseUrl } : {}),
+    memory: initialMemory,
+  });
 
   return cloneState(state);
 }
@@ -690,14 +864,7 @@ export async function pauseGraphRun(
 
   const now = new Date().toISOString();
   active.abortReason = "paused";
-  active.controller.abort();
-  // Start stopping generation processes immediately, before waiting on
-  // persistence or agent teardown.
-  const cancelTask = trackProjectCancellation(
-    project,
-    cancelProjectWork(project),
-    "while pausing"
-  );
+  active.finishing = true;
   active.state.status = "paused";
   active.state.finishedAt = null;
   active.state.updatedAt = now;
@@ -719,13 +886,20 @@ export async function pauseGraphRun(
       delete nodeState.outputText;
     }
   }
-  await flushPersist(active);
-  await Promise.race([active.done, delay(5000)]);
-  await cancelTask;
 
-  const current =
-    activeRuns.get(project)?.state ?? cachedStates.get(project);
-  return current ? cloneState(current) : getGraphProcessingState(project);
+  // Persist the workflow state/checkpoint before killing the worker process.
+  await flushPersist(active);
+
+  const killTask = stopWorkerProcess(active, 1500);
+  const cancelTask = trackProjectCancellation(
+    project,
+    cancelProjectWork(project),
+    "while pausing"
+  );
+  await killTask;
+  cleanupRun(active);
+  await cancelTask;
+  return cloneState(active.state);
 }
 
 export async function resumeGraphRun(
@@ -769,13 +943,12 @@ export async function resumeGraphRun(
     throw new JsonDbError((error as Error).message || "Invalid manifest source.");
   }
   const manifest = parsed.manifest;
-  const runtime = createServerGraphRuntime(options.baseUrl);
   const now = new Date().toISOString();
   const runId = randomUUID();
 
   let plan;
   try {
-    plan = runtime.resolver.resolve(manifest);
+    plan = dependencyResolver.resolve(manifest);
   } catch (error) {
     const message = (error as Error).message;
     const previousMemory = savedResume?.memory ?? previous.memory;
@@ -817,7 +990,8 @@ export async function resumeGraphRun(
     }
   }
 
-  const previousMemory = savedResume?.memory ?? previous.memory;
+  const previousMemory =
+    savedResume?.memory ?? previous.memory ?? emptyMemorySnapshot();
   const state: GraphProcessingState = {
     version: 1,
     project,
@@ -830,30 +1004,29 @@ export async function resumeGraphRun(
     nodes,
     edges: Object.fromEntries(manifest.edges.map((edge) => [edge.id, false])),
     guardrailEdges: [],
-    ...(previousMemory ? { memory: previousMemory } : {}),
+    memory: previousMemory,
     source,
   };
 
-  const run: ActiveGraphRun = {
+  const run = createActiveRun({
     project,
     runId,
-    controller: new AbortController(),
-    abortReason: null,
     state,
     manifest,
-    persistTimer: null,
-    persistChain: Promise.resolve(),
-    done: Promise.resolve(),
-    ...(previousMemory ? { initialMemory: previousMemory } : {}),
-    ...(Object.keys(completedOutputs).length > 0
-      ? { completedOutputs }
-      : {}),
-  };
+  });
 
   activeRuns.set(project, run);
   cachedStates.set(project, cloneState(state));
   await flushPersist(run);
-  launchExecution(run, runtime);
+  launchExecution(run, {
+    project,
+    manifest,
+    ...(options.baseUrl ? { baseUrl: options.baseUrl } : {}),
+    memory: previousMemory,
+    ...(Object.keys(completedOutputs).length > 0
+      ? { completedOutputs }
+      : {}),
+  });
 
   return cloneState(state);
 }
@@ -864,16 +1037,10 @@ export async function stopGraphRun(
   const project = requireProject(rawProject);
   const active = activeRuns.get(project);
   let state: GraphProcessingState;
-  let cancelTask: Promise<void>;
 
   if (active) {
     active.abortReason = "stop";
-    active.controller.abort();
-    cancelTask = trackProjectCancellation(
-      project,
-      cancelProjectWork(project),
-      "while stopping"
-    );
+    active.finishing = true;
     active.state.status = "stopped";
     active.state.finishedAt = new Date().toISOString();
     active.state.updatedAt = active.state.finishedAt;
@@ -893,19 +1060,25 @@ export async function stopGraphRun(
       }
     }
     await flushPersist(active);
-    state = cloneState(active.state);
-  } else {
-    state = await getGraphProcessingState(project);
-    cancelTask = trackProjectCancellation(
+    const killTask = stopWorkerProcess(active, 1200);
+    const cancelTask = trackProjectCancellation(
       project,
       cancelProjectWork(project),
       "while stopping"
     );
+    await killTask;
+    cleanupRun(active);
+    await cancelTask;
+    state = cloneState(active.state);
+  } else {
+    state = await getGraphProcessingState(project);
+    const cancelTask = trackProjectCancellation(
+      project,
+      cancelProjectWork(project),
+      "while stopping"
+    );
+    await cancelTask;
   }
 
-  await cancelTask;
-
-  const current =
-    activeRuns.get(project)?.state ?? cachedStates.get(project) ?? state;
-  return cloneState(current);
+  return state;
 }
