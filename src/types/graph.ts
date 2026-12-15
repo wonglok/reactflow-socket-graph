@@ -40,6 +40,10 @@ export interface SocketNodeData extends Record<string, unknown> {
   thinkingTokens?: number;
   /** Live output tokens reported while the node's agent runs. */
   outputTokens?: number;
+  /** Streamed reasoning text (tail-capped) while the node's agent runs. */
+  thinkingText?: string;
+  /** Streamed visible output text (tail-capped) while the node's agent runs. */
+  outputText?: string;
 }
 
 export type GraphNode = Node<SocketNodeData, "socketNode">;
@@ -143,6 +147,8 @@ export interface GraphNodeProcessingState {
   error?: string;
   thinkingTokens?: number;
   outputTokens?: number;
+  thinkingText?: string;
+  outputText?: string;
 }
 
 /** Durable backend checkpoint needed to resume a paused/interrupted run. */

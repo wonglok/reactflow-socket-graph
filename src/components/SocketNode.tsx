@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { Handle, Position, type NodeProps } from "@xyflow/react";
 import { Play, Volume2 } from "lucide-react";
 import type { GraphNode, SocketDefinition } from "../types/graph";
@@ -47,8 +47,25 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
   const ended = isEnd && data.status === "success";
   const thinkingTokens = data.thinkingTokens ?? 0;
   const outputTokens = data.outputTokens ?? 0;
+  const streamText = [
+    data.thinkingText ? `Thinking: ${data.thinkingText}` : "",
+    data.outputText ? `Output: ${data.outputText}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
   const showTokens =
-    !isStart && !isEnd && (thinkingTokens > 0 || outputTokens > 0);
+    !isStart &&
+    !isEnd &&
+    (streamText.length > 0 ||
+      thinkingTokens > 0 ||
+      outputTokens > 0 ||
+      data.status === "running");
+  const streamRef = useRef<HTMLTextAreaElement | null>(null);
+
+  useEffect(() => {
+    const element = streamRef.current;
+    if (element) element.scrollTop = element.scrollHeight;
+  }, [streamText, data.status]);
 
   const nodeSuggestions = nodes
     .filter((node) => node.id !== id)
@@ -95,16 +112,24 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
       </div>
 
       {showTokens && (
-        <div className="flex items-center gap-1.5 border-b border-slate-100 bg-sky-50/70 px-3.5 py-1 font-mono text-[10px] text-sky-700">
-          <span
-            className={`h-1.5 w-1.5 rounded-full bg-sky-500 ${
-              data.status === "running" ? "animate-pulse" : ""
-            }`}
+        <div className="border-b border-slate-100 bg-sky-50/70 px-3.5 py-1.5">
+          <textarea
+            ref={streamRef}
+            readOnly
+            rows={1}
+            value={
+              streamText ||
+              (data.status === "running"
+                ? "Waiting for thinking/output..."
+                : `thinking ${formatTokens(thinkingTokens)} · out ${formatTokens(
+                    outputTokens
+                  )}`)
+            }
+            placeholder="Waiting for thinking/output..."
+            aria-label={`${data.label} thinking and output stream`}
+            spellCheck={false}
+            className="block h-5 w-full resize-none overflow-y-auto whitespace-pre-wrap break-words bg-transparent font-mono text-[10px] leading-5 text-sky-800 outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           />
-          <span>thinking {formatTokens(thinkingTokens)}</span>
-          <span className="text-sky-300">·</span>
-          <span>out {formatTokens(outputTokens)}</span>
-          <span className="ml-auto text-[9px] text-sky-500/70">tokens</span>
         </div>
       )}
 

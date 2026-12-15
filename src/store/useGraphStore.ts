@@ -358,6 +358,8 @@ export const useGraphStore = create<GraphStoreState>((set, get) => ({
           lastOutputs: nodeState.lastOutputs,
           thinkingTokens: nodeState.thinkingTokens,
           outputTokens: nodeState.outputTokens,
+          thinkingText: nodeState.thinkingText,
+          outputText: nodeState.outputText,
         },
       };
     });

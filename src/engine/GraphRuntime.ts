@@ -331,6 +331,12 @@ export class ReactFlowGraphRuntime {
                 callbacks?.onNodeUpdate?.(node.id, {
                   thinkingTokens: progress.thinkingTokens,
                   outputTokens: progress.outputTokens,
+                  ...(progress.thinkingText !== undefined
+                    ? { thinkingText: progress.thinkingText }
+                    : {}),
+                  ...(progress.outputText !== undefined
+                    ? { outputText: progress.outputText }
+                    : {}),
                 });
               },
             });

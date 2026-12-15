@@ -110,6 +110,7 @@ interface MetadataDocument {
 const MAX_RUNS = 50;
 const MAX_RUN_NODES = 500;
 const MAX_STRING = 20_000;
+const MAX_NODE_STREAM_TEXT = 6000;
 
 export class JsonDbError extends Error {
   constructor(message: string) {
@@ -448,6 +449,16 @@ function sanitizeNodeProcessingState(
   }
   if (typeof value.outputTokens === "number" && Number.isFinite(value.outputTokens)) {
     node.outputTokens = Math.max(0, Math.round(value.outputTokens));
+  }
+  if (typeof value.thinkingText === "string") {
+    node.thinkingText = asString(
+      value.thinkingText,
+      "",
+      MAX_NODE_STREAM_TEXT
+    );
+  }
+  if (typeof value.outputText === "string") {
+    node.outputText = asString(value.outputText, "", MAX_NODE_STREAM_TEXT);
   }
   return node;
 }

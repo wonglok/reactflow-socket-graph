@@ -79,6 +79,14 @@ function emptyMemorySnapshot(): RuntimeMemorySnapshot {
   return { collections: {}, keyValues: {} };
 }
 
+const MAX_NODE_STREAM_TEXT = 6000;
+
+/** Keep the newest streamed characters so one-row scrolling shows the tail. */
+function capNodeStreamText(value: string): string {
+  if (value.length <= MAX_NODE_STREAM_TEXT) return value;
+  return `…${value.slice(-(MAX_NODE_STREAM_TEXT - 1))}`;
+}
+
 function delay(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -164,6 +172,14 @@ function updateNodeState(
   if ("outputTokens" in patch) {
     if (patch.outputTokens === undefined) delete next.outputTokens;
     else next.outputTokens = patch.outputTokens;
+  }
+  if ("thinkingText" in patch) {
+    if (patch.thinkingText === undefined) delete next.thinkingText;
+    else next.thinkingText = capNodeStreamText(patch.thinkingText);
+  }
+  if ("outputText" in patch) {
+    if (patch.outputText === undefined) delete next.outputText;
+    else next.outputText = capNodeStreamText(patch.outputText);
   }
 
   state.nodes[nodeId] = next;
@@ -371,6 +387,8 @@ async function executeGraphRun(
           delete nodeState.error;
           delete nodeState.thinkingTokens;
           delete nodeState.outputTokens;
+          delete nodeState.thinkingText;
+          delete nodeState.outputText;
         }
       }
       await flushPersist(run);
@@ -387,6 +405,8 @@ async function executeGraphRun(
           delete nodeState.error;
           delete nodeState.thinkingTokens;
           delete nodeState.outputTokens;
+          delete nodeState.thinkingText;
+          delete nodeState.outputText;
         }
       }
       await flushPersist(run);
@@ -443,6 +463,8 @@ export async function getGraphProcessingState(
         delete nodes[id].error;
         delete nodes[id].thinkingTokens;
         delete nodes[id].outputTokens;
+        delete nodes[id].thinkingText;
+        delete nodes[id].outputText;
       } else {
         nodes[id] = nodeState;
         if (
@@ -693,6 +715,8 @@ export async function pauseGraphRun(
       delete nodeState.error;
       delete nodeState.thinkingTokens;
       delete nodeState.outputTokens;
+      delete nodeState.thinkingText;
+      delete nodeState.outputText;
     }
   }
   await flushPersist(active);
@@ -864,6 +888,8 @@ export async function stopGraphRun(
         delete nodeState.error;
         delete nodeState.thinkingTokens;
         delete nodeState.outputTokens;
+        delete nodeState.thinkingText;
+        delete nodeState.outputText;
       }
     }
     await flushPersist(active);
