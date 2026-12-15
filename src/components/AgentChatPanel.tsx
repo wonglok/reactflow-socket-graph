@@ -185,6 +185,7 @@ export function AgentChatPanel({ onClose }: AgentChatPanelProps) {
   const [progress, setProgress] = useState<AgentProgress | null>(null);
 
   const listRef = useRef<HTMLDivElement>(null);
+  const streamRef = useRef<HTMLTextAreaElement>(null);
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
@@ -207,6 +208,22 @@ export function AgentChatPanel({ onClose }: AgentChatPanelProps) {
     const list = listRef.current;
     if (list) list.scrollTop = list.scrollHeight;
   }, [messages, isSending]);
+
+  const streamText = useMemo(() => {
+    const parts: string[] = [];
+    if (progress?.thinkingText) {
+      parts.push(`Thinking:\n${progress.thinkingText}`);
+    }
+    if (progress?.outputText) {
+      parts.push(`Output:\n${progress.outputText}`);
+    }
+    return parts.join("\n\n");
+  }, [progress?.thinkingText, progress?.outputText]);
+
+  useEffect(() => {
+    const stream = streamRef.current;
+    if (stream) stream.scrollTop = stream.scrollHeight;
+  }, [streamText]);
 
   useEffect(
     () => () => {
@@ -372,7 +389,11 @@ export function AgentChatPanel({ onClose }: AgentChatPanelProps) {
         {messages.map((message) => {
           const isUser = message.role === "user";
           const isSystem = message.role === "system";
-          const text = visibleText(message.content);
+          const text =
+            visibleText(message.content) ||
+            (!isUser && !isSystem && message.manifest
+              ? "Done — review the proposed manifest below."
+              : "");
 
           return (
             <div
@@ -436,16 +457,28 @@ export function AgentChatPanel({ onClose }: AgentChatPanelProps) {
         })}
 
         {isSending && (
-          <div className="flex items-center gap-2 text-[11px] text-slate-400">
-            <Bot className="h-3.5 w-3.5 animate-pulse text-orange-500" />
-            <span>Editing the manifest…</span>
-            {progress && (
-              <span className="ml-auto font-mono text-[10px] text-sky-600">
-                thinking {formatTokens(progress.thinkingTokens)} · out{" "}
-                {formatTokens(progress.outputTokens)}
-                {progress.estimated ? " est." : ""}
-              </span>
-            )}
+          <div className="space-y-2">
+            <div className="flex items-center gap-2 text-[11px] text-slate-400">
+              <Bot className="h-3.5 w-3.5 animate-pulse text-orange-500" />
+              <span>Editing the manifest…</span>
+              {progress && (
+                <span className="ml-auto font-mono text-[10px] text-sky-600">
+                  thinking {formatTokens(progress.thinkingTokens)} · out{" "}
+                  {formatTokens(progress.outputTokens)}
+                  {progress.estimated ? " est." : ""}
+                </span>
+              )}
+            </div>
+            <textarea
+              ref={streamRef}
+              readOnly
+              rows={5}
+              value={streamText}
+              placeholder="Waiting for the agent stream…"
+              aria-label="Manifest agent live stream"
+              spellCheck={false}
+              className="w-full resize-none overflow-y-auto rounded-lg border border-slate-200 bg-slate-950/95 px-2.5 py-2 font-mono text-[10px] leading-4 text-emerald-100 placeholder:text-slate-500 focus:outline-none"
+            />
           </div>
         )}
 

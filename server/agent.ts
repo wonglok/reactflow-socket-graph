@@ -67,7 +67,7 @@ export interface AgentProgress {
   thinkingChars: number;
   /** Characters of visible output received so far. */
   outputChars: number;
-  /** Estimated reasoning tokens (characters / 4). */
+  /** Reasoning tokens received so far. */
   thinkingTokens: number;
   /** Output tokens: estimated while streaming, exact after `usage.recorded`. */
   outputTokens: number;
@@ -75,6 +75,10 @@ export interface AgentProgress {
   inputTokens: number;
   /** False once the provider's exact usage has been recorded. */
   estimated: boolean;
+  /** Accumulated reasoning text streamed so far. */
+  thinkingText: string;
+  /** Accumulated visible output text streamed so far. */
+  outputText: string;
 }
 
 export type AgentProgressHandler = (progress: AgentProgress) => void;
@@ -154,6 +158,8 @@ async function consumeProgress(
   const partKinds = new Map<string, string>();
   let thinkingChars = 0;
   let outputChars = 0;
+  let thinkingText = "";
+  let outputText = "";
   let inputTokens = 0;
   let outputTokens = 0;
   let exact = false;
@@ -173,6 +179,8 @@ async function consumeProgress(
         : estimatedOutput,
       inputTokens,
       estimated: !exact,
+      thinkingText,
+      outputText,
     });
   };
 
@@ -182,8 +190,13 @@ async function consumeProgress(
       const { partId, kind, delta } = event.data;
       if (kind) partKinds.set(partId, kind);
       const resolved = kind ?? partKinds.get(partId) ?? "text";
-      if (resolved === "reasoning") thinkingChars += delta.length;
-      else if (resolved === "text") outputChars += delta.length;
+      if (resolved === "reasoning") {
+        thinkingChars += delta.length;
+        thinkingText += delta;
+      } else if (resolved === "text") {
+        outputChars += delta.length;
+        outputText += delta;
+      }
       emit();
     } else if (event.type === "usage.recorded") {
       inputTokens += event.data.usage.inputTokens;

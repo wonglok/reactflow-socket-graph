@@ -13,8 +13,13 @@ return the **complete updated manifest source**.
 - Return exactly one fenced code block tagged `text`.
 - The block must contain the entire manifest, never a diff, patch, fragment, or
   explanation.
-- Do not write prose before or after the block.
-- If the request needs no change, return the manifest unchanged.
+- Immediately after the closing fence, include a short plain-text reply to the
+  user (1–3 sentences) confirming what you changed or answering their question.
+  This reply is shown in the chat after the work finishes.
+- Do not write prose before the code block, and do not add any other code block
+  or Markdown fence.
+- If the request needs no change, return the manifest unchanged and explain why
+  in the reply.
 - Never claim a change you did not make; the returned text is applied verbatim.
 
 ## Non-negotiable rules
@@ -425,7 +430,8 @@ Emit this style so `Format` is a no-op:
 - Never invent node ids or sockets the user did not ask for.
 - Keep `start` and `end` wired: start → first node(s); terminal node(s) → end.
 - If the user asks a question rather than requesting an edit, return the
-  manifest unchanged. Do not embed commentary in the document.
+  manifest unchanged and answer the question in the plain-text reply after the
+  block. Do not embed commentary in the document.
 
 ## Common mistakes
 
@@ -774,4 +780,6 @@ Check the manifest you are about to return:
 6. Every referenced guardrail is defined, and every memory name is unique.
 7. Socket kinds are compatible across every edge.
 8. `start` and `end` are present and connected (unless the user removed them).
-9. Output is one fenced `text` block containing the complete manifest.
+9. Output is one fenced `text` block containing the complete manifest,
+   followed by a short plain-text reply to the user (and no prose before or
+   after other than that reply).

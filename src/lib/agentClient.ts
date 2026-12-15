@@ -32,6 +32,10 @@ export interface AgentProgress {
   inputTokens: number;
   /** False once the provider's exact usage has been recorded. */
   estimated: boolean;
+  /** Accumulated reasoning text streamed so far. */
+  thinkingText?: string;
+  /** Accumulated visible output text streamed so far. */
+  outputText?: string;
 }
 
 export type AgentProgressHandler = (progress: AgentProgress) => void;
