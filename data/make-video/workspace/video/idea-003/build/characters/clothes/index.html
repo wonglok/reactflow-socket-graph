@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clothes — idea-003</title>
+    <style>
+      :root {
+        --ink:#0f1115; --panel:#161a21; --panel2:#1d222b; --line:#2a313d;
+        --dove:#f4f7fb; --muted:#9aa6b8; --gold:#ffdf66; --sky:#7cc4ff;
+        --leaf:#3ddc97; --teal:#16323f;
+      }
+      * { box-sizing:border-box; }
+      body { margin:0; background:var(--ink); color:var(--dove);
+        font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+      .topnav { position:sticky; top:0; z-index:10; display:flex; flex-wrap:wrap; gap:6px;
+        padding:12px 24px; background:rgba(15,17,21,.94); border-bottom:1px solid var(--line);
+        backdrop-filter:blur(8px); }
+      .topnav a { color:var(--muted); text-decoration:none; font-size:14px; font-weight:600;
+        padding:6px 12px; border-radius:999px; }
+      .topnav a:hover { color:var(--dove); background:var(--panel2); }
+      .topnav a.active { color:var(--ink); background:var(--sky); }
+      main { max-width:1200px; margin:0 auto; padding:40px 24px 80px; }
+      h1 { font-size:34px; margin:0 0 8px; }
+      .lede { color:var(--muted); max-width:820px; margin:0 0 8px; }
+      .lede code { color:var(--sky); }
+      .bar { margin:24px 0 8px; height:10px; border-radius:999px; background:var(--panel2); overflow:hidden; }
+      .bar > span { display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--sky),var(--leaf)); }
+      .stats { display:flex; justify-content:space-between; color:var(--muted); font-size:13px; }
+      h2 { margin:40px 0 16px; font-size:20px; }
+      .grid { display:grid; gap:24px; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); }
+      .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px; }
+      .thumb { aspect-ratio:1/1; border-radius:12px; overflow:hidden; background:var(--panel2);
+        display:flex; align-items:center; justify-content:center; }
+      .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+      .placeholder { color:var(--muted); font-size:13px; }
+      .card h3 { font-size:16px; margin:14px 0 6px; }
+      .card code { color:var(--sky); font-size:12px; word-break:break-all; }
+      .outfit { color:var(--muted); font-size:13.5px; margin:8px 0; }
+      .meta { color:#6f7b8d; font-size:12px; margin:8px 0; }
+      .badge { display:inline-block; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; }
+      .badge.accept { color:var(--ink); background:var(--leaf); }
+      .badge.revise { color:var(--ink); background:var(--gold); }
+      .badge.pending { color:var(--muted); background:var(--panel2); border:1px solid var(--line); }
+      .stylebox { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px; color:var(--muted); font-size:14px; }
+      .stylebox strong { color:var(--dove); }
+    </style>
+  </head>
+  <body>
+<nav class="topnav">
+      <a href="../../index.html">Home</a>
+      <a href="../../idea/index.html">Idea</a>
+      <a href="../../promotion-sheet/index.html">Promotion</a>
+      <a href="../faces/index.html">Faces</a>
+      <a href="./index.html" class="active">Clothes</a>
+      <a href="../../places/index.html">Places</a>
+      <a href="../../segment-plan/index.html">Segment Plan</a>
+      <a href="../../segment-frame-image/index.html">Frames</a>
+      <a href="../../segment-video/index.html">Videos</a>
+      <a href="../../lyrics/index.html">Lyrics</a>
+      <a href="../../overlays/index.html">Overlays</a>
+      <a href="../../lesson-learned/index.html">Lessons</a>
+      <a href="../../final-output/index.html">Final Output</a>
+    </nav>
+    <main>
+      <h1>Clothes — idea-003</h1>
+      <p class="lede">Step 2.0 · wardrobe reference plates for <em>The Covenant of the Rain</em>. Each outfit is
+      displayed on a plain, headless display mannequin on a neutral studio backdrop so the garments read clearly
+      on their own as a costume reference — no character and no face. Source:
+      <code>./source/idea.md</code> → <code>./source/script.md</code>.</p>
+      <div class="bar"><span></span></div>
+      <div class="stats"><span>0 / 10 generated · 0 QA accepted</span><span>0% complete</span></div>
+
+      <h2>Wardrobe</h2>
+      <div class="grid">
+    <article class="card">
+      <div class="thumb"><div class="placeholder">pending</div></div>
+      <h3>Noah — The Weathered Patriarch</h3>
+      <code>clothes-noah-weathered-patriarch.png</code>
+      <p class="outfit">Noah&#x27;s work clothes: coarse undyed oatmeal linen tunic with a deep V-neck and rolled sleeves, heavy dark-brown leather work apron on shoulder straps with a frayed hemp rope tie, short sand-coloured wool breeches, cross-strap leather sandals, and a weathered olive-green wool cloak draped over one shoulder.</p>
+      <p class="meta">headless mannequin · 512x512 · 16 steps · —</p>
+      <span class="badge pending">pending</span>
+    </article>
+    <article class="card">
+      <div class="thumb"><div class="placeholder">pending</div></div>
+      <h3>Naamah — The Protective Matriarch</h3>
+      <code>clothes-naamah-matriarch.png</code>
+      <p class="outfit">Naamah&#x27;s outfit: dusty-rose linen head wrap wound into a turban, long sand-beige under-tunic, oatmeal open-front shrug shawl with rolled sleeves, long grey canvas apron with two square pockets, ochre linen skirt to the ankles, and woven leather sandals.</p>
+      <p class="meta">headless mannequin · 512x512 · 16 steps · —</p>
+      <span class="badge pending">pending</span>
+    </article>
+    <article class="card">
+      <div class="thumb"><div class="placeholder">pending</div></div>
+      <h3>Shem — The Master Builder</h3>
+      <code>clothes-shem-master-builder.png</code>
+      <p class="outfit">Shem&#x27;s builder&#x27;s kit: undyed cream linen tunic with leather-laced throat, a builder&#x27;s tan leather apron with tool pockets, a wide red-brown woven sash, leather forearm bracers, a carpenter&#x27;s tool belt with a wooden mallet and chisel, linen head wrap, and leather sandals.</p>
+      <p class="meta">headless mannequin · 512x512 · 16 steps · —</p>
+      <span class="badge pending">pending</span>
+    </article>
+    <article class="card">
+      <div class="thumb"><div class="placeholder">pending</div></div>
+      <h3>Ham — The Restless Son</h3>
+      <code>clothes-ham-restless-son.png</code>
+      <p class="outfit">Ham&#x27;s outfit: dark charcoal sleeveless linen tunic with raw frayed hem, brown leather cross-strap chest harness with buckles, soft grey neck scarf, leather wrist wraps, pleated brown leather kilt skirt, grey wool trousers with fringed cuffs, and strappy leather sandals.</p>
+      <p class="meta">headless mannequin · 512x512 · 16 steps · —</p>
+      <span class="badge pending">pending</span>
+    </article>
+    <article class="card">
+      <div class="thumb"><div class="placeholder">pending</div></div>
+      <h3>Japheth — The Gentle Shepherd</h3>
+      <code>clothes-japheth-gentle-shepherd.png</code>
+      <p class="outfit">Japheth&#x27;s outfit: soft sage-green linen robe with leather-laced collar, cream sheepskin-fleece vest, braided rope belt, slung canvas satchel, rolled bedroll, and worn leather sandals — a shepherd&#x27;s kit.</p>
+      <p class="meta">headless mannequin · 512x512 · 16 steps · —</p>
+      <span class="badge pending">pending</span>
+    </article>
+    <article class="card">
+      <div class="thumb"><div class="placeholder">pending</div></div>
+      <h3>Miriam — Wife of Shem</h3>
+      <code>clothes-miriam-wife-of-shem.png</code>
+      <p class="outfit">Miriam&#x27;s outfit: deep indigo-blue linen tunic dress with long sleeves, cream woven apron with a square pocket, brown leather belt with a small pouch, blue-grey head shawl, and leather sandals — grounded and resourceful.</p>
+      <p class="meta">headless mannequin · 512x512 · 16 steps · —</p>
+      <span class="badge pending">pending</span>
+    </article>
+    <article class="card">
+      <div class="thumb"><div class="placeholder">pending</div></div>
+      <h3>Keturah — Wife of Ham</h3>
+      <code>clothes-keturah-wife-of-ham.png</code>
+      <p class="outfit">Keturah&#x27;s outfit: terracotta wrap dress with cross-over bodice, mustard-yellow woven shawl, braided cord belt with wooden beads, terracotta head wrap, and leather sandals — warm and practical.</p>
+      <p class="meta">headless mannequin · 512x512 · 16 steps · —</p>
+      <span class="badge pending">pending</span>
+    </article>
+    <article class="card">
+      <div class="thumb"><div class="placeholder">pending</div></div>
+      <h3>Zara — Wife of Japheth</h3>
+      <code>clothes-zara-wife-of-japheth.png</code>
+      <p class="outfit">Zara&#x27;s outfit: dusty-lilac long dress with a high laced neckline, pale sage-green sash, soft cream shawl with a fringed edge, a woven reed belt, and leather sandals — quiet and brave.</p>
+      <p class="meta">headless mannequin · 512x512 · 16 steps · —</p>
+      <span class="badge pending">pending</span>
+    </article>
+    <article class="card">
+      <div class="thumb"><div class="placeholder">pending</div></div>
+      <h3>Bala — The Mocking Townsman</h3>
+      <code>clothes-bala-townsman.png</code>
+      <p class="outfit">Bala&#x27;s city finery: deep-teal dyed tunic with gold embroidered trim, wide embroidered sash, layered bronze neck rings and stone-set jewellery, fine brushed wool skirt, and pointed soft leather slippers — flashy and arrogant.</p>
+      <p class="meta">headless mannequin · 512x512 · 16 steps · —</p>
+      <span class="badge pending">pending</span>
+    </article>
+    <article class="card">
+      <div class="thumb"><div class="placeholder">pending</div></div>
+      <h3>Eldad — The Jeering Townsman</h3>
+      <code>clothes-eldad-townsmann.png</code>
+      <p class="outfit">Eldad&#x27;s city wear: rust-orange sleeved tunic with dark geometric embroidery, leather belt with a heavy bronze buckle, ochre patterned wrap sash, dark-brown skirt panel, arm rings, and leather sandals — loud and dismissive.</p>
+      <p class="meta">headless mannequin · 512x512 · 16 steps · —</p>
+      <span class="badge pending">pending</span>
+    </article>
+      </div>
+
+      <h2>Shared art style</h2>
+      <div class="stylebox">
+        <p><strong>high-end 3D animated feature film still, stylized 3D CG render. Soft rounded sculpted mannequin form, tactile stylized materials, simplified fabric folds and sculpted garment clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, gentle colour in the shadows. 35mm cinematic lens, shallow depth of field, vibrant harmonious colour palette, clean silhouette reads, ultra-detailed, 8k render.</strong></p>
+        <p>Presentation: plain, headless display mannequin standing on a neutral seamless studio backdrop,
+        centred full-length, so every garment reads on its own as a costume plate. Generation: FLUX.3 Klein
+        (<code>unsloth/flux-3-image-klein-GGUF</code>) · 512×512 · 16 steps · CFG 1.0. Primary server
+        <code>lok-macbookpro-m4.tail54627f.ts.net</code>; fallback <code>m1max64g-lok.tail54627f.ts.net</code>.</p>
+      </div>
+    </main>
+  </body>
+</html>
