@@ -464,7 +464,17 @@ function parseEdgeLineText(
   };
 }
 
-export function parseGraphSource(source: string): ParsedGraph {
+export interface GraphLayoutSize {
+  width?: number;
+  height?: number;
+}
+
+export type GraphLayoutSizes = Record<string, GraphLayoutSize>;
+
+export function parseGraphSource(
+  source: string,
+  layoutSizes?: GraphLayoutSizes
+): ParsedGraph {
   const lines = source.replace(/\r\n?/g, "\n").split("\n");
   const diagnostics: Diagnostic[] = [];
   const nodes: GraphNode[] = [];
@@ -1460,7 +1470,7 @@ export function parseGraphSource(source: string): ParsedGraph {
   // ---------------------------------------------------------------------
   // Layout + manifest.
   // ---------------------------------------------------------------------
-  const { cyclic } = layoutNodes(nodes, edges);
+  const { cyclic } = layoutNodes(nodes, edges, layoutSizes);
   if (cyclic.length > 0) {
     const first = blocks.get(cyclic[0]);
     error(
@@ -1492,9 +1502,26 @@ export function parseGraphSource(source: string): ParsedGraph {
   };
 }
 
+function estimateNodeSize(node: GraphNode): { width: number; height: number } {
+  const data = node.data;
+  const isStartOrEnd =
+    data.handlerType === "start" || data.handlerType === "end";
+  const socketRows = Math.max(data.inputs.length, data.outputs.length);
+  const footer = isStartOrEnd ? 0 : 56;
+  const header = 52;
+  const streamPanel = 78;
+  const body = isStartOrEnd ? 104 : 98;
+  const sockets = socketRows > 0 ? 20 + socketRows * 26 : 0;
+  return {
+    width: 320,
+    height: header + streamPanel + body + sockets + footer,
+  };
+}
+
 function layoutNodes(
   list: GraphNode[],
-  edgeList: GraphEdge[]
+  edgeList: GraphEdge[],
+  sizes?: GraphLayoutSizes
 ): { cyclic: string[] } {
   const ids = new Set(list.map((node) => node.id));
   const inDegree = new Map<string, number>();
@@ -1536,11 +1563,35 @@ function layoutNodes(
   const cyclic = list.filter((node) => !visited.has(node.id));
   if (cyclic.length > 0) layers.push(cyclic);
 
-  // Wide horizontal spacing leaves room for guardrail badges between columns.
-  const X_GAP = 480;
+  // Width/height come from the rendered nodes when available (Auto Layout),
+  // otherwise from a content estimate so the initial layout still leaves room
+  // for the stream panel, sockets, and output footer.
+  const sizeOf = (node: GraphNode): { width: number; height: number } => {
+    const fallback = estimateNodeSize(node);
+    const provided = sizes?.[node.id];
+    const measured = node.measured;
+    const width =
+      provided?.width ??
+      measured?.width ??
+      node.width ??
+      fallback.width;
+    const height =
+      provided?.height ??
+      measured?.height ??
+      node.height ??
+      fallback.height;
+    return {
+      width: Number.isFinite(width) && width > 0 ? width : fallback.width,
+      height: Number.isFinite(height) && height > 0 ? height : fallback.height,
+    };
+  };
+
+  /** Horizontal gap between node boxes. */
+  const H_GAP = 200;
   /** Extra column gap where a guardrail label sits on a crossing edge. */
   const GUARDRAIL_GAP = 200;
-  const Y_GAP = 280;
+  /** Vertical gap between parallel node boxes. */
+  const V_GAP = 96;
   const X0 = 80;
   const Y0 = 80;
 
@@ -1563,22 +1614,45 @@ function layoutNodes(
     for (let gap = from; gap < to; gap++) guardedGaps.add(gap);
   }
 
+  const layerSizes = layers.map((layer) =>
+    layer.map((node) => sizeOf(node))
+  );
+  const layerWidths = layers.map((layer, layerIndex) =>
+    Math.max(1, ...layerSizes[layerIndex].map((size) => size.width))
+  );
+  const layerStackHeights = layers.map((layer, layerIndex) => {
+    const heights = layerSizes[layerIndex].map((size) => size.height);
+    if (heights.length === 0) return 0;
+    return (
+      heights.reduce((sum, height) => sum + height, 0) +
+      (heights.length - 1) * V_GAP
+    );
+  });
+  const maxStackHeight = Math.max(1, ...layerStackHeights);
+
+  // Place columns left-to-right using each column's widest node.
   const columnX: number[] = [];
   let cursorX = X0;
   layers.forEach((_, layerIndex) => {
     columnX.push(cursorX);
-    cursorX += X_GAP + (guardedGaps.has(layerIndex) ? GUARDRAIL_GAP : 0);
+    cursorX +=
+      layerWidths[layerIndex] +
+      H_GAP +
+      (guardedGaps.has(layerIndex) ? GUARDRAIL_GAP : 0);
   });
 
-  const maxRows = Math.max(1, ...layers.map((layer) => layer.length));
-
+  // Center each layer's stack vertically, then stack nodes using their real
+  // heights so parallel nodes can never overlap.
   layers.forEach((layer, layerIndex) => {
-    const offset = ((maxRows - layer.length) * Y_GAP) / 2;
+    const stackHeight = layerStackHeights[layerIndex];
+    let cursorY = Y0 + (maxStackHeight - stackHeight) / 2;
     layer.forEach((node, rowIndex) => {
+      const size = layerSizes[layerIndex][rowIndex];
       node.position = {
-        x: columnX[layerIndex],
-        y: Y0 + offset + rowIndex * Y_GAP,
+        x: columnX[layerIndex] + (layerWidths[layerIndex] - size.width) / 2,
+        y: cursorY,
       };
+      cursorY += size.height + V_GAP;
     });
   });
 

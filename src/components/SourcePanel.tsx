@@ -302,7 +302,7 @@ export function SourcePanel({ onClose }: SourcePanelProps) {
           <button
             type="button"
             title="Re-layout graph"
-            onClick={relayout}
+            onClick={() => relayout()}
             className="rounded p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
           >
             <LayoutGrid className="h-3.5 w-3.5" />

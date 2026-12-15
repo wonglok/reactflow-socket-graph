@@ -6,7 +6,6 @@ import {
   Controls,
   MiniMap,
   ReactFlow,
-  getNodesBounds,
   type ReactFlowInstance,
 } from "@xyflow/react";
 import {
@@ -41,6 +40,7 @@ import {
   saveProjectSource,
 } from "../lib/runtimeDb";
 import { useGraphStore } from "../store/useGraphStore";
+import type { GraphLayoutSizes } from "../syntax/graphSyntax";
 import type { GraphEdge, GraphNode } from "../types/graph";
 
 const nodeTypes = {
@@ -251,18 +251,55 @@ export default function EditorPage() {
     };
   });
 
-  /** Arrange nodes by dependency layer, then center them at 100% zoom. */
+  /** Arrange nodes by dependency layer using measured sizes, then center. */
   const handleAutoLayout = () => {
-    relayout();
+    const sizes: GraphLayoutSizes = {};
+    if (flow) {
+      for (const node of flow.getNodes()) {
+        const width = node.measured?.width ?? node.width;
+        const height = node.measured?.height ?? node.height;
+        if (
+          typeof width === "number" &&
+          width > 0 &&
+          typeof height === "number" &&
+          height > 0
+        ) {
+          sizes[node.id] = { width, height };
+        }
+      }
+    }
+    relayout(sizes);
     if (!flow) return;
 
-    // Wait for the re-laid-out nodes to render so measured sizes are current.
+    // Wait for the re-laid-out nodes to render, then center the measured
+    // layout bounds at 100% zoom.
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         const canvas = canvasRef.current;
         if (!canvas) return;
 
-        const bounds = getNodesBounds(flow.getNodes());
+        const laidOut = useGraphStore.getState().nodes;
+        let minX = Infinity;
+        let minY = Infinity;
+        let maxX = -Infinity;
+        let maxY = -Infinity;
+        for (const node of laidOut) {
+          const size = sizes[node.id];
+          const width = size?.width ?? 320;
+          const height = size?.height ?? 320;
+          minX = Math.min(minX, node.position.x);
+          minY = Math.min(minY, node.position.y);
+          maxX = Math.max(maxX, node.position.x + width);
+          maxY = Math.max(maxY, node.position.y + height);
+        }
+        if (!Number.isFinite(minX) || !Number.isFinite(minY)) return;
+
+        const bounds = {
+          x: minX,
+          y: minY,
+          width: Math.max(0, maxX - minX),
+          height: Math.max(0, maxY - minY),
+        };
         const rect = canvas.getBoundingClientRect();
         flow.setViewport(
           {

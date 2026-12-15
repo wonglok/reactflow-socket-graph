@@ -17,7 +17,7 @@ import type {
   ReactFlowGraphManifest,
   SocketNodeData,
 } from "../types/graph";
-import type { Diagnostic } from "../syntax/graphSyntax";
+import type { Diagnostic, GraphLayoutSizes } from "../syntax/graphSyntax";
 import {
   addWireToSource,
   appendNodeSource,
@@ -78,7 +78,7 @@ interface GraphStoreState {
   loadSource: (source: string) => void;
   setProjectId: (projectId: string) => void;
   resetSource: () => void;
-  relayout: () => void;
+  relayout: (sizes?: GraphLayoutSizes) => void;
   exportManifest: () => ReactFlowGraphManifest;
   /** Sync canvas node/edge/run state from the durable backend state. */
   applyProcessingState: (state: GraphProcessingState) => void;
@@ -303,11 +303,46 @@ export const useGraphStore = create<GraphStoreState>((set, get) => ({
     });
   },
 
-  relayout: () => {
-    const parsed = parseGraphSource(get().source);
+  relayout: (sizes) => {
+    const existing = get().nodes;
+    const layoutSizes: GraphLayoutSizes = { ...(sizes ?? {}) };
+    for (const node of existing) {
+      if (layoutSizes[node.id]) continue;
+      const width = node.measured?.width ?? node.width;
+      const height = node.measured?.height ?? node.height;
+      if (
+        typeof width === "number" &&
+        width > 0 &&
+        typeof height === "number" &&
+        height > 0
+      ) {
+        layoutSizes[node.id] = { width, height };
+      }
+    }
+
+    const parsed = parseGraphSource(get().source, layoutSizes);
+    const oldById = new Map(existing.map((node) => [node.id, node]));
+    const nodes = parsed.manifest.nodes.map((node) => {
+      const old = oldById.get(node.id);
+      if (!old) return node;
+      return {
+        ...node,
+        data: {
+          ...node.data,
+          status: old.data.status,
+          lastOutputs: old.data.lastOutputs,
+          error: old.data.error,
+          thinkingTokens: old.data.thinkingTokens,
+          outputTokens: old.data.outputTokens,
+          thinkingText: old.data.thinkingText,
+          outputText: old.data.outputText,
+        },
+      };
+    });
+
     lastProcessingSignature = "";
     set({
-      nodes: parsed.manifest.nodes,
+      nodes,
       edges: parsed.manifest.edges,
       globalConfig: parsed.manifest.config ?? {},
       guardrails: parsed.manifest.guardrails ?? [],
