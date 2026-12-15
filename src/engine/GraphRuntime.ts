@@ -147,9 +147,15 @@ export class ReactFlowGraphRuntime {
     const abortController = new AbortController();
 
     if (externalSignal) {
-      externalSignal.addEventListener("abort", () => abortController.abort(), {
-        once: true,
-      });
+      if (externalSignal.aborted) {
+        abortController.abort();
+      } else {
+        externalSignal.addEventListener(
+          "abort",
+          () => abortController.abort(),
+          { once: true }
+        );
+      }
     }
 
     for (const node of manifest.nodes) {
@@ -167,8 +173,14 @@ export class ReactFlowGraphRuntime {
 
     try {
       for (const wave of plan.waves) {
+        if (abortController.signal.aborted) {
+          throw new Error("Graph execution stopped.");
+        }
         await Promise.all(
           wave.map(async (node) => {
+          if (abortController.signal.aborted) {
+            throw new Error("Graph execution stopped.");
+          }
           const { handlerType, inputs: inputSockets } = node.data;
           // Every node inherits the manifest's top-level config; node-scoped
           // entries and node-level keys override inherited ones.
@@ -294,6 +306,9 @@ export class ReactFlowGraphRuntime {
                 });
               },
             });
+            if (abortController.signal.aborted) {
+              throw new Error("Graph execution stopped.");
+            }
             outputsMap.set(node.id, result ?? {});
 
             callbacks?.onNodeUpdate?.(node.id, {
@@ -301,6 +316,16 @@ export class ReactFlowGraphRuntime {
               lastOutputs: result ?? {},
             });
           } catch (err) {
+            if (externalSignal?.aborted) {
+              callbacks?.onNodeUpdate?.(node.id, {
+                status: "cancelled",
+                error: undefined,
+                thinkingTokens: undefined,
+                outputTokens: undefined,
+              });
+              abortController.abort();
+              throw new Error("Graph execution stopped.");
+            }
             const message = (err as Error).message;
             callbacks?.onNodeUpdate?.(node.id, {
               status: "error",

@@ -18,7 +18,12 @@ export interface SocketDefinition {
   defaultValue?: unknown;
 }
 
-export type NodeExecutionStatus = "idle" | "running" | "success" | "error";
+export type NodeExecutionStatus =
+  | "idle"
+  | "running"
+  | "success"
+  | "error"
+  | "cancelled";
 
 export interface SocketNodeData extends Record<string, unknown> {
   handlerType: string;

@@ -65,6 +65,8 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
       ? "border-emerald-300"
       : data.status === "error"
       ? "border-rose-400 shadow-[0_0_0_3px_rgba(244,63,94,0.12)]"
+      : data.status === "cancelled"
+      ? "border-amber-300"
       : selected
       ? "border-indigo-400 shadow-[0_0_0_3px_rgba(99,102,241,0.14)]"
       : "border-slate-200";
@@ -260,6 +262,13 @@ function StatusPill({ status }: { status?: string }) {
     return (
       <span className="shrink-0 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-medium text-emerald-700">
         done
+      </span>
+    );
+  }
+  if (status === "cancelled") {
+    return (
+      <span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-medium text-amber-700">
+        stopped
       </span>
     );
   }

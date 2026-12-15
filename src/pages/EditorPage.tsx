@@ -20,6 +20,7 @@ import {
   Layers,
   Play,
   RotateCcw,
+  Square,
   X,
 } from "lucide-react";
 import { AgentChatPanel } from "../components/AgentChatPanel";
@@ -27,6 +28,10 @@ import { GuardrailEdge } from "../components/GuardrailEdge";
 import { SocketNode } from "../components/SocketNode";
 import { SourcePanel } from "../components/SourcePanel";
 import { WorkspacePanel } from "../components/WorkspacePanel";
+import {
+  acknowledgeGraphControl,
+  getGraphControlState,
+} from "../lib/graphControl";
 import {
   loadProjectRuntime,
   normalizeProjectSlug,
@@ -72,6 +77,7 @@ export default function EditorPage() {
     relayout,
     exportManifest,
     runGraph,
+    stopGraph,
   } = useGraphStore();
 
   const [sidebarTab, setSidebarTab] = useState<"source" | "workspace">(
@@ -130,6 +136,67 @@ export default function EditorPage() {
     }, 600);
     return () => window.clearTimeout(timer);
   }, [hydrated, projectId, source, graphTitle]);
+
+  // Poll for graph run/stop commands issued by the Manifest Agent tools.
+  useEffect(() => {
+    if (!hydrated) return;
+    let active = true;
+    let inFlight = false;
+    const controller = new AbortController();
+
+    const tick = async () => {
+      if (!active || inFlight) return;
+      inFlight = true;
+      try {
+        const state = await getGraphControlState(projectId, controller.signal);
+        if (!active || !state.command) return;
+        const command = state.command;
+        const store = useGraphStore.getState();
+
+        if (command.action === "run") {
+          if (store.isRunning) {
+            await acknowledgeGraphControl(
+              projectId,
+              command.id,
+              "done",
+              "Graph is already running.",
+              controller.signal
+            );
+          } else {
+            void store.runGraph();
+            await acknowledgeGraphControl(
+              projectId,
+              command.id,
+              "done",
+              "Graph run started.",
+              controller.signal
+            );
+          }
+        } else {
+          store.stopGraph();
+          await acknowledgeGraphControl(
+            projectId,
+            command.id,
+            "done",
+            "Graph stop requested.",
+            controller.signal
+          );
+        }
+      } catch {
+        // Ignore transient polling failures; the next tick retries.
+      } finally {
+        inFlight = false;
+      }
+    };
+
+    void tick();
+    const timer = window.setInterval(() => void tick(), 600);
+    return () => {
+      active = false;
+      controller.abort();
+      window.clearInterval(timer);
+    };
+  }, [hydrated, projectId]);
   const [flow, setFlow] = useState<ReactFlowInstance<
     GraphNode,
     GraphEdge
@@ -258,14 +325,23 @@ export default function EditorPage() {
             Factory Reset
           </button>
 
-          <button
-            onClick={runGraph}
-            disabled={isRunning}
-            className="flex items-center gap-1.5 rounded-lg bg-sky-600 px-4 py-1.5 text-xs font-semibold text-white shadow-md shadow-sky-600/20 transition hover:bg-sky-500 disabled:opacity-50"
-          >
-            <Play className="h-3.5 w-3.5 fill-current" />
-            {isRunning ? "Executing..." : "Run Graph"}
-          </button>
+          {isRunning ? (
+            <button
+              onClick={stopGraph}
+              className="flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-1.5 text-xs font-semibold text-white shadow-md shadow-rose-600/20 transition hover:bg-rose-500"
+            >
+              <Square className="h-3 w-3 fill-current" />
+              Stop Graph
+            </button>
+          ) : (
+            <button
+              onClick={runGraph}
+              className="flex items-center gap-1.5 rounded-lg bg-sky-600 px-4 py-1.5 text-xs font-semibold text-white shadow-md shadow-sky-600/20 transition hover:bg-sky-500"
+            >
+              <Play className="h-3.5 w-3.5 fill-current" />
+              Run Graph
+            </button>
+          )}
         </div>
       </header>
 

@@ -41,6 +41,9 @@ import {
 
 const runtime = createDefaultRuntime();
 
+/** Active run's abort controller, used by stopGraph(). */
+let activeRunController: AbortController | null = null;
+
 interface GraphStoreState {
   nodes: GraphNode[];
   edges: GraphEdge[];
@@ -76,6 +79,7 @@ interface GraphStoreState {
   relayout: () => void;
   exportManifest: () => ReactFlowGraphManifest;
   runGraph: () => Promise<void>;
+  stopGraph: () => void;
 }
 
 function mergeNodes(next: GraphNode[], previous: GraphNode[]): GraphNode[] {
@@ -327,6 +331,8 @@ export const useGraphStore = create<GraphStoreState>((set, get) => ({
     const manifest = get().exportManifest();
     const project = get().projectId;
     const startedAt = new Date().toISOString();
+    const controller = new AbortController();
+    activeRunController = controller;
 
     let persistenceReady = false;
     let memorySnapshot: RuntimeMemorySnapshot = emptyRuntimeMemory();
@@ -402,7 +408,7 @@ export const useGraphStore = create<GraphStoreState>((set, get) => ({
             memorySnapshot = snapshot;
           },
         },
-        undefined,
+        controller.signal,
         memorySnapshot,
         project
       );
@@ -419,11 +425,20 @@ export const useGraphStore = create<GraphStoreState>((set, get) => ({
 
       await persistRun("success");
     } catch (err) {
-      const message = (err as Error).message;
-      set({ lastError: message });
-      await persistRun("error", message);
+      if (controller.signal.aborted) {
+        set({ lastError: null });
+      } else {
+        const message = (err as Error).message;
+        set({ lastError: message });
+        await persistRun("error", message);
+      }
     } finally {
+      if (activeRunController === controller) activeRunController = null;
       set({ isRunning: false });
     }
+  },
+
+  stopGraph: () => {
+    activeRunController?.abort();
   },
 }));

@@ -1,0 +1,65 @@
+export type GraphControlAction = "run" | "stop";
+
+export interface GraphControlCommand {
+  id: string;
+  action: GraphControlAction;
+  requestedAt: string;
+  source?: string;
+}
+
+export interface GraphControlAck {
+  commandId: string;
+  action?: GraphControlAction;
+  status: "done" | "error";
+  message?: string;
+  acknowledgedAt: string;
+}
+
+export interface GraphControlState {
+  project: string;
+  command: GraphControlCommand | null;
+  queued: number;
+  lastAck: GraphControlAck | null;
+}
+
+async function readJson<T>(response: Response): Promise<T> {
+  const payload = (await response.json().catch(() => ({}))) as {
+    error?: string;
+  };
+  if (!response.ok) {
+    throw new Error(
+      payload.error ?? `Graph control request failed (${response.status}).`
+    );
+  }
+  return payload as T;
+}
+
+export async function getGraphControlState(
+  project: string,
+  signal?: AbortSignal
+): Promise<GraphControlState> {
+  const response = await fetch(
+    `/api/graph-control?project=${encodeURIComponent(project)}`,
+    { signal, cache: "no-store" }
+  );
+  return readJson<GraphControlState>(response);
+}
+
+export async function acknowledgeGraphControl(
+  project: string,
+  commandId: string,
+  status: "done" | "error",
+  message?: string,
+  signal?: AbortSignal
+): Promise<GraphControlState> {
+  const response = await fetch("/api/graph-control", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      project,
+      ack: { commandId, status, ...(message ? { message } : {}) },
+    }),
+    signal,
+  });
+  return readJson<GraphControlState>(response);
+}
