@@ -1,5 +1,0 @@
-# seg-05 — The Laughingstock (image-to-video prompt)
-first frame ./segment-frame-image/seg-05-the-laughingstock.png
-resolution 576 x 1024 · seconds 1.5 · steps 10 · trimmed to 1.25s
-
-A medium-wide two-shot on a 35mm lens holds steady as Bala throws his head back and laughs, one arm sweeping out to point at the half-built ark, his brass rings flashing. Eldad smirks, lifts one eyebrow and leans toward him to mutter something, then both turn their heads to look at the vessel. Behind them the small crowd shifts and murmurs, a few shoulders shaking with laughter, dust lifting around their sandals. The camera pushes in a fraction and settles on the two men's faces as Bala's laugh fades into a dismissive wave, keeping their faces, jewellery, embroidered tunics and the ark's dark silhouette completely consistent. Audio is coarse male laughter, low murmuring townsfolk, a scuff of sandals on dust and dry wind, with no music.

@@ -3,75 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Segment Plan &middot; The Covenant of the Rain</title>
+<title>Segment Plan — The Covenant of the Rain</title>
 <style>
-  :root{
-    --bg:#0e0c14; --panel:#171423; --panel2:#1f1b2e; --ink:#f3efe7; --muted:#a79fbd;
-    --gold:#e8b96a; --rain:#6fc7e1; --line:#2c2740; --ok:#7ddc9a; --warn:#e6c35c; --bad:#ef7b7b;
-  }
+  :root{color-scheme:dark}
   *{box-sizing:border-box}
-  body{margin:0;background:radial-gradient(1200px 600px at 15% -10%,#231d38 0%,var(--bg) 60%);color:var(--ink);
-    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;}
-  a{color:inherit}
+  body{margin:0;padding:1.25rem clamp(1rem,3vw,2.5rem) 3rem;background:#0b0e15;color:#e7edf7;
+       font:16px/1.55 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:1180px;margin:0 auto}
+  header.page{margin:0 auto 1.25rem}
+  h1{margin:.2rem 0 .3rem;font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.01em}
+  h2{margin:1.6rem 0 .5rem;font-size:1.15rem}
+  .kicker{color:#7d8fa8;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem;margin:0}
+  .lede{color:#a9b7cb;max-width:74ch;margin:.35rem 0 .8rem}
+  .stats{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 .2rem;padding:0;list-style:none}
+  .stats li{background:#141a26;border:1px solid #26314a;border-radius:.45rem;padding:.35rem .6rem;font-size:.8rem;color:#c3d0e2}
+  code{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:#0d1420;border:1px solid #1e2940;
+       border-radius:.3rem;padding:.08rem .3rem;color:#8fd0ff}
+  a{color:#8fb8ff}
+  .grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));margin:0;padding:0;list-style:none}
+  .toc{display:flex;flex-wrap:wrap;gap:.35rem;margin:.6rem 0 0;padding:0;list-style:none}
+  .toc a{display:inline-block;padding:.18rem .5rem;border:1px solid #26314a;border-radius:999px;
+         background:#121721;text-decoration:none;font-size:.78rem;color:#a9b7cb}
+  .card{background:#111722;border:1px solid #212c42;border-radius:.8rem;overflow:hidden;display:flex;flex-direction:column}
+  .atlas{background:#080b11;height:30rem;display:flex;align-items:center;justify-content:center;
+         padding:.5rem;overflow:hidden}
+  .atlas img{display:block;max-height:100%;max-width:100%;width:auto;height:auto}
+  .meta{padding:.85rem .95rem 1rem}
+  .meta h3{margin:.4rem 0 .15rem;font-size:1.02rem;line-height:1.3}
+  .slug{margin:0 0 .55rem}
+  dl{display:grid;grid-template-columns:auto 1fr;gap:.15rem .7rem;margin:.2rem 0 0;font-size:.82rem}
+  dt{color:#7d8fa8}
+  dd{margin:0;color:#cbd6e6;overflow-wrap:anywhere}
+  details{margin-top:.6rem;border-top:1px solid #1c2536;padding-top:.5rem}
+  summary{cursor:pointer;color:#8fb8ff;font-size:.8rem}
+  .prompt{color:#9fb0c6;font-size:.78rem;white-space:pre-wrap;max-height:16rem;overflow:auto;margin:.45rem 0 0}
+  ul.refs{margin:.5rem 0 0;padding-left:0;list-style:none;font-size:.78rem;display:grid;gap:.3rem}
+  ul.refs li{color:#b9c6d8;line-height:1.45}
+  .tag{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+        padding:.14rem .38rem;border-radius:.3rem;margin-right:.3rem;border:1px solid #2b3550;background:#161d2b;color:#9fb2cc}
+  .tag.hero{border-color:#5c4c1d;background:#2a2410;color:#e8c558}
+  .tag.character-face{border-color:#1d4a5c;background:#102430;color:#6ec7e1}
+  .tag.character-clothes{border-color:#3d4a1d;background:#202610;color:#b8d46a}
+  .tag.place{border-color:#4a2f5c;background:#241030;color:#c79ae8}
+  .dim{color:#7d8fa8}
+  table.slots{width:100%;border-collapse:collapse;margin:.5rem 0 0;font-size:.72rem}
+  table.slots th,table.slots td{text-align:left;padding:.22rem .35rem;border-bottom:1px solid #1c2536;vertical-align:top}
+  table.slots th{color:#7d8fa8;font-weight:600}
+  table.slots tr.empty td{opacity:.75}
+  footer{max-width:1180px;margin:1.6rem auto 0;color:#66788f;font-size:.78rem}
   .site-nav{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;padding:.7rem 1.1rem;
-    background:linear-gradient(90deg,rgba(232,185,106,.14),rgba(111,199,225,.10));border-bottom:1px solid var(--line);
-    position:sticky;top:0;backdrop-filter:blur(8px);z-index:10}
-  .site-nav__brand{font-weight:700;letter-spacing:.02em;color:var(--gold);white-space:nowrap}
+    background:linear-gradient(90deg,rgba(232,185,106,.14),rgba(111,199,225,.10));border:1px solid #273043;
+    border-radius:.6rem;margin:0 0 1.1rem}
+  .site-nav__brand{font-weight:700;letter-spacing:.02em;color:#e8b96a;white-space:nowrap}
   .site-nav__list{display:flex;flex-wrap:wrap;gap:.35rem .5rem;list-style:none;margin:0;padding:0}
   .site-nav__list a{display:inline-block;padding:.2rem .55rem;border-radius:999px;border:1px solid transparent;
-    text-decoration:none;color:var(--muted);font-size:.82rem}
-  .site-nav__list a:hover{color:var(--ink);border-color:var(--line);background:var(--panel)}
-  .site-nav__list a.is-active{color:#12101a;background:var(--gold);border-color:var(--gold);font-weight:600}
-  .site-nav__meta{margin-left:auto;color:var(--muted);font-size:.75rem}
-  header.page{padding:1.6rem 1.1rem .6rem;max-width:1280px;margin:0 auto}
-  header.page h1{margin:0 0 .3rem;font-size:1.65rem}
-  header.page p{margin:0;color:var(--muted);max-width:78ch}
-  .stats{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0;padding:0;list-style:none}
-  .stats li{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.3rem .75rem;font-size:.8rem;color:var(--muted)}
-  .stats li b{color:var(--gold)}
-  main{max-width:1280px;margin:0 auto;padding:0 1.1rem 1rem}
-  h2.section{margin:1.6rem 0 .5rem;font-size:1.05rem;color:var(--gold);letter-spacing:.02em}
-  .timeline{list-style:none;margin:0;padding:0;display:grid;gap:.25rem;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
-  .timeline a{display:flex;gap:.55rem;align-items:baseline;text-decoration:none;background:var(--panel);
-    border:1px solid var(--line);border-radius:9px;padding:.4rem .6rem;font-size:.82rem}
-  .timeline a:hover{border-color:var(--gold);color:#fff}
-  .tl__n{color:var(--gold);font-variant-numeric:tabular-nums}
-  .tl__t{flex:1}
-  .tl__d{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.75rem}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:1.1rem;margin:0;padding:0}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem 1.1rem;display:flex;flex-direction:column;gap:.6rem}
-  .card__head{display:flex;gap:.6rem;align-items:baseline}
-  .card__num{color:var(--gold);font-variant-numeric:tabular-nums;font-size:.8rem}
-  .card__head h2{margin:0;font-size:1rem;line-height:1.3}
-  .chips{display:flex;flex-wrap:wrap;gap:.3rem}
-  .chip{font-size:.68rem;padding:.15rem .5rem;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
-  .chip--time{color:#12101a;background:var(--rain);border-color:var(--rain);font-weight:700}
-  .beat{margin:0;font-size:.82rem;color:var(--muted)}
-  .beat strong{color:var(--rain);font-weight:600}
-  .block{border-top:1px solid var(--line);padding-top:.55rem}
-  .block h3{margin:0 0 .2rem;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-  .hint{margin:.15rem 0 .35rem;font-size:.72rem;color:#8d85a6}
-  .refs{list-style:none;margin:.2rem 0 0;padding:0;display:grid;gap:.25rem}
-  .ref{display:flex;flex-wrap:wrap;gap:.35rem;align-items:baseline;font-size:.75rem;color:var(--muted);
-    border-left:2px solid var(--line);padding-left:.5rem}
-  .ref--hero{border-left-color:var(--gold)}
-  .ref--place{border-left-color:var(--rain)}
-  .ref--character-face{border-left-color:var(--ok)}
-  .ref--character-clothes{border-left-color:var(--warn)}
-  .ref__kind{font-size:.62rem;text-transform:uppercase;letter-spacing:.05em;color:#8d85a6;min-width:7.4rem}
-  .ref__role{flex:1 1 100%;color:#8d85a6;font-size:.72rem}
-  .ref__path{flex:1 1 100%;font-size:.68rem;color:#6f6889}
-  details.prompt summary{cursor:pointer;color:var(--muted);font-size:.75rem}
-  details.prompt pre{white-space:pre-wrap;font:11.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#cfc8e3;
-    background:#100e19;border:1px solid var(--line);border-radius:8px;padding:.6rem;max-height:320px;overflow:auto}
-  table{width:100%;border-collapse:collapse;font-size:.78rem;color:var(--muted)}
-  th,td{text-align:left;padding:.3rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
-  th{color:#8d85a6;font-weight:600;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
-  code{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--rain)}
-  footer{padding:1.4rem 1.1rem 2.4rem;color:var(--muted);font-size:.78rem;max-width:1280px;margin:0 auto}
+    text-decoration:none;color:#9aa7bd;font-size:.82rem}
+  .site-nav__list a:hover{color:#e7edf7;border-color:#273043;background:#12161f}
+  .site-nav__list a.is-active{color:#12101a;background:#e8b96a;border-color:#e8b96a;font-weight:600}
+  .site-nav__meta{margin-left:auto;color:#7d8fa8;font-size:.75rem}
 </style>
 </head>
 <body>
+<main>
 <!-- shared navigation menu (Graph Idea — make-video project) -->
 <!-- tokens: ../ = relative path to build/, segment-plan = slug of current page -->
 <nav class="site-nav" aria-label="Project navigation">
@@ -93,595 +86,587 @@
 </nav>
 
 <header class="page">
+  <p class="kicker">The Covenant of the Rain · idea-003</p>
   <h1>Segment Plan</h1>
-  <p>14 segments planned from <code>source/idea.md</code>, <code>source/script.md</code> and <code>source/context.md</code>, using the promotion-sheet hero units, the character faces and clothes, and the places. Each segment carries a start-frame image prompt, its reference list, and its own image-to-video prompt. Hero unit: <strong>The Precious Sweet Holy Spirit (as Dove)</strong>.</p>
+  <p class="lede">14 segments of 1.25 s each — <strong>17.5 s of finished song</strong>
+  (minimum 15 s, satisfied). Each segment carries its own start-frame image prompt, its reference list
+  (hero units from the promotion sheet, characters from characters-faces and characters-clothes, and the places
+  involved) and its own image-to-video prompt. Every segment also ships a 1024 &times; 2048 texture atlas that
+  packs its references onto one clean grid with 16 px gutters, plus a companion atlas prompt that addresses each
+  reference by slot index, row, column, pixel position and pixel size.</p>
   <ul class="stats">
-    <li><b>14</b> segments</li>
-    <li><b>1.5s</b> generated per clip</li>
-    <li><b>1.25s</b> after trim</li>
-    <li><b>17.5s</b> finished song</li>
-    <li>minimum <b>15s</b> &middot; meets minimum: <b>yes</b> (+2.5s)</li>
-    <li>frames <b>512 x 1024</b> &middot; video <b>576 x 1024</b></li>
+    <li>14 segments</li>
+    <li>17.5 s total · 1.25 s per segment</li>
+    <li>14 texture atlases · 1024 × 2048</li>
+    <li>14 atlas prompts</li>
+    <li>plan: <a href="./segment-plan.json">segment-plan.json</a> · <a href="./segment-plan.md">segment-plan.md</a></li>
   </ul>
-  <p class="hint">14 segments x 1.25s trimmed = 17.5s finished song, 2.5s longer than the 15s minimum. Each clip is generated at 1.5s and trimmed to 1.25s before the ffmpeg stitch.</p>
+  <ul class="toc">
+    <li><a href="#seg-01">seg-01 The Valley Without Rain</a></li>
+    <li><a href="#seg-02">seg-02 The Builder&#x27;s Mallet</a></li>
+    <li><a href="#seg-03">seg-03 Pitch and Pulley</a></li>
+    <li><a href="#seg-04">seg-04 The Skeptic in the Shade</a></li>
+    <li><a href="#seg-05">seg-05 The Laughingstock</a></li>
+    <li><a href="#seg-06">seg-06 A River of Mud</a></li>
+    <li><a href="#seg-07">seg-07 The Gathering at Dusk</a></li>
+    <li><a href="#seg-08">seg-08 The Sealing</a></li>
+    <li><a href="#seg-09">seg-09 Fountains of the Deep</a></li>
+    <li><a href="#seg-10">seg-10 The Spirit Over the Waters</a></li>
+    <li><a href="#seg-11">seg-11 The Olive Leaf</a></li>
+    <li><a href="#seg-12">seg-12 Rest on Ararat</a></li>
+    <li><a href="#seg-13">seg-13 The Covenant of the Rain</a></li>
+    <li><a href="#seg-14">seg-14 The Promise Carried Up</a></li>
+  </ul>
 </header>
-
-<main>
-  <h2 class="section">Timeline</h2>
-  <ul class="timeline">
-      <li><a href="#seg-01-the-valley-without-rain"><span class="tl__n">01</span><span class="tl__t">The Valley Without Rain</span><span class="tl__d">0.00–1.25s</span></a></li>
-      <li><a href="#seg-02-the-builders-mallet"><span class="tl__n">02</span><span class="tl__t">The Builder's Mallet</span><span class="tl__d">1.25–2.50s</span></a></li>
-      <li><a href="#seg-03-pitch-and-pulley"><span class="tl__n">03</span><span class="tl__t">Pitch and Pulley</span><span class="tl__d">2.50–3.75s</span></a></li>
-      <li><a href="#seg-04-the-skeptic-in-the-shade"><span class="tl__n">04</span><span class="tl__t">The Skeptic in the Shade</span><span class="tl__d">3.75–5.00s</span></a></li>
-      <li><a href="#seg-05-the-laughingstock"><span class="tl__n">05</span><span class="tl__t">The Laughingstock</span><span class="tl__d">5.00–6.25s</span></a></li>
-      <li><a href="#seg-06-a-river-of-mud"><span class="tl__n">06</span><span class="tl__t">A River of Mud</span><span class="tl__d">6.25–7.50s</span></a></li>
-      <li><a href="#seg-07-the-gathering-at-dusk"><span class="tl__n">07</span><span class="tl__t">The Gathering at Dusk</span><span class="tl__d">7.50–8.75s</span></a></li>
-      <li><a href="#seg-08-the-sealing"><span class="tl__n">08</span><span class="tl__t">The Sealing</span><span class="tl__d">8.75–10.00s</span></a></li>
-      <li><a href="#seg-09-fountains-of-the-deep"><span class="tl__n">09</span><span class="tl__t">Fountains of the Deep</span><span class="tl__d">10.00–11.25s</span></a></li>
-      <li><a href="#seg-10-the-spirit-over-the-waters"><span class="tl__n">10</span><span class="tl__t">The Spirit Over the Waters</span><span class="tl__d">11.25–12.50s</span></a></li>
-      <li><a href="#seg-11-the-olive-leaf"><span class="tl__n">11</span><span class="tl__t">The Olive Leaf</span><span class="tl__d">12.50–13.75s</span></a></li>
-      <li><a href="#seg-12-rest-on-ararat"><span class="tl__n">12</span><span class="tl__t">Rest on Ararat</span><span class="tl__d">13.75–15.00s</span></a></li>
-      <li><a href="#seg-13-the-covenant-of-the-rain"><span class="tl__n">13</span><span class="tl__t">The Covenant of the Rain</span><span class="tl__d">15.00–16.25s</span></a></li>
-      <li><a href="#seg-14-the-promise-carried-up"><span class="tl__n">14</span><span class="tl__t">The Promise Carried Up</span><span class="tl__d">16.25–17.50s</span></a></li>
-  </ul>
-
-  <h2 class="section">Reference coverage</h2>
-  <table>
-    <thead><tr><th>Hero unit</th><th>Title</th><th>File</th><th>Segments</th></tr></thead>
-    <tbody>
-        <tr><td><code>hero-01-precious-holy-spirit-dove</code></td><td>The Precious Sweet Holy Spirit (as Dove)</td><td><code>../promotion-sheet/hero-01-precious-holy-spirit-dove.png</code></td><td>01, 06, 10, 14</td></tr>
-        <tr><td><code>hero-02-the-ark-on-the-desert-ridge</code></td><td>The Ark — A Sleeping Leviathan of Wood</td><td><code>../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png</code></td><td>01, 02, 03, 04, 05, 07, 12</td></tr>
-        <tr><td><code>hero-03-the-gathering-at-dusk</code></td><td>The Gathering of the Pairs</td><td><code>../promotion-sheet/hero-03-the-gathering-at-dusk.png</code></td><td>07</td></tr>
-        <tr><td><code>hero-04b-the-deluge-v2</code></td><td>The Deluge — Fountains of the Deep</td><td><code>../promotion-sheet/hero-04b-the-deluge-v2.png</code></td><td>08, 09, 10</td></tr>
-        <tr><td><code>hero-05-the-dove-and-the-olive-leaf</code></td><td>The Dove Returns with the Olive Leaf</td><td><code>../promotion-sheet/hero-05-the-dove-and-the-olive-leaf.png</code></td><td>11</td></tr>
-        <tr><td><code>hero-06-the-rainbow-covenant</code></td><td>The Covenant of the Rain</td><td><code>../promotion-sheet/hero-06-the-rainbow-covenant.png</code></td><td>13, 14</td></tr>
-    </tbody>
-  </table>
-  <table>
-    <thead><tr><th>Character</th><th>Face</th><th>Clothes</th><th>Segments</th></tr></thead>
-    <tbody>
-        <tr><td>Noah</td><td><code>../characters/faces/noah-weathered-patriarch.png</code></td><td><code>../characters/clothes/clothes-noah-weathered-patriarch.png</code></td><td>01, 02, 08, 10, 11, 12, 13</td></tr>
-        <tr><td>Naamah</td><td><code>../characters/faces/naamah-protective-matriarch.png</code></td><td><code>../characters/clothes/clothes-naamah-matriarch.png</code></td><td>12, 13</td></tr>
-        <tr><td>Shem</td><td><code>../characters/faces/shem-methodical-firstborn.png</code></td><td><code>../characters/clothes/clothes-shem-master-builder.png</code></td><td>03</td></tr>
-        <tr><td>Ham</td><td><code>../characters/faces/ham-restless-skeptic.png</code></td><td><code>../characters/clothes/clothes-ham-restless-son.png</code></td><td>04, 06</td></tr>
-        <tr><td>Japheth</td><td><code>../characters/faces/japheth-gentle-youngest.png</code></td><td><code>../characters/clothes/clothes-japheth-gentle-shepherd.png</code></td><td>03, 07, 09</td></tr>
-        <tr><td>Miriam</td><td><code>../characters/faces/miriam-steadfast-wife.png</code></td><td><code>../characters/clothes/clothes-miriam-wife-of-shem.png</code></td><td>14</td></tr>
-        <tr><td>Keturah</td><td><code>../characters/faces/keturah-warm-hearted-wife.png</code></td><td><code>../characters/clothes/clothes-keturah-wife-of-ham.png</code></td><td>14</td></tr>
-        <tr><td>Zara</td><td><code>../characters/faces/zara-quiet-brave-wife.png</code></td><td><code>../characters/clothes/clothes-zara-wife-of-japheth.png</code></td><td>14</td></tr>
-        <tr><td>Bala</td><td><code>../characters/faces/bala-mocking-townsman.png</code></td><td><code>../characters/clothes/clothes-bala-townsman.png</code></td><td>05</td></tr>
-        <tr><td>Eldad</td><td><code>../characters/faces/eldad-jeering-townsman.png</code></td><td><code>../characters/clothes/clothes-eldad-townsmann.png</code></td><td>05</td></tr>
-    </tbody>
-  </table>
-  <table>
-    <thead><tr><th>Place</th><th>Title</th><th>Segments</th></tr></thead>
-    <tbody>
-        <tr><td><code>place-01-arid-valley-the-desert-ridge</code></td><td>The Desert Ridge — The Arid Valley</td><td>01, 02, 03, 04</td></tr>
-        <tr><td><code>place-02-the-dried-riverbed-and-dry-wells</code></td><td>The Dried Riverbed &amp; Dry Wells</td><td>06</td></tr>
-        <tr><td><code>place-03-the-distant-city-walls</code></td><td>The Distant City Walls of the Valley</td><td>04, 05</td></tr>
-        <tr><td><code>place-04-the-boarding-plain-at-dusk</code></td><td>The Boarding Plain at Dusk</td><td>07</td></tr>
-        <tr><td><code>place-05-the-ark-interior-timber-hold</code></td><td>The Ark Interior — The Timber Hold</td><td>11</td></tr>
-        <tr><td><code>place-06-the-open-waste-of-floodwaters</code></td><td>The Open Waste of Floodwaters</td><td>08, 09, 10</td></tr>
-        <tr><td><code>place-07-the-mountains-of-ararat</code></td><td>The Mountains of Ararat</td><td>12</td></tr>
-        <tr><td><code>place-08-the-valley-of-the-rainbow</code></td><td>The Valley of the Rainbow — The New World</td><td>13, 14</td></tr>
-    </tbody>
-  </table>
-
-  <h2 class="section">Segments</h2>
-  <div class="grid">
-
-      <article class="card" id="seg-01-the-valley-without-rain">
-        <header class="card__head">
-          <span class="card__num">01</span>
-          <h2>The Valley Without Rain</h2>
-        </header>
-        <div class="chips">
-          <span class="chip chip--time">0.00s &rarr; 1.25s</span>
-          <span class="chip">1.25s final</span>
-          <span class="chip">1.5s generated</span>
-          <span class="chip">seg-01</span>
+<section class="grid">
+      <article class="card" id="seg-01">
+        <a class="atlas" href="./seg-01-atlas-1024x2048.png" target="_blank" rel="noopener">
+          <img src="./seg-01-atlas-1024x2048.png" alt="Texture atlas for The Valley Without Rain" width="1024" height="2048" loading="lazy">
+        </a>
+        <div class="meta">
+          <p class="kicker">Act I — Scene 1: The Desert Ridge</p>
+          <h3>seg-01 &middot; The Valley Without Rain</h3>
+          <p class="slug"><code>seg-01-the-valley-without-rain</code></p>
+          <dl>
+            <dt>timing</dt><dd>0.0 &ndash; 1.25 s (1.25 s)</dd>
+            <dt>beat</dt><dd>Open on a land with no water and an impossible wooden skeleton — the Holy Spirit watches.</dd>
+            <dt>atlas</dt><dd><a href="./seg-01-atlas-1024x2048.png" target="_blank" rel="noopener"><code>seg-01-atlas-1024x2048.png</code></a>
+              &middot; <a href="./seg-01-atlas-prompt.md" target="_blank" rel="noopener">atlas prompt</a>
+              &middot; 1&times;3 grid, 3/3 slots used</dd>
+          </dl>
+          <details open><summary>reference list (3)</summary>
+            <ul class="refs">
+              <li><span class="tag hero">hero unit</span> <code>hero-02-the-ark-on-the-desert-ridge</code> &mdash; The Ark — A Sleeping Leviathan of Wood: hero unit — the colossal gopher-wood ark on the desert ridge</li>
+              <li><span class="tag hero">hero unit</span> <code>hero-01-precious-holy-spirit-dove</code> &mdash; The Precious Sweet Holy Spirit (as Dove): hero unit — the luminous white dove perched above the work site</li>
+              <li><span class="tag place">place</span> <code>place-01-arid-valley-the-desert-ridge</code> &mdash; The Desert Ridge — The Arid Valley: place — the cracked valley and the ark scaffolding</li>
+            </ul>
+          </details>
+          <details><summary>slots in the atlas</summary>
+            <table class="slots">
+              <thead><tr><th>slot</th><th>row/col</th><th>position</th><th>size</th><th>reference</th></tr></thead>
+              <tbody>
+            <tr><td>1</td><td>r1 c1</td><td>(181, 16)</td><td>661 &times; 661</td><td><code>hero-02-the-ark-on-the-desert-ridge</code><br><span class="dim">hero unit — promotion sheet &middot; the hero unit: the colossal gopher-wood ark with curved ribs, weathered planks and dark pitch seams resting on the desert ridge</span></td></tr>
+            <tr><td>2</td><td>r2 c1</td><td>(181, 693)</td><td>661 &times; 661</td><td><code>hero-01-precious-holy-spirit-dove</code><br><span class="dim">hero unit — promotion sheet &middot; the hero unit: a luminous white dove with wings spread, the Precious Sweet Holy Spirit, haloed in warm gold light</span></td></tr>
+            <tr><td>3</td><td>r3 c1</td><td>(181, 1370)</td><td>661 &times; 661</td><td><code>place-01-arid-valley-the-desert-ridge</code><br><span class="dim">place — places &middot; the place: the arid valley of cracked earth with the ribbed ark skeleton and scaffolding</span></td></tr>
+              </tbody>
+            </table>
+          </details>
+          <details><summary>start-frame image prompt</summary><p class="prompt">A sweeping vertical wide establishing shot of a vast arid valley under a bleached white sky, composed in portrait format. Cracked, dust-choked earth spreads in bold simplified sculpted plates from the bottom of the frame toward a hazy horizon, and not a drop of water is anywhere in sight. In the left middle ground the colossal ribbed skeleton of a gopher-wood ark rises from the valley floor, its curved timbers and layered planks built as soft rounded sculpted forms with tactile weathered wood grain, dark glossy pitch seams and stout round pegs, ringed by slender bamboo scaffolding that bristles along its flank like fine ribs. In the upper third, perched on a scaffold crossbeam, a single luminous white dove sits with folded wings, its plumage built from simplified sculpted feather clumps and its dark eye catching one glossy highlight. A relentless high sun strikes from the upper left, raking long soft shadows toward the camera while warm bounce light lifts the shaded underside of the hull and warm airborne dust glows in wide volumetric shafts between the structures. Muted terracotta, bone and dusty-gold palette with a clean bold silhouette against the pale sky.</p></details>
+          <details><summary>video prompt (image-to-video)</summary><p class="prompt">A slow crane-down push-in on a 35mm lens drifting toward the half-built ark across the cracked valley floor. Heat shimmer ripples the horizon in long glassy waves while fine dust devils unwind and drift left to right across the bleached earth. On the scaffold crossbeam the white dove shifts its weight, turns its head toward the vessel and settles its folded wings with one slow flutter. Loose ropes and hanging planks sway with a faint creak, and warm grit streams past the lens as the camera settles low on the valley floor with the ark towering right of frame. Audio is dry desert wind hissing over stone, a distant rhythmic hammer strike, creaking scaffold rope and the faint feather rustle of the bird; no music, no dialogue.</p></details>
         </div>
-        <p class="beat"><strong>Act I — Scene 1: The Desert Ridge</strong><br>Open on a land with no water and an impossible wooden skeleton — the Holy Spirit watches.</p>
-        <section class="block">
-          <h3>Start-frame image prompt</h3>
-          <p class="hint">FLUX.3 Klein &middot; 512 x 1024 &middot; 14 steps &middot; text-to-image with the references below</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>A sweeping vertical wide establishing shot of a vast arid valley under a bleached white sky, composed in portrait format. Cracked, dust-choked earth spreads in bold simplified sculpted plates from the bottom of the frame toward a hazy horizon, and not a drop of water is anywhere in sight. In the left middle ground the colossal ribbed skeleton of a gopher-wood ark rises from the valley floor, its curved timbers and layered planks built as soft rounded sculpted forms with tactile weathered wood grain, dark glossy pitch seams and stout round pegs, ringed by slender bamboo scaffolding that bristles along its flank like fine ribs. On the highest walkway a small weathered patriarch stands with one hand braced on a fresh timber, a heavy mallet hanging at his side, dwarfed by the vessel he is building. In the upper third, perched on a scaffold crossbeam, a single luminous white dove sits with folded wings, its plumage built from simplified sculpted feather clumps and its dark eye catching one glossy highlight. A relentless high sun strikes from the upper left, raking long soft shadows toward the camera while warm bounce light lifts the shaded underside of the hull and warm airborne dust glows in wide volumetric shafts between the structures. Muted terracotta, bone and dusty-gold palette with a clean bold silhouette against the pale sky. high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.</pre></details>
-          <p class="hint">File: <code>./segment-frame-image/seg-01-the-valley-without-rain.png</code> &middot; copy: <code>./prompts/seg-01-the-valley-without-rain-frame.txt</code></p>
-        </section>
-        <section class="block">
-          <h3>References</h3>
-          <ul class="refs">
-          <li class="ref ref--hero"><span class="ref__kind">hero unit</span> <code>hero-02-the-ark-on-the-desert-ridge</code><span class="ref__role">hero unit — the colossal gopher-wood ark on the desert ridge</span><span class="ref__path">../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png</span></li>
-          <li class="ref ref--hero"><span class="ref__kind">hero unit</span> <code>hero-01-precious-holy-spirit-dove</code><span class="ref__role">hero unit — the luminous white dove perched above the work site</span><span class="ref__path">../promotion-sheet/hero-01-precious-holy-spirit-dove.png</span></li>
-          <li class="ref ref--place"><span class="ref__kind">place</span> <code>place-01-arid-valley-the-desert-ridge</code><span class="ref__role">place — the cracked valley and the ark scaffolding</span><span class="ref__path">../places/place-01-arid-valley-the-desert-ridge.png</span></li>
-          <li class="ref ref--character-face"><span class="ref__kind">character · face</span> <code>noah-weathered-patriarch</code><span class="ref__role">character face — Noah, the small figure on the high walkway</span><span class="ref__path">../characters/faces/noah-weathered-patriarch.png</span></li>
-          <li class="ref ref--character-clothes"><span class="ref__kind">character · clothes</span> <code>clothes-noah-weathered-patriarch</code><span class="ref__role">character clothes — tunic, leather apron and olive cloak read at distance</span><span class="ref__path">../characters/clothes/clothes-noah-weathered-patriarch.png</span></li>
-          </ul>
-        </section>
-        <section class="block">
-          <h3>Video prompt (image-to-video)</h3>
-          <p class="hint">LTX-2.5 &middot; 576 x 1024 &middot; 1.5s &middot; 10 steps &middot; first frame = start-frame image &middot; trimmed to 1.25s</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>Shot as a slow vertical crane lift on a 35mm cinematic lens, starting low on the cracked valley floor and rising past the towering gopher-wood ribs of the half-built ark into the bleached sky. Heat shimmer ripples across the dust-choked ground, fine grit drifts sideways on a dry wind, and the bamboo scaffolding creaks faintly as the camera climbs past it, and the small figure on the high walkway shifts his weight and lifts his chin toward the horizon. High in the upper frame the white dove perched on the crossbeam turns its head slowly toward the horizon, blinks once, then settles its folded wings tighter against its body. The camera eases into a gentle hold as the bird's sculpted feathers ruffle in the hot breeze, keeping the dove's identity, the ark's warm ochre timber and the dusty palette completely unchanged. Audio is dry desert wind, a low wooden creak from the scaffolding and three distant mallet thuds carrying across the valley, with no music.</pre></details>
-          <p class="hint">Copy: <code>./prompts/seg-01-the-valley-without-rain-video.txt</code></p>
-        </section>
       </article>
-
-      <article class="card" id="seg-02-the-builders-mallet">
-        <header class="card__head">
-          <span class="card__num">02</span>
-          <h2>The Builder's Mallet</h2>
-        </header>
-        <div class="chips">
-          <span class="chip chip--time">1.25s &rarr; 2.50s</span>
-          <span class="chip">1.25s final</span>
-          <span class="chip">1.5s generated</span>
-          <span class="chip">seg-02</span>
+      <article class="card" id="seg-02">
+        <a class="atlas" href="./seg-02-atlas-1024x2048.png" target="_blank" rel="noopener">
+          <img src="./seg-02-atlas-1024x2048.png" alt="Texture atlas for The Builder&#x27;s Mallet" width="1024" height="2048" loading="lazy">
+        </a>
+        <div class="meta">
+          <p class="kicker">Act I — Scene 1: The Desert Ridge</p>
+          <h3>seg-02 &middot; The Builder&#x27;s Mallet</h3>
+          <p class="slug"><code>seg-02-the-builders-mallet</code></p>
+          <dl>
+            <dt>timing</dt><dd>1.25 &ndash; 2.5 s (1.25 s)</dd>
+            <dt>beat</dt><dd>Noah drives the peg: faith as plain, repetitive labour.</dd>
+            <dt>atlas</dt><dd><a href="./seg-02-atlas-1024x2048.png" target="_blank" rel="noopener"><code>seg-02-atlas-1024x2048.png</code></a>
+              &middot; <a href="./seg-02-atlas-prompt.md" target="_blank" rel="noopener">atlas prompt</a>
+              &middot; 2&times;2 grid, 4/4 slots used</dd>
+          </dl>
+          <details open><summary>reference list (4)</summary>
+            <ul class="refs">
+              <li><span class="tag hero">hero unit</span> <code>hero-02-the-ark-on-the-desert-ridge</code> &mdash; The Ark — A Sleeping Leviathan of Wood: hero unit — the ark&#x27;s ribbed hull and scaffolding</li>
+              <li><span class="tag character-face">face</span> <code>noah-weathered-patriarch</code> &mdash; Noah: character face — Noah&#x27;s weathered patriarch features</li>
+              <li><span class="tag character-clothes">clothes</span> <code>clothes-noah-weathered-patriarch</code> &mdash; Noah — work clothes: character clothes — oatmeal tunic, leather apron, olive cloak</li>
+              <li><span class="tag place">place</span> <code>place-01-arid-valley-the-desert-ridge</code> &mdash; The Desert Ridge — The Arid Valley: place — the valley work site</li>
+            </ul>
+          </details>
+          <details><summary>slots in the atlas</summary>
+            <table class="slots">
+              <thead><tr><th>slot</th><th>row/col</th><th>position</th><th>size</th><th>reference</th></tr></thead>
+              <tbody>
+            <tr><td>1</td><td>r1 c1</td><td>(16, 272)</td><td>488 &times; 488</td><td><code>hero-02-the-ark-on-the-desert-ridge</code><br><span class="dim">hero unit — promotion sheet &middot; the hero unit: the colossal gopher-wood ark with curved ribs, weathered planks and dark pitch seams resting on the desert ridge</span></td></tr>
+            <tr><td>2</td><td>r1 c2</td><td>(520, 272)</td><td>488 &times; 488</td><td><code>noah-weathered-patriarch</code><br><span class="dim">character — characters/faces &middot; Noah&#x27;s face: weathered patriarch, silver-streaked braided beard, deep-set eyes under heavy brows</span></td></tr>
+            <tr><td>3</td><td>r2 c1</td><td>(16, 1288)</td><td>488 &times; 488</td><td><code>clothes-noah-weathered-patriarch</code><br><span class="dim">character clothes — characters/clothes &middot; Noah&#x27;s work clothes on a headless studio mannequin: oatmeal linen tunic, dark leather apron, olive-green cloak, cross-strap sandals</span></td></tr>
+            <tr><td>4</td><td>r2 c2</td><td>(520, 1288)</td><td>488 &times; 488</td><td><code>place-01-arid-valley-the-desert-ridge</code><br><span class="dim">place — places &middot; the place: the arid valley of cracked earth with the ribbed ark skeleton and scaffolding</span></td></tr>
+              </tbody>
+            </table>
+          </details>
+          <details><summary>start-frame image prompt</summary><p class="prompt">An upward-looking medium shot from the valley floor toward high timber scaffolding on the flank of the colossal half-built ark, composed in portrait format. Noah, a weathered patriarch in his later years with a thick silver-streaked beard braided loosely at the chin, deep-set eyes beneath heavy brows and a coarse undyed wool mantle, stands braced on the walkway in the upper two thirds of the frame with both hands wrapped around the shaft of a heavy wooden mallet raised above his right shoulder. He wears his working clothes: an oatmeal linen tunic with a deep V-neck and rolled sleeves, a heavy dark-brown leather apron hung on shoulder straps with a frayed hemp rope tie, and cross-strap leather sandals. A fat wooden peg waits upright in a joint of gopher-wood beams beside his boots. The ark&#x27;s curved ribs and layered planks fill the left of the frame as soft rounded sculpted forms with tactile grain and dark pitch seams, while bleached sky and drifting dust haze open to the right. Hard high sunlight from the upper left rims Noah&#x27;s shoulders and beard in gold, and warm bounce light lifts the shaded timber beneath the walkway.</p></details>
+          <details><summary>video prompt (image-to-video)</summary><p class="prompt">A slow low-angle rise on a 35mm lens, the camera tilting up the scaffolding as the mallet swings. Noah drives the peg down with one heavy two-handed stroke, the mallet blurring through frame, then he pulls back and breathes, chest lifting, beard trembling as dust puffs from the joint and drifts through the light. The camera continues a small upward drift past his boots to his shoulders, ending tight on his braced stance against the bleached sky. Audio is three deep hollow wood thuds, the groan of stressed timber, hemp rope creaking, a short exhale and a dry high wind; no music, no dialogue.</p></details>
         </div>
-        <p class="beat"><strong>Act I — Scene 1: The Desert Ridge</strong><br>Noah drives the peg: faith as plain, repetitive labour.</p>
-        <section class="block">
-          <h3>Start-frame image prompt</h3>
-          <p class="hint">FLUX.3 Klein &middot; 512 x 1024 &middot; 14 steps &middot; text-to-image with the references below</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>An upward-looking medium shot from the valley floor toward high timber scaffolding on the flank of the colossal half-built ark, composed in portrait format. Noah, a weathered patriarch in his later years with a thick silver-streaked beard braided loosely at the chin, deep-set eyes beneath heavy brows and a coarse undyed wool mantle, stands braced on the walkway in the upper two thirds of the frame with both hands wrapped around the shaft of a heavy wooden mallet raised above his right shoulder. He wears his working clothes: an oatmeal linen tunic with a deep V-neck and rolled sleeves, a heavy dark-brown leather apron hung on shoulder straps with a frayed hemp rope tie, and cross-strap leather sandals. A fat wooden peg waits upright in a joint of gopher-wood beams beside his boots. The ark's curved ribs and layered planks fill the left of the frame as soft rounded sculpted forms with tactile grain and dark pitch seams, while bleached sky and drifting dust haze open to the right. Hard high sunlight from the upper left rims Noah's shoulders and beard in gold, and warm bounce light lifts the shaded timber beneath the walkway. high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.</pre></details>
-          <p class="hint">File: <code>./segment-frame-image/seg-02-the-builders-mallet.png</code> &middot; copy: <code>./prompts/seg-02-the-builders-mallet-frame.txt</code></p>
-        </section>
-        <section class="block">
-          <h3>References</h3>
-          <ul class="refs">
-          <li class="ref ref--hero"><span class="ref__kind">hero unit</span> <code>hero-02-the-ark-on-the-desert-ridge</code><span class="ref__role">hero unit — the ark's ribbed hull and scaffolding</span><span class="ref__path">../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png</span></li>
-          <li class="ref ref--character-face"><span class="ref__kind">character · face</span> <code>noah-weathered-patriarch</code><span class="ref__role">character face — Noah's weathered patriarch features</span><span class="ref__path">../characters/faces/noah-weathered-patriarch.png</span></li>
-          <li class="ref ref--character-clothes"><span class="ref__kind">character · clothes</span> <code>clothes-noah-weathered-patriarch</code><span class="ref__role">character clothes — oatmeal tunic, leather apron, olive cloak</span><span class="ref__path">../characters/clothes/clothes-noah-weathered-patriarch.png</span></li>
-          <li class="ref ref--place"><span class="ref__kind">place</span> <code>place-01-arid-valley-the-desert-ridge</code><span class="ref__role">place — the valley work site</span><span class="ref__path">../places/place-01-arid-valley-the-desert-ridge.png</span></li>
-          </ul>
-        </section>
-        <section class="block">
-          <h3>Video prompt (image-to-video)</h3>
-          <p class="hint">LTX-2.5 &middot; 576 x 1024 &middot; 1.5s &middot; 10 steps &middot; first frame = start-frame image &middot; trimmed to 1.25s</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>A low-angle medium shot on a 35mm lens looking up along the ark's flank as Noah drives the mallet down twice in a slow, steady rhythm, the heavy head striking the peg with a deep wooden crack each time. Dust puffs out of the joint on every blow and drifts down past the scaffolding, and the timber walkway flexes slightly under his weight. Between strikes his shoulders rise and fall with a long breath and his jaw sets; a strand of his silver beard lifts in the dry breeze. The camera creeps forward in a slow dolly-in, ending tight on his hands and the peg as it seats flush, keeping his face, mantle, apron and the warm ochre timber completely consistent. Audio is two heavy mallet thuds, the creak and settle of gopher-wood, dry wind through the scaffolding and distant voices below, with no music.</pre></details>
-          <p class="hint">Copy: <code>./prompts/seg-02-the-builders-mallet-video.txt</code></p>
-        </section>
       </article>
-
-      <article class="card" id="seg-03-pitch-and-pulley">
-        <header class="card__head">
-          <span class="card__num">03</span>
-          <h2>Pitch and Pulley</h2>
-        </header>
-        <div class="chips">
-          <span class="chip chip--time">2.50s &rarr; 3.75s</span>
-          <span class="chip">1.25s final</span>
-          <span class="chip">1.5s generated</span>
-          <span class="chip">seg-03</span>
+      <article class="card" id="seg-03">
+        <a class="atlas" href="./seg-03-atlas-1024x2048.png" target="_blank" rel="noopener">
+          <img src="./seg-03-atlas-1024x2048.png" alt="Texture atlas for Pitch and Pulley" width="1024" height="2048" loading="lazy">
+        </a>
+        <div class="meta">
+          <p class="kicker">Act I — Scene 1: The Desert Ridge</p>
+          <h3>seg-03 &middot; Pitch and Pulley</h3>
+          <p class="slug"><code>seg-03-pitch-and-pulley</code></p>
+          <dl>
+            <dt>timing</dt><dd>2.5 &ndash; 3.75 s (1.25 s)</dd>
+            <dt>beat</dt><dd>Shem and Japheth seal the seams — the quiet, unglamorous obedience.</dd>
+            <dt>atlas</dt><dd><a href="./seg-03-atlas-1024x2048.png" target="_blank" rel="noopener"><code>seg-03-atlas-1024x2048.png</code></a>
+              &middot; <a href="./seg-03-atlas-prompt.md" target="_blank" rel="noopener">atlas prompt</a>
+              &middot; 2&times;3 grid, 6/6 slots used</dd>
+          </dl>
+          <details open><summary>reference list (6)</summary>
+            <ul class="refs">
+              <li><span class="tag hero">hero unit</span> <code>hero-02-the-ark-on-the-desert-ridge</code> &mdash; The Ark — A Sleeping Leviathan of Wood: hero unit — the ark hull being sealed</li>
+              <li><span class="tag character-face">face</span> <code>shem-methodical-firstborn</code> &mdash; Shem: character face — Shem, eldest son</li>
+              <li><span class="tag character-clothes">clothes</span> <code>clothes-shem-master-builder</code> &mdash; Shem — builder&#x27;s kit: character clothes — apron, tool belt, head wrap</li>
+              <li><span class="tag character-face">face</span> <code>japheth-gentle-youngest</code> &mdash; Japheth: character face — Japheth, youngest son</li>
+              <li><span class="tag character-clothes">clothes</span> <code>clothes-japheth-gentle-shepherd</code> &mdash; Japheth — shepherd&#x27;s kit: character clothes — sage robe, fleece vest, rope belt</li>
+              <li><span class="tag place">place</span> <code>place-01-arid-valley-the-desert-ridge</code> &mdash; The Desert Ridge — The Arid Valley: place — the ark flank and work site</li>
+            </ul>
+          </details>
+          <details><summary>slots in the atlas</summary>
+            <table class="slots">
+              <thead><tr><th>slot</th><th>row/col</th><th>position</th><th>size</th><th>reference</th></tr></thead>
+              <tbody>
+            <tr><td>1</td><td>r1 c1</td><td>(16, 102)</td><td>488 &times; 488</td><td><code>hero-02-the-ark-on-the-desert-ridge</code><br><span class="dim">hero unit — promotion sheet &middot; the hero unit: the colossal gopher-wood ark with curved ribs, weathered planks and dark pitch seams resting on the desert ridge</span></td></tr>
+            <tr><td>2</td><td>r1 c2</td><td>(520, 102)</td><td>488 &times; 488</td><td><code>shem-methodical-firstborn</code><br><span class="dim">character — characters/faces &middot; Shem&#x27;s face: methodical eldest son in his early thirties, calm features, close-cropped dark beard</span></td></tr>
+            <tr><td>3</td><td>r2 c1</td><td>(16, 779)</td><td>488 &times; 488</td><td><code>clothes-shem-master-builder</code><br><span class="dim">character clothes — characters/clothes &middot; Shem&#x27;s builder&#x27;s kit on a headless mannequin: cream tunic, tan leather apron, red-brown sash, bracers, head wrap</span></td></tr>
+            <tr><td>4</td><td>r2 c2</td><td>(520, 779)</td><td>488 &times; 488</td><td><code>japheth-gentle-youngest</code><br><span class="dim">character — characters/faces &middot; Japheth&#x27;s face: slender youngest son with sandy curls, freckles and wide open eyes</span></td></tr>
+            <tr><td>5</td><td>r3 c1</td><td>(16, 1456)</td><td>488 &times; 488</td><td><code>clothes-japheth-gentle-shepherd</code><br><span class="dim">character clothes — characters/clothes &middot; Japheth&#x27;s outfit on a headless mannequin: sage-green robe, cream sheepskin-fleece vest, braided rope belt</span></td></tr>
+            <tr><td>6</td><td>r3 c2</td><td>(520, 1456)</td><td>488 &times; 488</td><td><code>place-01-arid-valley-the-desert-ridge</code><br><span class="dim">place — places &middot; the place: the arid valley of cracked earth with the ribbed ark skeleton and scaffolding</span></td></tr>
+              </tbody>
+            </table>
+          </details>
+          <details><summary>start-frame image prompt</summary><p class="prompt">A medium-wide three-quarter shot of two young men hauling a rope-and-pulley bucket of dark boiling pitch up the flank of the colossal half-built ark, composed in portrait format. On the left Shem, the methodical eldest son in his early thirties with a calm even-featured face, close-cropped dark beard and a strip of undyed linen tied across his brow, leans back against the rope with both fists wrapped around it; he wears a cream linen tunic with a leather-laced throat, a tan builder&#x27;s apron with stitched tool pockets and a wide red-brown woven sash. On the right Japheth, the slender youngest son with sandy curls, freckles and wide open eyes, braces his feet and pulls alongside him in a soft sage-green robe under a cream sheepskin-fleece vest with a braided rope belt. Between them a heavy iron bucket swings on the pulley, brimming with black pitch, thick steam curling off its surface. Behind them the ark&#x27;s layered planks and stout pegs rise as soft rounded sculpted forms, with warm dust haze and bleached sky beyond. Hard midday sun from the upper left carves clean shadows across their arms while warm bounce light lifts the shaded timber.</p></details>
+          <details><summary>video prompt (image-to-video)</summary><p class="prompt">A slow lateral dolly along the ark&#x27;s flank on a 35mm lens, tracking with the rope as it climbs. Shem and Japheth haul in unison, shoulders rolling, feet skidding on the planking, the rope snapping taut, and the iron bucket swings out on the pulley, slopping dark pitch, thick steam curling upward into the sun. The camera pushes slightly closer as the bucket rises past the middle of frame and the two men lock their arms straight and hold. Audio is a squealing pulley wheel, straining hemp, boiling pitch bubbling, boots scraping on timber and two short gritted breaths; no music, no dialogue.</p></details>
         </div>
-        <p class="beat"><strong>Act I — Scene 1: The Desert Ridge</strong><br>Shem and Japheth seal the seams — the quiet, unglamorous obedience.</p>
-        <section class="block">
-          <h3>Start-frame image prompt</h3>
-          <p class="hint">FLUX.3 Klein &middot; 512 x 1024 &middot; 14 steps &middot; text-to-image with the references below</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>A medium-wide three-quarter shot of two young men hauling a rope-and-pulley bucket of dark boiling pitch up the flank of the colossal half-built ark, composed in portrait format. On the left Shem, the methodical eldest son in his early thirties with a calm even-featured face, close-cropped dark beard and a strip of undyed linen tied across his brow, leans back against the rope with both fists wrapped around it; he wears a cream linen tunic with a leather-laced throat, a tan builder's apron with stitched tool pockets and a wide red-brown woven sash. On the right Japheth, the slender youngest son with sandy curls, freckles and wide open eyes, braces his feet and pulls alongside him in a soft sage-green robe under a cream sheepskin-fleece vest with a braided rope belt. Between them a heavy iron bucket swings on the pulley, brimming with black pitch, thick steam curling off its surface. Behind them the ark's layered planks and stout pegs rise as soft rounded sculpted forms, with warm dust haze and bleached sky beyond. Hard midday sun from the upper left carves clean shadows across their arms while warm bounce light lifts the shaded timber. high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.</pre></details>
-          <p class="hint">File: <code>./segment-frame-image/seg-03-pitch-and-pulley.png</code> &middot; copy: <code>./prompts/seg-03-pitch-and-pulley-frame.txt</code></p>
-        </section>
-        <section class="block">
-          <h3>References</h3>
-          <ul class="refs">
-          <li class="ref ref--hero"><span class="ref__kind">hero unit</span> <code>hero-02-the-ark-on-the-desert-ridge</code><span class="ref__role">hero unit — the ark hull being sealed</span><span class="ref__path">../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png</span></li>
-          <li class="ref ref--character-face"><span class="ref__kind">character · face</span> <code>shem-methodical-firstborn</code><span class="ref__role">character face — Shem, eldest son</span><span class="ref__path">../characters/faces/shem-methodical-firstborn.png</span></li>
-          <li class="ref ref--character-clothes"><span class="ref__kind">character · clothes</span> <code>clothes-shem-master-builder</code><span class="ref__role">character clothes — apron, tool belt, head wrap</span><span class="ref__path">../characters/clothes/clothes-shem-master-builder.png</span></li>
-          <li class="ref ref--character-face"><span class="ref__kind">character · face</span> <code>japheth-gentle-youngest</code><span class="ref__role">character face — Japheth, youngest son</span><span class="ref__path">../characters/faces/japheth-gentle-youngest.png</span></li>
-          <li class="ref ref--character-clothes"><span class="ref__kind">character · clothes</span> <code>clothes-japheth-gentle-shepherd</code><span class="ref__role">character clothes — sage robe, fleece vest, rope belt</span><span class="ref__path">../characters/clothes/clothes-japheth-gentle-shepherd.png</span></li>
-          <li class="ref ref--place"><span class="ref__kind">place</span> <code>place-01-arid-valley-the-desert-ridge</code><span class="ref__role">place — the ark flank and work site</span><span class="ref__path">../places/place-01-arid-valley-the-desert-ridge.png</span></li>
-          </ul>
-        </section>
-        <section class="block">
-          <h3>Video prompt (image-to-video)</h3>
-          <p class="hint">LTX-2.5 &middot; 576 x 1024 &middot; 1.5s &middot; 10 steps &middot; first frame = start-frame image &middot; trimmed to 1.25s</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>A medium-wide three-quarter shot on a 35mm lens holds steady as the two brothers haul the pitch bucket hand over hand up the ark's flank, the rope creaking and slipping through their palms in short rhythmic pulls. The bucket rises past frame, thick black pitch sloshing and steaming, and a ribbon of vapour curls up into the sunlight. Shem keeps his eyes on the rope and only nods once; Japheth glances up at the rising bucket, his mouth tightening with effort, then plants his heels and pulls again. The camera drifts slowly upward with the bucket in a gentle tilt, keeping both men's faces, tunics, aprons and the ark's timber completely consistent from the first frame. Audio is a rasping rope, a squealing pulley wheel, the wet slosh of hot pitch, dry wind and the faint clatter of the work site below, with no music.</pre></details>
-          <p class="hint">Copy: <code>./prompts/seg-03-pitch-and-pulley-video.txt</code></p>
-        </section>
       </article>
-
-      <article class="card" id="seg-04-the-skeptic-in-the-shade">
-        <header class="card__head">
-          <span class="card__num">04</span>
-          <h2>The Skeptic in the Shade</h2>
-        </header>
-        <div class="chips">
-          <span class="chip chip--time">3.75s &rarr; 5.00s</span>
-          <span class="chip">1.25s final</span>
-          <span class="chip">1.5s generated</span>
-          <span class="chip">seg-04</span>
+      <article class="card" id="seg-04">
+        <a class="atlas" href="./seg-04-atlas-1024x2048.png" target="_blank" rel="noopener">
+          <img src="./seg-04-atlas-1024x2048.png" alt="Texture atlas for The Skeptic in the Shade" width="1024" height="2048" loading="lazy">
+        </a>
+        <div class="meta">
+          <p class="kicker">Act I — Scene 1: The Desert Ridge</p>
+          <h3>seg-04 &middot; The Skeptic in the Shade</h3>
+          <p class="slug"><code>seg-04-the-skeptic-in-the-shade</code></p>
+          <dl>
+            <dt>timing</dt><dd>3.75 &ndash; 5.0 s (1.25 s)</dd>
+            <dt>beat</dt><dd>Ham&#x27;s doubt: the world as it is versus a sea that does not exist.</dd>
+            <dt>atlas</dt><dd><a href="./seg-04-atlas-1024x2048.png" target="_blank" rel="noopener"><code>seg-04-atlas-1024x2048.png</code></a>
+              &middot; <a href="./seg-04-atlas-prompt.md" target="_blank" rel="noopener">atlas prompt</a>
+              &middot; 2&times;3 grid, 5/6 slots used</dd>
+          </dl>
+          <details open><summary>reference list (5)</summary>
+            <ul class="refs">
+              <li><span class="tag hero">hero unit</span> <code>hero-02-the-ark-on-the-desert-ridge</code> &mdash; The Ark — A Sleeping Leviathan of Wood: hero unit — the ark ribs casting the shade</li>
+              <li><span class="tag character-face">face</span> <code>ham-restless-skeptic</code> &mdash; Ham: character face — Ham, restless skeptic</li>
+              <li><span class="tag character-clothes">clothes</span> <code>clothes-ham-restless-son</code> &mdash; Ham — the restless son&#x27;s outfit: character clothes — charcoal sleeveless tunic, harness, wraps</li>
+              <li><span class="tag place">place</span> <code>place-01-arid-valley-the-desert-ridge</code> &mdash; The Desert Ridge — The Arid Valley: place — the ark work site in the valley</li>
+              <li><span class="tag place">place</span> <code>place-03-the-distant-city-walls</code> &mdash; The Distant City Walls of the Valley: place — the far city walls Ham stares toward</li>
+            </ul>
+          </details>
+          <details><summary>slots in the atlas</summary>
+            <table class="slots">
+              <thead><tr><th>slot</th><th>row/col</th><th>position</th><th>size</th><th>reference</th></tr></thead>
+              <tbody>
+            <tr><td>1</td><td>r1 c1</td><td>(16, 102)</td><td>488 &times; 488</td><td><code>hero-02-the-ark-on-the-desert-ridge</code><br><span class="dim">hero unit — promotion sheet &middot; the hero unit: the colossal gopher-wood ark with curved ribs, weathered planks and dark pitch seams resting on the desert ridge</span></td></tr>
+            <tr><td>2</td><td>r1 c2</td><td>(520, 102)</td><td>488 &times; 488</td><td><code>ham-restless-skeptic</code><br><span class="dim">character — characters/faces &middot; Ham&#x27;s face: broad-shouldered man in his late twenties, tousled dark hair, stubble and sharp evaluating eyes</span></td></tr>
+            <tr><td>3</td><td>r2 c1</td><td>(16, 779)</td><td>488 &times; 488</td><td><code>clothes-ham-restless-son</code><br><span class="dim">character clothes — characters/clothes &middot; Ham&#x27;s outfit on a headless mannequin: charcoal sleeveless tunic, brown chest harness, grey neck scarf, wrist wraps</span></td></tr>
+            <tr><td>4</td><td>r2 c2</td><td>(520, 779)</td><td>488 &times; 488</td><td><code>place-01-arid-valley-the-desert-ridge</code><br><span class="dim">place — places &middot; the place: the arid valley of cracked earth with the ribbed ark skeleton and scaffolding</span></td></tr>
+            <tr><td>5</td><td>r3 c1</td><td>(16, 1456)</td><td>488 &times; 488</td><td><code>place-03-the-distant-city-walls</code><br><span class="dim">place — places &middot; the place: the ring of mud-brick city walls and squat towers on the dusty plain</span></td></tr>
+            <tr class="empty"><td>5</td><td>r3 c2</td><td>(520, 1456)</td><td>488 &times; 488</td><td><span class="dim">empty spacer slot</span></td></tr>
+              </tbody>
+            </table>
+          </details>
+          <details><summary>start-frame image prompt</summary><p class="prompt">A medium close-up of Ham seated on a wooden crate in the slanted shade of the ark&#x27;s ribs, composed in portrait format. He is a broad-shouldered man in his late twenties with a restless handsome face, dark tousled hair, short stubble and sharp evaluating eyes; he leans forward with one elbow on his knee, dragging a worn iron file down the teeth of a long saw laid across his thigh. He wears a dark charcoal sleeveless linen tunic with a raw frayed hem, a brown leather cross-strap chest harness with buckles, a soft grey neck scarf, leather wrist wraps and grey wool trousers with fringed cuffs. Behind his shoulder the ark&#x27;s curved timbers fall away into shadow, and far off to the right, softened by warm dust haze, the rose-and-ochre walls and squat towers of the distant city shimmer in the heat. Hard afternoon sunlight from the upper left cuts a bright wedge across his forearm and the saw blade, while the shade he sits in keeps cool blue-grey tones and a warm bounce of colour on his cheek.</p></details>
+          <details><summary>video prompt (image-to-video)</summary><p class="prompt">A slow push-in on a 35mm lens with a gentle rack focus from the saw blade in the foreground to the distant city walls on the right. Ham drags the iron file down the saw teeth in one long unhurried stroke, metal chattering, then lifts his eyes off the blade, tilts his head toward the horizon and lets his jaw tighten as he exhales through his nose. Heat shimmer trembles over the far walls and a drift of dust crosses the shade he sits in. Audio is the rhythmic rasp of the file on steel, a hot dry wind, faint far-off crowd murmur and one low muttered line delivered under the breath, &quot;For a sea that doesn&#x27;t exist.&quot;; no music.</p></details>
         </div>
-        <p class="beat"><strong>Act I — Scene 1: The Desert Ridge</strong><br>Ham's doubt: the world as it is versus a sea that does not exist.</p>
-        <section class="block">
-          <h3>Start-frame image prompt</h3>
-          <p class="hint">FLUX.3 Klein &middot; 512 x 1024 &middot; 14 steps &middot; text-to-image with the references below</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>A medium close-up of Ham seated on a wooden crate in the slanted shade of the ark's ribs, composed in portrait format. He is a broad-shouldered man in his late twenties with a restless handsome face, dark tousled hair, short stubble and sharp evaluating eyes; he leans forward with one elbow on his knee, dragging a worn iron file down the teeth of a long saw laid across his thigh. He wears a dark charcoal sleeveless linen tunic with a raw frayed hem, a brown leather cross-strap chest harness with buckles, a soft grey neck scarf, leather wrist wraps and grey wool trousers with fringed cuffs. Behind his shoulder the ark's curved timbers fall away into shadow, and far off to the right, softened by warm dust haze, the rose-and-ochre walls and squat towers of the distant city shimmer in the heat. Hard afternoon sunlight from the upper left cuts a bright wedge across his forearm and the saw blade, while the shade he sits in keeps cool blue-grey tones and a warm bounce of colour on his cheek. high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.</pre></details>
-          <p class="hint">File: <code>./segment-frame-image/seg-04-the-skeptic-in-the-shade.png</code> &middot; copy: <code>./prompts/seg-04-the-skeptic-in-the-shade-frame.txt</code></p>
-        </section>
-        <section class="block">
-          <h3>References</h3>
-          <ul class="refs">
-          <li class="ref ref--hero"><span class="ref__kind">hero unit</span> <code>hero-02-the-ark-on-the-desert-ridge</code><span class="ref__role">hero unit — the ark ribs casting the shade</span><span class="ref__path">../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png</span></li>
-          <li class="ref ref--character-face"><span class="ref__kind">character · face</span> <code>ham-restless-skeptic</code><span class="ref__role">character face — Ham, restless skeptic</span><span class="ref__path">../characters/faces/ham-restless-skeptic.png</span></li>
-          <li class="ref ref--character-clothes"><span class="ref__kind">character · clothes</span> <code>clothes-ham-restless-son</code><span class="ref__role">character clothes — charcoal sleeveless tunic, harness, wraps</span><span class="ref__path">../characters/clothes/clothes-ham-restless-son.png</span></li>
-          <li class="ref ref--place"><span class="ref__kind">place</span> <code>place-01-arid-valley-the-desert-ridge</code><span class="ref__role">place — the ark work site in the valley</span><span class="ref__path">../places/place-01-arid-valley-the-desert-ridge.png</span></li>
-          <li class="ref ref--place"><span class="ref__kind">place</span> <code>place-03-the-distant-city-walls</code><span class="ref__role">place — the far city walls Ham stares toward</span><span class="ref__path">../places/place-03-the-distant-city-walls.png</span></li>
-          </ul>
-        </section>
-        <section class="block">
-          <h3>Video prompt (image-to-video)</h3>
-          <p class="hint">LTX-2.5 &middot; 576 x 1024 &middot; 1.5s &middot; 10 steps &middot; first frame = start-frame image &middot; trimmed to 1.25s</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>A slow dolly-in on a 35mm lens holds on Ham in the ark's shade as he drags the file down the saw teeth three times, each stroke ending with a small metallic rasp and a flick of his wrist. Fine sawdust drifts off the blade into the hot air. On the third stroke he stops, lifts his head and looks off toward the distant city walls; his eyes narrow, his jaw tightens and he lets out a short breath through his nose, then drops his gaze back to the saw. The camera settles tighter on his face as a bead of sweat runs at his temple, keeping his features, stubble, harness and charcoal tunic unchanged. Audio is the rasp of the file on steel, dry wind moving through the scaffolding, faint hammering behind him and a thin buzzing of insects, with no music.</pre></details>
-          <p class="hint">Copy: <code>./prompts/seg-04-the-skeptic-in-the-shade-video.txt</code></p>
-        </section>
       </article>
-
-      <article class="card" id="seg-05-the-laughingstock">
-        <header class="card__head">
-          <span class="card__num">05</span>
-          <h2>The Laughingstock</h2>
-        </header>
-        <div class="chips">
-          <span class="chip chip--time">5.00s &rarr; 6.25s</span>
-          <span class="chip">1.25s final</span>
-          <span class="chip">1.5s generated</span>
-          <span class="chip">seg-05</span>
+      <article class="card" id="seg-05">
+        <a class="atlas" href="./seg-05-atlas-1024x2048.png" target="_blank" rel="noopener">
+          <img src="./seg-05-atlas-1024x2048.png" alt="Texture atlas for The Laughingstock" width="1024" height="2048" loading="lazy">
+        </a>
+        <div class="meta">
+          <p class="kicker">Act I — Scene 1: The Desert Ridge</p>
+          <h3>seg-05 &middot; The Laughingstock</h3>
+          <p class="slug"><code>seg-05-the-laughingstock</code></p>
+          <dl>
+            <dt>timing</dt><dd>5.0 &ndash; 6.25 s (1.25 s)</dd>
+            <dt>beat</dt><dd>The corrupt society mocks the work of faith.</dd>
+            <dt>atlas</dt><dd><a href="./seg-05-atlas-1024x2048.png" target="_blank" rel="noopener"><code>seg-05-atlas-1024x2048.png</code></a>
+              &middot; <a href="./seg-05-atlas-prompt.md" target="_blank" rel="noopener">atlas prompt</a>
+              &middot; 2&times;3 grid, 6/6 slots used</dd>
+          </dl>
+          <details open><summary>reference list (6)</summary>
+            <ul class="refs">
+              <li><span class="tag hero">hero unit</span> <code>hero-02-the-ark-on-the-desert-ridge</code> &mdash; The Ark — A Sleeping Leviathan of Wood: hero unit — the ark looming behind the crowd</li>
+              <li><span class="tag character-face">face</span> <code>bala-mocking-townsman</code> &mdash; Bala: character face — Bala, the mocking townsman</li>
+              <li><span class="tag character-clothes">clothes</span> <code>clothes-bala-townsman</code> &mdash; Bala — city finery: character clothes — teal tunic with gold trim, bronze jewellery</li>
+              <li><span class="tag character-face">face</span> <code>eldad-jeering-townsman</code> &mdash; Eldad: character face — Eldad, the jeering townsman</li>
+              <li><span class="tag character-clothes">clothes</span> <code>clothes-eldad-townsmann</code> &mdash; Eldad — city wear: character clothes — rust tunic with embroidery, ochre sash</li>
+              <li><span class="tag place">place</span> <code>place-03-the-distant-city-walls</code> &mdash; The Distant City Walls of the Valley: place — the city these townsmen come from</li>
+            </ul>
+          </details>
+          <details><summary>slots in the atlas</summary>
+            <table class="slots">
+              <thead><tr><th>slot</th><th>row/col</th><th>position</th><th>size</th><th>reference</th></tr></thead>
+              <tbody>
+            <tr><td>1</td><td>r1 c1</td><td>(16, 102)</td><td>488 &times; 488</td><td><code>hero-02-the-ark-on-the-desert-ridge</code><br><span class="dim">hero unit — promotion sheet &middot; the hero unit: the colossal gopher-wood ark with curved ribs, weathered planks and dark pitch seams resting on the desert ridge</span></td></tr>
+            <tr><td>2</td><td>r1 c2</td><td>(520, 102)</td><td>488 &times; 488</td><td><code>bala-mocking-townsman</code><br><span class="dim">character — characters/faces &middot; Bala&#x27;s face: a mocking townsman with a sneering, dismissive expression</span></td></tr>
+            <tr><td>3</td><td>r2 c1</td><td>(16, 779)</td><td>488 &times; 488</td><td><code>clothes-bala-townsman</code><br><span class="dim">character clothes — characters/clothes &middot; Bala&#x27;s city finery on a headless mannequin: teal tunic with gold trim, bronze jewellery, pleated kilt</span></td></tr>
+            <tr><td>4</td><td>r2 c2</td><td>(520, 779)</td><td>488 &times; 488</td><td><code>eldad-jeering-townsman</code><br><span class="dim">character — characters/faces &middot; Eldad&#x27;s face: a jeering townsman, loud and contemptuous</span></td></tr>
+            <tr><td>5</td><td>r3 c1</td><td>(16, 1456)</td><td>488 &times; 488</td><td><code>clothes-eldad-townsmann</code><br><span class="dim">character clothes — characters/clothes &middot; Eldad&#x27;s city wear on a headless mannequin: rust embroidered tunic, ochre sash, sandals</span></td></tr>
+            <tr><td>6</td><td>r3 c2</td><td>(520, 1456)</td><td>488 &times; 488</td><td><code>place-03-the-distant-city-walls</code><br><span class="dim">place — places &middot; the place: the ring of mud-brick city walls and squat towers on the dusty plain</span></td></tr>
+              </tbody>
+            </table>
+          </details>
+          <details><summary>start-frame image prompt</summary><p class="prompt">A medium-wide two-shot of two wealthy townsmen standing at the dusty perimeter of the ark work site, composed in portrait format. On the left Bala, a prosperous self-satisfied man in his fifties with a heavy-jawed face, an oiled grey-streaked beard and hooded confident eyes, stands chest out with one hand raised to point off-frame; he wears a deep-teal dyed tunic with gold embroidered trim, a wide patterned sash, layered bronze neck rings and a fine brushed-wool skirt. On the right Eldad, a dapper smug man in his forties with a narrow well-kept face, a neatly trimmed moustache and one eyebrow lifted, folds his arms in a rust-orange tunic with dark geometric embroidery, a heavy bronze belt buckle and an ochre wrap sash. Behind them a small crowd of simplified robed townsfolk gathers in silhouette, and the enormous dark hull of the half-built ark rises across the background. Warm afternoon sunlight rakes in from the right, glowing on their shoulders and jewellery, throwing long soft shadows across the dust while warm bounce light fills the shaded folds.</p></details>
+          <details><summary>video prompt (image-to-video)</summary><p class="prompt">A slow lateral tracking shot on a 35mm lens sliding across the perimeter crowd toward the two townsmen. Bala and Eldad step forward out of the line of onlookers, Bala lifting a hand to point at the hull while Eldad spreads both arms wide, and behind them heads turn, shoulders shake and the crowd rocks with laughter that sharpens into jeers. The camera keeps drifting right, ending on the pair from the side with the ark rising out of focus behind them. Audio is overlapping scornful laughter, scattered mocking claps, robes shifting on dust and a hot flat wind; no music, no dialogue beyond the laughter.</p></details>
         </div>
-        <p class="beat"><strong>Act I — Scene 1: The Desert Ridge</strong><br>The corrupt society mocks the work of faith.</p>
-        <section class="block">
-          <h3>Start-frame image prompt</h3>
-          <p class="hint">FLUX.3 Klein &middot; 512 x 1024 &middot; 14 steps &middot; text-to-image with the references below</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>A medium-wide two-shot of two wealthy townsmen standing at the dusty perimeter of the ark work site, composed in portrait format. On the left Bala, a prosperous self-satisfied man in his fifties with a heavy-jawed face, an oiled grey-streaked beard and hooded confident eyes, stands chest out with one hand raised to point off-frame; he wears a deep-teal dyed tunic with gold embroidered trim, a wide patterned sash, layered bronze neck rings and a fine brushed-wool skirt. On the right Eldad, a dapper smug man in his forties with a narrow well-kept face, a neatly trimmed moustache and one eyebrow lifted, folds his arms in a rust-orange tunic with dark geometric embroidery, a heavy bronze belt buckle and an ochre wrap sash. Behind them a small crowd of simplified robed townsfolk gathers in silhouette, and the enormous dark hull of the half-built ark rises across the background. Warm afternoon sunlight rakes in from the right, glowing on their shoulders and jewellery, throwing long soft shadows across the dust while warm bounce light fills the shaded folds. high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.</pre></details>
-          <p class="hint">File: <code>./segment-frame-image/seg-05-the-laughingstock.png</code> &middot; copy: <code>./prompts/seg-05-the-laughingstock-frame.txt</code></p>
-        </section>
-        <section class="block">
-          <h3>References</h3>
-          <ul class="refs">
-          <li class="ref ref--hero"><span class="ref__kind">hero unit</span> <code>hero-02-the-ark-on-the-desert-ridge</code><span class="ref__role">hero unit — the ark looming behind the crowd</span><span class="ref__path">../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png</span></li>
-          <li class="ref ref--character-face"><span class="ref__kind">character · face</span> <code>bala-mocking-townsman</code><span class="ref__role">character face — Bala, the mocking townsman</span><span class="ref__path">../characters/faces/bala-mocking-townsman.png</span></li>
-          <li class="ref ref--character-clothes"><span class="ref__kind">character · clothes</span> <code>clothes-bala-townsman</code><span class="ref__role">character clothes — teal tunic with gold trim, bronze jewellery</span><span class="ref__path">../characters/clothes/clothes-bala-townsman.png</span></li>
-          <li class="ref ref--character-face"><span class="ref__kind">character · face</span> <code>eldad-jeering-townsman</code><span class="ref__role">character face — Eldad, the jeering townsman</span><span class="ref__path">../characters/faces/eldad-jeering-townsman.png</span></li>
-          <li class="ref ref--character-clothes"><span class="ref__kind">character · clothes</span> <code>clothes-eldad-townsmann</code><span class="ref__role">character clothes — rust tunic with embroidery, ochre sash</span><span class="ref__path">../characters/clothes/clothes-eldad-townsmann.png</span></li>
-          <li class="ref ref--place"><span class="ref__kind">place</span> <code>place-03-the-distant-city-walls</code><span class="ref__role">place — the city these townsmen come from</span><span class="ref__path">../places/place-03-the-distant-city-walls.png</span></li>
-          </ul>
-        </section>
-        <section class="block">
-          <h3>Video prompt (image-to-video)</h3>
-          <p class="hint">LTX-2.5 &middot; 576 x 1024 &middot; 1.5s &middot; 10 steps &middot; first frame = start-frame image &middot; trimmed to 1.25s</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>A medium-wide two-shot on a 35mm lens holds steady as Bala throws his head back and laughs, one arm sweeping out to point at the half-built ark, his brass rings flashing. Eldad smirks, lifts one eyebrow and leans toward him to mutter something, then both turn their heads to look at the vessel. Behind them the small crowd shifts and murmurs, a few shoulders shaking with laughter, dust lifting around their sandals. The camera pushes in a fraction and settles on the two men's faces as Bala's laugh fades into a dismissive wave, keeping their faces, jewellery, embroidered tunics and the ark's dark silhouette completely consistent. Audio is coarse male laughter, low murmuring townsfolk, a scuff of sandals on dust and dry wind, with no music.</pre></details>
-          <p class="hint">Copy: <code>./prompts/seg-05-the-laughingstock-video.txt</code></p>
-        </section>
       </article>
-
-      <article class="card" id="seg-06-a-river-of-mud">
-        <header class="card__head">
-          <span class="card__num">06</span>
-          <h2>A River of Mud</h2>
-        </header>
-        <div class="chips">
-          <span class="chip chip--time">6.25s &rarr; 7.50s</span>
-          <span class="chip">1.25s final</span>
-          <span class="chip">1.5s generated</span>
-          <span class="chip">seg-06</span>
+      <article class="card" id="seg-06">
+        <a class="atlas" href="./seg-06-atlas-1024x2048.png" target="_blank" rel="noopener">
+          <img src="./seg-06-atlas-1024x2048.png" alt="Texture atlas for A River of Mud" width="1024" height="2048" loading="lazy">
+        </a>
+        <div class="meta">
+          <p class="kicker">Act I — Scene 1: The Desert Ridge</p>
+          <h3>seg-06 &middot; A River of Mud</h3>
+          <p class="slug"><code>seg-06-a-river-of-mud</code></p>
+          <dl>
+            <dt>timing</dt><dd>6.25 &ndash; 7.5 s (1.25 s)</dd>
+            <dt>beat</dt><dd>The land itself testifies against the promise — no water for a hundred leagues.</dd>
+            <dt>atlas</dt><dd><a href="./seg-06-atlas-1024x2048.png" target="_blank" rel="noopener"><code>seg-06-atlas-1024x2048.png</code></a>
+              &middot; <a href="./seg-06-atlas-prompt.md" target="_blank" rel="noopener">atlas prompt</a>
+              &middot; 2&times;2 grid, 4/4 slots used</dd>
+          </dl>
+          <details open><summary>reference list (4)</summary>
+            <ul class="refs">
+              <li><span class="tag hero">hero unit</span> <code>hero-01-precious-holy-spirit-dove</code> &mdash; The Precious Sweet Holy Spirit (as Dove): hero unit — the white dove circling above the parched valley</li>
+              <li><span class="tag character-face">face</span> <code>ham-restless-skeptic</code> &mdash; Ham: character face — Ham at the dry riverbed</li>
+              <li><span class="tag character-clothes">clothes</span> <code>clothes-ham-restless-son</code> &mdash; Ham — the restless son&#x27;s outfit: character clothes — charcoal tunic, harness, neck scarf</li>
+              <li><span class="tag place">place</span> <code>place-02-the-dried-riverbed-and-dry-wells</code> &mdash; The Dried Riverbed &amp; Dry Wells: place — the parched riverbed, dry wells and heat shimmer</li>
+            </ul>
+          </details>
+          <details><summary>slots in the atlas</summary>
+            <table class="slots">
+              <thead><tr><th>slot</th><th>row/col</th><th>position</th><th>size</th><th>reference</th></tr></thead>
+              <tbody>
+            <tr><td>1</td><td>r1 c1</td><td>(16, 272)</td><td>488 &times; 488</td><td><code>hero-01-precious-holy-spirit-dove</code><br><span class="dim">hero unit — promotion sheet &middot; the hero unit: a luminous white dove with wings spread, the Precious Sweet Holy Spirit, haloed in warm gold light</span></td></tr>
+            <tr><td>2</td><td>r1 c2</td><td>(520, 272)</td><td>488 &times; 488</td><td><code>ham-restless-skeptic</code><br><span class="dim">character — characters/faces &middot; Ham&#x27;s face: broad-shouldered man in his late twenties, tousled dark hair, stubble and sharp evaluating eyes</span></td></tr>
+            <tr><td>3</td><td>r2 c1</td><td>(16, 1288)</td><td>488 &times; 488</td><td><code>clothes-ham-restless-son</code><br><span class="dim">character clothes — characters/clothes &middot; Ham&#x27;s outfit on a headless mannequin: charcoal sleeveless tunic, brown chest harness, grey neck scarf, wrist wraps</span></td></tr>
+            <tr><td>4</td><td>r2 c2</td><td>(520, 1288)</td><td>488 &times; 488</td><td><code>place-02-the-dried-riverbed-and-dry-wells</code><br><span class="dim">place — places &middot; the place: the parched riverbed of curling mud plates with two spent stone wells</span></td></tr>
+              </tbody>
+            </table>
+          </details>
+          <details><summary>start-frame image prompt</summary><p class="prompt">A low wide shot looking down the length of a parched riverbed that cuts through a bleached desert valley, composed in portrait format. The riverbed is a ribbon of cracked curling mud plates rendered as tactile simplified sculpted forms, with one last glossy puddle at the very centre of the frame. In the middle distance Ham, the restless middle son in a dark charcoal sleeveless tunic with a brown leather cross-strap harness and a grey neck scarf, crouches on the bank with both hands cupped around a fistful of dry cracked earth, his head bowed. Two stylized stone-ringed wells stand dry and empty on the far bank, their buckets tipped over and their ropes slack, and a lone withered tree leans across the empty channel with rounded boulders and sculpted thorn scrub in clean silhouette. Late-morning sun strikes from the upper left, cracking hard highlight across the mud plate edges while cool gentle blue sits in the deep shadowed undercuts and warm bounce light lifts the pale dust. Hazy volumetric heat shimmer drifts along the horizon, and high above it, small and pale against the bleached sky, a single white dove circles on still wings, its plumage simplified sculpted feather clumps catching one bright highlight.</p></details>
+          <details><summary>video prompt (image-to-video)</summary><p class="prompt">A slow tilt-up on a 35mm lens starting tight on the parched riverbed and rising with the bird. A thin ribbon of muddy water crawls a hand&#x27;s width along the channel, curling and stalling in the cracked plates, while heat shimmer flexes above the mud and dry thorns tick against each other. The white dove glides in from the upper right, wings held wide, casts one soft-shadowed pass over the riverbed and exits frame left as the camera settles back down onto the empty wells. Audio is a low desert wind, a sparse drip of water on stone, a single slow wingbeat and faint heat-haze silence; no music, no dialogue.</p></details>
         </div>
-        <p class="beat"><strong>Act I — Scene 1: The Desert Ridge</strong><br>The land itself testifies against the promise — no water for a hundred leagues.</p>
-        <section class="block">
-          <h3>Start-frame image prompt</h3>
-          <p class="hint">FLUX.3 Klein &middot; 512 x 1024 &middot; 14 steps &middot; text-to-image with the references below</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>A low wide shot looking down the length of a parched riverbed that cuts through a bleached desert valley, composed in portrait format. The riverbed is a ribbon of cracked curling mud plates rendered as tactile simplified sculpted forms, with one last glossy puddle at the very centre of the frame. In the middle distance Ham, the restless middle son in a dark charcoal sleeveless tunic with a brown leather cross-strap harness and a grey neck scarf, crouches on the bank with both hands cupped around a fistful of dry cracked earth, his head bowed. Two stylized stone-ringed wells stand dry and empty on the far bank, their buckets tipped over and their ropes slack, and a lone withered tree leans across the empty channel with rounded boulders and sculpted thorn scrub in clean silhouette. Late-morning sun strikes from the upper left, cracking hard highlight across the mud plate edges while cool gentle blue sits in the deep shadowed undercuts and warm bounce light lifts the pale dust. Hazy volumetric heat shimmer drifts along the horizon, and high above it, small and pale against the bleached sky, a single white dove circles on still wings, its plumage simplified sculpted feather clumps catching one bright highlight. high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.</pre></details>
-          <p class="hint">File: <code>./segment-frame-image/seg-06-a-river-of-mud.png</code> &middot; copy: <code>./prompts/seg-06-a-river-of-mud-frame.txt</code></p>
-        </section>
-        <section class="block">
-          <h3>References</h3>
-          <ul class="refs">
-          <li class="ref ref--hero"><span class="ref__kind">hero unit</span> <code>hero-01-precious-holy-spirit-dove</code><span class="ref__role">hero unit — the white dove circling above the parched valley</span><span class="ref__path">../promotion-sheet/hero-01-precious-holy-spirit-dove.png</span></li>
-          <li class="ref ref--character-face"><span class="ref__kind">character · face</span> <code>ham-restless-skeptic</code><span class="ref__role">character face — Ham at the dry riverbed</span><span class="ref__path">../characters/faces/ham-restless-skeptic.png</span></li>
-          <li class="ref ref--character-clothes"><span class="ref__kind">character · clothes</span> <code>clothes-ham-restless-son</code><span class="ref__role">character clothes — charcoal tunic, harness, neck scarf</span><span class="ref__path">../characters/clothes/clothes-ham-restless-son.png</span></li>
-          <li class="ref ref--place"><span class="ref__kind">place</span> <code>place-02-the-dried-riverbed-and-dry-wells</code><span class="ref__role">place — the parched riverbed, dry wells and heat shimmer</span><span class="ref__path">../places/place-02-the-dried-riverbed-and-dry-wells.png</span></li>
-          </ul>
-        </section>
-        <section class="block">
-          <h3>Video prompt (image-to-video)</h3>
-          <p class="hint">LTX-2.5 &middot; 576 x 1024 &middot; 1.5s &middot; 10 steps &middot; first frame = start-frame image &middot; trimmed to 1.25s</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>A low wide shot on a 35mm lens creeps forward across the cracked mud plates toward Ham as he crouches on the bank, turning the clod of dry earth over in his hands. He crushes it slowly between his fingers and lets the dust sift down through them; the grains drift sideways on the heat shimmer. He rises to his feet, dusts his palms against his thighs, and stands looking down the empty riverbed, his shoulders dropping as he exhales. High overhead the white dove glides slowly across the bleached sky, tilting a wing without ever flapping, and drifts out of the top of the frame. The camera settles behind Ham, holding his silhouette against the bleached horizon while the heat haze ripples the distance, keeping his charcoal tunic, harness and features unchanged. Audio is a thin dry wind, the faint crumble of baked earth, a distant slack rope knocking against a stone well rim and one hollow bird call from above, with no music.</pre></details>
-          <p class="hint">Copy: <code>./prompts/seg-06-a-river-of-mud-video.txt</code></p>
-        </section>
       </article>
-
-      <article class="card" id="seg-07-the-gathering-at-dusk">
-        <header class="card__head">
-          <span class="card__num">07</span>
-          <h2>The Gathering at Dusk</h2>
-        </header>
-        <div class="chips">
-          <span class="chip chip--time">7.50s &rarr; 8.75s</span>
-          <span class="chip">1.25s final</span>
-          <span class="chip">1.5s generated</span>
-          <span class="chip">seg-07</span>
+      <article class="card" id="seg-07">
+        <a class="atlas" href="./seg-07-atlas-1024x2048.png" target="_blank" rel="noopener">
+          <img src="./seg-07-atlas-1024x2048.png" alt="Texture atlas for The Gathering at Dusk" width="1024" height="2048" loading="lazy">
+        </a>
+        <div class="meta">
+          <p class="kicker">Act II — Scene 2: The Gathering</p>
+          <h3>seg-07 &middot; The Gathering at Dusk</h3>
+          <p class="slug"><code>seg-07-the-gathering-at-dusk</code></p>
+          <dl>
+            <dt>timing</dt><dd>7.5 &ndash; 8.75 s (1.25 s)</dd>
+            <dt>beat</dt><dd>The pairs arrive; the family shepherds creation aboard.</dd>
+            <dt>atlas</dt><dd><a href="./seg-07-atlas-1024x2048.png" target="_blank" rel="noopener"><code>seg-07-atlas-1024x2048.png</code></a>
+              &middot; <a href="./seg-07-atlas-prompt.md" target="_blank" rel="noopener">atlas prompt</a>
+              &middot; 2&times;3 grid, 5/6 slots used</dd>
+          </dl>
+          <details open><summary>reference list (5)</summary>
+            <ul class="refs">
+              <li><span class="tag hero">hero unit</span> <code>hero-03-the-gathering-at-dusk</code> &mdash; The Gathering of the Pairs: hero unit — the pairs converging on the boarding ramp at dusk</li>
+              <li><span class="tag hero">hero unit</span> <code>hero-02-the-ark-on-the-desert-ridge</code> &mdash; The Ark — A Sleeping Leviathan of Wood: hero unit — the ark hull and its amber-lit doorway</li>
+              <li><span class="tag character-face">face</span> <code>japheth-gentle-youngest</code> &mdash; Japheth: character face — Japheth leading the animals aboard</li>
+              <li><span class="tag character-clothes">clothes</span> <code>clothes-japheth-gentle-shepherd</code> &mdash; Japheth — shepherd&#x27;s kit: character clothes — sage robe, fleece vest, rope belt</li>
+              <li><span class="tag place">place</span> <code>place-04-the-boarding-plain-at-dusk</code> &mdash; The Boarding Plain at Dusk: place — the dusk plain and the lowered boarding ramp</li>
+            </ul>
+          </details>
+          <details><summary>slots in the atlas</summary>
+            <table class="slots">
+              <thead><tr><th>slot</th><th>row/col</th><th>position</th><th>size</th><th>reference</th></tr></thead>
+              <tbody>
+            <tr><td>1</td><td>r1 c1</td><td>(16, 102)</td><td>488 &times; 488</td><td><code>hero-03-the-gathering-at-dusk</code><br><span class="dim">hero unit — promotion sheet &middot; the hero unit: pairs of calm animals converging on the ark&#x27;s boarding ramp in violet dusk light</span></td></tr>
+            <tr><td>2</td><td>r1 c2</td><td>(520, 102)</td><td>488 &times; 488</td><td><code>hero-02-the-ark-on-the-desert-ridge</code><br><span class="dim">hero unit — promotion sheet &middot; the hero unit: the colossal gopher-wood ark with curved ribs, weathered planks and dark pitch seams resting on the desert ridge</span></td></tr>
+            <tr><td>3</td><td>r2 c1</td><td>(16, 779)</td><td>488 &times; 488</td><td><code>japheth-gentle-youngest</code><br><span class="dim">character — characters/faces &middot; Japheth&#x27;s face: slender youngest son with sandy curls, freckles and wide open eyes</span></td></tr>
+            <tr><td>4</td><td>r2 c2</td><td>(520, 779)</td><td>488 &times; 488</td><td><code>clothes-japheth-gentle-shepherd</code><br><span class="dim">character clothes — characters/clothes &middot; Japheth&#x27;s outfit on a headless mannequin: sage-green robe, cream sheepskin-fleece vest, braided rope belt</span></td></tr>
+            <tr><td>5</td><td>r3 c1</td><td>(16, 1456)</td><td>488 &times; 488</td><td><code>place-04-the-boarding-plain-at-dusk</code><br><span class="dim">place — places &middot; the place: the dusk boarding plain with the lowered ramp and drifting dust</span></td></tr>
+            <tr class="empty"><td>5</td><td>r3 c2</td><td>(520, 1456)</td><td>488 &times; 488</td><td><span class="dim">empty spacer slot</span></td></tr>
+              </tbody>
+            </table>
+          </details>
+          <details><summary>start-frame image prompt</summary><p class="prompt">A medium-wide hero shot of a broad earth plain at dusk where pairs of calm animals converge on a long lowered wooden boarding ramp, composed in portrait format. In the lower foreground two lions walk quietly beside two gazelles and two wolves pace beside two sheep, all built with caricatured appealing proportions, soft rounded sculpted bodies and simplified sculpted fur clumps. On the ramp Japheth, the slender youngest son with sandy curls and freckles, walks with one hand resting on the head of a small lamb; he wears a soft sage-green linen robe with a leather-laced collar, a cream sheepskin-fleece vest, a braided rope belt and worn sandals. The ark&#x27;s dark monolithic hull looms across the background, its planks glossy with backlit rim light and its open doorway glowing warm amber. The sky is a bruised violet twilight thick with floating golden dust and volumetric haze, while silhouetted birds spiral down through the upper frame. Low grazing light from the horizon rims every animal&#x27;s back in gold and spills gentle warm colour into the shadows.</p></details>
+          <details><summary>video prompt (image-to-video)</summary><p class="prompt">A slow crane-up and pull-back on a 35mm lens through the dusk dust. Pairs of animals walk up the lowered ramp in an unhurried stream, hooves and paws knocking on the planks, fur and manes lifting in the breeze, while Japheth leans out from the doorway and beckons the next pair through with a small sweep of his hand. Warm lantern light flickers across the hull, dust rises and turns gold, silhouetted birds spiral down in the upper frame and the camera lifts to show the whole column disappearing into the dark doorway. Audio is hoofbeats on timber, soft bleats and lowing, a low crowd of animal breath, dusk insects and a warm violet wind; no music, no dialogue.</p></details>
         </div>
-        <p class="beat"><strong>Act II — Scene 2: The Gathering</strong><br>The pairs arrive; the family shepherds creation aboard.</p>
-        <section class="block">
-          <h3>Start-frame image prompt</h3>
-          <p class="hint">FLUX.3 Klein &middot; 512 x 1024 &middot; 14 steps &middot; text-to-image with the references below</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>A medium-wide hero shot of a broad earth plain at dusk where pairs of calm animals converge on a long lowered wooden boarding ramp, composed in portrait format. In the lower foreground two lions walk quietly beside two gazelles and two wolves pace beside two sheep, all built with caricatured appealing proportions, soft rounded sculpted bodies and simplified sculpted fur clumps. On the ramp Japheth, the slender youngest son with sandy curls and freckles, walks with one hand resting on the head of a small lamb; he wears a soft sage-green linen robe with a leather-laced collar, a cream sheepskin-fleece vest, a braided rope belt and worn sandals. The ark's dark monolithic hull looms across the background, its planks glossy with backlit rim light and its open doorway glowing warm amber. The sky is a bruised violet twilight thick with floating golden dust and volumetric haze, while silhouetted birds spiral down through the upper frame. Low grazing light from the horizon rims every animal's back in gold and spills gentle warm colour into the shadows. high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.</pre></details>
-          <p class="hint">File: <code>./segment-frame-image/seg-07-the-gathering-at-dusk.png</code> &middot; copy: <code>./prompts/seg-07-the-gathering-at-dusk-frame.txt</code></p>
-        </section>
-        <section class="block">
-          <h3>References</h3>
-          <ul class="refs">
-          <li class="ref ref--hero"><span class="ref__kind">hero unit</span> <code>hero-03-the-gathering-at-dusk</code><span class="ref__role">hero unit — the pairs converging on the boarding ramp at dusk</span><span class="ref__path">../promotion-sheet/hero-03-the-gathering-at-dusk.png</span></li>
-          <li class="ref ref--hero"><span class="ref__kind">hero unit</span> <code>hero-02-the-ark-on-the-desert-ridge</code><span class="ref__role">hero unit — the ark hull and its amber-lit doorway</span><span class="ref__path">../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png</span></li>
-          <li class="ref ref--character-face"><span class="ref__kind">character · face</span> <code>japheth-gentle-youngest</code><span class="ref__role">character face — Japheth leading the animals aboard</span><span class="ref__path">../characters/faces/japheth-gentle-youngest.png</span></li>
-          <li class="ref ref--character-clothes"><span class="ref__kind">character · clothes</span> <code>clothes-japheth-gentle-shepherd</code><span class="ref__role">character clothes — sage robe, fleece vest, rope belt</span><span class="ref__path">../characters/clothes/clothes-japheth-gentle-shepherd.png</span></li>
-          <li class="ref ref--place"><span class="ref__kind">place</span> <code>place-04-the-boarding-plain-at-dusk</code><span class="ref__role">place — the dusk plain and the lowered boarding ramp</span><span class="ref__path">../places/place-04-the-boarding-plain-at-dusk.png</span></li>
-          </ul>
-        </section>
-        <section class="block">
-          <h3>Video prompt (image-to-video)</h3>
-          <p class="hint">LTX-2.5 &middot; 576 x 1024 &middot; 1.5s &middot; 10 steps &middot; first frame = start-frame image &middot; trimmed to 1.25s</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>A medium-wide shot on a 35mm lens holds low as the pairs of animals walk steadily toward the lowered boarding ramp, hooves and paws pressing soft prints into the dust in a slow unhurried procession. Japheth walks beside the small lamb with his palm resting on its head, stroking once, then lifts his face toward the glowing doorway and smiles faintly as the lamb trots ahead of him. Silhouetted birds spiral down through the violet sky and the golden dust drifts in long horizontal bands across the frame. The camera tracks gently forward and up the ramp, keeping the animals' sculpted fur, Japheth's face, sage robe and fleece vest, and the ark's amber-lit doorway consistent from the first frame. Audio is soft animal footfalls and breath, a low sheep bleat, faint wingbeats overhead and a warm evening breeze, with no music.</pre></details>
-          <p class="hint">Copy: <code>./prompts/seg-07-the-gathering-at-dusk-video.txt</code></p>
-        </section>
       </article>
-
-      <article class="card" id="seg-08-the-sealing">
-        <header class="card__head">
-          <span class="card__num">08</span>
-          <h2>The Sealing</h2>
-        </header>
-        <div class="chips">
-          <span class="chip chip--time">8.75s &rarr; 10.00s</span>
-          <span class="chip">1.25s final</span>
-          <span class="chip">1.5s generated</span>
-          <span class="chip">seg-08</span>
+      <article class="card" id="seg-08">
+        <a class="atlas" href="./seg-08-atlas-1024x2048.png" target="_blank" rel="noopener">
+          <img src="./seg-08-atlas-1024x2048.png" alt="Texture atlas for The Sealing" width="1024" height="2048" loading="lazy">
+        </a>
+        <div class="meta">
+          <p class="kicker">Act II — Scene 3: The Sealing</p>
+          <h3>seg-08 &middot; The Sealing</h3>
+          <p class="slug"><code>seg-08-the-sealing</code></p>
+          <dl>
+            <dt>timing</dt><dd>8.75 &ndash; 10.0 s (1.25 s)</dd>
+            <dt>beat</dt><dd>The door closes; judgement and mercy in the same gesture.</dd>
+            <dt>atlas</dt><dd><a href="./seg-08-atlas-1024x2048.png" target="_blank" rel="noopener"><code>seg-08-atlas-1024x2048.png</code></a>
+              &middot; <a href="./seg-08-atlas-prompt.md" target="_blank" rel="noopener">atlas prompt</a>
+              &middot; 2&times;2 grid, 4/4 slots used</dd>
+          </dl>
+          <details open><summary>reference list (4)</summary>
+            <ul class="refs">
+              <li><span class="tag hero">hero unit</span> <code>hero-04b-the-deluge-v2</code> &mdash; The Deluge — Fountains of the Deep: hero unit — the storm and the sealed ark</li>
+              <li><span class="tag character-face">face</span> <code>noah-weathered-patriarch</code> &mdash; Noah: character face — Noah closing the door</li>
+              <li><span class="tag character-clothes">clothes</span> <code>clothes-noah-weathered-patriarch</code> &mdash; Noah — work clothes: character clothes — tunic, leather apron, olive cloak</li>
+              <li><span class="tag place">place</span> <code>place-06-the-open-waste-of-floodwaters</code> &mdash; The Open Waste of Floodwaters: place — the storm over the rising floodwaters</li>
+            </ul>
+          </details>
+          <details><summary>slots in the atlas</summary>
+            <table class="slots">
+              <thead><tr><th>slot</th><th>row/col</th><th>position</th><th>size</th><th>reference</th></tr></thead>
+              <tbody>
+            <tr><td>1</td><td>r1 c1</td><td>(16, 272)</td><td>488 &times; 488</td><td><code>hero-04b-the-deluge-v2</code><br><span class="dim">hero unit — promotion sheet &middot; the hero unit: the ark riding a churning swell under a wall of storm rain and breaking storm light</span></td></tr>
+            <tr><td>2</td><td>r1 c2</td><td>(520, 272)</td><td>488 &times; 488</td><td><code>noah-weathered-patriarch</code><br><span class="dim">character — characters/faces &middot; Noah&#x27;s face: weathered patriarch, silver-streaked braided beard, deep-set eyes under heavy brows</span></td></tr>
+            <tr><td>3</td><td>r2 c1</td><td>(16, 1288)</td><td>488 &times; 488</td><td><code>clothes-noah-weathered-patriarch</code><br><span class="dim">character clothes — characters/clothes &middot; Noah&#x27;s work clothes on a headless studio mannequin: oatmeal linen tunic, dark leather apron, olive-green cloak, cross-strap sandals</span></td></tr>
+            <tr><td>4</td><td>r2 c2</td><td>(520, 1288)</td><td>488 &times; 488</td><td><code>place-06-the-open-waste-of-floodwaters</code><br><span class="dim">place — places &middot; the place: the open waste of floodwaters under a low storm sky</span></td></tr>
+              </tbody>
+            </table>
+          </details>
+          <details><summary>start-frame image prompt</summary><p class="prompt">A dramatic medium shot of Noah standing in the open doorway of the colossal ark as the first storm breaks overhead, composed in portrait format. Noah, the weathered patriarch with his silver-streaked braided beard and deep-set eyes, fills the doorway with one hand braced on the door frame and the other on the heavy timber; he wears his oatmeal linen tunic, dark-brown leather work apron and the olive-green wool cloak thrown over one shoulder. Beyond him the sky has gone to towering indigo storm cloud, veined with distant lightning, and the last warm light of day is being swallowed. The ark&#x27;s dark sealed hull sweeps across the lower frame in bold rounded sculpted forms, wet planks catching cold blue highlights and dark pitch seams glistening. Rain hangs as fine volumetric haze in the air, and a single amber lantern burns behind his shoulder inside the hold. Cold storm light strikes from behind him, rimming his shoulders and beard, while the warm lantern glow spills colour into the shadowed timber.</p></details>
+          <details><summary>video prompt (image-to-video)</summary><p class="prompt">A slow push-in on a 35mm lens locked on the ark&#x27;s great door as it closes. Noah leans his full weight into the beam, boots braced, the heavy door swings through its arc and slams home, the seam narrowing to a bright line of lantern light that pinches shut and dies. Dust jumps from the frame, a brace drops into place with a jolt and the first heavy raindrops begin to smack the hull outside, running down the wood in dark threads. The camera holds on the sealed seam, breathing with a small handheld tremor. Audio is a deep booming wood thud, iron brace clang, straining timber, then rising rain and a low rolling wind; no music, no dialogue.</p></details>
         </div>
-        <p class="beat"><strong>Act II — Scene 3: The Sealing</strong><br>The door closes; judgement and mercy in the same gesture.</p>
-        <section class="block">
-          <h3>Start-frame image prompt</h3>
-          <p class="hint">FLUX.3 Klein &middot; 512 x 1024 &middot; 14 steps &middot; text-to-image with the references below</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>A dramatic medium shot of Noah standing in the open doorway of the colossal ark as the first storm breaks overhead, composed in portrait format. Noah, the weathered patriarch with his silver-streaked braided beard and deep-set eyes, fills the doorway with one hand braced on the door frame and the other on the heavy timber; he wears his oatmeal linen tunic, dark-brown leather work apron and the olive-green wool cloak thrown over one shoulder. Beyond him the sky has gone to towering indigo storm cloud, veined with distant lightning, and the last warm light of day is being swallowed. The ark's dark sealed hull sweeps across the lower frame in bold rounded sculpted forms, wet planks catching cold blue highlights and dark pitch seams glistening. Rain hangs as fine volumetric haze in the air, and a single amber lantern burns behind his shoulder inside the hold. Cold storm light strikes from behind him, rimming his shoulders and beard, while the warm lantern glow spills colour into the shadowed timber. high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.</pre></details>
-          <p class="hint">File: <code>./segment-frame-image/seg-08-the-sealing.png</code> &middot; copy: <code>./prompts/seg-08-the-sealing-frame.txt</code></p>
-        </section>
-        <section class="block">
-          <h3>References</h3>
-          <ul class="refs">
-          <li class="ref ref--hero"><span class="ref__kind">hero unit</span> <code>hero-04b-the-deluge-v2</code><span class="ref__role">hero unit — the storm and the sealed ark</span><span class="ref__path">../promotion-sheet/hero-04b-the-deluge-v2.png</span></li>
-          <li class="ref ref--character-face"><span class="ref__kind">character · face</span> <code>noah-weathered-patriarch</code><span class="ref__role">character face — Noah closing the door</span><span class="ref__path">../characters/faces/noah-weathered-patriarch.png</span></li>
-          <li class="ref ref--character-clothes"><span class="ref__kind">character · clothes</span> <code>clothes-noah-weathered-patriarch</code><span class="ref__role">character clothes — tunic, leather apron, olive cloak</span><span class="ref__path">../characters/clothes/clothes-noah-weathered-patriarch.png</span></li>
-          <li class="ref ref--place"><span class="ref__kind">place</span> <code>place-06-the-open-waste-of-floodwaters</code><span class="ref__role">place — the storm over the rising floodwaters</span><span class="ref__path">../places/place-06-the-open-waste-of-floodwaters.png</span></li>
-          </ul>
-        </section>
-        <section class="block">
-          <h3>Video prompt (image-to-video)</h3>
-          <p class="hint">LTX-2.5 &middot; 576 x 1024 &middot; 1.5s &middot; 10 steps &middot; first frame = start-frame image &middot; trimmed to 1.25s</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>A dramatic medium shot on a 35mm lens holds on the open doorway as the first heavy raindrops strike the deck, throwing up small dark spatters across the wet planks. Noah tips his head back and looks up into the blackening sky, rain running down his face and beard; his jaw works once, and he exhales slowly. Then he steps back into the hold and hauls the great timber door closed, the heavy slab swinging with a deep groan and settling into its frame with a solid boom, sealing the warm lantern light inside. The camera eases in as the last sliver of storm light disappears, keeping Noah's face, cloak and the wet ark timber unchanged. Audio is the sudden roar of heavy rain, a low rumble of thunder, the groan of the door and its final boom, with no music.</pre></details>
-          <p class="hint">Copy: <code>./prompts/seg-08-the-sealing-video.txt</code></p>
-        </section>
       </article>
-
-      <article class="card" id="seg-09-fountains-of-the-deep">
-        <header class="card__head">
-          <span class="card__num">09</span>
-          <h2>Fountains of the Deep</h2>
-        </header>
-        <div class="chips">
-          <span class="chip chip--time">10.00s &rarr; 11.25s</span>
-          <span class="chip">1.25s final</span>
-          <span class="chip">1.5s generated</span>
-          <span class="chip">seg-09</span>
+      <article class="card" id="seg-09">
+        <a class="atlas" href="./seg-09-atlas-1024x2048.png" target="_blank" rel="noopener">
+          <img src="./seg-09-atlas-1024x2048.png" alt="Texture atlas for Fountains of the Deep" width="1024" height="2048" loading="lazy">
+        </a>
+        <div class="meta">
+          <p class="kicker">Act II — Scene 3: The Sealing</p>
+          <h3>seg-09 &middot; Fountains of the Deep</h3>
+          <p class="slug"><code>seg-09-fountains-of-the-deep</code></p>
+          <dl>
+            <dt>timing</dt><dd>10.0 &ndash; 11.25 s (1.25 s)</dd>
+            <dt>beat</dt><dd>The world returns to water — de-creation.</dd>
+            <dt>atlas</dt><dd><a href="./seg-09-atlas-1024x2048.png" target="_blank" rel="noopener"><code>seg-09-atlas-1024x2048.png</code></a>
+              &middot; <a href="./seg-09-atlas-prompt.md" target="_blank" rel="noopener">atlas prompt</a>
+              &middot; 1&times;2 grid, 2/2 slots used</dd>
+          </dl>
+          <details open><summary>reference list (2)</summary>
+            <ul class="refs">
+              <li><span class="tag hero">hero unit</span> <code>hero-04b-the-deluge-v2</code> &mdash; The Deluge — Fountains of the Deep: hero unit — the ark riding the deluge under the storm</li>
+              <li><span class="tag place">place</span> <code>place-06-the-open-waste-of-floodwaters</code> &mdash; The Open Waste of Floodwaters: place — the endless floodwater and storm sky</li>
+            </ul>
+          </details>
+          <details><summary>slots in the atlas</summary>
+            <table class="slots">
+              <thead><tr><th>slot</th><th>row/col</th><th>position</th><th>size</th><th>reference</th></tr></thead>
+              <tbody>
+            <tr><td>1</td><td>r1 c1</td><td>(16, 20)</td><td>992 &times; 992</td><td><code>hero-04b-the-deluge-v2</code><br><span class="dim">hero unit — promotion sheet &middot; the hero unit: the ark riding a churning swell under a wall of storm rain and breaking storm light</span></td></tr>
+            <tr><td>2</td><td>r2 c1</td><td>(16, 1036)</td><td>992 &times; 992</td><td><code>place-06-the-open-waste-of-floodwaters</code><br><span class="dim">place — places &middot; the place: the open waste of floodwaters under a low storm sky</span></td></tr>
+              </tbody>
+            </table>
+          </details>
+          <details><summary>start-frame image prompt</summary><p class="prompt">A dramatic wide hero shot across an endless waste of rising floodwater, composed in portrait format. The lone colossal ark rides the centre of the frame, its stylized sculpted ribs and sealed dark hull carved into soft rounded shapes, dwarfed by the heaving sea. Churning waves roll in simplified tactile forms with frothy stylized crests and translucent spray, sweeping diagonally through the lower frame, and an enormous shaft of storm light breaks through the churning overcast in the upper third. Towering indigo storm clouds loom behind, veined with distant lightning, and heavy rain hangs as fine volumetric haze across the water. Cold blue storm light strikes from behind the vessel while warm amber lantern glow leaks from one high window, granting the shadows a gentle warm colour. The palette is deep indigo, slate and cold silver with a single warm accent, and the composition keeps a clean bold silhouette of the ark against the sky.</p></details>
+          <details><summary>video prompt (image-to-video)</summary><p class="prompt">A slow tilt-up on a 35mm lens from the churning swell to the storm itself. The ark climbs a wave, pitches nose-down and slams into the trough, spray bursting over the sealed hull while rain slashes across frame in hard silver sheets. Wave crests curl and break in sequence toward the camera, the sky strobes with distant lightning and an enormous shaft of storm light widens through the overcast above the vessel. The camera rolls slightly with the swell and ends high, looking down the wall of rain. Audio is roaring downpour, deep concussive thunder, hissing spray and groaning timber; no music, no dialogue.</p></details>
         </div>
-        <p class="beat"><strong>Act II — Scene 3: The Sealing</strong><br>The world returns to water — de-creation.</p>
-        <section class="block">
-          <h3>Start-frame image prompt</h3>
-          <p class="hint">FLUX.3 Klein &middot; 512 x 1024 &middot; 14 steps &middot; text-to-image with the references below</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>A dramatic wide hero shot across an endless waste of rising floodwater, composed in portrait format. The lone colossal ark rides the centre of the frame, its stylized sculpted ribs and sealed dark hull carved into soft rounded shapes, dwarfed by the heaving sea. On the small high stern deck a lone silhouette clings to the rail, cloak whipping out in the gale, giving the enormous vessel its human measure. Churning waves roll in simplified tactile forms with frothy stylized crests and translucent spray, sweeping diagonally through the lower frame, and an enormous shaft of storm light breaks through the churning overcast in the upper third. Towering indigo storm clouds loom behind, veined with distant lightning, and heavy rain hangs as fine volumetric haze across the water. Cold blue storm light strikes from behind the vessel while warm amber lantern glow leaks from one high window, granting the shadows a gentle warm colour. The palette is deep indigo, slate and cold silver with a single warm accent, and the composition keeps a clean bold silhouette of the ark against the sky. high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.</pre></details>
-          <p class="hint">File: <code>./segment-frame-image/seg-09-fountains-of-the-deep.png</code> &middot; copy: <code>./prompts/seg-09-fountains-of-the-deep-frame.txt</code></p>
-        </section>
-        <section class="block">
-          <h3>References</h3>
-          <ul class="refs">
-          <li class="ref ref--hero"><span class="ref__kind">hero unit</span> <code>hero-04b-the-deluge-v2</code><span class="ref__role">hero unit — the ark riding the deluge under the storm</span><span class="ref__path">../promotion-sheet/hero-04b-the-deluge-v2.png</span></li>
-          <li class="ref ref--place"><span class="ref__kind">place</span> <code>place-06-the-open-waste-of-floodwaters</code><span class="ref__role">place — the endless floodwater and storm sky</span><span class="ref__path">../places/place-06-the-open-waste-of-floodwaters.png</span></li>
-          <li class="ref ref--character-face"><span class="ref__kind">character · face</span> <code>japheth-gentle-youngest</code><span class="ref__role">character face — Japheth, the small silhouette on the stern deck</span><span class="ref__path">../characters/faces/japheth-gentle-youngest.png</span></li>
-          <li class="ref ref--character-clothes"><span class="ref__kind">character · clothes</span> <code>clothes-japheth-gentle-shepherd</code><span class="ref__role">character clothes — sage robe and rope belt read against the storm</span><span class="ref__path">../characters/clothes/clothes-japheth-gentle-shepherd.png</span></li>
-          </ul>
-        </section>
-        <section class="block">
-          <h3>Video prompt (image-to-video)</h3>
-          <p class="hint">LTX-2.5 &middot; 576 x 1024 &middot; 1.5s &middot; 10 steps &middot; first frame = start-frame image &middot; trimmed to 1.25s</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>A wide shot on a 35mm lens pushes slowly toward the ark as the sea heaves beneath it, great sculpted waves rolling up and breaking into pale froth against its hull. The vessel rises and settles with each swell, its wet timbers streaming, the small figure on the stern deck bracing against the rail as spray bursts over the bow, and the single high window keeps its faint amber glow through the grey. Rain sheets across the frame in visible curtains and the storm light shaft in the upper third brightens and widens. A fork of lightning flares inside the cloud bank, and for a beat the whole sea is lit silver before the thunder rolls through. The camera holds steady on the ark's silhouette, keeping its proportions, the sealed hull and the cold palette consistent from the first frame. Audio is the roar of torrential rain, deep rolling thunder, heavy waves slamming timber and low wind, with no music.</pre></details>
-          <p class="hint">Copy: <code>./prompts/seg-09-fountains-of-the-deep-video.txt</code></p>
-        </section>
       </article>
-
-      <article class="card" id="seg-10-the-spirit-over-the-waters">
-        <header class="card__head">
-          <span class="card__num">10</span>
-          <h2>The Spirit Over the Waters</h2>
-        </header>
-        <div class="chips">
-          <span class="chip chip--time">11.25s &rarr; 12.50s</span>
-          <span class="chip">1.25s final</span>
-          <span class="chip">1.5s generated</span>
-          <span class="chip">seg-10</span>
+      <article class="card" id="seg-10">
+        <a class="atlas" href="./seg-10-atlas-1024x2048.png" target="_blank" rel="noopener">
+          <img src="./seg-10-atlas-1024x2048.png" alt="Texture atlas for The Spirit Over the Waters" width="1024" height="2048" loading="lazy">
+        </a>
+        <div class="meta">
+          <p class="kicker">Act II — Scene 4: The Receding Waters</p>
+          <h3>seg-10 &middot; The Spirit Over the Waters</h3>
+          <p class="slug"><code>seg-10-the-spirit-over-the-waters</code></p>
+          <dl>
+            <dt>timing</dt><dd>11.25 &ndash; 12.5 s (1.25 s)</dd>
+            <dt>beat</dt><dd>The Holy Spirit hovers over the deep, as at the first creation.</dd>
+            <dt>atlas</dt><dd><a href="./seg-10-atlas-1024x2048.png" target="_blank" rel="noopener"><code>seg-10-atlas-1024x2048.png</code></a>
+              &middot; <a href="./seg-10-atlas-prompt.md" target="_blank" rel="noopener">atlas prompt</a>
+              &middot; 1&times;3 grid, 3/3 slots used</dd>
+          </dl>
+          <details open><summary>reference list (3)</summary>
+            <ul class="refs">
+              <li><span class="tag hero">hero unit</span> <code>hero-01-precious-holy-spirit-dove</code> &mdash; The Precious Sweet Holy Spirit (as Dove): hero unit — the luminous dove, the Holy Spirit</li>
+              <li><span class="tag hero">hero unit</span> <code>hero-04b-the-deluge-v2</code> &mdash; The Deluge — Fountains of the Deep: hero unit — the stormed sea and the distant ark</li>
+              <li><span class="tag place">place</span> <code>place-06-the-open-waste-of-floodwaters</code> &mdash; The Open Waste of Floodwaters: place — the open floodwaters below the bird</li>
+            </ul>
+          </details>
+          <details><summary>slots in the atlas</summary>
+            <table class="slots">
+              <thead><tr><th>slot</th><th>row/col</th><th>position</th><th>size</th><th>reference</th></tr></thead>
+              <tbody>
+            <tr><td>1</td><td>r1 c1</td><td>(181, 16)</td><td>661 &times; 661</td><td><code>hero-01-precious-holy-spirit-dove</code><br><span class="dim">hero unit — promotion sheet &middot; the hero unit: a luminous white dove with wings spread, the Precious Sweet Holy Spirit, haloed in warm gold light</span></td></tr>
+            <tr><td>2</td><td>r2 c1</td><td>(181, 693)</td><td>661 &times; 661</td><td><code>hero-04b-the-deluge-v2</code><br><span class="dim">hero unit — promotion sheet &middot; the hero unit: the ark riding a churning swell under a wall of storm rain and breaking storm light</span></td></tr>
+            <tr><td>3</td><td>r3 c1</td><td>(181, 1370)</td><td>661 &times; 661</td><td><code>place-06-the-open-waste-of-floodwaters</code><br><span class="dim">place — places &middot; the place: the open waste of floodwaters under a low storm sky</span></td></tr>
+              </tbody>
+            </table>
+          </details>
+          <details><summary>start-frame image prompt</summary><p class="prompt">An ethereal medium hero shot of a luminous white dove hovering above a waste of floodwater, composed in portrait format. The dove dominates the upper centre of the frame with its wings fully spread, built from caricatured appealing proportions, simplified sculpted feather clumps with smooth rounded edges and large dark expressive eyes catching glossy highlights; a gentle halo of light wraps its breast and wing tips. Far below in the lower third the sea churns in simplified tactile wave forms with pale froth, and the dark distant shape of the ark rides the swell near the horizon. Heavy rain falls as fine volumetric haze and cold blue storm light rakes the water, while a soft holy key light pours down from directly overhead, rimming the bird&#x27;s feathers in amber and cool blue. Deep indigo, slate and cold silver palette with the dove as the single bright accent against the gloom.</p></details>
+          <details><summary>video prompt (image-to-video)</summary><p class="prompt">A slow rising camera move on a 35mm lens, lifting with the dove as it hovers over the waste of water. The bird beats its wings in one long slow cycle, hovering in place, its glow pulsing and haloing against the grey storm, and drifting spray passes beneath it as the swell rolls and settles. The camera tilts gently and rolls a few degrees so the horizon steadies, holding the bird centred against the light breaking through the overcast. Audio is a wide wind over open water, two soft wingbeats, hissing rain thinning to drizzle and a low sustained shimmer tone; no music, no dialogue.</p></details>
         </div>
-        <p class="beat"><strong>Act II — Scene 4: The Receding Waters</strong><br>The Holy Spirit hovers over the deep, as at the first creation.</p>
-        <section class="block">
-          <h3>Start-frame image prompt</h3>
-          <p class="hint">FLUX.3 Klein &middot; 512 x 1024 &middot; 14 steps &middot; text-to-image with the references below</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>An ethereal medium hero shot of a luminous white dove hovering above a waste of floodwater, composed in portrait format. The dove dominates the upper centre of the frame with its wings fully spread, built from caricatured appealing proportions, simplified sculpted feather clumps with smooth rounded edges and large dark expressive eyes catching glossy highlights; a gentle halo of light wraps its breast and wing tips. Far below in the lower third the sea churns in simplified tactile wave forms with pale froth, and the dark wet shape of the ark fills the left edge of the frame, its open window framing the weathered face and lifted releasing hand of a silver-bearded patriarch. Heavy rain falls as fine volumetric haze and cold blue storm light rakes the water, while a soft holy key light pours down from directly overhead, rimming the bird's feathers in amber and cool blue. Deep indigo, slate and cold silver palette with the dove as the single bright accent against the gloom. high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.</pre></details>
-          <p class="hint">File: <code>./segment-frame-image/seg-10-the-spirit-over-the-waters.png</code> &middot; copy: <code>./prompts/seg-10-the-spirit-over-the-waters-frame.txt</code></p>
-        </section>
-        <section class="block">
-          <h3>References</h3>
-          <ul class="refs">
-          <li class="ref ref--hero"><span class="ref__kind">hero unit</span> <code>hero-01-precious-holy-spirit-dove</code><span class="ref__role">hero unit — the luminous dove, the Holy Spirit</span><span class="ref__path">../promotion-sheet/hero-01-precious-holy-spirit-dove.png</span></li>
-          <li class="ref ref--hero"><span class="ref__kind">hero unit</span> <code>hero-04b-the-deluge-v2</code><span class="ref__role">hero unit — the stormed sea and the distant ark</span><span class="ref__path">../promotion-sheet/hero-04b-the-deluge-v2.png</span></li>
-          <li class="ref ref--place"><span class="ref__kind">place</span> <code>place-06-the-open-waste-of-floodwaters</code><span class="ref__role">place — the open floodwaters below the bird</span><span class="ref__path">../places/place-06-the-open-waste-of-floodwaters.png</span></li>
-          <li class="ref ref--character-face"><span class="ref__kind">character · face</span> <code>noah-weathered-patriarch</code><span class="ref__role">character face — Noah at the ark window, watching the dove</span><span class="ref__path">../characters/faces/noah-weathered-patriarch.png</span></li>
-          <li class="ref ref--character-clothes"><span class="ref__kind">character · clothes</span> <code>clothes-noah-weathered-patriarch</code><span class="ref__role">character clothes — apron strap and olive cloak at the window</span><span class="ref__path">../characters/clothes/clothes-noah-weathered-patriarch.png</span></li>
-          </ul>
-        </section>
-        <section class="block">
-          <h3>Video prompt (image-to-video)</h3>
-          <p class="hint">LTX-2.5 &middot; 576 x 1024 &middot; 1.5s &middot; 10 steps &middot; first frame = start-frame image &middot; trimmed to 1.25s</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>An ethereal medium shot on a 35mm lens holds just below the hovering dove as its wings beat in slow, deep strokes, each downbeat pushing a ring of light outward through the rain. Its feathers ruffle and settle, its head turns slowly to look down at the water, and the glow around its breast pulses gently brighter and softer. Below, the sea keeps heaving and spray lifts from the crests, drifting up through the frame as the rain thins slightly, while in the ark window the old man's raised hand lowers and his beard stirs in the wind as he follows the bird with his eyes. The camera drifts in a very slow rise so the bird stays framed against the storm, keeping the dove's sculpted plumage, its halo and the cold palette completely unchanged. Audio is a soft hollow wind, distant waves and falling rain, with a single sustained low choral tone underneath and no music.</pre></details>
-          <p class="hint">Copy: <code>./prompts/seg-10-the-spirit-over-the-waters-video.txt</code></p>
-        </section>
       </article>
-
-      <article class="card" id="seg-11-the-olive-leaf">
-        <header class="card__head">
-          <span class="card__num">11</span>
-          <h2>The Olive Leaf</h2>
-        </header>
-        <div class="chips">
-          <span class="chip chip--time">12.50s &rarr; 13.75s</span>
-          <span class="chip">1.25s final</span>
-          <span class="chip">1.5s generated</span>
-          <span class="chip">seg-11</span>
+      <article class="card" id="seg-11">
+        <a class="atlas" href="./seg-11-atlas-1024x2048.png" target="_blank" rel="noopener">
+          <img src="./seg-11-atlas-1024x2048.png" alt="Texture atlas for The Olive Leaf" width="1024" height="2048" loading="lazy">
+        </a>
+        <div class="meta">
+          <p class="kicker">Act II — Scene 5: The Dove and the Promise</p>
+          <h3>seg-11 &middot; The Olive Leaf</h3>
+          <p class="slug"><code>seg-11-the-olive-leaf</code></p>
+          <dl>
+            <dt>timing</dt><dd>12.5 &ndash; 13.75 s (1.25 s)</dd>
+            <dt>beat</dt><dd>The first sign of new life — hope returns in a bird&#x27;s beak.</dd>
+            <dt>atlas</dt><dd><a href="./seg-11-atlas-1024x2048.png" target="_blank" rel="noopener"><code>seg-11-atlas-1024x2048.png</code></a>
+              &middot; <a href="./seg-11-atlas-prompt.md" target="_blank" rel="noopener">atlas prompt</a>
+              &middot; 2&times;2 grid, 4/4 slots used</dd>
+          </dl>
+          <details open><summary>reference list (4)</summary>
+            <ul class="refs">
+              <li><span class="tag hero">hero unit</span> <code>hero-05-the-dove-and-the-olive-leaf</code> &mdash; The Dove Returns with the Olive Leaf: hero unit — the dove with the olive leaf on Noah&#x27;s forearm</li>
+              <li><span class="tag character-face">face</span> <code>noah-weathered-patriarch</code> &mdash; Noah: character face — Noah receiving the dove</li>
+              <li><span class="tag character-clothes">clothes</span> <code>clothes-noah-weathered-patriarch</code> &mdash; Noah — work clothes: character clothes — the undyed wool sleeve and apron in frame</li>
+              <li><span class="tag place">place</span> <code>place-05-the-ark-interior-timber-hold</code> &mdash; The Ark Interior — The Timber Hold: place — the timber hold, light shaft and stalls</li>
+            </ul>
+          </details>
+          <details><summary>slots in the atlas</summary>
+            <table class="slots">
+              <thead><tr><th>slot</th><th>row/col</th><th>position</th><th>size</th><th>reference</th></tr></thead>
+              <tbody>
+            <tr><td>1</td><td>r1 c1</td><td>(16, 272)</td><td>488 &times; 488</td><td><code>hero-05-the-dove-and-the-olive-leaf</code><br><span class="dim">hero unit — promotion sheet &middot; the hero unit: the white dove alighting on a weathered forearm with a fresh olive leaf in its beak</span></td></tr>
+            <tr><td>2</td><td>r1 c2</td><td>(520, 272)</td><td>488 &times; 488</td><td><code>noah-weathered-patriarch</code><br><span class="dim">character — characters/faces &middot; Noah&#x27;s face: weathered patriarch, silver-streaked braided beard, deep-set eyes under heavy brows</span></td></tr>
+            <tr><td>3</td><td>r2 c1</td><td>(16, 1288)</td><td>488 &times; 488</td><td><code>clothes-noah-weathered-patriarch</code><br><span class="dim">character clothes — characters/clothes &middot; Noah&#x27;s work clothes on a headless studio mannequin: oatmeal linen tunic, dark leather apron, olive-green cloak, cross-strap sandals</span></td></tr>
+            <tr><td>4</td><td>r2 c2</td><td>(520, 1288)</td><td>488 &times; 488</td><td><code>place-05-the-ark-interior-timber-hold</code><br><span class="dim">place — places &middot; the place: the dark timber hold inside the ark with beams, stalls and a single light shaft</span></td></tr>
+              </tbody>
+            </table>
+          </details>
+          <details><summary>start-frame image prompt</summary><p class="prompt">An intimate medium close-up inside the timber hold of the ark, composed in portrait format. A white dove alights on Noah&#x27;s outstretched forearm, gripping his wrist with small rounded feet and holding a fresh green olive leaf crosswise in its beak; the bird dominates the frame with caricatured appealing proportions, soft rounded sculpted plumage and large glossy expressive eyes catching bright highlights. Below it Noah&#x27;s weathered hand and the rough hem of his undyed wool sleeve anchor the gesture. Behind them the ark&#x27;s heavy sculpted gopher-wood ribs arch overhead in soft rounded beams with tactile grain, stout pegs and dark pitch seams, and long rows of simplified wooden stalls and rope-hung fodder nets recede into deep brown shadow. A single shaft of golden sunlight spears down from a high hatch, dust motes swimming in the beam and warm volumetric haze filling the rafters. Deep brown shadows keep gentle warm colour while cool blue leaks through the plank gaps.</p></details>
+          <details><summary>video prompt (image-to-video)</summary><p class="prompt">A slow dolly-in on a 35mm lens through the shaft of light in the timber hold. The dove lands on the outstretched forearm with a soft settling of feathers, folds its wings, dips its head and releases the olive leaf, which trembles and swings from its beak. The weathered hand steadies, fingers closing gently, and dust motes drift through the warm beam while the deep brown hold breathes with the hull&#x27;s slow roll. The camera ends tight on the bird and the leaf. Audio is a whisper of plumage, one long exhale, timber creaking and muffled rain drumming on the hull above; no music, no dialogue.</p></details>
         </div>
-        <p class="beat"><strong>Act II — Scene 5: The Dove and the Promise</strong><br>The first sign of new life — hope returns in a bird's beak.</p>
-        <section class="block">
-          <h3>Start-frame image prompt</h3>
-          <p class="hint">FLUX.3 Klein &middot; 512 x 1024 &middot; 14 steps &middot; text-to-image with the references below</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>An intimate medium close-up inside the timber hold of the ark, composed in portrait format. A white dove alights on Noah's outstretched forearm, gripping his wrist with small rounded feet and holding a fresh green olive leaf crosswise in its beak; the bird dominates the frame with caricatured appealing proportions, soft rounded sculpted plumage and large glossy expressive eyes catching bright highlights. Below it Noah's weathered hand and the rough hem of his undyed wool sleeve anchor the gesture. Behind them the ark's heavy sculpted gopher-wood ribs arch overhead in soft rounded beams with tactile grain, stout pegs and dark pitch seams, and long rows of simplified wooden stalls and rope-hung fodder nets recede into deep brown shadow. A single shaft of golden sunlight spears down from a high hatch, dust motes swimming in the beam and warm volumetric haze filling the rafters. Deep brown shadows keep gentle warm colour while cool blue leaks through the plank gaps. high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.</pre></details>
-          <p class="hint">File: <code>./segment-frame-image/seg-11-the-olive-leaf.png</code> &middot; copy: <code>./prompts/seg-11-the-olive-leaf-frame.txt</code></p>
-        </section>
-        <section class="block">
-          <h3>References</h3>
-          <ul class="refs">
-          <li class="ref ref--hero"><span class="ref__kind">hero unit</span> <code>hero-05-the-dove-and-the-olive-leaf</code><span class="ref__role">hero unit — the dove with the olive leaf on Noah's forearm</span><span class="ref__path">../promotion-sheet/hero-05-the-dove-and-the-olive-leaf.png</span></li>
-          <li class="ref ref--character-face"><span class="ref__kind">character · face</span> <code>noah-weathered-patriarch</code><span class="ref__role">character face — Noah receiving the dove</span><span class="ref__path">../characters/faces/noah-weathered-patriarch.png</span></li>
-          <li class="ref ref--character-clothes"><span class="ref__kind">character · clothes</span> <code>clothes-noah-weathered-patriarch</code><span class="ref__role">character clothes — the undyed wool sleeve and apron in frame</span><span class="ref__path">../characters/clothes/clothes-noah-weathered-patriarch.png</span></li>
-          <li class="ref ref--place"><span class="ref__kind">place</span> <code>place-05-the-ark-interior-timber-hold</code><span class="ref__role">place — the timber hold, light shaft and stalls</span><span class="ref__path">../places/place-05-the-ark-interior-timber-hold.png</span></li>
-          </ul>
-        </section>
-        <section class="block">
-          <h3>Video prompt (image-to-video)</h3>
-          <p class="hint">LTX-2.5 &middot; 576 x 1024 &middot; 1.5s &middot; 10 steps &middot; first frame = start-frame image &middot; trimmed to 1.25s</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>An intimate medium close-up on a 35mm lens holds on the outstretched forearm as the dove settles its wings against its body, shifting its grip twice and steadying itself. The green olive leaf trembles in its beak, and the bird tilts its head to look up along the arm toward the face off-frame above. Noah's weathered hand stays rock-steady, fingers opening a fraction as he exhales, and dust motes drift slowly through the golden shaft of light behind them. The camera creeps in a fraction on a slow dolly, ending tight on the leaf and the bird's glossy eye, keeping the dove's plumage, Noah's sleeve and the warm timber interior consistent from the first frame. Audio is a soft rustle of feathers, a quiet human breath, the creak of the hull and low dripping water somewhere in the hold, with no music.</pre></details>
-          <p class="hint">Copy: <code>./prompts/seg-11-the-olive-leaf-video.txt</code></p>
-        </section>
       </article>
-
-      <article class="card" id="seg-12-rest-on-ararat">
-        <header class="card__head">
-          <span class="card__num">12</span>
-          <h2>Rest on Ararat</h2>
-        </header>
-        <div class="chips">
-          <span class="chip chip--time">13.75s &rarr; 15.00s</span>
-          <span class="chip">1.25s final</span>
-          <span class="chip">1.5s generated</span>
-          <span class="chip">seg-12</span>
+      <article class="card" id="seg-12">
+        <a class="atlas" href="./seg-12-atlas-1024x2048.png" target="_blank" rel="noopener">
+          <img src="./seg-12-atlas-1024x2048.png" alt="Texture atlas for Rest on Ararat" width="1024" height="2048" loading="lazy">
+        </a>
+        <div class="meta">
+          <p class="kicker">Act II — Scene 4: The Receding Waters</p>
+          <h3>seg-12 &middot; Rest on Ararat</h3>
+          <p class="slug"><code>seg-12-rest-on-ararat</code></p>
+          <dl>
+            <dt>timing</dt><dd>13.75 &ndash; 15.0 s (1.25 s)</dd>
+            <dt>beat</dt><dd>The waters withdraw; the ark comes to rest.</dd>
+            <dt>atlas</dt><dd><a href="./seg-12-atlas-1024x2048.png" target="_blank" rel="noopener"><code>seg-12-atlas-1024x2048.png</code></a>
+              &middot; <a href="./seg-12-atlas-prompt.md" target="_blank" rel="noopener">atlas prompt</a>
+              &middot; 1&times;2 grid, 2/2 slots used</dd>
+          </dl>
+          <details open><summary>reference list (2)</summary>
+            <ul class="refs">
+              <li><span class="tag hero">hero unit</span> <code>hero-02-the-ark-on-the-desert-ridge</code> &mdash; The Ark — A Sleeping Leviathan of Wood: hero unit — the ark at rest on the rock shoulder</li>
+              <li><span class="tag place">place</span> <code>place-07-the-mountains-of-ararat</code> &mdash; The Mountains of Ararat: place — the peaks, mist and olive saplings of Ararat</li>
+            </ul>
+          </details>
+          <details><summary>slots in the atlas</summary>
+            <table class="slots">
+              <thead><tr><th>slot</th><th>row/col</th><th>position</th><th>size</th><th>reference</th></tr></thead>
+              <tbody>
+            <tr><td>1</td><td>r1 c1</td><td>(16, 20)</td><td>992 &times; 992</td><td><code>hero-02-the-ark-on-the-desert-ridge</code><br><span class="dim">hero unit — promotion sheet &middot; the hero unit: the colossal gopher-wood ark with curved ribs, weathered planks and dark pitch seams resting on the desert ridge</span></td></tr>
+            <tr><td>2</td><td>r2 c1</td><td>(16, 1036)</td><td>992 &times; 992</td><td><code>place-07-the-mountains-of-ararat</code><br><span class="dim">place — places &middot; the place: the rocky mist-wrapped peaks of Ararat above the receding water</span></td></tr>
+              </tbody>
+            </table>
+          </details>
+          <details><summary>start-frame image prompt</summary><p class="prompt">A majestic wide landscape shot of jagged mountain peaks breaking free of receding floodwaters, composed in portrait format. In the centre middle distance the great ark rests wedged on a rocky shoulder, its sculpted wooden hull simplified into bold rounded forms and glistening wet. Layered mountain ridges recede in clean sculpted silhouettes, their wet stone surfaces reflecting the sky, and thin veils of mist cling in the valleys below; a few stylized olive saplings cling to a slope in the foreground with leaves beaded with water. Cool early-morning light breaks from the upper right, rimming the peaks in pale gold, while a soft rainbow haze of drifting spray hangs in the air and warm bounce light lifts the shaded rock faces. The palette is pale slate-blue, wet stone grey and soft gold, with the dark ark as a clean bold silhouette against the mist.</p></details>
+          <details><summary>video prompt (image-to-video)</summary><p class="prompt">A slow pull-back and tilt-down on a 35mm lens as the floodwater drains away. Sheets of water slide off the rock shoulder in silver veils, exposing wet stone, gravel and scattered olive saplings, and the ark settles onto the ridge with a long grinding groan, its hull ticking as it comes to rest. Wind-driven mist tears apart across the peaks, a few raindrops still fall past the lens and far below the water line keeps sinking. The camera ends wide, holding the vessel on the mountainside. Audio is draining water, lapping shallows, deep timber groans, a cold high wind and thinning rain; no music, no dialogue.</p></details>
         </div>
-        <p class="beat"><strong>Act II — Scene 4: The Receding Waters</strong><br>The waters withdraw; the ark comes to rest.</p>
-        <section class="block">
-          <h3>Start-frame image prompt</h3>
-          <p class="hint">FLUX.3 Klein &middot; 512 x 1024 &middot; 14 steps &middot; text-to-image with the references below</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>A majestic wide landscape shot of jagged mountain peaks breaking free of receding floodwaters, composed in portrait format. In the centre middle distance the great ark rests wedged on a rocky shoulder, its sculpted wooden hull simplified into bold rounded forms and glistening wet. On the dark wet rock of the near foreground two small figures have come down the gangway — a weathered silver-bearded patriarch and a woman in a shawl beside him — both dwarfed by the hull, their faces lifted to the peaks. Layered mountain ridges recede in clean sculpted silhouettes, their wet stone surfaces reflecting the sky, and thin veils of mist cling in the valleys below; a few stylized olive saplings cling to a slope in the foreground with leaves beaded with water. Cool early-morning light breaks from the upper right, rimming the peaks in pale gold, while a soft rainbow haze of drifting spray hangs in the air and warm bounce light lifts the shaded rock faces. The palette is pale slate-blue, wet stone grey and soft gold, with the dark ark as a clean bold silhouette against the mist. high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.</pre></details>
-          <p class="hint">File: <code>./segment-frame-image/seg-12-rest-on-ararat.png</code> &middot; copy: <code>./prompts/seg-12-rest-on-ararat-frame.txt</code></p>
-        </section>
-        <section class="block">
-          <h3>References</h3>
-          <ul class="refs">
-          <li class="ref ref--hero"><span class="ref__kind">hero unit</span> <code>hero-02-the-ark-on-the-desert-ridge</code><span class="ref__role">hero unit — the ark at rest on the rock shoulder</span><span class="ref__path">../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png</span></li>
-          <li class="ref ref--place"><span class="ref__kind">place</span> <code>place-07-the-mountains-of-ararat</code><span class="ref__role">place — the peaks, mist and olive saplings of Ararat</span><span class="ref__path">../places/place-07-the-mountains-of-ararat.png</span></li>
-          <li class="ref ref--character-face"><span class="ref__kind">character · face</span> <code>noah-weathered-patriarch</code><span class="ref__role">character face — Noah stepping onto the rock shoulder</span><span class="ref__path">../characters/faces/noah-weathered-patriarch.png</span></li>
-          <li class="ref ref--character-clothes"><span class="ref__kind">character · clothes</span> <code>clothes-noah-weathered-patriarch</code><span class="ref__role">character clothes — tunic, leather apron, olive cloak</span><span class="ref__path">../characters/clothes/clothes-noah-weathered-patriarch.png</span></li>
-          <li class="ref ref--character-face"><span class="ref__kind">character · face</span> <code>naamah-protective-matriarch</code><span class="ref__role">character face — Naamah beside Noah</span><span class="ref__path">../characters/faces/naamah-protective-matriarch.png</span></li>
-          <li class="ref ref--character-clothes"><span class="ref__kind">character · clothes</span> <code>clothes-naamah-matriarch</code><span class="ref__role">character clothes — head wrap and shrug shawl</span><span class="ref__path">../characters/clothes/clothes-naamah-matriarch.png</span></li>
-          </ul>
-        </section>
-        <section class="block">
-          <h3>Video prompt (image-to-video)</h3>
-          <p class="hint">LTX-2.5 &middot; 576 x 1024 &middot; 1.5s &middot; 10 steps &middot; first frame = start-frame image &middot; trimmed to 1.25s</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>A majestic wide shot on a 35mm lens holds on the mountainside as the last of the floodwater drains away below the ridge, sheets of it sliding off the wet rock and vanishing into the mist. The ark settles a fraction lower on its shoulder with a long low groan of timber, and water streams from its hull in thin ropes. The two figures on the rock take a few slow steps forward, the woman's shawl stirring in the wind while the old man's cloak settles and he lifts his face to the ridgeline. Veils of mist drift slowly across the valleys and lift as the pale gold morning light from the upper right grows and warms the peaks. The camera performs a very slow tilt up from the olive saplings in the foreground to the ark and the ridgeline, keeping the vessel's shape, the wet stone textures and the cool palette unchanged. Audio is trickling and draining water, a deep timber groan, a thin high mountain wind and distant birdsong, with no music.</pre></details>
-          <p class="hint">Copy: <code>./prompts/seg-12-rest-on-ararat-video.txt</code></p>
-        </section>
       </article>
-
-      <article class="card" id="seg-13-the-covenant-of-the-rain">
-        <header class="card__head">
-          <span class="card__num">13</span>
-          <h2>The Covenant of the Rain</h2>
-        </header>
-        <div class="chips">
-          <span class="chip chip--time">15.00s &rarr; 16.25s</span>
-          <span class="chip">1.25s final</span>
-          <span class="chip">1.5s generated</span>
-          <span class="chip">seg-13</span>
+      <article class="card" id="seg-13">
+        <a class="atlas" href="./seg-13-atlas-1024x2048.png" target="_blank" rel="noopener">
+          <img src="./seg-13-atlas-1024x2048.png" alt="Texture atlas for The Covenant of the Rain" width="1024" height="2048" loading="lazy">
+        </a>
+        <div class="meta">
+          <p class="kicker">Act III — Scene 6: The New World</p>
+          <h3>seg-13 &middot; The Covenant of the Rain</h3>
+          <p class="slug"><code>seg-13-the-covenant-of-the-rain</code></p>
+          <dl>
+            <dt>timing</dt><dd>15.0 &ndash; 16.25 s (1.25 s)</dd>
+            <dt>beat</dt><dd>The rainbow: the covenant set in the clouds over a renewed world.</dd>
+            <dt>atlas</dt><dd><a href="./seg-13-atlas-1024x2048.png" target="_blank" rel="noopener"><code>seg-13-atlas-1024x2048.png</code></a>
+              &middot; <a href="./seg-13-atlas-prompt.md" target="_blank" rel="noopener">atlas prompt</a>
+              &middot; 2&times;3 grid, 6/6 slots used</dd>
+          </dl>
+          <details open><summary>reference list (6)</summary>
+            <ul class="refs">
+              <li><span class="tag hero">hero unit</span> <code>hero-06-the-rainbow-covenant</code> &mdash; The Covenant of the Rain: hero unit — the rainbow covenant over the renewed valley</li>
+              <li><span class="tag character-face">face</span> <code>noah-weathered-patriarch</code> &mdash; Noah: character face — Noah standing in the covenant</li>
+              <li><span class="tag character-clothes">clothes</span> <code>clothes-noah-weathered-patriarch</code> &mdash; Noah — work clothes: character clothes — tunic, apron, olive cloak</li>
+              <li><span class="tag character-face">face</span> <code>naamah-protective-matriarch</code> &mdash; Naamah: character face — Naamah beside Noah</li>
+              <li><span class="tag character-clothes">clothes</span> <code>clothes-naamah-matriarch</code> &mdash; Naamah — the matriarch&#x27;s outfit: character clothes — head wrap, under-tunic, shrug shawl</li>
+              <li><span class="tag place">place</span> <code>place-08-the-valley-of-the-rainbow</code> &mdash; The Valley of the Rainbow — The New World: place — the green valley, stream and rainbow sky</li>
+            </ul>
+          </details>
+          <details><summary>slots in the atlas</summary>
+            <table class="slots">
+              <thead><tr><th>slot</th><th>row/col</th><th>position</th><th>size</th><th>reference</th></tr></thead>
+              <tbody>
+            <tr><td>1</td><td>r1 c1</td><td>(16, 102)</td><td>488 &times; 488</td><td><code>hero-06-the-rainbow-covenant</code><br><span class="dim">hero unit — promotion sheet &middot; the hero unit: a brilliant rainbow arching over green mountain slopes above a small band of robed figures</span></td></tr>
+            <tr><td>2</td><td>r1 c2</td><td>(520, 102)</td><td>488 &times; 488</td><td><code>noah-weathered-patriarch</code><br><span class="dim">character — characters/faces &middot; Noah&#x27;s face: weathered patriarch, silver-streaked braided beard, deep-set eyes under heavy brows</span></td></tr>
+            <tr><td>3</td><td>r2 c1</td><td>(16, 779)</td><td>488 &times; 488</td><td><code>clothes-noah-weathered-patriarch</code><br><span class="dim">character clothes — characters/clothes &middot; Noah&#x27;s work clothes on a headless studio mannequin: oatmeal linen tunic, dark leather apron, olive-green cloak, cross-strap sandals</span></td></tr>
+            <tr><td>4</td><td>r2 c2</td><td>(520, 779)</td><td>488 &times; 488</td><td><code>naamah-protective-matriarch</code><br><span class="dim">character — characters/faces &middot; Naamah&#x27;s face: strong-boned matriarch in a madder-red headwrap with steady, protective eyes</span></td></tr>
+            <tr><td>5</td><td>r3 c1</td><td>(16, 1456)</td><td>488 &times; 488</td><td><code>clothes-naamah-matriarch</code><br><span class="dim">character clothes — characters/clothes &middot; Naamah&#x27;s outfit on a headless mannequin: rose head wrap, beige under-tunic, oatmeal shrug shawl, grey apron, ochre skirt</span></td></tr>
+            <tr><td>6</td><td>r3 c2</td><td>(520, 1456)</td><td>488 &times; 488</td><td><code>place-08-the-valley-of-the-rainbow</code><br><span class="dim">place — places &middot; the place: the green renewed valley with a stream and the rainbow sky above</span></td></tr>
+              </tbody>
+            </table>
+          </details>
+          <details><summary>start-frame image prompt</summary><p class="prompt">A sweeping wide hero shot of a lush green valley freshly emerged from the flood, crowned by a brilliant rainbow arching across a clearing sky, composed in portrait format. Rounded green hills roll away in soft sculpted forms, threaded by a bright silver stream and dotted with simplified sculpted trees and wet boulder outcrops. In the lower third Noah, the weathered patriarch in his oatmeal linen tunic, dark-brown leather apron and olive-green cloak, stands with Naamah, the strong-boned matriarch in a dusty-rose head wrap, sand-beige under-tunic and oatmeal shrug shawl, their hands clasped, both lifted small in the vast landscape; a scatter of stylized animals spills across the greening grass around them. The rainbow sweeps from horizon to horizon in smooth saturated bands glowing against soft luminous clouds. Clean post-storm sunlight breaks from the upper left, casting long soft shadows, warm bounce light lifting the sodden earth, and luminous volumetric haze drifting through the valley.</p></details>
+          <details><summary>video prompt (image-to-video)</summary><p class="prompt">A slow crane-up on a 35mm lens lifting off the reunited family into the clearing sky. The robed figures turn their heads upward one after another, shoulders relaxing, and animals shift and settle at their feet while wet grass glitters. The rainbow brightens across frame, its bands sharpening as the last clouds break apart, and clean sunlight sweeps over the green valley, lifting steam off the sodden ground. The camera rises until the whole arch is inside the frame and the people stand small at the bottom edge. Audio is a soft post-storm wind, running stream water, distant bird calls, lowing animals and a shimmering sustained ambience; no music, no dialogue.</p></details>
         </div>
-        <p class="beat"><strong>Act III — Scene 6: The New World</strong><br>The rainbow: the covenant set in the clouds over a renewed world.</p>
-        <section class="block">
-          <h3>Start-frame image prompt</h3>
-          <p class="hint">FLUX.3 Klein &middot; 512 x 1024 &middot; 14 steps &middot; text-to-image with the references below</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>A sweeping wide hero shot of a lush green valley freshly emerged from the flood, crowned by a brilliant rainbow arching across a clearing sky, composed in portrait format. Rounded green hills roll away in soft sculpted forms, threaded by a bright silver stream and dotted with simplified sculpted trees and wet boulder outcrops. In the lower third Noah, the weathered patriarch in his oatmeal linen tunic, dark-brown leather apron and olive-green cloak, stands with Naamah, the strong-boned matriarch in a dusty-rose head wrap, sand-beige under-tunic and oatmeal shrug shawl, their hands clasped, both lifted small in the vast landscape; a scatter of stylized animals spills across the greening grass around them. The rainbow sweeps from horizon to horizon in smooth saturated bands glowing against soft luminous clouds. Clean post-storm sunlight breaks from the upper left, casting long soft shadows, warm bounce light lifting the sodden earth, and luminous volumetric haze drifting through the valley. high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.</pre></details>
-          <p class="hint">File: <code>./segment-frame-image/seg-13-the-covenant-of-the-rain.png</code> &middot; copy: <code>./prompts/seg-13-the-covenant-of-the-rain-frame.txt</code></p>
-        </section>
-        <section class="block">
-          <h3>References</h3>
-          <ul class="refs">
-          <li class="ref ref--hero"><span class="ref__kind">hero unit</span> <code>hero-06-the-rainbow-covenant</code><span class="ref__role">hero unit — the rainbow covenant over the renewed valley</span><span class="ref__path">../promotion-sheet/hero-06-the-rainbow-covenant.png</span></li>
-          <li class="ref ref--character-face"><span class="ref__kind">character · face</span> <code>noah-weathered-patriarch</code><span class="ref__role">character face — Noah standing in the covenant</span><span class="ref__path">../characters/faces/noah-weathered-patriarch.png</span></li>
-          <li class="ref ref--character-clothes"><span class="ref__kind">character · clothes</span> <code>clothes-noah-weathered-patriarch</code><span class="ref__role">character clothes — tunic, apron, olive cloak</span><span class="ref__path">../characters/clothes/clothes-noah-weathered-patriarch.png</span></li>
-          <li class="ref ref--character-face"><span class="ref__kind">character · face</span> <code>naamah-protective-matriarch</code><span class="ref__role">character face — Naamah beside Noah</span><span class="ref__path">../characters/faces/naamah-protective-matriarch.png</span></li>
-          <li class="ref ref--character-clothes"><span class="ref__kind">character · clothes</span> <code>clothes-naamah-matriarch</code><span class="ref__role">character clothes — head wrap, under-tunic, shrug shawl</span><span class="ref__path">../characters/clothes/clothes-naamah-matriarch.png</span></li>
-          <li class="ref ref--place"><span class="ref__kind">place</span> <code>place-08-the-valley-of-the-rainbow</code><span class="ref__role">place — the green valley, stream and rainbow sky</span><span class="ref__path">../places/place-08-the-valley-of-the-rainbow.png</span></li>
-          </ul>
-        </section>
-        <section class="block">
-          <h3>Video prompt (image-to-video)</h3>
-          <p class="hint">LTX-2.5 &middot; 576 x 1024 &middot; 1.5s &middot; 10 steps &middot; first frame = start-frame image &middot; trimmed to 1.25s</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>A sweeping wide shot on a 35mm lens rises slowly through the valley as the rainbow brightens band by band against the clearing clouds, its colours intensifying across the whole sky. Below, Noah and Naamah lift their faces and turn to look up, their clasped hands tightening, their cloaks and shawls stirring in the fresh breeze. Around them the animals spill across the wet grass, a lamb bolting a few steps and a pair of birds lifting off, and steam rises from the sodden earth into the light. The camera cranes gently upward and settles with the rainbow filling the upper frame, keeping both faces, their garments and the green palette consistent from the first frame. Audio is a fresh breeze through wet grass, soft animal calls, a trickle of running water and a warm sustained musical swell, with no dialogue.</pre></details>
-          <p class="hint">Copy: <code>./prompts/seg-13-the-covenant-of-the-rain-video.txt</code></p>
-        </section>
       </article>
-
-      <article class="card" id="seg-14-the-promise-carried-up">
-        <header class="card__head">
-          <span class="card__num">14</span>
-          <h2>The Promise Carried Up</h2>
-        </header>
-        <div class="chips">
-          <span class="chip chip--time">16.25s &rarr; 17.50s</span>
-          <span class="chip">1.25s final</span>
-          <span class="chip">1.5s generated</span>
-          <span class="chip">seg-14</span>
+      <article class="card" id="seg-14">
+        <a class="atlas" href="./seg-14-atlas-1024x2048.png" target="_blank" rel="noopener">
+          <img src="./seg-14-atlas-1024x2048.png" alt="Texture atlas for The Promise Carried Up" width="1024" height="2048" loading="lazy">
+        </a>
+        <div class="meta">
+          <p class="kicker">Act III — Scene 6: The New World</p>
+          <h3>seg-14 &middot; The Promise Carried Up</h3>
+          <p class="slug"><code>seg-14-the-promise-carried-up</code></p>
+          <dl>
+            <dt>timing</dt><dd>16.25 &ndash; 17.5 s (1.25 s)</dd>
+            <dt>beat</dt><dd>Closing beat — the dove rises into the rainbow; the sign is given.</dd>
+            <dt>atlas</dt><dd><a href="./seg-14-atlas-1024x2048.png" target="_blank" rel="noopener"><code>seg-14-atlas-1024x2048.png</code></a>
+              &middot; <a href="./seg-14-atlas-prompt.md" target="_blank" rel="noopener">atlas prompt</a>
+              &middot; 1&times;3 grid, 3/3 slots used</dd>
+          </dl>
+          <details open><summary>reference list (3)</summary>
+            <ul class="refs">
+              <li><span class="tag hero">hero unit</span> <code>hero-01-precious-holy-spirit-dove</code> &mdash; The Precious Sweet Holy Spirit (as Dove): hero unit — the dove ascending into the rainbow</li>
+              <li><span class="tag hero">hero unit</span> <code>hero-06-the-rainbow-covenant</code> &mdash; The Covenant of the Rain: hero unit — the rainbow covenant and the renewed valley</li>
+              <li><span class="tag place">place</span> <code>place-08-the-valley-of-the-rainbow</code> &mdash; The Valley of the Rainbow — The New World: place — the green valley below the ascending bird</li>
+            </ul>
+          </details>
+          <details><summary>slots in the atlas</summary>
+            <table class="slots">
+              <thead><tr><th>slot</th><th>row/col</th><th>position</th><th>size</th><th>reference</th></tr></thead>
+              <tbody>
+            <tr><td>1</td><td>r1 c1</td><td>(181, 16)</td><td>661 &times; 661</td><td><code>hero-01-precious-holy-spirit-dove</code><br><span class="dim">hero unit — promotion sheet &middot; the hero unit: a luminous white dove with wings spread, the Precious Sweet Holy Spirit, haloed in warm gold light</span></td></tr>
+            <tr><td>2</td><td>r2 c1</td><td>(181, 693)</td><td>661 &times; 661</td><td><code>hero-06-the-rainbow-covenant</code><br><span class="dim">hero unit — promotion sheet &middot; the hero unit: a brilliant rainbow arching over green mountain slopes above a small band of robed figures</span></td></tr>
+            <tr><td>3</td><td>r3 c1</td><td>(181, 1370)</td><td>661 &times; 661</td><td><code>place-08-the-valley-of-the-rainbow</code><br><span class="dim">place — places &middot; the place: the green renewed valley with a stream and the rainbow sky above</span></td></tr>
+              </tbody>
+            </table>
+          </details>
+          <details><summary>start-frame image prompt</summary><p class="prompt">A luminous medium-wide shot of a white dove rising through the air toward a brilliant rainbow over a green valley, composed in portrait format. The dove climbs through the centre of the frame with its wings fully spread, built from caricatured appealing proportions, simplified sculpted feather clumps with smooth rounded edges and large dark expressive eyes catching glossy highlights, a gentle halo of light wrapping its breast and wing tips. Below and behind it the valley falls away in soft sculpted green hills, a bright silver stream and tiny scattered animals, with the rainbow sweeping from horizon to horizon in smooth saturated bands behind the bird. Clean post-storm sunlight breaks from the upper left, backlighting the wings into translucent gold, warm bounce light lifting the sodden earth far below, and luminous volumetric haze drifting through the air. Bright, hopeful palette of saturated rainbow colour, fresh green and pale gold with the dove as the clean bright silhouette.</p></details>
+          <details><summary>video prompt (image-to-video)</summary><p class="prompt">A slow vertical rise on a 35mm lens following the dove as it lifts off and climbs. The bird springs from the valley floor, wings snapping open, and ascends through the frame in a widening spiral, its glow intensifying with each beat until it reads as a small bright point inside the rainbow. Below, the green valley falls away, the stream catches the light and the family stays still, watching. The camera tilts with the climb and ends holding the rainbow and the bright speck at the top of frame. Audio is quick featherbeats receding, high clean wind, water trickling and the last echo of distant thunder; no music, no dialogue.</p></details>
         </div>
-        <p class="beat"><strong>Act III — Scene 6: The New World</strong><br>Closing beat — the dove rises into the rainbow; the sign is given.</p>
-        <section class="block">
-          <h3>Start-frame image prompt</h3>
-          <p class="hint">FLUX.3 Klein &middot; 512 x 1024 &middot; 14 steps &middot; text-to-image with the references below</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>A luminous medium-wide shot of a white dove rising through the air toward a brilliant rainbow over a green valley, composed in portrait format. The dove climbs through the centre of the frame with its wings fully spread, built from caricatured appealing proportions, simplified sculpted feather clumps with smooth rounded edges and large dark expressive eyes catching glossy highlights, a gentle halo of light wrapping its breast and wing tips. Below and behind it the valley falls away in soft sculpted green hills, a bright silver stream and tiny scattered animals, with the rainbow sweeping from horizon to horizon in smooth saturated bands behind the bird. In the near foreground meadow three women stand close together with their faces lifted to the sky, shawls and head wraps stirring, tiny against the hills. Clean post-storm sunlight breaks from the upper left, backlighting the wings into translucent gold, warm bounce light lifting the sodden earth far below, and luminous volumetric haze drifting through the air. Bright, hopeful palette of saturated rainbow colour, fresh green and pale gold with the dove as the clean bright silhouette. high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.</pre></details>
-          <p class="hint">File: <code>./segment-frame-image/seg-14-the-promise-carried-up.png</code> &middot; copy: <code>./prompts/seg-14-the-promise-carried-up-frame.txt</code></p>
-        </section>
-        <section class="block">
-          <h3>References</h3>
-          <ul class="refs">
-          <li class="ref ref--hero"><span class="ref__kind">hero unit</span> <code>hero-01-precious-holy-spirit-dove</code><span class="ref__role">hero unit — the dove ascending into the rainbow</span><span class="ref__path">../promotion-sheet/hero-01-precious-holy-spirit-dove.png</span></li>
-          <li class="ref ref--hero"><span class="ref__kind">hero unit</span> <code>hero-06-the-rainbow-covenant</code><span class="ref__role">hero unit — the rainbow covenant and the renewed valley</span><span class="ref__path">../promotion-sheet/hero-06-the-rainbow-covenant.png</span></li>
-          <li class="ref ref--place"><span class="ref__kind">place</span> <code>place-08-the-valley-of-the-rainbow</code><span class="ref__role">place — the green valley below the ascending bird</span><span class="ref__path">../places/place-08-the-valley-of-the-rainbow.png</span></li>
-          <li class="ref ref--character-face"><span class="ref__kind">character · face</span> <code>miriam-steadfast-wife</code><span class="ref__role">character face — Miriam in the foreground meadow</span><span class="ref__path">../characters/faces/miriam-steadfast-wife.png</span></li>
-          <li class="ref ref--character-clothes"><span class="ref__kind">character · clothes</span> <code>clothes-miriam-wife-of-shem</code><span class="ref__role">character clothes — layered linen and head wrap</span><span class="ref__path">../characters/clothes/clothes-miriam-wife-of-shem.png</span></li>
-          <li class="ref ref--character-face"><span class="ref__kind">character · face</span> <code>keturah-warm-hearted-wife</code><span class="ref__role">character face — Keturah beside Miriam</span><span class="ref__path">../characters/faces/keturah-warm-hearted-wife.png</span></li>
-          <li class="ref ref--character-clothes"><span class="ref__kind">character · clothes</span> <code>clothes-keturah-wife-of-ham</code><span class="ref__role">character clothes — warm ochre shawl</span><span class="ref__path">../characters/clothes/clothes-keturah-wife-of-ham.png</span></li>
-          <li class="ref ref--character-face"><span class="ref__kind">character · face</span> <code>zara-quiet-brave-wife</code><span class="ref__role">character face — Zara, the quiet brave wife</span><span class="ref__path">../characters/faces/zara-quiet-brave-wife.png</span></li>
-          <li class="ref ref--character-clothes"><span class="ref__kind">character · clothes</span> <code>clothes-zara-wife-of-japheth</code><span class="ref__role">character clothes — sage wrap and apron</span><span class="ref__path">../characters/clothes/clothes-zara-wife-of-japheth.png</span></li>
-          </ul>
-        </section>
-        <section class="block">
-          <h3>Video prompt (image-to-video)</h3>
-          <p class="hint">LTX-2.5 &middot; 576 x 1024 &middot; 1.5s &middot; 10 steps &middot; first frame = start-frame image &middot; trimmed to 1.25s</p>
-          <details class="prompt" open><summary>Prompt</summary><pre>A luminous medium-wide shot on a 35mm lens follows the dove upward as it climbs with strong steady wingbeats, rising through the frame toward the arch of the rainbow. The bands of colour ripple and deepen as the bird passes in front of them, its feathers glowing translucent against the light and its small dark eye blinking once. Far below the valley shrinks away, the stream flashing silver and the animals reduced to specks, while the three women in the foreground meadow lift their faces and one raises a hand to shade her eyes as they follow the bird. The camera cranes up with the bird and then eases into a hold, letting the dove settle into a final hovering beat against the rainbow, keeping its sculpted plumage, halo and the bright hopeful palette unchanged. Audio is a soft rush of wings, a warm rising musical swell and open sky wind, with no dialogue.</pre></details>
-          <p class="hint">Copy: <code>./prompts/seg-14-the-promise-carried-up-video.txt</code></p>
-        </section>
       </article>
-  </div>
-</main>
-
+</section>
 <footer>
-  <p>Plan manifest: <a href="./segment-plan.json"><code>segment-plan.json</code></a> &middot; prompt copies in <code>./prompts/</code> &middot; renderer <code>./render-plan.mjs</code>.</p>
-  <p>Start frames: FLUX.3 Klein, 512 x 1024, 14 steps, text-to-image with hero/character/place references. Segment video: LTX-2.5, 576 x 1024, 1.5s at 10 steps, image-to-video from the start frame, trimmed to 1.25s. Primary server <code>lok-macbookpro-m4.tail54627f.ts.net</code>, fallback <code>m1max64g-lok.tail54627f.ts.net</code>.</p>
-  <p>Generated 2026-12-15T03:07:36Z &middot; idea-003</p>
+  <p>Atlas geometry: canvas 1024 × 2048 px, constant 16 px gutters, flat #0b0e15 background, references
+  scaled uniformly into their cells — never cropped, stretched, overlapped or duplicated. Slots number from 0 in
+  reading order (row 1 / column 1 first). Each segment card links its atlas and its atlas prompt, and every atlas
+  prompt lists each reference by slot index, row, column, exact pixel position (x, y) and pixel size (w × h) inside
+  the 1024 × 2048 canvas.</p>
+  <p>Sources: <a href="../promotion-sheet/index.html">promotion sheet</a> ·
+  <a href="../characters/faces/index.html">characters · faces</a> ·
+  <a href="../characters/clothes/index.html">characters · clothes</a> ·
+  <a href="../places/index.html">places</a> · plan <a href="./segment-plan.json"><code>segment-plan.json</code></a></p>
 </footer>
+</main>
 </body>
 </html>

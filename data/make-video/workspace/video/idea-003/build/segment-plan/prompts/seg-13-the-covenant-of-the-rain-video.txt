@@ -1,5 +1,0 @@
-# seg-13 — The Covenant of the Rain (image-to-video prompt)
-first frame ./segment-frame-image/seg-13-the-covenant-of-the-rain.png
-resolution 576 x 1024 · seconds 1.5 · steps 10 · trimmed to 1.25s
-
-A sweeping wide shot on a 35mm lens rises slowly through the valley as the rainbow brightens band by band against the clearing clouds, its colours intensifying across the whole sky. Below, Noah and Naamah lift their faces and turn to look up, their clasped hands tightening, their cloaks and shawls stirring in the fresh breeze. Around them the animals spill across the wet grass, a lamb bolting a few steps and a pair of birds lifting off, and steam rises from the sodden earth into the light. The camera cranes gently upward and settles with the rainbow filling the upper frame, keeping both faces, their garments and the green palette consistent from the first frame. Audio is a fresh breeze through wet grass, soft animal calls, a trickle of running water and a warm sustained musical swell, with no dialogue.

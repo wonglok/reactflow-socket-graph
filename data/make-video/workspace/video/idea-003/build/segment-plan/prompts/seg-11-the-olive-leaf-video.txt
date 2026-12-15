@@ -1,5 +1,0 @@
-# seg-11 — The Olive Leaf (image-to-video prompt)
-first frame ./segment-frame-image/seg-11-the-olive-leaf.png
-resolution 576 x 1024 · seconds 1.5 · steps 10 · trimmed to 1.25s
-
-An intimate medium close-up on a 35mm lens holds on the outstretched forearm as the dove settles its wings against its body, shifting its grip twice and steadying itself. The green olive leaf trembles in its beak, and the bird tilts its head to look up along the arm toward the face off-frame above. Noah's weathered hand stays rock-steady, fingers opening a fraction as he exhales, and dust motes drift slowly through the golden shaft of light behind them. The camera creeps in a fraction on a slow dolly, ending tight on the leaf and the bird's glossy eye, keeping the dove's plumage, Noah's sleeve and the warm timber interior consistent from the first frame. Audio is a soft rustle of feathers, a quiet human breath, the creak of the hull and low dripping water somewhere in the hold, with no music.

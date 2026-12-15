@@ -1,5 +1,0 @@
-# seg-08 — The Sealing (image-to-video prompt)
-first frame ./segment-frame-image/seg-08-the-sealing.png
-resolution 576 x 1024 · seconds 1.5 · steps 10 · trimmed to 1.25s
-
-A dramatic medium shot on a 35mm lens holds on the open doorway as the first heavy raindrops strike the deck, throwing up small dark spatters across the wet planks. Noah tips his head back and looks up into the blackening sky, rain running down his face and beard; his jaw works once, and he exhales slowly. Then he steps back into the hold and hauls the great timber door closed, the heavy slab swinging with a deep groan and settling into its frame with a solid boom, sealing the warm lantern light inside. The camera eases in as the last sliver of storm light disappears, keeping Noah's face, cloak and the wet ark timber unchanged. Audio is the sudden roar of heavy rain, a low rumble of thunder, the groan of the door and its final boom, with no music.
