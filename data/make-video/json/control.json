@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "project": "make-video",
+  "updatedAt": "2026-12-15T00:53:41.745Z",
+  "commands": [],
+  "lastAck": {
+    "commandId": "mxnzn9rl-28ymhhva",
+    "action": "run",
+    "status": "done",
+    "message": "Graph run started.",
+    "acknowledgedAt": "2026-12-15T00:53:41.745Z"
+  }
+}

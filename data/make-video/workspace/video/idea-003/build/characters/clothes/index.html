@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Character Clothes — idea-003</title>
+<style>
+  :root { --bg:#0f1115; --fg:#e8ecf1; --muted:#9aa4b2; --accent:#7cc4ff; --card:#171a21; --ok:#3ddc97; --no:#ff6b6b; --pend:#f0c674; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--fg); line-height:1.55; }
+  nav.shared-nav { position:sticky; top:0; z-index:10; display:flex; flex-wrap:wrap; gap:6px; padding:10px 16px; background:rgba(20,23,30,.95); border-bottom:1px solid #232833; backdrop-filter:blur(6px); }
+  nav.shared-nav a { color:var(--muted); text-decoration:none; font-size:13px; padding:5px 10px; border-radius:8px; }
+  nav.shared-nav a:hover { color:var(--fg); background:#232833; }
+  nav.shared-nav a.active { color:#0f1115; background:var(--accent); font-weight:600; }
+  main { max-width:1120px; margin:0 auto; padding:28px 20px 64px; }
+  h1 { font-size:26px; margin:8px 0 4px; }
+  h2 { font-size:19px; margin:30px 0 10px; border-bottom:1px solid #232833; padding-bottom:6px; }
+  p.lead { color:var(--muted); margin-top:0; }
+  .stat { display:inline-block; background:var(--card); border:1px solid #232833; border-radius:999px; padding:4px 12px; font-size:13px; color:var(--muted); margin-right:8px; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); margin-top:16px; }
+  .card { background:var(--card); border:1px solid #232833; border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+  .card.ok { border-color:#255c45; }
+  .card.pend { border-color:#4a3d1f; }
+  .thumb { background:#0b0d11; display:flex; align-items:center; justify-content:center; min-height:220px; border-bottom:1px solid #232833; }
+  .thumb img { width:100%; height:auto; display:block; }
+  .thumb .ph { color:#4b5563; font-size:13px; padding:80px 0; }
+  .body { padding:14px 16px 18px; }
+  .body h3 { margin:0 0 2px; font-size:17px; }
+  .slug { display:block; font-size:11.5px; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:400; }
+  .role { margin:0 0 8px; font-size:13px; color:var(--accent); }
+  .outfit { margin:0 0 10px; font-size:13.5px; color:#cfd6df; }
+  ul.meta { list-style:none; margin:0; padding:0; font-size:12.5px; color:var(--muted); }
+  ul.meta li { margin:2px 0; }
+  ul.meta b { color:#8892a0; font-weight:600; }
+  code { background:#232833; padding:1px 5px; border-radius:5px; font-size:12px; }
+  .ok { color:var(--ok); font-weight:600; }
+  .pend { color:var(--pend); font-weight:600; }
+  details { margin-top:10px; }
+  summary { cursor:pointer; font-size:12.5px; color:var(--muted); }
+  pre { white-space:pre-wrap; background:#0b0d11; border:1px solid #232833; border-radius:8px; padding:10px; font-size:12px; color:#c3ccd8; }
+  .note { font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+<nav class="shared-nav">
+  <a href="../../../index.html">Home</a>
+  <a href="../../../source/idea.md">Idea</a>
+  <a href="../../promotion-sheet/index.html">Promotion</a>
+  <a href="../faces/index.html">Faces</a>
+  <a href="./index.html" class="active">Clothes</a>
+  <a href="../../places/index.html">Places</a>
+  <a href="../../segment-plan/index.html">Segment Plan</a>
+  <a href="../../segment-frame-image/index.html">Frames</a>
+  <a href="../../segment-video/index.html">Videos</a>
+  <a href="../../lyrics/index.html">Lyrics</a>
+  <a href="../../overlays/index.html">Overlays</a>
+  <a href="../../../lesson-learned/index.html">Lessons</a>
+  <a href="../../final-output/index.html">Final Output</a>
+</nav>
+<main>
+  <h1>Character Clothes — idea-003</h1>
+  <p class="lead">Step 2.2 · wardrobe stills extracted from <code>source/idea.md</code> (script: <em>The Covenant of the Rain</em>). One full-body outfit reference per character, FLUX.3 Klein text-to-image, 576 x 1024, 14 steps, CFG 1, server <code>lok-macbookpro-m4</code> (fallback <code>m1max64g-lok</code>).</p>
+  <p>
+    <span class="stat">5/10 generated</span>
+    <span class="stat">unique slug per file</span>
+    <span class="stat">QA: sips + visual read</span>
+  </p>
+
+  <h2>Wardrobe sheets</h2>
+  <div class="grid">
+    <article class="card ok">
+      <div class="thumb"><img src="./clothes-noah-weathered-patriarch.png" alt="Noah wardrobe — clothes-noah-weathered-patriarch" loading="lazy" /></div>
+      <div class="body">
+        <h3>Noah <span class="slug">clothes-noah-weathered-patriarch</span></h3>
+        <p class="role">Patriarch &amp; ark builder (600)</p>
+        <p class="outfit">Coarse undyed wool tunic, braided cord belt, pitch-stained cracked-leather work apron, faded olive-brown cloak pushed off one shoulder, strapped leather sandals.</p>
+        <ul class="meta">
+          <li><b>file</b> <code>./clothes-noah-weathered-patriarch.png</code></li>
+          <li><b>size</b> 576 x 1024</li>
+          <li><b>steps</b> 14 · <b>cfg</b> 1 · <b>seed</b> 7644174312133568</li>
+          <li><b>time</b> 53.2s</li>
+          <li><b>status</b> <span class="ok">generated</span></li>
+        </ul>
+        <details><summary>prompt</summary><pre>A full-length wardrobe reference still, portrait framing. Centred in the frame and facing the camera, an ancient bearded patriarch stands with his feet set apart and his arms held slightly clear of his sides so the entire outfit reads from head to sandals. He wears a coarse undyed wool tunic with a rough woven surface, drawn in at the waist by a braided cord belt, over loose knee-length trousers. A heavy cracked-leather work apron stained with dark pitch and scored by long use hangs from his shoulders across the chest and down over his thighs, and a faded olive-brown cloak is pushed back off one shoulder to fall behind him. Worn leather sandals are strapped high around his ankles. He stands on a plain seamless warm sandstone studio backdrop, and soft even light wraps the cloth from the front left while a gentle shadow rests beneath his hem. Rendered as a high-end 3D animated feature film still, stylized 3D CG render: the figure has caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Materials are tactile and stylized, with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle colour in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious colour palette, clean silhouette read, ultra-detailed 8k render. The frame carries only garment, figure, light and texture, unlettered and clean.</pre></details>
+      </div>
+    </article>
+    <article class="card ok">
+      <div class="thumb"><img src="./clothes-naamah-matriarch.png" alt="Naamah wardrobe — clothes-naamah-matriarch" loading="lazy" /></div>
+      <div class="body">
+        <h3>Naamah <span class="slug">clothes-naamah-matriarch</span></h3>
+        <p class="role">Noah's wife — pragmatic matriarch</p>
+        <p class="outfit">Layered homespun linen dress in clay and barley tones, grey linen apron with deep pockets, thick barley shawl, faded madder-red headwrap, strapped sandals.</p>
+        <ul class="meta">
+          <li><b>file</b> <code>./clothes-naamah-matriarch.png</code></li>
+          <li><b>size</b> 576 x 1024</li>
+          <li><b>steps</b> 14 · <b>cfg</b> 1 · <b>seed</b> 5020055190214011</li>
+          <li><b>time</b> 45.5s</li>
+          <li><b>status</b> <span class="ok">generated</span></li>
+        </ul>
+        <details><summary>prompt</summary><pre>A full-length wardrobe reference still, portrait framing. Centred in the frame and facing the camera, a poised matriarch in her middle years stands with her hands folded over her belt and her feet together, her whole outfit clear from headwrap to sandals. She wears a layered homespun linen dress in muted clay and barley tones with a crossed front fastening and long narrow sleeves; a soft grey linen apron with deep square pockets is tied over it, and a thick barley-coloured shawl is wrapped around her shoulders and tucked into the waist. A simple woven headwrap in faded madder red binds her hair, and strapped leather sandals show below the hem of the skirt. She stands on a plain seamless warm sandstone studio backdrop with soft even light falling from the front right, and a gentle shadow pools beneath the cloth. Rendered as a high-end 3D animated feature film still, stylized 3D CG render: the figure has caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Materials are tactile and stylized, with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle colour in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious colour palette, clean silhouette read, ultra-detailed 8k render. The frame carries only garment, figure, light and texture, unlettered and clean.</pre></details>
+      </div>
+    </article>
+    <article class="card ok">
+      <div class="thumb"><img src="./clothes-shem-master-builder.png" alt="Shem wardrobe — clothes-shem-master-builder" loading="lazy" /></div>
+      <div class="body">
+        <h3>Shem <span class="slug">clothes-shem-master-builder</span></h3>
+        <p class="role">Eldest son — methodical master builder</p>
+        <p class="outfit">Dusty indigo work tunic with rolled sleeves, wide leather tool belt with mallet, measuring cord and reed rule, forearm bracer, linen brow band, hide boots.</p>
+        <ul class="meta">
+          <li><b>file</b> <code>./clothes-shem-master-builder.png</code></li>
+          <li><b>size</b> 576 x 1024</li>
+          <li><b>steps</b> 14 · <b>cfg</b> 1 · <b>seed</b> 5018828794028896</li>
+          <li><b>time</b> 44.9s</li>
+          <li><b>status</b> <span class="ok">generated</span></li>
+        </ul>
+        <details><summary>prompt</summary><pre>A full-length wardrobe reference still, portrait framing. Centred in the frame and facing the camera, a quiet master builder in his thirties stands with his weight even and his hands resting on his belt, so his whole outfit reads head to boots. He wears a dusty indigo work tunic with a deep V opening and sleeves rolled above the elbow, cut straight over heavy grey wool trousers. A wide brown leather tool belt rides at his hips, carrying a wooden mallet, a coiled measuring cord and a flat reed rule; a leather bracer is buckled over his left forearm and a strip of undyed linen is tied back across his brow. His feet are in sturdy hide boots with leather laces. He stands on a plain seamless warm sandstone studio backdrop with soft even light from the front left and a gentle shadow under his boots. Rendered as a high-end 3D animated feature film still, stylized 3D CG render: the figure has caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Materials are tactile and stylized, with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle colour in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious colour palette, clean silhouette read, ultra-detailed 8k render. The frame carries only garment, figure, light and texture, unlettered and clean.</pre></details>
+      </div>
+    </article>
+    <article class="card ok">
+      <div class="thumb"><img src="./clothes-ham-restless-son.png" alt="Ham wardrobe — clothes-ham-restless-son" loading="lazy" /></div>
+      <div class="body">
+        <h3>Ham <span class="slug">clothes-ham-restless-son</span></h3>
+        <p class="role">Middle son — restless, skeptical</p>
+        <p class="outfit">Sleeveless charcoal work tunic with ragged hem, crossed leather shoulder straps, short overlapping leather kilt over patched wool trousers, sweat rag, wrist bracers, open-toed work sandals.</p>
+        <ul class="meta">
+          <li><b>file</b> <code>./clothes-ham-restless-son.png</code></li>
+          <li><b>size</b> 576 x 1024</li>
+          <li><b>steps</b> 14 · <b>cfg</b> 1 · <b>seed</b> 1291300926106897</li>
+          <li><b>time</b> 44.3s</li>
+          <li><b>status</b> <span class="ok">generated</span></li>
+        </ul>
+        <details><summary>prompt</summary><pre>A full-length wardrobe reference still, portrait framing. Centred in the frame and facing the camera, a restless, broad-shouldered younger son stands with his weight on one hip and his arms folded, his whole outfit visible from shoulders to sandals. He wears a sleeveless charcoal work tunic with a ragged hem, crossed leather straps laid over his bare shoulders, and a short kilt of overlapping leather panels over patched grey wool trousers. A knotted sweat rag hangs at his neck, wrapped leather bracers bind both wrists, and dusty open-toed work sandals are laced over his feet. He stands on a plain seamless warm sandstone studio backdrop with soft even daylight from the front right and a gentle shadow settling beneath him. Rendered as a high-end 3D animated feature film still, stylized 3D CG render: the figure has caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Materials are tactile and stylized, with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle colour in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious colour palette, clean silhouette read, ultra-detailed 8k render. The frame carries only garment, figure, light and texture, unlettered and clean.</pre></details>
+      </div>
+    </article>
+    <article class="card ok">
+      <div class="thumb"><img src="./clothes-japheth-gentle-shepherd.png" alt="Japheth wardrobe — clothes-japheth-gentle-shepherd" loading="lazy" /></div>
+      <div class="body">
+        <h3>Japheth <span class="slug">clothes-japheth-gentle-shepherd</span></h3>
+        <p class="role">Youngest son — idealistic, gentle with animals</p>
+        <p class="outfit">Open sage-green robe over a cream tunic, braided rope belt with grain pouch, rolled undyed linen hooded cloak on the shoulders, wooden-bead cord, simple sandals.</p>
+        <ul class="meta">
+          <li><b>file</b> <code>./clothes-japheth-gentle-shepherd.png</code></li>
+          <li><b>size</b> 576 x 1024</li>
+          <li><b>steps</b> 14 · <b>cfg</b> 1 · <b>seed</b> 2447326713474979</li>
+          <li><b>time</b> 48.0s</li>
+          <li><b>status</b> <span class="ok">generated</span></li>
+        </ul>
+        <details><summary>prompt</summary><pre>A full-length wardrobe reference still, portrait framing. Centred in the frame and facing the camera, a slender, gentle youngest son stands with open shoulders and his hands loosely at his sides so the whole outfit reads clearly. He wears a long soft sage-green robe left open over a cream tunic, its wide sleeves softly creased at the wrist; a belt of braided rope crosses his waist and carries a small woven grain pouch. A light hooded cloak of undyed linen is rolled across the back of his shoulders with a bone toggle clasp. A thin leather cord with a single wooden bead sits at his throat, his lower legs are bare below the robe hem, and simple leather sandals cross his feet. He stands on a plain seamless warm sandstone studio backdrop with soft even light from the front left and a gentle shadow beneath his sandals. Rendered as a high-end 3D animated feature film still, stylized 3D CG render: the figure has caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Materials are tactile and stylized, with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle colour in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious colour palette, clean silhouette read, ultra-detailed 8k render. The frame carries only garment, figure, light and texture, unlettered and clean.</pre></details>
+      </div>
+    </article>
+    <article class="card pend">
+      <div class="thumb"><span class="ph">awaiting render</span></div>
+      <div class="body">
+        <h3>Miriam <span class="slug">clothes-miriam-wife-of-shem</span></h3>
+        <p class="role">Wife of Shem — keeper of the stores</p>
+        <p class="outfit">Terracotta linen wrap dress crossed at the bodice, cream-and-rust woven sash, pale hemp shawl, beaded headband, folded measuring cord at the belt, thin sandals.</p>
+        <ul class="meta">
+          <li><b>file</b> <code>./clothes-miriam-wife-of-shem.png</code></li>
+          <li><b>size</b> 576 x 1024</li>
+          <li><b>steps</b> 14 · <b>cfg</b> 1</li>
+          <li><b>status</b> <span class="pend">pending</span></li>
+        </ul>
+        <details><summary>prompt</summary><pre>A full-length wardrobe reference still, portrait framing. Centred in the frame and facing the camera, a composed young wife stands with a steady stance, one hand resting at her hip, her whole outfit clear from headband to sandals. She wears a long wrap dress of muted terracotta linen crossed over the bodice and gathered to one hip, belted with a narrow hand-woven sash in cream and rust stripes knotted twice at the waist. A light shawl of pale hemp cloth has slipped from her shoulders to her elbows, a small beaded headband holds her hair back, and a folded measuring cord hangs from her belt beside a small pouch. Thin leather sandals cross her feet below the hem. She stands on a plain seamless warm sandstone studio backdrop with soft even light falling from the front left and a gentle shadow pooling under the cloth. Rendered as a high-end 3D animated feature film still, stylized 3D CG render: the figure has caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Materials are tactile and stylized, with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle colour in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious colour palette, clean silhouette read, ultra-detailed 8k render. The frame carries only garment, figure, light and texture, unlettered and clean.</pre></details>
+      </div>
+    </article>
+    <article class="card pend">
+      <div class="thumb"><span class="ph">awaiting render</span></div>
+      <div class="body">
+        <h3>Keturah <span class="slug">clothes-keturah-wife-of-ham</span></h3>
+        <p class="role">Wife of Ham — strong, outspoken</p>
+        <p class="outfit">Deep plum dress with gathered sleeves, ochre woven belt, short chevron-wool mantle, striped indigo headscarf, brass arm rings, pointed leather shoes.</p>
+        <ul class="meta">
+          <li><b>file</b> <code>./clothes-keturah-wife-of-ham.png</code></li>
+          <li><b>size</b> 576 x 1024</li>
+          <li><b>steps</b> 14 · <b>cfg</b> 1</li>
+          <li><b>status</b> <span class="pend">pending</span></li>
+        </ul>
+        <details><summary>prompt</summary><pre>A full-length wardrobe reference still, portrait framing. Centred in the frame and facing the camera, a bold young wife stands with a squared stance and her hands planted at her waist so the whole outfit reads from headscarf to shoes. She wears a deep plum dress with wide sleeves gathered at the wrist and a woven belt of ochre thread set at the waist. A short patterned mantle of chevron wool in ochre and black covers her shoulders, and a striped indigo headscarf falls loose down one side of her neck. Brass arm rings circle her forearms and pointed leather shoes show below her hem. She stands on a plain seamless warm sandstone studio backdrop with soft even light from the front right and a gentle shadow beneath her feet. Rendered as a high-end 3D animated feature film still, stylized 3D CG render: the figure has caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Materials are tactile and stylized, with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle colour in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious colour palette, clean silhouette read, ultra-detailed 8k render. The frame carries only garment, figure, light and texture, unlettered and clean.</pre></details>
+      </div>
+    </article>
+    <article class="card pend">
+      <div class="thumb"><span class="ph">awaiting render</span></div>
+      <div class="body">
+        <h3>Zara <span class="slug">clothes-zara-wife-of-japheth</span></h3>
+        <p class="role">Wife of Japheth — keeper of the herbs</p>
+        <p class="outfit">Rose-lilac brushed-linen dress, knitted cream shawl crossed at the chest, woven wool girdle with stitched leather herb pouch, pale headwrap, felt slippers.</p>
+        <ul class="meta">
+          <li><b>file</b> <code>./clothes-zara-wife-of-japheth.png</code></li>
+          <li><b>size</b> 576 x 1024</li>
+          <li><b>steps</b> 14 · <b>cfg</b> 1</li>
+          <li><b>status</b> <span class="pend">pending</span></li>
+        </ul>
+        <details><summary>prompt</summary><pre>A full-length wardrobe reference still, portrait framing. Centred in the frame and facing the camera, a slender young wife stands softly with her shoulders slightly drawn and her hands clasped, her whole outfit visible from headwrap to slippers. She wears a rose-lilac dress of brushed linen, gathered under the bust and falling in simple folds to her ankles, with a knitted cream shawl wrapped over her shoulders and crossed at her chest. A soft girdle of woven wool circles her waist and a small herb pouch of stitched leather hangs from it. A pale headwrap covers her hair, and felt slippers rest on her feet. She stands on a plain seamless warm sandstone studio backdrop with soft even light from the front left and a gentle shadow underneath her. Rendered as a high-end 3D animated feature film still, stylized 3D CG render: the figure has caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Materials are tactile and stylized, with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle colour in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious colour palette, clean silhouette read, ultra-detailed 8k render. The frame carries only garment, figure, light and texture, unlettered and clean.</pre></details>
+      </div>
+    </article>
+    <article class="card pend">
+      <div class="thumb"><span class="ph">awaiting render</span></div>
+      <div class="body">
+        <h3>Bala <span class="slug">clothes-bala-townsman</span></h3>
+        <p class="role">Townsman — loud, dismissive society</p>
+        <p class="outfit">Layered crimson wool robe with gold-thread hems, fringed ochre sash on a chased brass buckle, broad tooled leather belt, brass arm rings, dark wine shoulder cape, pointed tooled shoes.</p>
+        <ul class="meta">
+          <li><b>file</b> <code>./clothes-bala-townsman.png</code></li>
+          <li><b>size</b> 576 x 1024</li>
+          <li><b>steps</b> 14 · <b>cfg</b> 1</li>
+          <li><b>status</b> <span class="pend">pending</span></li>
+        </ul>
+        <details><summary>prompt</summary><pre>A full-length wardrobe reference still, portrait framing. Centred in the frame and facing the camera, a loud, prosperous townsman stands chest out and chin lifted with his hands planted on his hips, his whole outfit clear from shoulders to shoes. He wears a long layered robe of dyed crimson wool trimmed with gold thread along every hem, belted by a fringed ochre sash wound twice and closed with a chased brass buckle. A broad tooled leather belt sits below it, brass arm rings circle both forearms and rings gleam on his fingers, and a short shoulder cape of dark wine cloth hangs off his back. His pointed shoes are tooled leather with stitched seams. He stands on a plain seamless warm sandstone studio backdrop with soft even light from the front right and a gentle shadow beneath him. Rendered as a high-end 3D animated feature film still, stylized 3D CG render: the figure has caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Materials are tactile and stylized, with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle colour in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious colour palette, clean silhouette read, ultra-detailed 8k render. The frame carries only garment, figure, light and texture, unlettered and clean.</pre></details>
+      </div>
+    </article>
+    <article class="card pend">
+      <div class="thumb"><span class="ph">awaiting render</span></div>
+      <div class="body">
+        <h3>Eldad <span class="slug">clothes-eldad-townsmann</span></h3>
+        <p class="role">Townsman — mocking, corrupt society</p>
+        <p class="outfit">Tailored teal-and-sand striped robe with dark collar band, silver-buckled belt, muted-gold patterned shawl over one shoulder, clay token cord, polished woven-strap sandals.</p>
+        <ul class="meta">
+          <li><b>file</b> <code>./clothes-eldad-townsmann.png</code></li>
+          <li><b>size</b> 576 x 1024</li>
+          <li><b>steps</b> 14 · <b>cfg</b> 1</li>
+          <li><b>status</b> <span class="pend">pending</span></li>
+        </ul>
+        <details><summary>prompt</summary><pre>A full-length wardrobe reference still, portrait framing. Centred in the frame and facing the camera, a dapper, smug townsman stands with one hand resting on his belt and one foot angled forward, his whole outfit readable from collar to sandals. He wears a tailored robe striped in teal and sand with a narrow collar band of dark thread, a belt with a polished silver buckle cinching his waist, and a patterned shawl of muted gold draped over one shoulder. A small clay token hangs on a cord at his neck, and his woven-strap leather sandals are polished and clean. He stands on a plain seamless warm sandstone studio backdrop with soft even light falling from the front left and a gentle shadow beneath him. Rendered as a high-end 3D animated feature film still, stylized 3D CG render: the figure has caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Materials are tactile and stylized, with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle colour in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious colour palette, clean silhouette read, ultra-detailed 8k render. The frame carries only garment, figure, light and texture, unlettered and clean.</pre></details>
+      </div>
+    </article>
+  </div>
+
+  <h2>Art style (applied to every wardrobe image)</h2>
+  <p class="note">high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+
+  <h2>QA checklist</h2>
+  <ul class="note">
+    <li>Every PNG verified with <code>sips -g pixelWidth -g pixelHeight</code> at exactly 576 x 1024.</li>
+    <li>Every PNG opened and read visually: outfit matches the script, full body from head to feet, no extra limbs or merged figures, no stray on-screen text.</li>
+    <li>A rejected render is never overwritten — it is re-run under a new slug and marked in the table.</li>
+    <li>This page is rebuilt after every single generation; the shared navigation menu stays at the top.</li>
+  </ul>
+</main>
+</body>
+</html>
