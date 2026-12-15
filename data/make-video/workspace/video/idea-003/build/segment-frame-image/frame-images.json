@@ -2,7 +2,7 @@
  "slug": "segment-frame-image",
  "video": "idea-003",
  "title": "The Covenant of the Rain — Segment Frame Images",
- "generatedAt": "2026-12-15T03:08:29.228Z",
+ "generatedAt": "2026-12-15T03:14:12.825Z",
  "sourceSegmentPlan": "./video/idea-003/build/segment-plan/index.html",
  "sourceSegmentPlanJson": "./video/idea-003/build/segment-plan/segment-plan.json",
  "resolution": "576 x 1024",
@@ -60,7 +60,17 @@
     "video/idea-003/build/promotion-sheet/hero-01-precious-holy-spirit-dove.png",
     "video/idea-003/build/places/place-01-arid-valley-the-desert-ridge.png"
    ],
-   "status": "generating"
+   "status": "verified",
+   "image": "seg-01-the-valley-without-rain.png",
+   "imagePath": "./video/idea-003/build/segment-frame-image/seg-01-the-valley-without-rain.png",
+   "imageUrl": "./seg-01-the-valley-without-rain.png",
+   "bytes": 1137644,
+   "width": 512,
+   "height": 1024,
+   "seed": 8387514345383759,
+   "server": "lok-macbookpro-m4.tail54627f.ts.net",
+   "imageId": "51f0269a19e84d0f85807b47c23cac8b",
+   "elapsedSeconds": 344
   },
   {
    "id": "seg-02",
@@ -117,7 +127,7 @@
     "video/idea-003/build/characters/clothes/clothes-noah-weathered-patriarch.png",
     "video/idea-003/build/places/place-01-arid-valley-the-desert-ridge.png"
    ],
-   "status": "pending"
+   "status": "generating"
   },
   {
    "id": "seg-03",
@@ -925,5 +935,5 @@
    "server": null
   }
  ],
- "imagesGenerated": 0
+ "imagesGenerated": 1
 }
