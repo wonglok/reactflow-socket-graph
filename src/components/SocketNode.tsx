@@ -64,7 +64,11 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
 
   useEffect(() => {
     const element = streamRef.current;
-    if (element) element.scrollTop = element.scrollHeight;
+    if (!element) return;
+    element.scrollTo({
+      top: element.scrollHeight,
+      behavior: "smooth",
+    });
   }, [streamText, data.status]);
 
   const nodeSuggestions = nodes
@@ -112,17 +116,17 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
       </div>
 
       {showTokens && (
-        <div className="border-b border-slate-100 bg-sky-50/70 px-3.5 py-1.5">
-          <div className="mb-1 flex items-center gap-1.5 font-mono text-[10px] tabular-nums text-sky-700">
+        <div className="border-b border-slate-200 bg-gradient-to-b from-slate-50 via-slate-100 to-slate-200/80 px-3.5 py-1.5">
+          <div className="mb-1 flex items-center gap-1.5 font-mono text-[10px] tabular-nums text-slate-600">
             <span
-              className={`h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500 ${
+              className={`h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400 ${
                 data.status === "running" ? "animate-pulse" : ""
               }`}
             />
             <span>thinking {thinkingTokens.toLocaleString()}</span>
-            <span className="text-sky-300">·</span>
+            <span className="text-slate-400">·</span>
             <span>output {outputTokens.toLocaleString()}</span>
-            <span className="ml-auto text-[9px] text-sky-500/70">tokens</span>
+            <span className="ml-auto text-[9px] text-slate-400">tokens</span>
           </div>
           <textarea
             ref={streamRef}
@@ -136,7 +140,7 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
             }
             aria-label={`${data.label} thinking and output stream`}
             spellCheck={false}
-            className="block h-10 w-full resize-none overflow-y-auto whitespace-pre-wrap break-words bg-transparent font-mono text-[10px] leading-5 text-sky-800 outline-none placeholder:text-sky-400 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="block h-[42px] w-full resize-none overflow-y-auto scroll-smooth whitespace-pre-wrap break-words rounded-md border border-slate-300 bg-gradient-to-b from-slate-100 via-slate-50 to-slate-200 px-1.5 font-mono text-[10px] leading-5 text-slate-700 shadow-[inset_0_1px_2px_rgba(100,116,139,0.18)] outline-none placeholder:text-slate-400 focus:border-slate-400 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           />
         </div>
       )}
