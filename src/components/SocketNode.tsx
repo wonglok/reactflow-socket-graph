@@ -116,7 +116,7 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
           <textarea
             ref={streamRef}
             readOnly
-            rows={1}
+            rows={2}
             value={
               streamText ||
               (data.status === "running"
@@ -128,7 +128,7 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
             placeholder="Waiting for thinking/output..."
             aria-label={`${data.label} thinking and output stream`}
             spellCheck={false}
-            className="block h-5 w-full resize-none overflow-y-auto whitespace-pre-wrap break-words bg-transparent font-mono text-[10px] leading-5 text-sky-800 outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="block h-10 w-full resize-none overflow-y-auto whitespace-pre-wrap break-words bg-transparent font-mono text-[10px] leading-5 text-sky-800 outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           />
         </div>
       )}
