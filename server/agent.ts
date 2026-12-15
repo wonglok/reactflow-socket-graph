@@ -1,4 +1,4 @@
-import { Client, type SessionStreamEvent } from "eve/client";
+import { Client, type ClientSession, type SessionStreamEvent } from "eve/client";
 import type { Delivery } from "eve/sessions";
 import { buildManifestInput, extractManifestBlock } from "./manifestEdit";
 
