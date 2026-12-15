@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overlays &middot; The Covenant of the Rain</title>
+<style>
+  :root{ --bg:#0e0c14; --panel:#171423; --panel2:#1f1b2e; --ink:#f3efe7; --muted:#a79fbd;
+    --gold:#e8b96a; --rain:#6fc7e1; --line:#2c2740; --ok:#7ddc9a; --warn:#e6c35c; --bad:#ef7b7b; }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 15% -10%,#231d38 0%,var(--bg) 60%);color:var(--ink);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+  a{color:inherit}
+  .site-nav{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;padding:.7rem 1.1rem;
+    background:linear-gradient(90deg,rgba(232,185,106,.14),rgba(111,199,225,.10));border-bottom:1px solid var(--line);
+    position:sticky;top:0;backdrop-filter:blur(8px);z-index:10}
+  .site-nav__brand{font-weight:700;letter-spacing:.02em;color:var(--gold);white-space:nowrap}
+  .site-nav__list{display:flex;flex-wrap:wrap;gap:.35rem .5rem;list-style:none;margin:0;padding:0}
+  .site-nav__list a{display:inline-block;padding:.2rem .55rem;border-radius:999px;border:1px solid transparent;
+    text-decoration:none;color:var(--muted);font-size:.82rem}
+  .site-nav__list a:hover{color:var(--ink);border-color:var(--line);background:var(--panel)}
+  .site-nav__list a.is-active{color:#12101a;background:var(--gold);border-color:var(--gold);font-weight:600}
+  .site-nav__meta{margin-left:auto;color:var(--muted);font-size:.75rem}
+  header.page{padding:1.6rem 1.1rem .6rem;max-width:1400px;margin:0 auto}
+  header.page h1{margin:0 0 .3rem;font-size:1.65rem}
+  header.page p{margin:0;color:var(--muted);max-width:82ch}
+  .progress{display:flex;align-items:center;gap:.6rem;margin-top:.9rem;font-size:.85rem;color:var(--muted)}
+  .progress__bar{flex:1;max-width:360px;height:8px;border-radius:99px;background:var(--panel2);overflow:hidden;border:1px solid var(--line)}
+  .progress__fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--rain))}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.1rem;padding:1.1rem;max-width:1400px;margin:0 auto}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:.85rem;display:flex;flex-direction:column;gap:.6rem}
+  .card__head{display:flex;gap:.6rem;align-items:baseline}
+  .card__num{color:var(--gold);font-variant-numeric:tabular-nums;font-weight:700}
+  .card h2{margin:0;font-size:1rem}
+  .shot{display:grid;place-items:center;border-radius:10px;overflow:hidden;border:1px solid var(--line);
+    background:repeating-linear-gradient(45deg,#0b0f17 0 14px,#0e131d 14px 28px);aspect-ratio:9/16;max-height:360px}
+  .shot img{display:block;width:100%;height:100%;object-fit:contain}
+  .shot.pending span{color:#5d6c85;font-size:.82rem;padding:1rem;text-align:center}
+  .chips{display:flex;gap:.4rem;flex-wrap:wrap}
+  .chip{font-size:.72rem;padding:.16rem .5rem;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .chip--done{color:#0f1a12;background:var(--ok);border-color:var(--ok);font-weight:600}
+  .chip--generating{color:#1a1406;background:var(--warn);border-color:var(--warn);font-weight:600}
+  .chip--pending{color:var(--muted)}
+  .meta{margin:0;font-size:.78rem;color:var(--muted);display:grid;grid-template-columns:auto 1fr;gap:.15rem .6rem}
+  .meta dt{color:#7d8fa8}
+  .meta dd{margin:0}
+  code{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:#0d1420;border:1px solid #1e2940;border-radius:.35rem;padding:.05rem .3rem}
+  .beat{margin:0;color:var(--muted);font-size:.85rem}
+  .preview{display:block;text-decoration:none}
+  footer{padding:1rem 1.1rem 3rem;color:#5d6c85;font-size:.78rem;max-width:1400px;margin:0 auto}
+</style>
+</head>
+<body>
+<!-- shared navigation menu (Graph Idea — make-video project) -->
+<!-- shared navigation menu (Graph Idea — make-video project) -->
+<!-- tokens: ../ = relative path to build/, overlays = slug of current page -->
+<nav class="site-nav" aria-label="Project navigation">
+  <span class="site-nav__brand">The Covenant of the Rain</span>
+  <ul class="site-nav__list">
+    <li><a href="../promotion-sheet/index.html" data-nav="promotion-sheet">Promotion Sheet</a></li>
+    <li><a href="../characters/faces/index.html" data-nav="characters-faces">Characters &middot; Faces</a></li>
+    <li><a href="../characters/clothes/index.html" data-nav="characters-clothes">Characters &middot; Clothes</a></li>
+    <li><a href="../places/index.html" data-nav="places">Places</a></li>
+    <li><a href="../segment-plan/index.html" data-nav="segment-plan">Segment Plan</a></li>
+    <li><a href="../segment-frame-image/index.html" data-nav="segment-frame-image">Segment Frames</a></li>
+    <li><a href="../segment-video/index.html" data-nav="segment-video">Segment Videos</a></li>
+    <li><a href="../lyrics/index.html" data-nav="lyrics">Lyrics &amp; Music</a></li>
+    <li><a href="../overlays/index.html" data-nav="overlays">Overlays</a></li>
+    <li><a href="../lesson-learned/index.html" data-nav="lesson-learned">Lessons Learned</a></li>
+    <li><a href="../../final-output/index.html" data-nav="final-output">Final Output</a></li>
+  </ul>
+  <span class="site-nav__meta">idea-003</span>
+</nav>
+
+<header class="page">
+  <h1>Overlays</h1>
+  <p>Brand title, act, scripture and lower-third overlays for <strong>The Covenant of the Rain</strong>, composed in HTML/CSS from the <a href="../segment-plan/index.html"><code>segment-plan</code></a> and rendered to transparent 576&times;1024 PNG plates. Each overlay carries a unique slug and its own 512&times;512 art plate generated in the shared 3D-animated-feature art style.</p>
+  <div class="progress">
+    <span>1/11 rendered</span>
+    <span class="progress__bar"><span class="progress__fill" style="width:9%"></span></span>
+    <span>9%</span>
+  </div>
+</header>
+<main class="grid">
+      <article class="card" id="overlay-01-title-the-covenant-of-the-rain">
+        <header class="card__head"><span class="card__num">01</span><h2>The Covenant of the Rain</h2></header>
+        <a class="preview" href="./overlay-01-title-the-covenant-of-the-rain.png" target="_blank"><span class="shot"><img src="./overlay-01-title-the-covenant-of-the-rain.png" alt="The Covenant of the Rain"></span></a>
+        <div class="chips"><span class="chip chip--done">done</span><span class="chip">title</span></div>
+        <p class="beat">Noah, the Ark, and the Promise Set in the Clouds</p>
+        <dl class="meta">
+          <dt>Slug</dt><dd><code>overlay-01-title-the-covenant-of-the-rain</code></dd>
+          <dt>File</dt><dd><code>overlay-01-title-the-covenant-of-the-rain.png</code></dd>
+          <dt>Label</dt><dd>A Parable of Genesis</dd>
+          <dt>Plate</dt><dd>576&times;1024 PNG &middot; transparent</dd>
+          <dt>Art</dt><dd>512&times;512 &middot; 14 steps</dd>
+        </dl>
+      </article>
+      <article class="card" id="overlay-02-act-i-the-desert-ridge">
+        <header class="card__head"><span class="card__num">02</span><h2>The Desert Ridge</h2></header>
+        <div class="shot pending"><span>generating&hellip;</span></div>
+        <div class="chips"><span class="chip chip--generating">generating</span><span class="chip">act</span></div>
+        <p class="beat">A land without rain, and an impossible vessel of gopher wood.</p>
+        <dl class="meta">
+          <dt>Slug</dt><dd><code>overlay-02-act-i-the-desert-ridge</code></dd>
+          <dt>File</dt><dd><code>overlay-02-act-i-the-desert-ridge.png</code></dd>
+          <dt>Label</dt><dd>Act I</dd>
+          <dt>Plate</dt><dd>576&times;1024 PNG &middot; transparent</dd>
+          <dt>Art</dt><dd>512&times;512 &middot; 14 steps</dd>
+        </dl>
+      </article>
+      <article class="card" id="overlay-03-act-ii-the-flood-and-the-promise">
+        <header class="card__head"><span class="card__num">03</span><h2>The Flood and the Promise</h2></header>
+        <div class="shot pending"><span>pending</span></div>
+        <div class="chips"><span class="chip chip--pending">pending</span><span class="chip">act</span></div>
+        <p class="beat">The fountains of the deep break open; the dove is sent out.</p>
+        <dl class="meta">
+          <dt>Slug</dt><dd><code>overlay-03-act-ii-the-flood-and-the-promise</code></dd>
+          <dt>File</dt><dd><code>overlay-03-act-ii-the-flood-and-the-promise.png</code></dd>
+          <dt>Label</dt><dd>Act II</dd>
+          <dt>Plate</dt><dd>576&times;1024 PNG &middot; transparent</dd>
+          <dt>Art</dt><dd>512&times;512 &middot; 14 steps</dd>
+        </dl>
+      </article>
+      <article class="card" id="overlay-04-act-iii-the-new-world">
+        <header class="card__head"><span class="card__num">04</span><h2>The New World</h2></header>
+        <div class="shot pending"><span>pending</span></div>
+        <div class="chips"><span class="chip chip--pending">pending</span><span class="chip">act</span></div>
+        <p class="beat">Waters recede, an olive leaf returns, and the bow is set in the clouds.</p>
+        <dl class="meta">
+          <dt>Slug</dt><dd><code>overlay-04-act-iii-the-new-world</code></dd>
+          <dt>File</dt><dd><code>overlay-04-act-iii-the-new-world.png</code></dd>
+          <dt>Label</dt><dd>Act III</dd>
+          <dt>Plate</dt><dd>576&times;1024 PNG &middot; transparent</dd>
+          <dt>Art</dt><dd>512&times;512 &middot; 14 steps</dd>
+        </dl>
+      </article>
+      <article class="card" id="overlay-05-verse-genesis-6-14">
+        <header class="card__head"><span class="card__num">05</span><h2>“Make thee an ark of gopher wood”</h2></header>
+        <div class="shot pending"><span>pending</span></div>
+        <div class="chips"><span class="chip chip--pending">pending</span><span class="chip">verse</span></div>
+        <p class="beat">Rooms shalt thou make in the ark, and shalt pitch it within and without with pitch.</p>
+        <dl class="meta">
+          <dt>Slug</dt><dd><code>overlay-05-verse-genesis-6-14</code></dd>
+          <dt>File</dt><dd><code>overlay-05-verse-genesis-6-14.png</code></dd>
+          <dt>Label</dt><dd>Genesis 6:14</dd>
+          <dt>Plate</dt><dd>576&times;1024 PNG &middot; transparent</dd>
+          <dt>Art</dt><dd>512&times;512 &middot; 14 steps</dd>
+        </dl>
+      </article>
+      <article class="card" id="overlay-06-verse-genesis-7-11">
+        <header class="card__head"><span class="card__num">06</span><h2>“The fountains of the great deep”</h2></header>
+        <div class="shot pending"><span>pending</span></div>
+        <div class="chips"><span class="chip chip--pending">pending</span><span class="chip">verse</span></div>
+        <p class="beat">The same day were all the fountains of the great deep broken up, and the windows of heaven were opened.</p>
+        <dl class="meta">
+          <dt>Slug</dt><dd><code>overlay-06-verse-genesis-7-11</code></dd>
+          <dt>File</dt><dd><code>overlay-06-verse-genesis-7-11.png</code></dd>
+          <dt>Label</dt><dd>Genesis 7:11</dd>
+          <dt>Plate</dt><dd>576&times;1024 PNG &middot; transparent</dd>
+          <dt>Art</dt><dd>512&times;512 &middot; 14 steps</dd>
+        </dl>
+      </article>
+      <article class="card" id="overlay-07-verse-genesis-8-11">
+        <header class="card__head"><span class="card__num">07</span><h2>“in her mouth was an olive leaf”</h2></header>
+        <div class="shot pending"><span>pending</span></div>
+        <div class="chips"><span class="chip chip--pending">pending</span><span class="chip">verse</span></div>
+        <p class="beat">And the dove came in to him in the evening; and, lo, in her mouth was an olive leaf pluckt off.</p>
+        <dl class="meta">
+          <dt>Slug</dt><dd><code>overlay-07-verse-genesis-8-11</code></dd>
+          <dt>File</dt><dd><code>overlay-07-verse-genesis-8-11.png</code></dd>
+          <dt>Label</dt><dd>Genesis 8:11</dd>
+          <dt>Plate</dt><dd>576&times;1024 PNG &middot; transparent</dd>
+          <dt>Art</dt><dd>512&times;512 &middot; 14 steps</dd>
+        </dl>
+      </article>
+      <article class="card" id="overlay-08-verse-genesis-9-13">
+        <header class="card__head"><span class="card__num">08</span><h2>“I do set my bow in the cloud”</h2></header>
+        <div class="shot pending"><span>pending</span></div>
+        <div class="chips"><span class="chip chip--pending">pending</span><span class="chip">verse</span></div>
+        <p class="beat">And it shall be for a token of a covenant between me and the earth.</p>
+        <dl class="meta">
+          <dt>Slug</dt><dd><code>overlay-08-verse-genesis-9-13</code></dd>
+          <dt>File</dt><dd><code>overlay-08-verse-genesis-9-13.png</code></dd>
+          <dt>Label</dt><dd>Genesis 9:13</dd>
+          <dt>Plate</dt><dd>576&times;1024 PNG &middot; transparent</dd>
+          <dt>Art</dt><dd>512&times;512 &middot; 14 steps</dd>
+        </dl>
+      </article>
+      <article class="card" id="overlay-09-end-card-the-covenant">
+        <header class="card__head"><span class="card__num">09</span><h2>The Covenant of the Rain</h2></header>
+        <div class="shot pending"><span>pending</span></div>
+        <div class="chips"><span class="chip chip--pending">pending</span><span class="chip">end</span></div>
+        <p class="beat">A covenant set in the clouds, between heaven and the earth.</p>
+        <dl class="meta">
+          <dt>Slug</dt><dd><code>overlay-09-end-card-the-covenant</code></dd>
+          <dt>File</dt><dd><code>overlay-09-end-card-the-covenant.png</code></dd>
+          <dt>Label</dt><dd>The End</dd>
+          <dt>Plate</dt><dd>576&times;1024 PNG &middot; transparent</dd>
+          <dt>Art</dt><dd>512&times;512 &middot; 14 steps</dd>
+        </dl>
+      </article>
+      <article class="card" id="overlay-10-lower-third-noah-weathered-patriarch">
+        <header class="card__head"><span class="card__num">10</span><h2>Noah</h2></header>
+        <div class="shot pending"><span>pending</span></div>
+        <div class="chips"><span class="chip chip--pending">pending</span><span class="chip">lower-third</span></div>
+        <p class="beat">The weathered patriarch who walked with God.</p>
+        <dl class="meta">
+          <dt>Slug</dt><dd><code>overlay-10-lower-third-noah-weathered-patriarch</code></dd>
+          <dt>File</dt><dd><code>overlay-10-lower-third-noah-weathered-patriarch.png</code></dd>
+          <dt>Label</dt><dd>The Builder</dd>
+          <dt>Plate</dt><dd>576&times;1024 PNG &middot; transparent</dd>
+          <dt>Art</dt><dd>512&times;512 &middot; 14 steps</dd>
+        </dl>
+      </article>
+      <article class="card" id="overlay-11-lower-third-the-precious-holy-spirit">
+        <header class="card__head"><span class="card__num">11</span><h2>The Precious Holy Spirit</h2></header>
+        <div class="shot pending"><span>pending</span></div>
+        <div class="chips"><span class="chip chip--pending">pending</span><span class="chip">lower-third</span></div>
+        <p class="beat">Descending as a dove above the waters.</p>
+        <dl class="meta">
+          <dt>Slug</dt><dd><code>overlay-11-lower-third-the-precious-holy-spirit</code></dd>
+          <dt>File</dt><dd><code>overlay-11-lower-third-the-precious-holy-spirit.png</code></dd>
+          <dt>Label</dt><dd>The Hero Unit</dd>
+          <dt>Plate</dt><dd>576&times;1024 PNG &middot; transparent</dd>
+          <dt>Art</dt><dd>512&times;512 &middot; 14 steps</dd>
+        </dl>
+      </article>
+</main>
+<footer>Generated 2026-12-15T02:06:12.276Z &middot; 11 overlay plates &middot; shared nav kept in sync via <code>video/_shared/build/nav-menu.html</code></footer>
+</body>
+</html>
