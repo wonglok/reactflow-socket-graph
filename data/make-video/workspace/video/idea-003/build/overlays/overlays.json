@@ -1,0 +1,163 @@
+{
+  "slug": "overlays",
+  "video": "idea-003",
+  "title": "The Covenant of the Rain",
+  "generatedAt": "2026-12-15T02:18:56.650Z",
+  "artStyle": "high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.",
+  "plate": {
+    "width": 576,
+    "height": 1024,
+    "format": "png",
+    "transparent": true
+  },
+  "art": {
+    "width": 512,
+    "height": 512,
+    "steps": 14
+  },
+  "overlays": [
+    {
+      "slug": "overlay-01-title-the-covenant-of-the-rain",
+      "role": "title",
+      "num": "01",
+      "kicker": "A Parable of Genesis",
+      "title": "The Covenant of the Rain",
+      "body": "Noah, the Ark, and the Promise Set in the Clouds",
+      "footer": "Genesis 6 — 9",
+      "layout": "card",
+      "file": "overlay-01-title-the-covenant-of-the-rain.png",
+      "art": "../_temp/overlays-art/overlay-01-title-the-covenant-of-the-rain.png",
+      "status": "done"
+    },
+    {
+      "slug": "overlay-02-act-i-the-desert-ridge",
+      "role": "act",
+      "num": "02",
+      "kicker": "Act I",
+      "title": "The Desert Ridge",
+      "body": "A land without rain, and an impossible vessel of gopher wood.",
+      "footer": "Scenes 1 — The Arid Valley",
+      "layout": "card",
+      "file": "overlay-02-act-i-the-desert-ridge.png",
+      "art": "../_temp/overlays-art/overlay-02-act-i-the-desert-ridge.png",
+      "status": "done"
+    },
+    {
+      "slug": "overlay-03-act-ii-the-flood-and-the-promise",
+      "role": "act",
+      "num": "03",
+      "kicker": "Act II",
+      "title": "The Flood and the Promise",
+      "body": "The fountains of the deep break open; the dove is sent out.",
+      "footer": "Scenes 2 — 5 · The Gathering & the Waters",
+      "layout": "card",
+      "file": "overlay-03-act-ii-the-flood-and-the-promise.png",
+      "art": "../_temp/overlays-art/overlay-03-act-ii-the-flood-and-the-promise.png",
+      "status": "done"
+    },
+    {
+      "slug": "overlay-04-act-iii-the-new-world",
+      "role": "act",
+      "num": "04",
+      "kicker": "Act III",
+      "title": "The New World",
+      "body": "Waters recede, an olive leaf returns, and the bow is set in the clouds.",
+      "footer": "Scene 6 · The Valley of the Rainbow",
+      "layout": "card",
+      "file": "overlay-04-act-iii-the-new-world.png",
+      "art": "../_temp/overlays-art/overlay-04-act-iii-the-new-world.png",
+      "status": "done"
+    },
+    {
+      "slug": "overlay-05-verse-genesis-6-14",
+      "role": "verse",
+      "num": "05",
+      "kicker": "Genesis 6:14",
+      "title": "“Make thee an ark of gopher wood”",
+      "body": "Rooms shalt thou make in the ark, and shalt pitch it within and without with pitch.",
+      "footer": "The Command to Build",
+      "layout": "card",
+      "file": "overlay-05-verse-genesis-6-14.png",
+      "art": "../_temp/overlays-art/overlay-05-verse-genesis-6-14.png",
+      "status": "done"
+    },
+    {
+      "slug": "overlay-06-verse-genesis-7-11",
+      "role": "verse",
+      "num": "06",
+      "kicker": "Genesis 7:11",
+      "title": "“The fountains of the great deep”",
+      "body": "The same day were all the fountains of the great deep broken up, and the windows of heaven were opened.",
+      "footer": "The Deluge",
+      "layout": "card",
+      "file": "overlay-06-verse-genesis-7-11.png",
+      "art": "../_temp/overlays-art/overlay-06-verse-genesis-7-11.png",
+      "status": "done"
+    },
+    {
+      "slug": "overlay-07-verse-genesis-8-11",
+      "role": "verse",
+      "num": "07",
+      "kicker": "Genesis 8:11",
+      "title": "“in her mouth was an olive leaf”",
+      "body": "And the dove came in to him in the evening; and, lo, in her mouth was an olive leaf pluckt off.",
+      "footer": "The Dove Returns",
+      "layout": "card",
+      "file": "overlay-07-verse-genesis-8-11.png",
+      "art": "../_temp/overlays-art/overlay-07-verse-genesis-8-11.png",
+      "status": "done"
+    },
+    {
+      "slug": "overlay-08-verse-genesis-9-13",
+      "role": "verse",
+      "num": "08",
+      "kicker": "Genesis 9:13",
+      "title": "“I do set my bow in the cloud”",
+      "body": "And it shall be for a token of a covenant between me and the earth.",
+      "footer": "The Covenant of the Rain",
+      "layout": "card",
+      "file": "overlay-08-verse-genesis-9-13.png",
+      "art": "../_temp/overlays-art/overlay-08-verse-genesis-9-13.png",
+      "status": "done"
+    },
+    {
+      "slug": "overlay-09-end-card-the-covenant",
+      "role": "end",
+      "num": "09",
+      "kicker": "The End",
+      "title": "The Covenant of the Rain",
+      "body": "A covenant set in the clouds, between heaven and the earth.",
+      "footer": "Genesis 9:13",
+      "layout": "card",
+      "file": "overlay-09-end-card-the-covenant.png",
+      "art": "../_temp/overlays-art/overlay-09-end-card-the-covenant.png",
+      "status": "done"
+    },
+    {
+      "slug": "overlay-10-lower-third-noah-weathered-patriarch",
+      "role": "lower-third",
+      "num": "10",
+      "kicker": "The Builder",
+      "title": "Noah",
+      "body": "The weathered patriarch who walked with God.",
+      "footer": "Genesis 6:9",
+      "layout": "lower-third",
+      "file": "overlay-10-lower-third-noah-weathered-patriarch.png",
+      "art": "../_temp/overlays-art/overlay-10-lower-third-noah-weathered-patriarch.png",
+      "status": "done"
+    },
+    {
+      "slug": "overlay-11-lower-third-the-precious-holy-spirit",
+      "role": "lower-third",
+      "num": "11",
+      "kicker": "The Hero Unit",
+      "title": "The Precious Holy Spirit",
+      "body": "Descending as a dove above the waters.",
+      "footer": "Genesis 8:8",
+      "layout": "lower-third",
+      "file": "overlay-11-lower-third-the-precious-holy-spirit.png",
+      "art": "../_temp/overlays-art/overlay-11-lower-third-the-precious-holy-spirit.png",
+      "status": "done"
+    }
+  ]
+}

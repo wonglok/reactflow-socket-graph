@@ -2,7 +2,7 @@
   "slug": "segment-frame-image",
   "video": "idea-003",
   "title": "The Covenant of the Rain — Segment Frame Images",
-  "generatedAt": "2026-12-15T02:05:18.245Z",
+  "generatedAt": "2026-12-15T02:18:15.527Z",
   "sourceSegmentPlan": "./video/idea-003/build/segment-plan/index.html",
   "sourceSegmentPlanJson": "./video/idea-003/build/segment-plan/segment-plan.json",
   "resolution": "576 x 1024",
@@ -125,15 +125,15 @@
         "video/idea-003/build/characters/clothes/clothes-noah-weathered-patriarch.png",
         "video/idea-003/build/places/place-01-arid-valley-the-desert-ridge.png"
       ],
-      "image": null,
-      "imagePath": null,
-      "imageUrl": null,
-      "status": "generating",
-      "bytes": null,
-      "width": null,
-      "height": null,
-      "seed": null,
-      "server": null
+      "image": "seg-02-the-builders-mallet.png",
+      "imagePath": "./video/idea-003/build/segment-frame-image/seg-02-the-builders-mallet.png",
+      "imageUrl": "./seg-02-the-builders-mallet.png",
+      "status": "verified",
+      "bytes": 1536625,
+      "width": 576,
+      "height": 1024,
+      "seed": 6815477571599265,
+      "server": "lok-macbookpro-m4.tail54627f.ts.net"
     },
     {
       "id": "seg-03",
@@ -211,7 +211,7 @@
       "image": null,
       "imagePath": null,
       "imageUrl": null,
-      "status": "pending",
+      "status": "generating",
       "bytes": null,
       "width": null,
       "height": null,
@@ -934,5 +934,5 @@
       "server": null
     }
   ],
-  "imagesGenerated": 1
+  "imagesGenerated": 2
 }
