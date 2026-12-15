@@ -77,5 +77,8 @@ export default defineSandbox(async ({ session }) => {
   );
   await mkdir(workspace, { recursive: true });
 
-  return environment.open({ cwd: workspace });
+  return environment.open({
+    cwd: workspace,
+    env: { ...process.env, GRAPH_PROJECT_ROOT: workspace },
+  });
 });
