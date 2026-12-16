@@ -342,7 +342,7 @@ export function NodeChatModal() {
               <textarea
                 ref={streamRef}
                 readOnly
-                rows={12}
+                rows={15}
                 value={`${streamText}`.trim()}
                 placeholder="Waiting for the node agent stream…"
                 aria-label="Node chat live stream"
