@@ -41,6 +41,7 @@ import {
   saveProjectSource,
 } from "../lib/runtimeDb";
 import { useGraphStore } from "../store/useGraphStore";
+import { useNodeChatStore } from "../store/useNodeChatStore";
 import type { GraphLayoutSizes } from "../syntax/graphSyntax";
 import type { GraphEdge, GraphNode } from "../types/graph";
 
@@ -108,6 +109,7 @@ export default function EditorPage() {
     setHydrated(false);
     setProjectTitle(null);
     setProjectId(normalized);
+    void useNodeChatStore.getState().loadChats(normalized);
 
     loadProjectRuntime(normalized)
       .then((stored) => {

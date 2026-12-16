@@ -5,6 +5,11 @@ import {
   type AgentProgress,
   type NodeChatContext,
 } from "../lib/agentClient";
+import {
+  loadNodeChats,
+  saveNodeChatThread,
+  type PersistedNodeChatMessage,
+} from "../lib/nodeChats";
 import { resolveConfigForNode } from "../engine/configResolver";
 import { useGraphStore } from "./useGraphStore";
 
@@ -16,11 +21,13 @@ export interface NodeChatMessage {
 
 interface NodeChatState {
   openNodeId: string | null;
+  activeProjectId: string | null;
   threads: Record<string, NodeChatMessage[]>;
   sending: Record<string, boolean>;
   progress: Record<string, AgentProgress | null>;
   errors: Record<string, string | null>;
 
+  loadChats: (projectId: string) => Promise<void>;
   openNodeChat: (nodeId: string) => void;
   closeNodeChat: () => void;
   clearThread: (nodeId: string) => void;
@@ -33,6 +40,56 @@ function nextId(): string {
 }
 
 const controllers = new Map<string, AbortController>();
+const saveQueues = new Map<string, Promise<void>>();
+let loadToken = 0;
+let localRevision = 0;
+
+function queueChatSave(
+  projectId: string,
+  nodeId: string,
+  messages: NodeChatMessage[]
+): void {
+  const project = projectId.trim();
+  if (!project || !nodeId) return;
+  const key = `${project}:${nodeId}`;
+  const snapshot: PersistedNodeChatMessage[] = messages.map((message) => ({
+    id: message.id,
+    role: message.role,
+    content: message.content,
+  }));
+  const previous = saveQueues.get(key) ?? Promise.resolve();
+  const next = previous
+    .catch(() => undefined)
+    .then(async () => {
+      await saveNodeChatThread(project, nodeId, snapshot);
+    })
+    .catch((error) => {
+      console.warn(
+        `[node-chat] Could not save chat history for "${nodeId}" in "${project}":`,
+        error
+      );
+    });
+  saveQueues.set(key, next);
+  void next.finally(() => {
+    if (saveQueues.get(key) === next) saveQueues.delete(key);
+  });
+}
+
+function mergeThread(
+  loaded: NodeChatMessage[] | undefined,
+  local: NodeChatMessage[] | undefined
+): NodeChatMessage[] {
+  if (!local || local.length === 0) return loaded ?? [];
+  if (!loaded || loaded.length === 0) return local;
+  const seen = new Set<string>();
+  const merged: NodeChatMessage[] = [];
+  for (const message of [...loaded, ...local]) {
+    if (seen.has(message.id)) continue;
+    seen.add(message.id);
+    merged.push(message);
+  }
+  return merged;
+}
 
 function buildNodeContext(nodeId: string): {
   project: string;
@@ -91,10 +148,54 @@ function buildNodeContext(nodeId: string): {
 
 export const useNodeChatStore = create<NodeChatState>((set, get) => ({
   openNodeId: null,
+  activeProjectId: null,
   threads: {},
   sending: {},
   progress: {},
   errors: {},
+
+  loadChats: async (projectId) => {
+    const project = projectId.trim();
+    if (!project) return;
+    const token = ++loadToken;
+
+    for (const controller of controllers.values()) controller.abort();
+    controllers.clear();
+    const revisionAtStart = localRevision;
+    set({
+      activeProjectId: project,
+      openNodeId: null,
+      threads: {},
+      sending: {},
+      progress: {},
+      errors: {},
+    });
+
+    try {
+      const data = await loadNodeChats(project);
+      if (token !== loadToken || get().activeProjectId !== project) return;
+      const loaded = (data.threads ?? {}) as Record<
+        string,
+        NodeChatMessage[]
+      >;
+      if (localRevision !== revisionAtStart) {
+        const current = get().threads;
+        const merged: Record<string, NodeChatMessage[]> = { ...loaded };
+        for (const [nodeId, localThread] of Object.entries(current)) {
+          merged[nodeId] = mergeThread(loaded[nodeId], localThread);
+        }
+        set({ threads: merged });
+      } else {
+        set({ threads: loaded });
+      }
+    } catch (error) {
+      if (token !== loadToken || get().activeProjectId !== project) return;
+      console.warn(
+        `[node-chat] Could not load chat history for "${project}":`,
+        error
+      );
+    }
+  },
 
   openNodeChat: (nodeId) => {
     set({ openNodeId: nodeId });
@@ -107,12 +208,16 @@ export const useNodeChatStore = create<NodeChatState>((set, get) => ({
   clearThread: (nodeId) => {
     controllers.get(nodeId)?.abort();
     controllers.delete(nodeId);
+    localRevision++;
     set((state) => ({
       threads: { ...state.threads, [nodeId]: [] },
       sending: { ...state.sending, [nodeId]: false },
       progress: { ...state.progress, [nodeId]: null },
       errors: { ...state.errors, [nodeId]: null },
     }));
+    const project =
+      get().activeProjectId ?? useGraphStore.getState().projectId;
+    queueChatSave(project, nodeId, []);
   },
 
   stopNodeChat: (nodeId) => {
@@ -148,13 +253,17 @@ export const useNodeChatStore = create<NodeChatState>((set, get) => ({
       role: "user",
       content: message,
     };
+    const threadWithUser = [...thread, userMessage];
 
+    localRevision++;
     set((state) => ({
-      threads: { ...state.threads, [nodeId]: [...thread, userMessage] },
+      activeProjectId: built.project,
+      threads: { ...state.threads, [nodeId]: threadWithUser },
       sending: { ...state.sending, [nodeId]: true },
       progress: { ...state.progress, [nodeId]: null },
       errors: { ...state.errors, [nodeId]: null },
     }));
+    queueChatSave(built.project, nodeId, threadWithUser);
 
     const controller = new AbortController();
     controllers.set(nodeId, controller);
@@ -180,23 +289,32 @@ export const useNodeChatStore = create<NodeChatState>((set, get) => ({
         role: "assistant",
         content: response.text?.trim() || "(empty reply)",
       };
+      const nextThread = [
+        ...(get().threads[nodeId] ?? []),
+        assistantMessage,
+      ];
+      localRevision++;
       set((state) => ({
         threads: {
           ...state.threads,
-          [nodeId]: [...(state.threads[nodeId] ?? []), assistantMessage],
+          [nodeId]: nextThread,
         },
       }));
+      queueChatSave(built.project, nodeId, nextThread);
     } catch (error) {
       if ((error as Error).name === "AbortError") {
+        const nextThread: NodeChatMessage[] = [
+          ...(get().threads[nodeId] ?? []),
+          { id: nextId(), role: "system", content: "Request stopped." },
+        ];
+        localRevision++;
         set((state) => ({
           threads: {
             ...state.threads,
-            [nodeId]: [
-              ...(state.threads[nodeId] ?? []),
-              { id: nextId(), role: "system", content: "Request stopped." },
-            ],
+            [nodeId]: nextThread,
           },
         }));
+        queueChatSave(built.project, nodeId, nextThread);
       } else {
         set((state) => ({
           errors: {
