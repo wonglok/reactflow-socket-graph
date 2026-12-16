@@ -31,6 +31,7 @@ export default defineConfig(({ command }) => ({
     host: true,
     port: 5173,
     allowedHosts: ["lok-macbookpro-m4.tail54627f.ts.net"],
+    hmr: { overlay: false },
     // The editor autosaves projects into data/<project>/json/*.json. If Vite
     // watches that folder, every save triggers a full page reload, which
     // autosaves again — an endless reload loop.

@@ -329,7 +329,7 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
           ref={streamRef}
           readOnly
           rows={2}
-          value={displayedStreamText}
+          value={`${displayedStreamText}`.trim() === "" ? "" : displayedStreamText}
           placeholder={streamPlaceholder}
           aria-label={`${data.label} thinking and output stream`}
           spellCheck={false}
