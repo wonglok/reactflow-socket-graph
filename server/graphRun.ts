@@ -850,13 +850,14 @@ export interface StartNodeRunOptions {
   source: string;
   nodeId: string;
   baseUrl?: string;
+  /** Also run every downstream descendant of `nodeId` in dependency order. */
+  cascade?: boolean;
 }
 
 /**
- * Run one node on its own. Upstream nodes are supplied from the saved
- * processing state as completed outputs, while unrelated nodes are marked
- * completed with empty outputs so the runtime skips them and executes only
- * the requested node.
+ * Run one node on its own (or, with `cascade`, that node and every downstream
+ * descendant). Upstream and unrelated nodes are supplied from the saved
+ * processing state as completed outputs so the runtime skips them.
  */
 export async function startNodeRun(
   rawProject: string,
@@ -912,13 +913,29 @@ export async function startNodeRun(
     console.warn(`[graph-run] Could not save manifest for "${project}":`, error);
   }
 
+  // Decide which nodes execute: just the target, or the target plus all of its
+  // downstream descendants when cascading.
+  const executable = new Set<string>([nodeId]);
+  if (options.cascade) {
+    const queue = [nodeId];
+    while (queue.length > 0) {
+      const current = queue.shift()!;
+      for (const edge of manifest.edges) {
+        if (edge.source === current && !executable.has(edge.target)) {
+          executable.add(edge.target);
+          queue.push(edge.target);
+        }
+      }
+    }
+  }
+
   const previous = await getGraphProcessingState(project);
   const previousOutputs = previous.resume?.completedOutputs ?? {};
   const completedOutputs: Record<string, SocketValues> = {};
   const nodes: Record<string, GraphNodeProcessingState> = {};
 
   for (const node of manifest.nodes) {
-    if (node.id === nodeId) {
+    if (executable.has(node.id)) {
       nodes[node.id] = { status: "idle" };
       continue;
     }
@@ -933,12 +950,15 @@ export async function startNodeRun(
     nodes[node.id] = previousNode ? { ...previousNode } : { status: "idle" };
   }
 
-  for (const wire of plan.wiringByNode.get(nodeId) ?? []) {
-    const upstream = completedOutputs[wire.sourceNodeId];
-    if (!upstream || !(wire.sourceHandle in upstream)) {
-      throw new JsonDbError(
-        `Cannot run node "${nodeId}": upstream node "${wire.sourceNodeId}" has no saved output "${wire.sourceHandle}". Run the upstream node or the whole graph first.`
-      );
+  for (const id of executable) {
+    for (const wire of plan.wiringByNode.get(id) ?? []) {
+      if (executable.has(wire.sourceNodeId)) continue;
+      const upstream = completedOutputs[wire.sourceNodeId];
+      if (!upstream || !(wire.sourceHandle in upstream)) {
+        throw new JsonDbError(
+          `Cannot run node "${id}": upstream node "${wire.sourceNodeId}" has no saved output "${wire.sourceHandle}". Run the upstream node or the whole graph first.`
+        );
+      }
     }
   }
 
@@ -964,7 +984,11 @@ export async function startNodeRun(
     startedAt: now,
     finishedAt: null,
     updatedAt: now,
-    waves: [[nodeId]],
+    waves: plan.waves
+      .map((wave) =>
+        wave.map((node) => node.id).filter((id) => executable.has(id))
+      )
+      .filter((wave) => wave.length > 0),
     nodes,
     edges: Object.fromEntries(manifest.edges.map((edge) => [edge.id, false])),
     guardrailEdges: [],

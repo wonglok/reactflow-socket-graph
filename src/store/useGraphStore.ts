@@ -85,6 +85,7 @@ interface GraphStoreState {
   applyProcessingState: (state: GraphProcessingState) => void;
   runGraph: () => Promise<void>;
   runNode: (nodeId: string) => Promise<void>;
+  runNodeCascade: (nodeId: string) => Promise<void>;
   pauseGraph: () => void;
   resumeGraph: () => void;
   stopGraph: () => void;
@@ -460,6 +461,30 @@ export const useGraphStore = create<GraphStoreState>((set, get) => ({
     set({ lastError: null });
     try {
       const state = await startNodeRun(project, get().source, target);
+      if (get().projectId === project) get().applyProcessingState(state);
+    } catch (error) {
+      if (get().projectId === project) {
+        set({ lastError: (error as Error).message });
+      }
+    }
+  },
+
+  runNodeCascade: async (nodeId) => {
+    if (get().isRunning) return;
+    primeCompletionSound();
+    prepareDoneSound();
+    const project = get().projectId;
+    const target = nodeId.trim();
+    if (!project || !target) return;
+    set({ lastError: null });
+    try {
+      const state = await startNodeRun(
+        project,
+        get().source,
+        target,
+        undefined,
+        true
+      );
       if (get().projectId === project) get().applyProcessingState(state);
     } catch (error) {
       if (get().projectId === project) {

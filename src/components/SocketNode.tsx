@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { Handle, Position, type NodeProps } from "@xyflow/react";
-import { Play, Volume2 } from "lucide-react";
+import { Play, Volume2, Zap } from "lucide-react";
 import type { GraphNode, SocketDefinition } from "../types/graph";
 import { useGraphStore } from "../store/useGraphStore";
 import { resolveConfigForNode } from "../engine/configResolver";
@@ -39,6 +39,8 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
   const nodes = useGraphStore((state) => state.nodes);
   const globalConfig = useGraphStore((state) => state.globalConfig);
   const runGraph = useGraphStore((state) => state.runGraph);
+  const runNode = useGraphStore((state) => state.runNode);
+  const runNodeCascade = useGraphStore((state) => state.runNodeCascade);
   const isRunning = useGraphStore((state) => state.isRunning);
 
   const text = data.text ?? "";
@@ -61,16 +63,16 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
     data.status === "running"
       ? "Waiting for thinking/output..."
       : data.status === "success"
-      ? isStart || isEnd
-        ? "Completed."
-        : "Completed — no streamed thinking/output."
-      : data.status === "error"
-      ? "Failed — no streamed thinking/output."
-      : data.status === "paused"
-      ? "Paused — no streamed thinking/output."
-      : data.status === "cancelled"
-      ? "Stopped — no streamed thinking/output."
-      : "Not started yet.";
+        ? isStart || isEnd
+          ? "Completed."
+          : "Completed — no streamed thinking/output."
+        : data.status === "error"
+          ? "Failed — no streamed thinking/output."
+          : data.status === "paused"
+            ? "Paused — no streamed thinking/output."
+            : data.status === "cancelled"
+              ? "Stopped — no streamed thinking/output."
+              : "Not started yet.";
   const streamRef = useRef<HTMLTextAreaElement | null>(null);
   const streamScrollFrame = useRef<number | null>(null);
 
@@ -130,16 +132,16 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
     data.status === "running"
       ? "border-sky-400 shadow-[0_0_0_3px_rgba(14,165,233,0.16)]"
       : data.status === "success"
-      ? "border-emerald-300"
-      : data.status === "error"
-      ? "border-rose-400 shadow-[0_0_0_3px_rgba(244,63,94,0.12)]"
-      : data.status === "cancelled"
-      ? "border-amber-300"
-      : data.status === "paused"
-      ? "border-amber-300"
-      : selected
-      ? "border-indigo-400 shadow-[0_0_0_3px_rgba(99,102,241,0.14)]"
-      : "border-slate-200";
+        ? "border-emerald-300"
+        : data.status === "error"
+          ? "border-rose-400 shadow-[0_0_0_3px_rgba(244,63,94,0.12)]"
+          : data.status === "cancelled"
+            ? "border-amber-300"
+            : data.status === "paused"
+              ? "border-amber-300"
+              : selected
+                ? "border-indigo-400 shadow-[0_0_0_3px_rgba(99,102,241,0.14)]"
+                : "border-slate-200";
 
   return (
     <div
@@ -155,36 +157,46 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
             {isStart
               ? "run trigger"
               : isEnd
-              ? "run sink"
-              : data.handlerType}
+                ? "run sink"
+                : data.handlerType}
           </div>
         </div>
-        <StatusPill status={data.status} />
+        <div className="flex shrink-0 items-center gap-1.5">
+          {!isStart && !isEnd && (
+            <>
+              <button
+                type="button"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  void runNode(id);
+                }}
+                disabled={isRunning}
+                title={`Run only the "${data.label}" node using saved upstream outputs`}
+                className="nodrag nopan flex items-center gap-1 rounded-md border border-sky-200 bg-sky-50 px-2 py-0.5 text-[10px] font-semibold text-sky-700 transition hover:bg-sky-100 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <Play className="h-2.5 w-2.5 fill-current" />
+                {data.status === "running" ? "Running..." : "Run This"}
+              </button>
+              <button
+                type="button"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  void runNodeCascade(id);
+                }}
+                disabled={isRunning}
+                title={`Run the "${data.label}" node and all downstream nodes in cascade`}
+                className="nodrag nopan flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 transition hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <Zap className="h-2.5 w-2.5 fill-current" />
+                Run Cascade
+              </button>
+            </>
+          )}
+          <StatusPill status={data.status} />
+        </div>
       </div>
 
-      <div className="border-b border-slate-200 bg-gradient-to-b from-slate-50 via-slate-100 to-slate-200/80 px-3.5 py-1.5">
-        <div className="mb-1 flex items-center gap-1.5 font-mono text-[10px] tabular-nums text-slate-600">
-          <span
-            className={`h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400 ${
-              data.status === "running" ? "animate-pulse" : ""
-            }`}
-          />
-          <span>thinking {thinkingTokens.toLocaleString()}</span>
-          <span className="text-slate-400">·</span>
-          <span>output {outputTokens.toLocaleString()}</span>
-          <span className="ml-auto text-[9px] text-slate-400">tokens</span>
-        </div>
-        <textarea
-          ref={streamRef}
-          readOnly
-          rows={2}
-          value={displayedStreamText}
-          placeholder={streamPlaceholder}
-          aria-label={`${data.label} thinking and output stream`}
-          spellCheck={false}
-          className="block h-[42px] w-full resize-none overflow-y-auto whitespace-pre-wrap break-words rounded-md border border-slate-300 bg-gradient-to-b from-slate-100 via-slate-50 to-slate-200 px-1.5 font-mono text-[10px] leading-5 text-slate-700 shadow-[inset_0_1px_2px_rgba(100,116,139,0.18)] outline-none placeholder:text-slate-400 focus:border-slate-400 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        />
-      </div>
+
 
       {/* Editable text body, or a run control for start/end nodes */}
       {isStart || isEnd ? (
@@ -193,8 +205,8 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
             {isStart
               ? "Every run begins here. Start once to execute the whole graph."
               : ended
-              ? "The graph completed successfully."
-              : "Every run finishes here and plays a chime."}
+                ? "The graph completed successfully."
+                : "Every run finishes here and plays a chime."}
           </p>
 
           {isStart ? (
@@ -209,22 +221,20 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
             </button>
           ) : (
             <div
-              className={`mt-2.5 flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium ${
-                ended
-                  ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                  : "border-slate-200 bg-slate-50 text-slate-500"
-              }`}
+              className={`mt-2.5 flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium ${ended
+                ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                : "border-slate-200 bg-slate-50 text-slate-500"
+                }`}
             >
               <Volume2
-                className={`h-3.5 w-3.5 ${
-                  ended ? "animate-pulse text-emerald-600" : ""
-                }`}
+                className={`h-3.5 w-3.5 ${ended ? "animate-pulse text-emerald-600" : ""
+                  }`}
               />
               {ended
                 ? "Ding ding ding — run complete"
                 : isRunning
-                ? "Waiting for the run..."
-                : "Ding ding ding on finish"}
+                  ? "Waiting for the run..."
+                  : "Ding ding ding on finish"}
             </div>
           )}
         </div>
@@ -242,6 +252,8 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
           placeholder={defaultText(data.inputs)}
         />
       )}
+
+
 
       {/* Socket ports */}
       <div className="flex items-start justify-between gap-4 border-t border-slate-100 py-2">
@@ -301,17 +313,48 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
         </div>
       </div>
 
-      {/* Runtime Output / Error Footer */}
-      {data.error && (
-        <div className="rounded-b-[10px] border-t border-rose-200 bg-rose-50 px-3 py-1.5 font-mono text-[11px] text-rose-600">
-          {data.error}
+
+      <div className="border-b border-slate-200 bg-gradient-to-b from-slate-50 via-slate-100 to-slate-200/80 px-3.5 py-1.5">
+
+        <textarea
+          ref={streamRef}
+          readOnly
+          rows={2}
+          value={displayedStreamText}
+          placeholder={streamPlaceholder}
+          aria-label={`${data.label} thinking and output stream`}
+          spellCheck={false}
+          className="block h-[42px] w-full resize-none overflow-y-auto whitespace-pre-wrap break-words rounded-md border border-slate-300 bg-gradient-to-b from-slate-100 via-slate-50 to-slate-200 px-1.5 font-mono text-[10px] leading-5 text-slate-700 shadow-[inset_0_1px_2px_rgba(100,116,139,0.18)] outline-none placeholder:text-slate-400 focus:border-slate-400 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        />
+        <div className="mt-1 flex items-center gap-1.5 font-mono text-[10px] tabular-nums text-slate-600">
+          <span
+            className={`h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400 ${data.status === "running" ? "animate-pulse" : ""
+              }`}
+          />
+          <span>thinking {thinkingTokens.toLocaleString()}</span>
+          <span className="text-slate-400">·</span>
+          <span>output {outputTokens.toLocaleString()}</span>
+          <span className="ml-auto text-[9px] text-slate-400">tokens</span>
         </div>
-      )}
-      {data.lastOutputs && !data.error && !isStart && !isEnd && (
-        <div className="rounded-b-[10px] border-t border-slate-100 bg-slate-50 px-3 py-1.5 font-mono text-[11px] text-emerald-700">
-          {JSON.stringify(data.lastOutputs)}
-        </div>
-      )}
+      </div>
+
+      {/* wrap it in wrapper */}
+      <div className="relative rounded-b-[10px] border-t border-slate-100 bg-slate-50 p-2 ">
+        {/* Runtime Output / Error Footer */}
+        {data.error && (
+          <div className="rounded-b-[10px] border-t border-rose-200 bg-rose-50 font-mono text-[11px] text-rose-600">
+            {data.error}
+          </div>
+        )}
+        {data.lastOutputs && !data.error && !isStart && !isEnd && (
+          <div className="rounded-b-[10px] border-t border-slate-100 bg-slate-50 px-3 py-1.5 font-mono whitespace-pre-wrap text-[11px] text-emerald-700">
+            <div className="mb-1 text-[10px] bg-gradient-to-b from-slate-100 via-slate-50 to-slate-200  border border-slate-300 rounded-lg p-2 rounded-md text-slate-700 overflow-auto">
+              {JSON.stringify(data.lastOutputs, null, '  ')}
+            </div>
+          </div>
+        )}
+      </div>
+
     </div>
   );
 }

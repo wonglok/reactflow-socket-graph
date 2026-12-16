@@ -137,6 +137,7 @@ export default defineHandler(async (event) => {
         await startNodeRun(rawProject, {
           source,
           nodeId,
+          cascade: body.cascade === true,
           baseUrl: requestOrigin(event),
         })
       );

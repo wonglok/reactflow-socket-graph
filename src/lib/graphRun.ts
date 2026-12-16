@@ -41,12 +41,19 @@ export async function startNodeRun(
   project: string,
   source: string,
   nodeId: string,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  cascade = false
 ): Promise<GraphProcessingState> {
   const response = await fetch("/api/graph-run", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ project, action: "run_node", source, nodeId }),
+    body: JSON.stringify({
+      project,
+      action: "run_node",
+      source,
+      nodeId,
+      ...(cascade ? { cascade: true } : {}),
+    }),
     signal,
   });
   return readJson<GraphProcessingState>(response);
