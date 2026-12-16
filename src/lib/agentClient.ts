@@ -419,6 +419,55 @@ export async function askManifestAgent(
   );
 }
 
+export interface NodeChatContext {
+  id: string;
+  label?: string;
+  handlerType?: string;
+  text?: string;
+  status?: string;
+  error?: string;
+  config?: Record<string, unknown>;
+  inputs?: Array<{
+    id: string;
+    label?: string;
+    kind: string;
+    multi?: boolean;
+    defaultValue?: unknown;
+  }>;
+  outputs?: Array<{
+    id: string;
+    label?: string;
+    kind: string;
+    multi?: boolean;
+    defaultValue?: unknown;
+  }>;
+  upstream?: Array<{
+    sourceNodeId: string;
+    sourceHandle: string;
+    targetHandle: string;
+    guardrail?: string;
+  }>;
+  lastOutputs?: Record<string, unknown>;
+}
+
+/** Chat with one specific graph node inside the project workspace. */
+export async function askNodeChat(
+  request: {
+    message: string;
+    history?: AgentChatTurn[];
+    project?: string;
+    nodeContext: NodeChatContext;
+  },
+  signal?: AbortSignal,
+  onProgress?: AgentProgressHandler
+): Promise<AgentRunResponse> {
+  return postAgent<AgentRunResponse>(
+    { ...request, mode: "node_chat" },
+    signal,
+    onProgress
+  );
+}
+
 /** Check whether the eve agent server is reachable. */
 export async function getAgentStatus(
   signal?: AbortSignal

@@ -1,8 +1,9 @@
 import React, { useEffect, useRef } from "react";
 import { Handle, Position, type NodeProps } from "@xyflow/react";
-import { Play, Volume2, Zap } from "lucide-react";
+import { MessageSquare, Play, Volume2, Zap } from "lucide-react";
 import type { GraphNode, SocketDefinition } from "../types/graph";
 import { useGraphStore } from "../store/useGraphStore";
+import { useNodeChatStore } from "../store/useNodeChatStore";
 import { resolveConfigForNode } from "../engine/configResolver";
 import { TextNodeEditor } from "./TextNodeEditor";
 
@@ -42,6 +43,7 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
   const runNode = useGraphStore((state) => state.runNode);
   const runNodeCascade = useGraphStore((state) => state.runNodeCascade);
   const isRunning = useGraphStore((state) => state.isRunning);
+  const openNodeChat = useNodeChatStore((state) => state.openNodeChat);
 
   const text = data.text ?? "";
   const isStart = data.handlerType === "start";
@@ -174,6 +176,18 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
         <div className="flex gap-1.5 px-2">
           {!isStart && !isEnd && (
             <>
+              <button
+                type="button"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  openNodeChat(id);
+                }}
+                title={`Chat with the "${data.label}" node`}
+                className="nodrag nopan flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-700 transition hover:bg-amber-100"
+              >
+                <MessageSquare className="h-2.5 w-2.5" />
+                Chat
+              </button>
               <button
                 type="button"
                 onClick={(event) => {

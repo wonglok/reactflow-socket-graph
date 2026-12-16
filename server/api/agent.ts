@@ -41,12 +41,69 @@ function json(
   });
 }
 
+function formatNodeChatContext(raw: unknown): string | undefined {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return undefined;
+  const ctx = raw as Record<string, unknown>;
+  const id = typeof ctx.id === "string" ? ctx.id.trim().slice(0, 200) : "";
+  if (!id) return undefined;
+
+  const stringify = (value: unknown, max: number): string | undefined => {
+    if (value === undefined) return undefined;
+    try {
+      const text = JSON.stringify(value, null, 2);
+      return text ? text.slice(0, max) : undefined;
+    } catch {
+      return undefined;
+    }
+  };
+
+  const lines: string[] = ["Current node context:", `Node id: ${id}`];
+  if (typeof ctx.label === "string" && ctx.label.trim()) {
+    lines.push(`Label: ${ctx.label.trim().slice(0, 400)}`);
+  }
+  if (typeof ctx.handlerType === "string" && ctx.handlerType.trim()) {
+    lines.push(`Handler type (slug): ${ctx.handlerType.trim().slice(0, 120)}`);
+  }
+  if (typeof ctx.status === "string" && ctx.status.trim()) {
+    lines.push(`Last run status: ${ctx.status.trim().slice(0, 40)}`);
+  }
+  if (typeof ctx.error === "string" && ctx.error.trim()) {
+    lines.push(`Last run error: ${ctx.error.trim().slice(0, 4000)}`);
+  }
+  if (typeof ctx.text === "string" && ctx.text.trim()) {
+    lines.push(
+      "",
+      "Node instructions (declared `agent:` text):",
+      ctx.text.trim().slice(0, 60_000)
+    );
+  }
+
+  const config = stringify(ctx.config, 40_000);
+  if (config) lines.push("", "Resolved config:", config);
+
+  const inputs = stringify(ctx.inputs, 20_000);
+  if (inputs) lines.push("", "Declared input sockets:", inputs);
+
+  const outputs = stringify(ctx.outputs, 20_000);
+  if (outputs) lines.push("", "Declared output sockets:", outputs);
+
+  const upstream = stringify(ctx.upstream, 20_000);
+  if (upstream) lines.push("", "Incoming wires (upstream nodes):", upstream);
+
+  const lastOutputs = stringify(ctx.lastOutputs, 20_000);
+  if (lastOutputs) lines.push("", "Last outputs:", lastOutputs);
+
+  return lines.join("\n");
+}
+
 /**
  * Nitro API route for the eve agent.
  * GET  /api/agent  -> eve health status
  * POST /api/agent  -> run the agent; `mode: "manifest"` edits the manifest,
- *                     `mode: "node"` executes one graph node, and
- *                     `mode: "harness"` runs a workspace task with tools
+ *                     `mode: "node"` executes one graph node,
+ *                     `mode: "node_chat"` chats with one node (needs
+ *                     `nodeContext`), and `mode: "harness"` runs a workspace
+ *                     task with tools
  */
 export default defineHandler(async (event) => {
   const method = event.req.method.toUpperCase();
@@ -111,10 +168,22 @@ export default defineHandler(async (event) => {
       ? "manifest"
       : body.mode === "node"
         ? "node"
-        : body.mode === "harness"
-          ? "harness"
-          : "assistant";
+        : body.mode === "node_chat"
+          ? "node_chat"
+          : body.mode === "harness"
+            ? "harness"
+            : "assistant";
   const source = typeof body.source === "string" ? body.source : undefined;
+  const nodeChatContext = formatNodeChatContext(body.nodeContext);
+  if (mode === "node_chat" && !nodeChatContext) {
+    return json(
+      {
+        error:
+          'Provide a "nodeContext" object with at least an "id" for node_chat.',
+      },
+      400
+    );
+  }
   const projectId =
     typeof body.project === "string" ? body.project.trim() : undefined;
   if (!projectId) {
@@ -171,6 +240,7 @@ export default defineHandler(async (event) => {
             history,
             projectId,
             baseUrl: requestOrigin(event),
+            ...(nodeChatContext ? { nodeChatContext } : {}),
             onProgress: (progress) => send("progress", progress),
           });
           send("done", result);
@@ -209,6 +279,7 @@ export default defineHandler(async (event) => {
       history,
       projectId,
       baseUrl: requestOrigin(event),
+      ...(nodeChatContext ? { nodeChatContext } : {}),
     });
     return result;
   } catch (error) {

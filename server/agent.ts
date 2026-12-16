@@ -2,7 +2,12 @@ import { Client, type ClientSession, type SessionStreamEvent } from "eve/client"
 import type { Delivery } from "eve/sessions";
 import { buildManifestInput, extractManifestBlock } from "./manifestEdit";
 
-export type AgentMode = "assistant" | "manifest" | "node" | "harness";
+export type AgentMode =
+  | "assistant"
+  | "manifest"
+  | "node"
+  | "node_chat"
+  | "harness";
 
 /** Manifest edits run in `agents/manifest`; everything else in `agents/runtime`. */
 function agentNameFor(mode: AgentMode): "manifest" | "runtime" {
@@ -32,6 +37,15 @@ const HARNESS_INSTRUCTIONS = [
   "Your sandbox working directory is the current project's workspace.",
   "Use the available tools to inspect, edit, and run whatever the task requires.",
   "When you finish, reply with a short report of what changed and any command output that matters.",
+].join("\n");
+
+const NODE_CHAT_INSTRUCTIONS = [
+  "You are chatting with the user about one specific node in a node-graph workflow.",
+  "The node's id, label, declared agent instructions, resolved config, sockets, and last outputs are provided below.",
+  "Your sandbox working directory is the current project's workspace — the same directory this node uses when it runs.",
+  "Use the available workspace tools (bash, read_file, write_file, edit_file) to inspect files, update outputs, and redo or regenerate specific items when the user asks (for example regenerate one image, segment, video, or song item).",
+  "Follow the node's declared instructions and project config where relevant. Change only what the user asked for; preserve other items and unrelated files.",
+  "This is a conversation, not a node execution: reply in concise plain prose with a short report of what you checked or changed and any files touched. Do not wrap your reply in JSON unless the user asks.",
 ].join("\n");
 
 const MODEL_LABEL =
@@ -169,6 +183,8 @@ export interface AgentRunOptions {
   mode?: AgentMode;
   /** Current manifest source, included for manifest edits. */
   source?: string;
+  /** Formatted context block describing the node for `node_chat` turns. */
+  nodeChatContext?: string;
   /** Prior chat turns, oldest first. */
   history?: AgentHistoryMessage[];
   /** Project slug; selects `data/<project>/workspace` as the sandbox root. */
@@ -204,6 +220,8 @@ function instructionsFor(mode: AgentMode): string {
   switch (mode) {
     case "node":
       return NODE_INSTRUCTIONS;
+    case "node_chat":
+      return NODE_CHAT_INSTRUCTIONS;
     case "harness":
       return HARNESS_INSTRUCTIONS;
     default:
@@ -515,7 +533,15 @@ export async function runGraphAgent(
   const prompt =
     mode === "manifest"
       ? buildManifestInput(input, options.source, options.history)
-      : [instructionsFor(mode), "", input].join("\n");
+      : mode === "node_chat" && options.nodeChatContext?.trim()
+        ? [
+            instructionsFor(mode),
+            "",
+            options.nodeChatContext.trim(),
+            "",
+            input,
+          ].join("\n")
+        : [instructionsFor(mode), "", input].join("\n");
 
   const { text, model } = await runEveAgent(prompt, options, mode);
 

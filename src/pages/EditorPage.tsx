@@ -26,6 +26,7 @@ import {
 import { AgentChatPanel } from "../components/AgentChatPanel";
 import { ClockWidget } from "../components/ClockWidget";
 import { GuardrailEdge } from "../components/GuardrailEdge";
+import { NodeChatModal } from "../components/NodeChatModal";
 import { SocketNode } from "../components/SocketNode";
 import { SourcePanel } from "../components/SourcePanel";
 import { WorkspacePanel } from "../components/WorkspacePanel";
@@ -592,6 +593,8 @@ export default function EditorPage() {
           </ReactFlow>
         </div>
       </main>
+
+      <NodeChatModal />
 
       {/* Manifest JSON Drawer */}
       {showManifest && (
