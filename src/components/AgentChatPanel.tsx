@@ -129,27 +129,23 @@ function ManifestResult({
           <div className="text-[10px] text-slate-500">
             {summary.nodes} nodes · {summary.edges} edges
             {summary.guardrails > 0
-              ? ` · ${summary.guardrails} guardrail${
-                  summary.guardrails === 1 ? "" : "s"
-                }`
+              ? ` · ${summary.guardrails} guardrail${summary.guardrails === 1 ? "" : "s"
+              }`
               : ""}
             {summary.collections > 0
-              ? ` · ${summary.collections} collection${
-                  summary.collections === 1 ? "" : "s"
-                }`
+              ? ` · ${summary.collections} collection${summary.collections === 1 ? "" : "s"
+              }`
               : ""}
             {summary.keyValues > 0
-              ? ` · ${summary.keyValues} key-value${
-                  summary.keyValues === 1 ? "" : "s"
-                }`
+              ? ` · ${summary.keyValues} key-value${summary.keyValues === 1 ? "" : "s"
+              }`
               : ""}
             {summary.errors > 0
               ? ` · ${summary.errors} error${summary.errors === 1 ? "" : "s"}`
               : summary.warnings > 0
-              ? ` · ${summary.warnings} warning${
-                  summary.warnings === 1 ? "" : "s"
+                ? ` · ${summary.warnings} warning${summary.warnings === 1 ? "" : "s"
                 }`
-              : " · parses cleanly"}
+                : " · parses cleanly"}
           </div>
         </div>
 
@@ -170,11 +166,10 @@ function ManifestResult({
             type="button"
             onClick={onApply}
             disabled={message.applied}
-            className={`flex items-center gap-1 rounded px-2 py-1 text-[10px] font-semibold transition ${
-              message.applied
-                ? "bg-emerald-100 text-emerald-700"
-                : "bg-orange-600 text-white hover:bg-orange-500"
-            }`}
+            className={`flex items-center gap-1 rounded px-2 py-1 text-[10px] font-semibold transition ${message.applied
+              ? "bg-emerald-100 text-emerald-700"
+              : "bg-orange-600 text-white hover:bg-orange-500"
+              }`}
           >
             {message.applied ? (
               <Check className="h-3 w-3" />
@@ -348,11 +343,10 @@ export function AgentChatPanel({ onClose }: AgentChatPanelProps) {
         </div>
 
         <span
-          className={`ml-auto shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-medium ${
-            status?.configured
-              ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-              : "border-amber-200 bg-amber-50 text-amber-700"
-          }`}
+          className={`ml-auto shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-medium ${status?.configured
+            ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+            : "border-amber-200 bg-amber-50 text-amber-700"
+            }`}
           title={status?.error ?? "Eve agent"}
         >
           {status?.configured ? "ready" : "offline"}
@@ -402,13 +396,12 @@ export function AgentChatPanel({ onClose }: AgentChatPanelProps) {
               className={`flex gap-2 ${isUser ? "flex-row-reverse" : ""}`}
             >
               <div
-                className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
-                  isUser
-                    ? "bg-sky-100 text-sky-700"
-                    : isSystem
+                className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${isUser
+                  ? "bg-sky-100 text-sky-700"
+                  : isSystem
                     ? "bg-rose-100 text-rose-600"
                     : "bg-orange-100 text-orange-700"
-                }`}
+                  }`}
               >
                 {isUser ? (
                   <User className="h-3 w-3" />
@@ -420,18 +413,16 @@ export function AgentChatPanel({ onClose }: AgentChatPanelProps) {
               </div>
 
               <div
-                className={`min-w-0 flex-1 ${
-                  isUser ? "text-right" : ""
-                }`}
+                className={`min-w-0 flex-1 ${isUser ? "text-right" : ""
+                  }`}
               >
                 <div
-                  className={`inline-block max-w-full rounded-lg px-2.5 py-1.5 text-left text-[11px] leading-5 ${
-                    isUser
-                      ? "bg-sky-600 text-white"
-                      : isSystem
+                  className={`inline-block max-w-full rounded-lg px-2.5 py-1.5 text-left text-[11px] leading-5 ${isUser
+                    ? "bg-sky-600 text-white"
+                    : isSystem
                       ? "border border-rose-200 bg-rose-50 text-rose-700"
                       : "border border-slate-200 bg-white text-slate-700"
-                  }`}
+                    }`}
                 >
                   {text ? (
                     <span className="whitespace-pre-wrap break-words">

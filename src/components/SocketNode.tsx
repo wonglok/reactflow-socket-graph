@@ -161,7 +161,17 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
                 : data.handlerType}
           </div>
         </div>
+
         <div className="flex shrink-0 items-center gap-1.5">
+          <StatusPill status={data.status} />
+        </div>
+      </div>
+
+      <div className="flex justify-between pt-2">
+
+        <div className="flex gap-1.5 px-2">
+        </div>
+        <div className="flex gap-1.5 px-2">
           {!isStart && !isEnd && (
             <>
               <button
@@ -192,7 +202,6 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
               </button>
             </>
           )}
-          <StatusPill status={data.status} />
         </div>
       </div>
 
@@ -339,7 +348,7 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
       </div>
 
       {/* wrap it in wrapper */}
-      <div className="relative rounded-b-[10px] border-t border-slate-100 bg-slate-50 p-2 ">
+      <div className="relative rounded-b-[10px] border-t border-slate-100 bg-slate-50 ">
         {/* Runtime Output / Error Footer */}
         {data.error && (
           <div className="rounded-b-[10px] border-t border-rose-200 bg-rose-50 font-mono text-[11px] text-rose-600">
@@ -347,7 +356,7 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
           </div>
         )}
         {data.lastOutputs && !data.error && !isStart && !isEnd && (
-          <div className="rounded-b-[10px] border-t border-slate-100 bg-slate-50 px-3 py-1.5 font-mono whitespace-pre-wrap text-[11px] text-emerald-700">
+          <div className="rounded-b-[10px] border-t border-green-100 bg-green-50 px-3 py-1.5 font-mono whitespace-pre-wrap text-[11px] text-emerald-700">
             <div className="mb-1 text-[10px] bg-gradient-to-b from-slate-100 via-slate-50 to-slate-200  border border-slate-300 rounded-lg p-2 rounded-md text-slate-700 overflow-auto">
               {JSON.stringify(data.lastOutputs, null, '  ')}
             </div>
