@@ -1,6 +1,6 @@
 {
   "slug": "idea-003",
-  "generatedAt": "2026-12-15T10:46:02.996Z",
+  "generatedAt": "2026-12-16T01:16:24Z",
   "resolution": "512 × 512",
   "steps": 16,
   "items": [
@@ -79,12 +79,12 @@
       "steps": 16,
       "resolution": "512 × 512",
       "server": "lok-macbookpro-m4.tail54627f.ts.net",
-      "seed": 5816857721854617,
-      "seconds": 32.3,
-      "note": "regenerated with a tightened prompt (colossal ark, no small boats, no people)",
+      "seed": null,
+      "seconds": 31.6,
+      "note": "re-rendered 2026-12-16T01:12:59Z (single-plate re-render on request; best of 6 review renders, kept as render-variants/batch-1/hero-04b-the-deluge-v2-v2.png)",
       "status": "done",
-      "bytes": 647252,
-      "sha256": "8dac7de031d9036226e825f2d4252f58e81dbbeca3cefd5ac416912305b4d549",
+      "bytes": 681574,
+      "sha256": "abd70ccdbdc1b7280d41d9b49df935a3ecdd64b11a3c032c3def955da1c7a4df",
       "valid": true,
       "issues": []
     },
@@ -131,6 +131,6 @@
       "issues": []
     }
   ],
-  "verifiedAt": "2026-12-16T01:00:04.001Z",
+  "verifiedAt": "2026-12-16T01:16:24.371Z",
   "allValid": true
 }

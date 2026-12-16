@@ -1,1308 +1,1316 @@
 {
- "slug": "segment-plan-atlas-verification",
- "video": "idea-003",
- "generatedAt": "2026-12-15T16:22:14Z",
- "plan": "./segment-plan.json",
- "page": "./index.html",
- "atlas": {
-  "width": 1024,
-  "height": 2048,
-  "gutter": 16,
-  "background": "#0b0e15",
-  "oneAtlasPerSegment": true
- },
- "summary": {
-  "atlases": 14,
-  "slotsFilled": 57,
-  "uniqueReferenceImages": 28,
-  "checksPassed": true,
-  "method": "Each segment atlas was re-packed from its source references with ImageMagick (uniform aspect-preserving scale into a centred cell, constant 16 px gutters, flat #0b0e15 background) and then re-measured pixel by pixel."
- },
- "checks": {
-  "atlasCanvas": "every atlas is exactly 1024 x 2048 px",
-  "slotGeometry": "every documented slot rectangle (x, y, w, h) in the atlas prompt matches the measured position and size of the reference inside the png",
-  "slotContent": "every slot crop matches its source reference resized uniformly to the slot size (RMSE < 1 / 65535)",
-  "noBleed": "zero reference pixels fall outside their documented rectangle",
-  "noDuplicates": "no reference appears twice inside the same atlas",
-  "addressability": "every atlas prompt lists slot index, row, column, pixel position (x, y), pixel size (w x h) and a description for each reference"
- },
- "segments": [
-  {
-   "id": "seg-01",
-   "title": "The Valley Without Rain",
-   "atlas": "seg-01-atlas-1024x2048.png",
-   "atlasPrompt": "seg-01-atlas-prompt.md",
-   "canvas": {
+  "slug": "segment-plan-atlas-verification",
+  "video": "idea-003",
+  "generatedAt": "2026-12-16T01:17:36Z",
+  "plan": "./segment-plan.json",
+  "page": "./index.html",
+  "atlas": {
     "width": 1024,
-    "height": 2048
-   },
-   "grid": {
-    "columns": 1,
-    "rows": 3,
+    "height": 2048,
     "gutter": 16,
-    "background": "#0b0e15"
-   },
-   "startSeconds": 0.0,
-   "endSeconds": 1.25,
-   "references": 3,
-   "slotsFilled": 3,
-   "slots": [
-    {
-     "slot": 0,
-     "slotIndex": 1,
-     "row": 1,
-     "column": 1,
-     "kind": "hero",
-     "ref": "hero-02-the-ark-on-the-desert-ridge",
-     "position": {
-      "x": 181,
-      "y": 16
-     },
-     "size": {
-      "w": 661,
-      "h": 661
-     },
-     "source": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png"
-    },
-    {
-     "slot": 1,
-     "slotIndex": 2,
-     "row": 2,
-     "column": 1,
-     "kind": "hero",
-     "ref": "hero-01-precious-holy-spirit-dove",
-     "position": {
-      "x": 181,
-      "y": 693
-     },
-     "size": {
-      "w": 661,
-      "h": 661
-     },
-     "source": "../promotion-sheet/hero-01-precious-holy-spirit-dove.png"
-    },
-    {
-     "slot": 2,
-     "slotIndex": 3,
-     "row": 3,
-     "column": 1,
-     "kind": "place",
-     "ref": "place-01-arid-valley-the-desert-ridge",
-     "position": {
-      "x": 181,
-      "y": 1370
-     },
-     "size": {
-      "w": 661,
-      "h": 661
-     },
-     "source": "../places/place-01-arid-valley-the-desert-ridge.png"
-    }
-   ]
+    "background": "#0b0e15",
+    "oneAtlasPerSegment": true
   },
-  {
-   "id": "seg-02",
-   "title": "The Builder's Mallet",
-   "atlas": "seg-02-atlas-1024x2048.png",
-   "atlasPrompt": "seg-02-atlas-prompt.md",
-   "canvas": {
-    "width": 1024,
-    "height": 2048
-   },
-   "grid": {
-    "columns": 2,
-    "rows": 2,
-    "gutter": 16,
-    "background": "#0b0e15"
-   },
-   "startSeconds": 1.25,
-   "endSeconds": 2.5,
-   "references": 4,
-   "slotsFilled": 4,
-   "slots": [
-    {
-     "slot": 0,
-     "slotIndex": 1,
-     "row": 1,
-     "column": 1,
-     "kind": "hero",
-     "ref": "hero-02-the-ark-on-the-desert-ridge",
-     "position": {
-      "x": 16,
-      "y": 272
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png"
-    },
-    {
-     "slot": 1,
-     "slotIndex": 2,
-     "row": 1,
-     "column": 2,
-     "kind": "character-face",
-     "ref": "noah-weathered-patriarch",
-     "position": {
-      "x": 520,
-      "y": 272
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../characters/faces/noah-weathered-patriarch.png"
-    },
-    {
-     "slot": 2,
-     "slotIndex": 3,
-     "row": 2,
-     "column": 1,
-     "kind": "character-clothes",
-     "ref": "clothes-noah-weathered-patriarch",
-     "position": {
-      "x": 16,
-      "y": 1288
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../characters/clothes/clothes-noah-weathered-patriarch.png"
-    },
-    {
-     "slot": 3,
-     "slotIndex": 4,
-     "row": 2,
-     "column": 2,
-     "kind": "place",
-     "ref": "place-01-arid-valley-the-desert-ridge",
-     "position": {
-      "x": 520,
-      "y": 1288
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../places/place-01-arid-valley-the-desert-ridge.png"
-    }
-   ]
+  "summary": {
+    "atlases": 14,
+    "slotsFilled": 57,
+    "uniqueReferenceImages": 28,
+    "checksPassed": true,
+    "method": "Each segment atlas was re-packed from its source references with ImageMagick (uniform aspect-preserving scale into a centred cell, constant 16 px gutters, flat #0b0e15 background) and then re-measured pixel by pixel. Re-run after the hero-04b-the-deluge-v2 plate was re-rendered: the atlases for seg-08, seg-09, seg-10 were re-packed from the current references and re-measured. Re-run after the hero-04b-the-deluge-v2 plate was re-rendered: the atlases for seg-08, seg-09, seg-10 were re-packed from the current references and re-measured. Re-run after the hero-04b-the-deluge-v2 plate was re-rendered: the atlases for seg-08, seg-09, seg-10 were re-packed from the current references and re-measured.",
+    "repackedAfterRerender": [
+      "seg-08",
+      "seg-09",
+      "seg-10"
+    ]
   },
-  {
-   "id": "seg-03",
-   "title": "Pitch and Pulley",
-   "atlas": "seg-03-atlas-1024x2048.png",
-   "atlasPrompt": "seg-03-atlas-prompt.md",
-   "canvas": {
-    "width": 1024,
-    "height": 2048
-   },
-   "grid": {
-    "columns": 2,
-    "rows": 3,
-    "gutter": 16,
-    "background": "#0b0e15"
-   },
-   "startSeconds": 2.5,
-   "endSeconds": 3.75,
-   "references": 6,
-   "slotsFilled": 6,
-   "slots": [
-    {
-     "slot": 0,
-     "slotIndex": 1,
-     "row": 1,
-     "column": 1,
-     "kind": "hero",
-     "ref": "hero-02-the-ark-on-the-desert-ridge",
-     "position": {
-      "x": 16,
-      "y": 102
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png"
-    },
-    {
-     "slot": 1,
-     "slotIndex": 2,
-     "row": 1,
-     "column": 2,
-     "kind": "character-face",
-     "ref": "shem-methodical-firstborn",
-     "position": {
-      "x": 520,
-      "y": 102
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../characters/faces/shem-methodical-firstborn.png"
-    },
-    {
-     "slot": 2,
-     "slotIndex": 3,
-     "row": 2,
-     "column": 1,
-     "kind": "character-clothes",
-     "ref": "clothes-shem-master-builder",
-     "position": {
-      "x": 16,
-      "y": 779
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../characters/clothes/clothes-shem-master-builder.png"
-    },
-    {
-     "slot": 3,
-     "slotIndex": 4,
-     "row": 2,
-     "column": 2,
-     "kind": "character-face",
-     "ref": "japheth-gentle-youngest",
-     "position": {
-      "x": 520,
-      "y": 779
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../characters/faces/japheth-gentle-youngest.png"
-    },
-    {
-     "slot": 4,
-     "slotIndex": 5,
-     "row": 3,
-     "column": 1,
-     "kind": "character-clothes",
-     "ref": "clothes-japheth-gentle-shepherd",
-     "position": {
-      "x": 16,
-      "y": 1456
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../characters/clothes/clothes-japheth-gentle-shepherd.png"
-    },
-    {
-     "slot": 5,
-     "slotIndex": 6,
-     "row": 3,
-     "column": 2,
-     "kind": "place",
-     "ref": "place-01-arid-valley-the-desert-ridge",
-     "position": {
-      "x": 520,
-      "y": 1456
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../places/place-01-arid-valley-the-desert-ridge.png"
-    }
-   ]
+  "checks": {
+    "atlasCanvas": "every atlas is exactly 1024 x 2048 px",
+    "slotGeometry": "every documented slot rectangle (x, y, w, h) in the atlas prompt matches the measured position and size of the reference inside the png",
+    "slotContent": "every slot crop matches its source reference resized uniformly to the slot size (RMSE < 1 / 65535) (re-verified for the repacked atlases) (re-verified for the repacked atlases) (re-verified for the repacked atlases)",
+    "noBleed": "zero reference pixels fall outside their documented rectangle",
+    "noDuplicates": "no reference appears twice inside the same atlas",
+    "addressability": "every atlas prompt lists slot index, row, column, pixel position (x, y), pixel size (w x h) and a description for each reference"
   },
-  {
-   "id": "seg-04",
-   "title": "The Skeptic in the Shade",
-   "atlas": "seg-04-atlas-1024x2048.png",
-   "atlasPrompt": "seg-04-atlas-prompt.md",
-   "canvas": {
-    "width": 1024,
-    "height": 2048
-   },
-   "grid": {
-    "columns": 2,
-    "rows": 3,
-    "gutter": 16,
-    "background": "#0b0e15"
-   },
-   "startSeconds": 3.75,
-   "endSeconds": 5.0,
-   "references": 5,
-   "slotsFilled": 5,
-   "slots": [
+  "segments": [
     {
-     "slot": 0,
-     "slotIndex": 1,
-     "row": 1,
-     "column": 1,
-     "kind": "hero",
-     "ref": "hero-02-the-ark-on-the-desert-ridge",
-     "position": {
-      "x": 16,
-      "y": 102
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png"
+      "id": "seg-01",
+      "title": "The Valley Without Rain",
+      "atlas": "seg-01-atlas-1024x2048.png",
+      "atlasPrompt": "seg-01-atlas-prompt.md",
+      "canvas": {
+        "width": 1024,
+        "height": 2048
+      },
+      "grid": {
+        "columns": 1,
+        "rows": 3,
+        "gutter": 16,
+        "background": "#0b0e15"
+      },
+      "startSeconds": 0.0,
+      "endSeconds": 1.25,
+      "references": 3,
+      "slotsFilled": 3,
+      "slots": [
+        {
+          "slot": 0,
+          "slotIndex": 1,
+          "row": 1,
+          "column": 1,
+          "kind": "hero",
+          "ref": "hero-02-the-ark-on-the-desert-ridge",
+          "position": {
+            "x": 181,
+            "y": 16
+          },
+          "size": {
+            "w": 661,
+            "h": 661
+          },
+          "source": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png"
+        },
+        {
+          "slot": 1,
+          "slotIndex": 2,
+          "row": 2,
+          "column": 1,
+          "kind": "hero",
+          "ref": "hero-01-precious-holy-spirit-dove",
+          "position": {
+            "x": 181,
+            "y": 693
+          },
+          "size": {
+            "w": 661,
+            "h": 661
+          },
+          "source": "../promotion-sheet/hero-01-precious-holy-spirit-dove.png"
+        },
+        {
+          "slot": 2,
+          "slotIndex": 3,
+          "row": 3,
+          "column": 1,
+          "kind": "place",
+          "ref": "place-01-arid-valley-the-desert-ridge",
+          "position": {
+            "x": 181,
+            "y": 1370
+          },
+          "size": {
+            "w": 661,
+            "h": 661
+          },
+          "source": "../places/place-01-arid-valley-the-desert-ridge.png"
+        }
+      ]
     },
     {
-     "slot": 1,
-     "slotIndex": 2,
-     "row": 1,
-     "column": 2,
-     "kind": "character-face",
-     "ref": "ham-restless-skeptic",
-     "position": {
-      "x": 520,
-      "y": 102
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../characters/faces/ham-restless-skeptic.png"
+      "id": "seg-02",
+      "title": "The Builder's Mallet",
+      "atlas": "seg-02-atlas-1024x2048.png",
+      "atlasPrompt": "seg-02-atlas-prompt.md",
+      "canvas": {
+        "width": 1024,
+        "height": 2048
+      },
+      "grid": {
+        "columns": 2,
+        "rows": 2,
+        "gutter": 16,
+        "background": "#0b0e15"
+      },
+      "startSeconds": 1.25,
+      "endSeconds": 2.5,
+      "references": 4,
+      "slotsFilled": 4,
+      "slots": [
+        {
+          "slot": 0,
+          "slotIndex": 1,
+          "row": 1,
+          "column": 1,
+          "kind": "hero",
+          "ref": "hero-02-the-ark-on-the-desert-ridge",
+          "position": {
+            "x": 16,
+            "y": 272
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png"
+        },
+        {
+          "slot": 1,
+          "slotIndex": 2,
+          "row": 1,
+          "column": 2,
+          "kind": "character-face",
+          "ref": "noah-weathered-patriarch",
+          "position": {
+            "x": 520,
+            "y": 272
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../characters/faces/noah-weathered-patriarch.png"
+        },
+        {
+          "slot": 2,
+          "slotIndex": 3,
+          "row": 2,
+          "column": 1,
+          "kind": "character-clothes",
+          "ref": "clothes-noah-weathered-patriarch",
+          "position": {
+            "x": 16,
+            "y": 1288
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../characters/clothes/clothes-noah-weathered-patriarch.png"
+        },
+        {
+          "slot": 3,
+          "slotIndex": 4,
+          "row": 2,
+          "column": 2,
+          "kind": "place",
+          "ref": "place-01-arid-valley-the-desert-ridge",
+          "position": {
+            "x": 520,
+            "y": 1288
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../places/place-01-arid-valley-the-desert-ridge.png"
+        }
+      ]
     },
     {
-     "slot": 2,
-     "slotIndex": 3,
-     "row": 2,
-     "column": 1,
-     "kind": "character-clothes",
-     "ref": "clothes-ham-restless-son",
-     "position": {
-      "x": 16,
-      "y": 779
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../characters/clothes/clothes-ham-restless-son.png"
+      "id": "seg-03",
+      "title": "Pitch and Pulley",
+      "atlas": "seg-03-atlas-1024x2048.png",
+      "atlasPrompt": "seg-03-atlas-prompt.md",
+      "canvas": {
+        "width": 1024,
+        "height": 2048
+      },
+      "grid": {
+        "columns": 2,
+        "rows": 3,
+        "gutter": 16,
+        "background": "#0b0e15"
+      },
+      "startSeconds": 2.5,
+      "endSeconds": 3.75,
+      "references": 6,
+      "slotsFilled": 6,
+      "slots": [
+        {
+          "slot": 0,
+          "slotIndex": 1,
+          "row": 1,
+          "column": 1,
+          "kind": "hero",
+          "ref": "hero-02-the-ark-on-the-desert-ridge",
+          "position": {
+            "x": 16,
+            "y": 102
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png"
+        },
+        {
+          "slot": 1,
+          "slotIndex": 2,
+          "row": 1,
+          "column": 2,
+          "kind": "character-face",
+          "ref": "shem-methodical-firstborn",
+          "position": {
+            "x": 520,
+            "y": 102
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../characters/faces/shem-methodical-firstborn.png"
+        },
+        {
+          "slot": 2,
+          "slotIndex": 3,
+          "row": 2,
+          "column": 1,
+          "kind": "character-clothes",
+          "ref": "clothes-shem-master-builder",
+          "position": {
+            "x": 16,
+            "y": 779
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../characters/clothes/clothes-shem-master-builder.png"
+        },
+        {
+          "slot": 3,
+          "slotIndex": 4,
+          "row": 2,
+          "column": 2,
+          "kind": "character-face",
+          "ref": "japheth-gentle-youngest",
+          "position": {
+            "x": 520,
+            "y": 779
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../characters/faces/japheth-gentle-youngest.png"
+        },
+        {
+          "slot": 4,
+          "slotIndex": 5,
+          "row": 3,
+          "column": 1,
+          "kind": "character-clothes",
+          "ref": "clothes-japheth-gentle-shepherd",
+          "position": {
+            "x": 16,
+            "y": 1456
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../characters/clothes/clothes-japheth-gentle-shepherd.png"
+        },
+        {
+          "slot": 5,
+          "slotIndex": 6,
+          "row": 3,
+          "column": 2,
+          "kind": "place",
+          "ref": "place-01-arid-valley-the-desert-ridge",
+          "position": {
+            "x": 520,
+            "y": 1456
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../places/place-01-arid-valley-the-desert-ridge.png"
+        }
+      ]
     },
     {
-     "slot": 3,
-     "slotIndex": 4,
-     "row": 2,
-     "column": 2,
-     "kind": "place",
-     "ref": "place-01-arid-valley-the-desert-ridge",
-     "position": {
-      "x": 520,
-      "y": 779
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../places/place-01-arid-valley-the-desert-ridge.png"
+      "id": "seg-04",
+      "title": "The Skeptic in the Shade",
+      "atlas": "seg-04-atlas-1024x2048.png",
+      "atlasPrompt": "seg-04-atlas-prompt.md",
+      "canvas": {
+        "width": 1024,
+        "height": 2048
+      },
+      "grid": {
+        "columns": 2,
+        "rows": 3,
+        "gutter": 16,
+        "background": "#0b0e15"
+      },
+      "startSeconds": 3.75,
+      "endSeconds": 5.0,
+      "references": 5,
+      "slotsFilled": 5,
+      "slots": [
+        {
+          "slot": 0,
+          "slotIndex": 1,
+          "row": 1,
+          "column": 1,
+          "kind": "hero",
+          "ref": "hero-02-the-ark-on-the-desert-ridge",
+          "position": {
+            "x": 16,
+            "y": 102
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png"
+        },
+        {
+          "slot": 1,
+          "slotIndex": 2,
+          "row": 1,
+          "column": 2,
+          "kind": "character-face",
+          "ref": "ham-restless-skeptic",
+          "position": {
+            "x": 520,
+            "y": 102
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../characters/faces/ham-restless-skeptic.png"
+        },
+        {
+          "slot": 2,
+          "slotIndex": 3,
+          "row": 2,
+          "column": 1,
+          "kind": "character-clothes",
+          "ref": "clothes-ham-restless-son",
+          "position": {
+            "x": 16,
+            "y": 779
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../characters/clothes/clothes-ham-restless-son.png"
+        },
+        {
+          "slot": 3,
+          "slotIndex": 4,
+          "row": 2,
+          "column": 2,
+          "kind": "place",
+          "ref": "place-01-arid-valley-the-desert-ridge",
+          "position": {
+            "x": 520,
+            "y": 779
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../places/place-01-arid-valley-the-desert-ridge.png"
+        },
+        {
+          "slot": 4,
+          "slotIndex": 5,
+          "row": 3,
+          "column": 1,
+          "kind": "place",
+          "ref": "place-03-the-distant-city-walls",
+          "position": {
+            "x": 16,
+            "y": 1456
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../places/place-03-the-distant-city-walls.png"
+        }
+      ]
     },
     {
-     "slot": 4,
-     "slotIndex": 5,
-     "row": 3,
-     "column": 1,
-     "kind": "place",
-     "ref": "place-03-the-distant-city-walls",
-     "position": {
-      "x": 16,
-      "y": 1456
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../places/place-03-the-distant-city-walls.png"
+      "id": "seg-05",
+      "title": "The Laughingstock",
+      "atlas": "seg-05-atlas-1024x2048.png",
+      "atlasPrompt": "seg-05-atlas-prompt.md",
+      "canvas": {
+        "width": 1024,
+        "height": 2048
+      },
+      "grid": {
+        "columns": 2,
+        "rows": 3,
+        "gutter": 16,
+        "background": "#0b0e15"
+      },
+      "startSeconds": 5.0,
+      "endSeconds": 6.25,
+      "references": 6,
+      "slotsFilled": 6,
+      "slots": [
+        {
+          "slot": 0,
+          "slotIndex": 1,
+          "row": 1,
+          "column": 1,
+          "kind": "hero",
+          "ref": "hero-02-the-ark-on-the-desert-ridge",
+          "position": {
+            "x": 16,
+            "y": 102
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png"
+        },
+        {
+          "slot": 1,
+          "slotIndex": 2,
+          "row": 1,
+          "column": 2,
+          "kind": "character-face",
+          "ref": "bala-mocking-townsman",
+          "position": {
+            "x": 520,
+            "y": 102
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../characters/faces/bala-mocking-townsman.png"
+        },
+        {
+          "slot": 2,
+          "slotIndex": 3,
+          "row": 2,
+          "column": 1,
+          "kind": "character-clothes",
+          "ref": "clothes-bala-townsman",
+          "position": {
+            "x": 16,
+            "y": 779
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../characters/clothes/clothes-bala-townsman.png"
+        },
+        {
+          "slot": 3,
+          "slotIndex": 4,
+          "row": 2,
+          "column": 2,
+          "kind": "character-face",
+          "ref": "eldad-jeering-townsman",
+          "position": {
+            "x": 520,
+            "y": 779
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../characters/faces/eldad-jeering-townsman.png"
+        },
+        {
+          "slot": 4,
+          "slotIndex": 5,
+          "row": 3,
+          "column": 1,
+          "kind": "character-clothes",
+          "ref": "clothes-eldad-townsmann",
+          "position": {
+            "x": 16,
+            "y": 1456
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../characters/clothes/clothes-eldad-townsmann.png"
+        },
+        {
+          "slot": 5,
+          "slotIndex": 6,
+          "row": 3,
+          "column": 2,
+          "kind": "place",
+          "ref": "place-03-the-distant-city-walls",
+          "position": {
+            "x": 520,
+            "y": 1456
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../places/place-03-the-distant-city-walls.png"
+        }
+      ]
+    },
+    {
+      "id": "seg-06",
+      "title": "A River of Mud",
+      "atlas": "seg-06-atlas-1024x2048.png",
+      "atlasPrompt": "seg-06-atlas-prompt.md",
+      "canvas": {
+        "width": 1024,
+        "height": 2048
+      },
+      "grid": {
+        "columns": 2,
+        "rows": 2,
+        "gutter": 16,
+        "background": "#0b0e15"
+      },
+      "startSeconds": 6.25,
+      "endSeconds": 7.5,
+      "references": 4,
+      "slotsFilled": 4,
+      "slots": [
+        {
+          "slot": 0,
+          "slotIndex": 1,
+          "row": 1,
+          "column": 1,
+          "kind": "hero",
+          "ref": "hero-01-precious-holy-spirit-dove",
+          "position": {
+            "x": 16,
+            "y": 272
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../promotion-sheet/hero-01-precious-holy-spirit-dove.png"
+        },
+        {
+          "slot": 1,
+          "slotIndex": 2,
+          "row": 1,
+          "column": 2,
+          "kind": "character-face",
+          "ref": "ham-restless-skeptic",
+          "position": {
+            "x": 520,
+            "y": 272
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../characters/faces/ham-restless-skeptic.png"
+        },
+        {
+          "slot": 2,
+          "slotIndex": 3,
+          "row": 2,
+          "column": 1,
+          "kind": "character-clothes",
+          "ref": "clothes-ham-restless-son",
+          "position": {
+            "x": 16,
+            "y": 1288
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../characters/clothes/clothes-ham-restless-son.png"
+        },
+        {
+          "slot": 3,
+          "slotIndex": 4,
+          "row": 2,
+          "column": 2,
+          "kind": "place",
+          "ref": "place-02-the-dried-riverbed-and-dry-wells",
+          "position": {
+            "x": 520,
+            "y": 1288
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../places/place-02-the-dried-riverbed-and-dry-wells.png"
+        }
+      ]
+    },
+    {
+      "id": "seg-07",
+      "title": "The Gathering at Dusk",
+      "atlas": "seg-07-atlas-1024x2048.png",
+      "atlasPrompt": "seg-07-atlas-prompt.md",
+      "canvas": {
+        "width": 1024,
+        "height": 2048
+      },
+      "grid": {
+        "columns": 2,
+        "rows": 3,
+        "gutter": 16,
+        "background": "#0b0e15"
+      },
+      "startSeconds": 7.5,
+      "endSeconds": 8.75,
+      "references": 5,
+      "slotsFilled": 5,
+      "slots": [
+        {
+          "slot": 0,
+          "slotIndex": 1,
+          "row": 1,
+          "column": 1,
+          "kind": "hero",
+          "ref": "hero-03-the-gathering-at-dusk",
+          "position": {
+            "x": 16,
+            "y": 102
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../promotion-sheet/hero-03-the-gathering-at-dusk.png"
+        },
+        {
+          "slot": 1,
+          "slotIndex": 2,
+          "row": 1,
+          "column": 2,
+          "kind": "hero",
+          "ref": "hero-02-the-ark-on-the-desert-ridge",
+          "position": {
+            "x": 520,
+            "y": 102
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png"
+        },
+        {
+          "slot": 2,
+          "slotIndex": 3,
+          "row": 2,
+          "column": 1,
+          "kind": "character-face",
+          "ref": "japheth-gentle-youngest",
+          "position": {
+            "x": 16,
+            "y": 779
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../characters/faces/japheth-gentle-youngest.png"
+        },
+        {
+          "slot": 3,
+          "slotIndex": 4,
+          "row": 2,
+          "column": 2,
+          "kind": "character-clothes",
+          "ref": "clothes-japheth-gentle-shepherd",
+          "position": {
+            "x": 520,
+            "y": 779
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../characters/clothes/clothes-japheth-gentle-shepherd.png"
+        },
+        {
+          "slot": 4,
+          "slotIndex": 5,
+          "row": 3,
+          "column": 1,
+          "kind": "place",
+          "ref": "place-04-the-boarding-plain-at-dusk",
+          "position": {
+            "x": 16,
+            "y": 1456
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../places/place-04-the-boarding-plain-at-dusk.png"
+        }
+      ]
+    },
+    {
+      "id": "seg-08",
+      "title": "The Sealing",
+      "atlas": "seg-08-atlas-1024x2048.png",
+      "atlasPrompt": "seg-08-atlas-prompt.md",
+      "canvas": {
+        "width": 1024,
+        "height": 2048
+      },
+      "grid": {
+        "columns": 2,
+        "rows": 2,
+        "gutter": 16,
+        "background": "#0b0e15"
+      },
+      "startSeconds": 8.75,
+      "endSeconds": 10.0,
+      "references": 4,
+      "slotsFilled": 4,
+      "slots": [
+        {
+          "slot": 0,
+          "slotIndex": 1,
+          "row": 1,
+          "column": 1,
+          "kind": "hero",
+          "ref": "hero-04b-the-deluge-v2",
+          "position": {
+            "x": 16,
+            "y": 272
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../promotion-sheet/hero-04b-the-deluge-v2.png"
+        },
+        {
+          "slot": 1,
+          "slotIndex": 2,
+          "row": 1,
+          "column": 2,
+          "kind": "character-face",
+          "ref": "noah-weathered-patriarch",
+          "position": {
+            "x": 520,
+            "y": 272
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../characters/faces/noah-weathered-patriarch.png"
+        },
+        {
+          "slot": 2,
+          "slotIndex": 3,
+          "row": 2,
+          "column": 1,
+          "kind": "character-clothes",
+          "ref": "clothes-noah-weathered-patriarch",
+          "position": {
+            "x": 16,
+            "y": 1288
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../characters/clothes/clothes-noah-weathered-patriarch.png"
+        },
+        {
+          "slot": 3,
+          "slotIndex": 4,
+          "row": 2,
+          "column": 2,
+          "kind": "place",
+          "ref": "place-06-the-open-waste-of-floodwaters",
+          "position": {
+            "x": 520,
+            "y": 1288
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../places/place-06-the-open-waste-of-floodwaters.png"
+        }
+      ],
+      "reverified": true
+    },
+    {
+      "id": "seg-09",
+      "title": "Fountains of the Deep",
+      "atlas": "seg-09-atlas-1024x2048.png",
+      "atlasPrompt": "seg-09-atlas-prompt.md",
+      "canvas": {
+        "width": 1024,
+        "height": 2048
+      },
+      "grid": {
+        "columns": 1,
+        "rows": 2,
+        "gutter": 16,
+        "background": "#0b0e15"
+      },
+      "startSeconds": 10.0,
+      "endSeconds": 11.25,
+      "references": 2,
+      "slotsFilled": 2,
+      "slots": [
+        {
+          "slot": 0,
+          "slotIndex": 1,
+          "row": 1,
+          "column": 1,
+          "kind": "hero",
+          "ref": "hero-04b-the-deluge-v2",
+          "position": {
+            "x": 16,
+            "y": 20
+          },
+          "size": {
+            "w": 992,
+            "h": 992
+          },
+          "source": "../promotion-sheet/hero-04b-the-deluge-v2.png"
+        },
+        {
+          "slot": 1,
+          "slotIndex": 2,
+          "row": 2,
+          "column": 1,
+          "kind": "place",
+          "ref": "place-06-the-open-waste-of-floodwaters",
+          "position": {
+            "x": 16,
+            "y": 1036
+          },
+          "size": {
+            "w": 992,
+            "h": 992
+          },
+          "source": "../places/place-06-the-open-waste-of-floodwaters.png"
+        }
+      ],
+      "reverified": true
+    },
+    {
+      "id": "seg-10",
+      "title": "The Spirit Over the Waters",
+      "atlas": "seg-10-atlas-1024x2048.png",
+      "atlasPrompt": "seg-10-atlas-prompt.md",
+      "canvas": {
+        "width": 1024,
+        "height": 2048
+      },
+      "grid": {
+        "columns": 1,
+        "rows": 3,
+        "gutter": 16,
+        "background": "#0b0e15"
+      },
+      "startSeconds": 11.25,
+      "endSeconds": 12.5,
+      "references": 3,
+      "slotsFilled": 3,
+      "slots": [
+        {
+          "slot": 0,
+          "slotIndex": 1,
+          "row": 1,
+          "column": 1,
+          "kind": "hero",
+          "ref": "hero-01-precious-holy-spirit-dove",
+          "position": {
+            "x": 181,
+            "y": 16
+          },
+          "size": {
+            "w": 661,
+            "h": 661
+          },
+          "source": "../promotion-sheet/hero-01-precious-holy-spirit-dove.png"
+        },
+        {
+          "slot": 1,
+          "slotIndex": 2,
+          "row": 2,
+          "column": 1,
+          "kind": "hero",
+          "ref": "hero-04b-the-deluge-v2",
+          "position": {
+            "x": 181,
+            "y": 693
+          },
+          "size": {
+            "w": 661,
+            "h": 661
+          },
+          "source": "../promotion-sheet/hero-04b-the-deluge-v2.png"
+        },
+        {
+          "slot": 2,
+          "slotIndex": 3,
+          "row": 3,
+          "column": 1,
+          "kind": "place",
+          "ref": "place-06-the-open-waste-of-floodwaters",
+          "position": {
+            "x": 181,
+            "y": 1370
+          },
+          "size": {
+            "w": 661,
+            "h": 661
+          },
+          "source": "../places/place-06-the-open-waste-of-floodwaters.png"
+        }
+      ],
+      "reverified": true
+    },
+    {
+      "id": "seg-11",
+      "title": "The Olive Leaf",
+      "atlas": "seg-11-atlas-1024x2048.png",
+      "atlasPrompt": "seg-11-atlas-prompt.md",
+      "canvas": {
+        "width": 1024,
+        "height": 2048
+      },
+      "grid": {
+        "columns": 2,
+        "rows": 2,
+        "gutter": 16,
+        "background": "#0b0e15"
+      },
+      "startSeconds": 12.5,
+      "endSeconds": 13.75,
+      "references": 4,
+      "slotsFilled": 4,
+      "slots": [
+        {
+          "slot": 0,
+          "slotIndex": 1,
+          "row": 1,
+          "column": 1,
+          "kind": "hero",
+          "ref": "hero-05-the-dove-and-the-olive-leaf",
+          "position": {
+            "x": 16,
+            "y": 272
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../promotion-sheet/hero-05-the-dove-and-the-olive-leaf.png"
+        },
+        {
+          "slot": 1,
+          "slotIndex": 2,
+          "row": 1,
+          "column": 2,
+          "kind": "character-face",
+          "ref": "noah-weathered-patriarch",
+          "position": {
+            "x": 520,
+            "y": 272
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../characters/faces/noah-weathered-patriarch.png"
+        },
+        {
+          "slot": 2,
+          "slotIndex": 3,
+          "row": 2,
+          "column": 1,
+          "kind": "character-clothes",
+          "ref": "clothes-noah-weathered-patriarch",
+          "position": {
+            "x": 16,
+            "y": 1288
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../characters/clothes/clothes-noah-weathered-patriarch.png"
+        },
+        {
+          "slot": 3,
+          "slotIndex": 4,
+          "row": 2,
+          "column": 2,
+          "kind": "place",
+          "ref": "place-05-the-ark-interior-timber-hold",
+          "position": {
+            "x": 520,
+            "y": 1288
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../places/place-05-the-ark-interior-timber-hold.png"
+        }
+      ]
+    },
+    {
+      "id": "seg-12",
+      "title": "Rest on Ararat",
+      "atlas": "seg-12-atlas-1024x2048.png",
+      "atlasPrompt": "seg-12-atlas-prompt.md",
+      "canvas": {
+        "width": 1024,
+        "height": 2048
+      },
+      "grid": {
+        "columns": 1,
+        "rows": 2,
+        "gutter": 16,
+        "background": "#0b0e15"
+      },
+      "startSeconds": 13.75,
+      "endSeconds": 15.0,
+      "references": 2,
+      "slotsFilled": 2,
+      "slots": [
+        {
+          "slot": 0,
+          "slotIndex": 1,
+          "row": 1,
+          "column": 1,
+          "kind": "hero",
+          "ref": "hero-02-the-ark-on-the-desert-ridge",
+          "position": {
+            "x": 16,
+            "y": 20
+          },
+          "size": {
+            "w": 992,
+            "h": 992
+          },
+          "source": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png"
+        },
+        {
+          "slot": 1,
+          "slotIndex": 2,
+          "row": 2,
+          "column": 1,
+          "kind": "place",
+          "ref": "place-07-the-mountains-of-ararat",
+          "position": {
+            "x": 16,
+            "y": 1036
+          },
+          "size": {
+            "w": 992,
+            "h": 992
+          },
+          "source": "../places/place-07-the-mountains-of-ararat.png"
+        }
+      ]
+    },
+    {
+      "id": "seg-13",
+      "title": "The Covenant of the Rain",
+      "atlas": "seg-13-atlas-1024x2048.png",
+      "atlasPrompt": "seg-13-atlas-prompt.md",
+      "canvas": {
+        "width": 1024,
+        "height": 2048
+      },
+      "grid": {
+        "columns": 2,
+        "rows": 3,
+        "gutter": 16,
+        "background": "#0b0e15"
+      },
+      "startSeconds": 15.0,
+      "endSeconds": 16.25,
+      "references": 6,
+      "slotsFilled": 6,
+      "slots": [
+        {
+          "slot": 0,
+          "slotIndex": 1,
+          "row": 1,
+          "column": 1,
+          "kind": "hero",
+          "ref": "hero-06-the-rainbow-covenant",
+          "position": {
+            "x": 16,
+            "y": 102
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../promotion-sheet/hero-06-the-rainbow-covenant.png"
+        },
+        {
+          "slot": 1,
+          "slotIndex": 2,
+          "row": 1,
+          "column": 2,
+          "kind": "character-face",
+          "ref": "noah-weathered-patriarch",
+          "position": {
+            "x": 520,
+            "y": 102
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../characters/faces/noah-weathered-patriarch.png"
+        },
+        {
+          "slot": 2,
+          "slotIndex": 3,
+          "row": 2,
+          "column": 1,
+          "kind": "character-clothes",
+          "ref": "clothes-noah-weathered-patriarch",
+          "position": {
+            "x": 16,
+            "y": 779
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../characters/clothes/clothes-noah-weathered-patriarch.png"
+        },
+        {
+          "slot": 3,
+          "slotIndex": 4,
+          "row": 2,
+          "column": 2,
+          "kind": "character-face",
+          "ref": "naamah-protective-matriarch",
+          "position": {
+            "x": 520,
+            "y": 779
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../characters/faces/naamah-protective-matriarch.png"
+        },
+        {
+          "slot": 4,
+          "slotIndex": 5,
+          "row": 3,
+          "column": 1,
+          "kind": "character-clothes",
+          "ref": "clothes-naamah-matriarch",
+          "position": {
+            "x": 16,
+            "y": 1456
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../characters/clothes/clothes-naamah-matriarch.png"
+        },
+        {
+          "slot": 5,
+          "slotIndex": 6,
+          "row": 3,
+          "column": 2,
+          "kind": "place",
+          "ref": "place-08-the-valley-of-the-rainbow",
+          "position": {
+            "x": 520,
+            "y": 1456
+          },
+          "size": {
+            "w": 488,
+            "h": 488
+          },
+          "source": "../places/place-08-the-valley-of-the-rainbow.png"
+        }
+      ]
+    },
+    {
+      "id": "seg-14",
+      "title": "The Promise Carried Up",
+      "atlas": "seg-14-atlas-1024x2048.png",
+      "atlasPrompt": "seg-14-atlas-prompt.md",
+      "canvas": {
+        "width": 1024,
+        "height": 2048
+      },
+      "grid": {
+        "columns": 1,
+        "rows": 3,
+        "gutter": 16,
+        "background": "#0b0e15"
+      },
+      "startSeconds": 16.25,
+      "endSeconds": 17.5,
+      "references": 3,
+      "slotsFilled": 3,
+      "slots": [
+        {
+          "slot": 0,
+          "slotIndex": 1,
+          "row": 1,
+          "column": 1,
+          "kind": "hero",
+          "ref": "hero-01-precious-holy-spirit-dove",
+          "position": {
+            "x": 181,
+            "y": 16
+          },
+          "size": {
+            "w": 661,
+            "h": 661
+          },
+          "source": "../promotion-sheet/hero-01-precious-holy-spirit-dove.png"
+        },
+        {
+          "slot": 1,
+          "slotIndex": 2,
+          "row": 2,
+          "column": 1,
+          "kind": "hero",
+          "ref": "hero-06-the-rainbow-covenant",
+          "position": {
+            "x": 181,
+            "y": 693
+          },
+          "size": {
+            "w": 661,
+            "h": 661
+          },
+          "source": "../promotion-sheet/hero-06-the-rainbow-covenant.png"
+        },
+        {
+          "slot": 2,
+          "slotIndex": 3,
+          "row": 3,
+          "column": 1,
+          "kind": "place",
+          "ref": "place-08-the-valley-of-the-rainbow",
+          "position": {
+            "x": 181,
+            "y": 1370
+          },
+          "size": {
+            "w": 661,
+            "h": 661
+          },
+          "source": "../places/place-08-the-valley-of-the-rainbow.png"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "seg-05",
-   "title": "The Laughingstock",
-   "atlas": "seg-05-atlas-1024x2048.png",
-   "atlasPrompt": "seg-05-atlas-prompt.md",
-   "canvas": {
-    "width": 1024,
-    "height": 2048
-   },
-   "grid": {
-    "columns": 2,
-    "rows": 3,
-    "gutter": 16,
-    "background": "#0b0e15"
-   },
-   "startSeconds": 5.0,
-   "endSeconds": 6.25,
-   "references": 6,
-   "slotsFilled": 6,
-   "slots": [
-    {
-     "slot": 0,
-     "slotIndex": 1,
-     "row": 1,
-     "column": 1,
-     "kind": "hero",
-     "ref": "hero-02-the-ark-on-the-desert-ridge",
-     "position": {
-      "x": 16,
-      "y": 102
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png"
-    },
-    {
-     "slot": 1,
-     "slotIndex": 2,
-     "row": 1,
-     "column": 2,
-     "kind": "character-face",
-     "ref": "bala-mocking-townsman",
-     "position": {
-      "x": 520,
-      "y": 102
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../characters/faces/bala-mocking-townsman.png"
-    },
-    {
-     "slot": 2,
-     "slotIndex": 3,
-     "row": 2,
-     "column": 1,
-     "kind": "character-clothes",
-     "ref": "clothes-bala-townsman",
-     "position": {
-      "x": 16,
-      "y": 779
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../characters/clothes/clothes-bala-townsman.png"
-    },
-    {
-     "slot": 3,
-     "slotIndex": 4,
-     "row": 2,
-     "column": 2,
-     "kind": "character-face",
-     "ref": "eldad-jeering-townsman",
-     "position": {
-      "x": 520,
-      "y": 779
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../characters/faces/eldad-jeering-townsman.png"
-    },
-    {
-     "slot": 4,
-     "slotIndex": 5,
-     "row": 3,
-     "column": 1,
-     "kind": "character-clothes",
-     "ref": "clothes-eldad-townsmann",
-     "position": {
-      "x": 16,
-      "y": 1456
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../characters/clothes/clothes-eldad-townsmann.png"
-    },
-    {
-     "slot": 5,
-     "slotIndex": 6,
-     "row": 3,
-     "column": 2,
-     "kind": "place",
-     "ref": "place-03-the-distant-city-walls",
-     "position": {
-      "x": 520,
-      "y": 1456
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../places/place-03-the-distant-city-walls.png"
-    }
-   ]
-  },
-  {
-   "id": "seg-06",
-   "title": "A River of Mud",
-   "atlas": "seg-06-atlas-1024x2048.png",
-   "atlasPrompt": "seg-06-atlas-prompt.md",
-   "canvas": {
-    "width": 1024,
-    "height": 2048
-   },
-   "grid": {
-    "columns": 2,
-    "rows": 2,
-    "gutter": 16,
-    "background": "#0b0e15"
-   },
-   "startSeconds": 6.25,
-   "endSeconds": 7.5,
-   "references": 4,
-   "slotsFilled": 4,
-   "slots": [
-    {
-     "slot": 0,
-     "slotIndex": 1,
-     "row": 1,
-     "column": 1,
-     "kind": "hero",
-     "ref": "hero-01-precious-holy-spirit-dove",
-     "position": {
-      "x": 16,
-      "y": 272
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../promotion-sheet/hero-01-precious-holy-spirit-dove.png"
-    },
-    {
-     "slot": 1,
-     "slotIndex": 2,
-     "row": 1,
-     "column": 2,
-     "kind": "character-face",
-     "ref": "ham-restless-skeptic",
-     "position": {
-      "x": 520,
-      "y": 272
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../characters/faces/ham-restless-skeptic.png"
-    },
-    {
-     "slot": 2,
-     "slotIndex": 3,
-     "row": 2,
-     "column": 1,
-     "kind": "character-clothes",
-     "ref": "clothes-ham-restless-son",
-     "position": {
-      "x": 16,
-      "y": 1288
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../characters/clothes/clothes-ham-restless-son.png"
-    },
-    {
-     "slot": 3,
-     "slotIndex": 4,
-     "row": 2,
-     "column": 2,
-     "kind": "place",
-     "ref": "place-02-the-dried-riverbed-and-dry-wells",
-     "position": {
-      "x": 520,
-      "y": 1288
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../places/place-02-the-dried-riverbed-and-dry-wells.png"
-    }
-   ]
-  },
-  {
-   "id": "seg-07",
-   "title": "The Gathering at Dusk",
-   "atlas": "seg-07-atlas-1024x2048.png",
-   "atlasPrompt": "seg-07-atlas-prompt.md",
-   "canvas": {
-    "width": 1024,
-    "height": 2048
-   },
-   "grid": {
-    "columns": 2,
-    "rows": 3,
-    "gutter": 16,
-    "background": "#0b0e15"
-   },
-   "startSeconds": 7.5,
-   "endSeconds": 8.75,
-   "references": 5,
-   "slotsFilled": 5,
-   "slots": [
-    {
-     "slot": 0,
-     "slotIndex": 1,
-     "row": 1,
-     "column": 1,
-     "kind": "hero",
-     "ref": "hero-03-the-gathering-at-dusk",
-     "position": {
-      "x": 16,
-      "y": 102
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../promotion-sheet/hero-03-the-gathering-at-dusk.png"
-    },
-    {
-     "slot": 1,
-     "slotIndex": 2,
-     "row": 1,
-     "column": 2,
-     "kind": "hero",
-     "ref": "hero-02-the-ark-on-the-desert-ridge",
-     "position": {
-      "x": 520,
-      "y": 102
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png"
-    },
-    {
-     "slot": 2,
-     "slotIndex": 3,
-     "row": 2,
-     "column": 1,
-     "kind": "character-face",
-     "ref": "japheth-gentle-youngest",
-     "position": {
-      "x": 16,
-      "y": 779
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../characters/faces/japheth-gentle-youngest.png"
-    },
-    {
-     "slot": 3,
-     "slotIndex": 4,
-     "row": 2,
-     "column": 2,
-     "kind": "character-clothes",
-     "ref": "clothes-japheth-gentle-shepherd",
-     "position": {
-      "x": 520,
-      "y": 779
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../characters/clothes/clothes-japheth-gentle-shepherd.png"
-    },
-    {
-     "slot": 4,
-     "slotIndex": 5,
-     "row": 3,
-     "column": 1,
-     "kind": "place",
-     "ref": "place-04-the-boarding-plain-at-dusk",
-     "position": {
-      "x": 16,
-      "y": 1456
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../places/place-04-the-boarding-plain-at-dusk.png"
-    }
-   ]
-  },
-  {
-   "id": "seg-08",
-   "title": "The Sealing",
-   "atlas": "seg-08-atlas-1024x2048.png",
-   "atlasPrompt": "seg-08-atlas-prompt.md",
-   "canvas": {
-    "width": 1024,
-    "height": 2048
-   },
-   "grid": {
-    "columns": 2,
-    "rows": 2,
-    "gutter": 16,
-    "background": "#0b0e15"
-   },
-   "startSeconds": 8.75,
-   "endSeconds": 10.0,
-   "references": 4,
-   "slotsFilled": 4,
-   "slots": [
-    {
-     "slot": 0,
-     "slotIndex": 1,
-     "row": 1,
-     "column": 1,
-     "kind": "hero",
-     "ref": "hero-04b-the-deluge-v2",
-     "position": {
-      "x": 16,
-      "y": 272
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../promotion-sheet/hero-04b-the-deluge-v2.png"
-    },
-    {
-     "slot": 1,
-     "slotIndex": 2,
-     "row": 1,
-     "column": 2,
-     "kind": "character-face",
-     "ref": "noah-weathered-patriarch",
-     "position": {
-      "x": 520,
-      "y": 272
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../characters/faces/noah-weathered-patriarch.png"
-    },
-    {
-     "slot": 2,
-     "slotIndex": 3,
-     "row": 2,
-     "column": 1,
-     "kind": "character-clothes",
-     "ref": "clothes-noah-weathered-patriarch",
-     "position": {
-      "x": 16,
-      "y": 1288
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../characters/clothes/clothes-noah-weathered-patriarch.png"
-    },
-    {
-     "slot": 3,
-     "slotIndex": 4,
-     "row": 2,
-     "column": 2,
-     "kind": "place",
-     "ref": "place-06-the-open-waste-of-floodwaters",
-     "position": {
-      "x": 520,
-      "y": 1288
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../places/place-06-the-open-waste-of-floodwaters.png"
-    }
-   ]
-  },
-  {
-   "id": "seg-09",
-   "title": "Fountains of the Deep",
-   "atlas": "seg-09-atlas-1024x2048.png",
-   "atlasPrompt": "seg-09-atlas-prompt.md",
-   "canvas": {
-    "width": 1024,
-    "height": 2048
-   },
-   "grid": {
-    "columns": 1,
-    "rows": 2,
-    "gutter": 16,
-    "background": "#0b0e15"
-   },
-   "startSeconds": 10.0,
-   "endSeconds": 11.25,
-   "references": 2,
-   "slotsFilled": 2,
-   "slots": [
-    {
-     "slot": 0,
-     "slotIndex": 1,
-     "row": 1,
-     "column": 1,
-     "kind": "hero",
-     "ref": "hero-04b-the-deluge-v2",
-     "position": {
-      "x": 16,
-      "y": 20
-     },
-     "size": {
-      "w": 992,
-      "h": 992
-     },
-     "source": "../promotion-sheet/hero-04b-the-deluge-v2.png"
-    },
-    {
-     "slot": 1,
-     "slotIndex": 2,
-     "row": 2,
-     "column": 1,
-     "kind": "place",
-     "ref": "place-06-the-open-waste-of-floodwaters",
-     "position": {
-      "x": 16,
-      "y": 1036
-     },
-     "size": {
-      "w": 992,
-      "h": 992
-     },
-     "source": "../places/place-06-the-open-waste-of-floodwaters.png"
-    }
-   ]
-  },
-  {
-   "id": "seg-10",
-   "title": "The Spirit Over the Waters",
-   "atlas": "seg-10-atlas-1024x2048.png",
-   "atlasPrompt": "seg-10-atlas-prompt.md",
-   "canvas": {
-    "width": 1024,
-    "height": 2048
-   },
-   "grid": {
-    "columns": 1,
-    "rows": 3,
-    "gutter": 16,
-    "background": "#0b0e15"
-   },
-   "startSeconds": 11.25,
-   "endSeconds": 12.5,
-   "references": 3,
-   "slotsFilled": 3,
-   "slots": [
-    {
-     "slot": 0,
-     "slotIndex": 1,
-     "row": 1,
-     "column": 1,
-     "kind": "hero",
-     "ref": "hero-01-precious-holy-spirit-dove",
-     "position": {
-      "x": 181,
-      "y": 16
-     },
-     "size": {
-      "w": 661,
-      "h": 661
-     },
-     "source": "../promotion-sheet/hero-01-precious-holy-spirit-dove.png"
-    },
-    {
-     "slot": 1,
-     "slotIndex": 2,
-     "row": 2,
-     "column": 1,
-     "kind": "hero",
-     "ref": "hero-04b-the-deluge-v2",
-     "position": {
-      "x": 181,
-      "y": 693
-     },
-     "size": {
-      "w": 661,
-      "h": 661
-     },
-     "source": "../promotion-sheet/hero-04b-the-deluge-v2.png"
-    },
-    {
-     "slot": 2,
-     "slotIndex": 3,
-     "row": 3,
-     "column": 1,
-     "kind": "place",
-     "ref": "place-06-the-open-waste-of-floodwaters",
-     "position": {
-      "x": 181,
-      "y": 1370
-     },
-     "size": {
-      "w": 661,
-      "h": 661
-     },
-     "source": "../places/place-06-the-open-waste-of-floodwaters.png"
-    }
-   ]
-  },
-  {
-   "id": "seg-11",
-   "title": "The Olive Leaf",
-   "atlas": "seg-11-atlas-1024x2048.png",
-   "atlasPrompt": "seg-11-atlas-prompt.md",
-   "canvas": {
-    "width": 1024,
-    "height": 2048
-   },
-   "grid": {
-    "columns": 2,
-    "rows": 2,
-    "gutter": 16,
-    "background": "#0b0e15"
-   },
-   "startSeconds": 12.5,
-   "endSeconds": 13.75,
-   "references": 4,
-   "slotsFilled": 4,
-   "slots": [
-    {
-     "slot": 0,
-     "slotIndex": 1,
-     "row": 1,
-     "column": 1,
-     "kind": "hero",
-     "ref": "hero-05-the-dove-and-the-olive-leaf",
-     "position": {
-      "x": 16,
-      "y": 272
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../promotion-sheet/hero-05-the-dove-and-the-olive-leaf.png"
-    },
-    {
-     "slot": 1,
-     "slotIndex": 2,
-     "row": 1,
-     "column": 2,
-     "kind": "character-face",
-     "ref": "noah-weathered-patriarch",
-     "position": {
-      "x": 520,
-      "y": 272
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../characters/faces/noah-weathered-patriarch.png"
-    },
-    {
-     "slot": 2,
-     "slotIndex": 3,
-     "row": 2,
-     "column": 1,
-     "kind": "character-clothes",
-     "ref": "clothes-noah-weathered-patriarch",
-     "position": {
-      "x": 16,
-      "y": 1288
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../characters/clothes/clothes-noah-weathered-patriarch.png"
-    },
-    {
-     "slot": 3,
-     "slotIndex": 4,
-     "row": 2,
-     "column": 2,
-     "kind": "place",
-     "ref": "place-05-the-ark-interior-timber-hold",
-     "position": {
-      "x": 520,
-      "y": 1288
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../places/place-05-the-ark-interior-timber-hold.png"
-    }
-   ]
-  },
-  {
-   "id": "seg-12",
-   "title": "Rest on Ararat",
-   "atlas": "seg-12-atlas-1024x2048.png",
-   "atlasPrompt": "seg-12-atlas-prompt.md",
-   "canvas": {
-    "width": 1024,
-    "height": 2048
-   },
-   "grid": {
-    "columns": 1,
-    "rows": 2,
-    "gutter": 16,
-    "background": "#0b0e15"
-   },
-   "startSeconds": 13.75,
-   "endSeconds": 15.0,
-   "references": 2,
-   "slotsFilled": 2,
-   "slots": [
-    {
-     "slot": 0,
-     "slotIndex": 1,
-     "row": 1,
-     "column": 1,
-     "kind": "hero",
-     "ref": "hero-02-the-ark-on-the-desert-ridge",
-     "position": {
-      "x": 16,
-      "y": 20
-     },
-     "size": {
-      "w": 992,
-      "h": 992
-     },
-     "source": "../promotion-sheet/hero-02-the-ark-on-the-desert-ridge.png"
-    },
-    {
-     "slot": 1,
-     "slotIndex": 2,
-     "row": 2,
-     "column": 1,
-     "kind": "place",
-     "ref": "place-07-the-mountains-of-ararat",
-     "position": {
-      "x": 16,
-      "y": 1036
-     },
-     "size": {
-      "w": 992,
-      "h": 992
-     },
-     "source": "../places/place-07-the-mountains-of-ararat.png"
-    }
-   ]
-  },
-  {
-   "id": "seg-13",
-   "title": "The Covenant of the Rain",
-   "atlas": "seg-13-atlas-1024x2048.png",
-   "atlasPrompt": "seg-13-atlas-prompt.md",
-   "canvas": {
-    "width": 1024,
-    "height": 2048
-   },
-   "grid": {
-    "columns": 2,
-    "rows": 3,
-    "gutter": 16,
-    "background": "#0b0e15"
-   },
-   "startSeconds": 15.0,
-   "endSeconds": 16.25,
-   "references": 6,
-   "slotsFilled": 6,
-   "slots": [
-    {
-     "slot": 0,
-     "slotIndex": 1,
-     "row": 1,
-     "column": 1,
-     "kind": "hero",
-     "ref": "hero-06-the-rainbow-covenant",
-     "position": {
-      "x": 16,
-      "y": 102
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../promotion-sheet/hero-06-the-rainbow-covenant.png"
-    },
-    {
-     "slot": 1,
-     "slotIndex": 2,
-     "row": 1,
-     "column": 2,
-     "kind": "character-face",
-     "ref": "noah-weathered-patriarch",
-     "position": {
-      "x": 520,
-      "y": 102
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../characters/faces/noah-weathered-patriarch.png"
-    },
-    {
-     "slot": 2,
-     "slotIndex": 3,
-     "row": 2,
-     "column": 1,
-     "kind": "character-clothes",
-     "ref": "clothes-noah-weathered-patriarch",
-     "position": {
-      "x": 16,
-      "y": 779
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../characters/clothes/clothes-noah-weathered-patriarch.png"
-    },
-    {
-     "slot": 3,
-     "slotIndex": 4,
-     "row": 2,
-     "column": 2,
-     "kind": "character-face",
-     "ref": "naamah-protective-matriarch",
-     "position": {
-      "x": 520,
-      "y": 779
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../characters/faces/naamah-protective-matriarch.png"
-    },
-    {
-     "slot": 4,
-     "slotIndex": 5,
-     "row": 3,
-     "column": 1,
-     "kind": "character-clothes",
-     "ref": "clothes-naamah-matriarch",
-     "position": {
-      "x": 16,
-      "y": 1456
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../characters/clothes/clothes-naamah-matriarch.png"
-    },
-    {
-     "slot": 5,
-     "slotIndex": 6,
-     "row": 3,
-     "column": 2,
-     "kind": "place",
-     "ref": "place-08-the-valley-of-the-rainbow",
-     "position": {
-      "x": 520,
-      "y": 1456
-     },
-     "size": {
-      "w": 488,
-      "h": 488
-     },
-     "source": "../places/place-08-the-valley-of-the-rainbow.png"
-    }
-   ]
-  },
-  {
-   "id": "seg-14",
-   "title": "The Promise Carried Up",
-   "atlas": "seg-14-atlas-1024x2048.png",
-   "atlasPrompt": "seg-14-atlas-prompt.md",
-   "canvas": {
-    "width": 1024,
-    "height": 2048
-   },
-   "grid": {
-    "columns": 1,
-    "rows": 3,
-    "gutter": 16,
-    "background": "#0b0e15"
-   },
-   "startSeconds": 16.25,
-   "endSeconds": 17.5,
-   "references": 3,
-   "slotsFilled": 3,
-   "slots": [
-    {
-     "slot": 0,
-     "slotIndex": 1,
-     "row": 1,
-     "column": 1,
-     "kind": "hero",
-     "ref": "hero-01-precious-holy-spirit-dove",
-     "position": {
-      "x": 181,
-      "y": 16
-     },
-     "size": {
-      "w": 661,
-      "h": 661
-     },
-     "source": "../promotion-sheet/hero-01-precious-holy-spirit-dove.png"
-    },
-    {
-     "slot": 1,
-     "slotIndex": 2,
-     "row": 2,
-     "column": 1,
-     "kind": "hero",
-     "ref": "hero-06-the-rainbow-covenant",
-     "position": {
-      "x": 181,
-      "y": 693
-     },
-     "size": {
-      "w": 661,
-      "h": 661
-     },
-     "source": "../promotion-sheet/hero-06-the-rainbow-covenant.png"
-    },
-    {
-     "slot": 2,
-     "slotIndex": 3,
-     "row": 3,
-     "column": 1,
-     "kind": "place",
-     "ref": "place-08-the-valley-of-the-rainbow",
-     "position": {
-      "x": 181,
-      "y": 1370
-     },
-     "size": {
-      "w": 661,
-      "h": 661
-     },
-     "source": "../places/place-08-the-valley-of-the-rainbow.png"
-    }
-   ]
-  }
- ]
+  ]
 }

@@ -18,5 +18,5 @@ Follow the instructions in the user's message:
 
 Keep replies concise and deterministic.
 
-# extra
+# how to design a html
 Please use "responsive-html-design" skill to design the html
