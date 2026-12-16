@@ -27,8 +27,8 @@ function json(
  *
  * GET  /api/graph-control?project=<slug>
  *   -> { project, command, queued, lastAck }
- * POST /api/graph-control { project, action: "run" | "stop", source? }
- *   -> enqueue a control command
+ * POST /api/graph-control { project, action: "run" | "run_node" | "stop", source?, nodeId? }
+ *   -> enqueue a control command (nodeId required for run_node)
  * POST /api/graph-control { project, ack: { commandId, status, message? } }
  *   -> acknowledge a delivered command
  */
@@ -83,7 +83,8 @@ export default defineHandler(async (event) => {
       await enqueueGraphControl(
         project,
         body.action,
-        typeof body.source === "string" ? body.source : "api"
+        typeof body.source === "string" ? body.source : "api",
+        typeof body.nodeId === "string" ? body.nodeId : undefined
       )
     );
   } catch (error) {

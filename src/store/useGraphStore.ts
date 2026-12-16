@@ -36,6 +36,7 @@ import {
   pauseGraphRun,
   resumeGraphRun,
   startGraphRun,
+  startNodeRun,
   stopGraphRun,
 } from "../lib/graphRun";
 import { projectSlugForTitle } from "../lib/runtimeDb";
@@ -83,6 +84,7 @@ interface GraphStoreState {
   /** Sync canvas node/edge/run state from the durable backend state. */
   applyProcessingState: (state: GraphProcessingState) => void;
   runGraph: () => Promise<void>;
+  runNode: (nodeId: string) => Promise<void>;
   pauseGraph: () => void;
   resumeGraph: () => void;
   stopGraph: () => void;
@@ -442,6 +444,22 @@ export const useGraphStore = create<GraphStoreState>((set, get) => ({
     set({ lastError: null });
     try {
       const state = await startGraphRun(project, get().source);
+      if (get().projectId === project) get().applyProcessingState(state);
+    } catch (error) {
+      if (get().projectId === project) {
+        set({ lastError: (error as Error).message });
+      }
+    }
+  },
+
+  runNode: async (nodeId) => {
+    if (get().isRunning) return;
+    const project = get().projectId;
+    const target = nodeId.trim();
+    if (!project || !target) return;
+    set({ lastError: null });
+    try {
+      const state = await startNodeRun(project, get().source, target);
       if (get().projectId === project) get().applyProcessingState(state);
     } catch (error) {
       if (get().projectId === project) {

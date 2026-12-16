@@ -209,6 +209,33 @@ export default function EditorPage() {
               controller.signal
             );
           }
+        } else if (command.action === "run_node") {
+          if (store.isRunning) {
+            await acknowledgeGraphControl(
+              projectId,
+              command.id,
+              "done",
+              "Graph is already running.",
+              controller.signal
+            );
+          } else if (!command.nodeId) {
+            await acknowledgeGraphControl(
+              projectId,
+              command.id,
+              "error",
+              "No node id was provided.",
+              controller.signal
+            );
+          } else {
+            void store.runNode(command.nodeId);
+            await acknowledgeGraphControl(
+              projectId,
+              command.id,
+              "done",
+              `Node "${command.nodeId}" run started.`,
+              controller.signal
+            );
+          }
         } else {
           store.stopGraph();
           await acknowledgeGraphControl(

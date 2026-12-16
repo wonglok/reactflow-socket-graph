@@ -2,13 +2,15 @@ import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { JsonDbError, normalizeProjectSlug } from "./jsonDatabase";
 
-export type GraphControlAction = "run" | "stop";
+export type GraphControlAction = "run" | "run_node" | "stop";
 
 export interface GraphControlCommand {
   id: string;
   action: GraphControlAction;
   requestedAt: string;
   source?: string;
+  /** Target node id for `run_node` commands. */
+  nodeId?: string;
 }
 
 export interface GraphControlAck {
@@ -70,7 +72,9 @@ function emptyDocument(project: string): GraphControlDocument {
 }
 
 function sanitizeAction(value: unknown): GraphControlAction | null {
-  return value === "run" || value === "stop" ? value : null;
+  return value === "run" || value === "run_node" || value === "stop"
+    ? value
+    : null;
 }
 
 function sanitizeDocument(
@@ -102,6 +106,9 @@ function sanitizeDocument(
               : new Date().toISOString(),
           ...(typeof candidate.source === "string"
             ? { source: candidate.source.slice(0, 80) }
+            : {}),
+          ...(action === "run_node" && typeof candidate.nodeId === "string"
+            ? { nodeId: candidate.nodeId.slice(0, 200) }
             : {}),
         });
       }
@@ -177,12 +184,20 @@ export async function getGraphControlState(
 export async function enqueueGraphControl(
   rawProject: string,
   rawAction: unknown,
-  source = "api"
+  source = "api",
+  rawNodeId?: string
 ): Promise<GraphControlState> {
   const project = projectFor(rawProject);
   const action = sanitizeAction(rawAction);
   if (!action) {
-    throw new JsonDbError('Graph control action must be "run" or "stop".');
+    throw new JsonDbError(
+      'Graph control action must be "run", "run_node", or "stop".'
+    );
+  }
+  const nodeId =
+    typeof rawNodeId === "string" ? rawNodeId.trim().slice(0, 200) : "";
+  if (action === "run_node" && !nodeId) {
+    throw new JsonDbError('A "nodeId" is required for run_node.');
   }
   const document = await readDocument(project);
   document.commands = [
@@ -194,6 +209,7 @@ export async function enqueueGraphControl(
       action,
       requestedAt: new Date().toISOString(),
       source,
+      ...(action === "run_node" ? { nodeId } : {}),
     },
   ].slice(-MAX_COMMANDS);
   document.updatedAt = new Date().toISOString();

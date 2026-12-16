@@ -1,10 +1,12 @@
-export type GraphControlAction = "run" | "stop";
+export type GraphControlAction = "run" | "run_node" | "stop";
 
 export interface GraphControlCommand {
   id: string;
   action: GraphControlAction;
   requestedAt: string;
   source?: string;
+  /** Target node id for `run_node` commands. */
+  nodeId?: string;
 }
 
 export interface GraphControlAck {

@@ -846,6 +846,155 @@ export async function startGraphRun(
   return cloneState(state);
 }
 
+export interface StartNodeRunOptions {
+  source: string;
+  nodeId: string;
+  baseUrl?: string;
+}
+
+/**
+ * Run one node on its own. Upstream nodes are supplied from the saved
+ * processing state as completed outputs, while unrelated nodes are marked
+ * completed with empty outputs so the runtime skips them and executes only
+ * the requested node.
+ */
+export async function startNodeRun(
+  rawProject: string,
+  options: StartNodeRunOptions
+): Promise<GraphProcessingState> {
+  const project = requireProject(rawProject);
+  if (activeRuns.has(project)) {
+    await waitForAbortingRun(project);
+    if (activeRuns.has(project)) {
+      throw new JsonDbError("The graph is already running for this project.");
+    }
+  }
+  await waitForPendingCancellation(project);
+  if (activeRuns.has(project)) {
+    throw new JsonDbError("The graph is already running for this project.");
+  }
+
+  const source = typeof options.source === "string" ? options.source : "";
+  if (!source.trim()) {
+    throw new JsonDbError("The manifest is empty; nothing to run.");
+  }
+  const nodeId =
+    typeof options.nodeId === "string" ? options.nodeId.trim() : "";
+  if (!nodeId) {
+    throw new JsonDbError("A node id is required to run a specific node.");
+  }
+
+  let parsed;
+  try {
+    parsed = parseGraphSource(source);
+  } catch (error) {
+    throw new JsonDbError(
+      (error as Error).message || "Invalid manifest source."
+    );
+  }
+  const manifest = parsed.manifest;
+  if (!manifest.nodes.some((node) => node.id === nodeId)) {
+    throw new JsonDbError(`Node "${nodeId}" was not found in the manifest.`);
+  }
+
+  let plan;
+  try {
+    plan = dependencyResolver.resolve(manifest);
+  } catch (error) {
+    throw new JsonDbError(
+      (error as Error).message || "Invalid manifest source."
+    );
+  }
+
+  try {
+    await saveProjectSource(project, source, manifest.title);
+  } catch (error) {
+    console.warn(`[graph-run] Could not save manifest for "${project}":`, error);
+  }
+
+  const previous = await getGraphProcessingState(project);
+  const previousOutputs = previous.resume?.completedOutputs ?? {};
+  const completedOutputs: Record<string, SocketValues> = {};
+  const nodes: Record<string, GraphNodeProcessingState> = {};
+
+  for (const node of manifest.nodes) {
+    if (node.id === nodeId) {
+      nodes[node.id] = { status: "idle" };
+      continue;
+    }
+    const saved =
+      previousOutputs[node.id] ?? previous.nodes[node.id]?.lastOutputs;
+    const outputs: SocketValues =
+      saved && typeof saved === "object" && !Array.isArray(saved)
+        ? (saved as SocketValues)
+        : {};
+    completedOutputs[node.id] = outputs;
+    const previousNode = previous.nodes[node.id];
+    nodes[node.id] = previousNode ? { ...previousNode } : { status: "idle" };
+  }
+
+  for (const wire of plan.wiringByNode.get(nodeId) ?? []) {
+    const upstream = completedOutputs[wire.sourceNodeId];
+    if (!upstream || !(wire.sourceHandle in upstream)) {
+      throw new JsonDbError(
+        `Cannot run node "${nodeId}": upstream node "${wire.sourceNodeId}" has no saved output "${wire.sourceHandle}". Run the upstream node or the whole graph first.`
+      );
+    }
+  }
+
+  let initialMemory: RuntimeMemorySnapshot = previous.memory ?? emptyMemorySnapshot();
+  if (!previous.memory) {
+    try {
+      initialMemory = (await loadProjectRuntime(project)).memory;
+    } catch (error) {
+      console.warn(
+        `[graph-run] Runtime database unavailable for "${project}":`,
+        error
+      );
+    }
+  }
+
+  const now = new Date().toISOString();
+  const runId = randomUUID();
+  const state: GraphProcessingState = {
+    version: 1,
+    project,
+    runId,
+    status: "running",
+    startedAt: now,
+    finishedAt: null,
+    updatedAt: now,
+    waves: [[nodeId]],
+    nodes,
+    edges: Object.fromEntries(manifest.edges.map((edge) => [edge.id, false])),
+    guardrailEdges: [],
+    memory: initialMemory,
+    source,
+  };
+
+  const run = createActiveRun({
+    project,
+    runId,
+    state,
+    manifest,
+  });
+
+  activeRuns.set(project, run);
+  cachedStates.set(project, cloneState(state));
+  await flushPersist(run);
+  launchExecution(run, {
+    project,
+    manifest,
+    ...(options.baseUrl ? { baseUrl: options.baseUrl } : {}),
+    memory: initialMemory,
+    ...(Object.keys(completedOutputs).length > 0
+      ? { completedOutputs }
+      : {}),
+  });
+
+  return cloneState(state);
+}
+
 export async function pauseGraphRun(
   rawProject: string
 ): Promise<GraphProcessingState> {

@@ -4,6 +4,7 @@ import {
   pauseGraphRun,
   resumeGraphRun,
   startGraphRun,
+  startNodeRun,
   stopGraphRun,
 } from "../graphRun";
 import { JsonDbError, normalizeProjectSlug } from "../jsonDatabase";
@@ -48,6 +49,8 @@ function requestOrigin(event: {
  *   -> durable GraphProcessingState (running / success / error / stopped)
  * POST /api/graph-run { project, action: "run", source }
  *   -> start executing the manifest in the backend and persist state
+ * POST /api/graph-run { project, action: "run_node", source, nodeId }
+ *   -> execute one node using saved upstream outputs
  * POST /api/graph-run { project, action: "stop" }
  *   -> abort the backend run and cancel its generation/agent work
  */
@@ -109,7 +112,9 @@ export default defineHandler(async (event) => {
           ? "resume"
           : body.action === "run"
             ? "run"
-            : "";
+            : body.action === "run_node"
+              ? "run_node"
+              : "";
 
   try {
     if (action === "stop") {
@@ -125,9 +130,23 @@ export default defineHandler(async (event) => {
         })
       );
     }
+    if (action === "run_node") {
+      const source = typeof body.source === "string" ? body.source : "";
+      const nodeId = typeof body.nodeId === "string" ? body.nodeId : "";
+      return json(
+        await startNodeRun(rawProject, {
+          source,
+          nodeId,
+          baseUrl: requestOrigin(event),
+        })
+      );
+    }
     if (action !== "run") {
       return json(
-        { error: 'Provide "action": "run", "pause", "resume", or "stop".' },
+        {
+          error:
+            'Provide "action": "run", "run_node", "pause", "resume", or "stop".',
+        },
         400
       );
     }

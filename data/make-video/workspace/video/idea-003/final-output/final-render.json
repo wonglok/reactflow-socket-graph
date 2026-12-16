@@ -29,7 +29,6 @@
   "bytes": 7787321,
   "sources": {
     "segmentVideos": "./video/idea-003/build/segment-video/index.html",
-    "overlays": "./video/idea-003/build/overlays/index.html",
     "song": "./video/idea-003/build/lyrics/index.html"
   },
   "timeline": [

@@ -7,13 +7,15 @@ const PROJECT_PATTERN = /^[a-z0-9][a-z0-9_-]*$/i;
 const MODULE_DIR = path.dirname(fileURLToPath(import.meta.url));
 const MAX_COMMANDS = 20;
 
-export type GraphControlAction = "run" | "stop";
+export type GraphControlAction = "run" | "run_node" | "stop";
 
 interface GraphControlCommand {
   id: string;
   action: GraphControlAction;
   requestedAt: string;
   source?: string;
+  /** Target node id for `run_node` commands. */
+  nodeId?: string;
 }
 
 interface GraphControlDocument {
@@ -101,15 +103,24 @@ async function readDocument(project: string): Promise<GraphControlDocument> {
           ? parsed.updatedAt
           : new Date().toISOString(),
       commands: Array.isArray(parsed.commands)
-        ? parsed.commands.filter(
-            (item): item is GraphControlCommand =>
-              Boolean(
-                item &&
-                  typeof item === "object" &&
-                  typeof item.id === "string" &&
-                  (item.action === "run" || item.action === "stop")
-              )
-          )
+        ? parsed.commands
+            .filter(
+              (item): item is GraphControlCommand =>
+                Boolean(
+                  item &&
+                    typeof item === "object" &&
+                    typeof item.id === "string" &&
+                    (item.action === "run" ||
+                      item.action === "run_node" ||
+                      item.action === "stop")
+                )
+            )
+            .map((item) => ({
+              ...item,
+              ...(item.action === "run_node" && typeof item.nodeId === "string"
+                ? { nodeId: item.nodeId.slice(0, 200) }
+                : {}),
+            }))
         : [],
       ...(parsed.lastAck && typeof parsed.lastAck === "object"
         ? { lastAck: parsed.lastAck }
@@ -133,15 +144,21 @@ async function writeDocument(document: GraphControlDocument): Promise<void> {
   await rename(temp, file);
 }
 
-/** Queue a run/stop command that the open editor polls and executes. */
+/** Queue a run/run_node/stop command that the open editor polls and executes. */
 export async function enqueueGraphControl(
   rawProject: string,
   action: GraphControlAction,
-  source = "manifest-agent"
+  source = "manifest-agent",
+  rawNodeId?: string
 ): Promise<GraphControlCommand> {
   const project = normalizeProjectSlug(rawProject);
   if (!project) {
     throw new Error("A valid project id is required.");
+  }
+  const nodeId =
+    typeof rawNodeId === "string" ? rawNodeId.trim().slice(0, 200) : "";
+  if (action === "run_node" && !nodeId) {
+    throw new Error("A nodeId is required to run a specific node.");
   }
   const document = await readDocument(project);
   const command: GraphControlCommand = {
@@ -151,6 +168,7 @@ export async function enqueueGraphControl(
     action,
     requestedAt: new Date().toISOString(),
     source,
+    ...(action === "run_node" ? { nodeId } : {}),
   };
   document.commands = [...document.commands, command].slice(-MAX_COMMANDS);
   document.updatedAt = command.requestedAt;

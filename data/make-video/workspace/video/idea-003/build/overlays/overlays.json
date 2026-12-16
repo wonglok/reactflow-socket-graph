@@ -36,8 +36,7 @@
  },
  "sources": {
   "segmentPlan": "./video/idea-003/build/segment-plan/segment-plan.json",
-  "lyrics": "./video/idea-003/build/lyrics/lyrics.json",
-  "index": "./video/idea-003/build/overlays/index.html"
+  "lyrics": "./video/idea-003/build/lyrics/lyrics.json"
  },
  "plate": {
   "width": 576,
