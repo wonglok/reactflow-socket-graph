@@ -52,7 +52,20 @@ export default defineHandler(async (event) => {
   const method = event.req.method.toUpperCase();
 
   if (method === "GET") {
-    return getAgentStatus(requestOrigin(event));
+    try {
+      return await getAgentStatus(requestOrigin(event));
+    } catch (error) {
+      return json(
+        {
+          configured: false,
+          backend: "eve",
+          error:
+            (error as Error)?.message ||
+            "Could not check the eve agent server.",
+        },
+        502
+      );
+    }
   }
 
   if (method !== "POST") {

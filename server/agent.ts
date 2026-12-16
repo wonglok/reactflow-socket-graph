@@ -464,8 +464,14 @@ export async function getAgentStatus(baseUrl?: string): Promise<AgentStatus> {
 
   const checks = await Promise.allSettled(
     names.map(async (name) => {
-      const client = new Client({ baseUrl: `${origin}/eve/${name}` });
-      return client.health();
+      try {
+        const client = new Client({ baseUrl: `${origin}/eve/${name}` });
+        return await client.health();
+      } catch (error) {
+        throw new Error(
+          (error as Error)?.message || `Health check failed for "${name}".`
+        );
+      }
     })
   );
 

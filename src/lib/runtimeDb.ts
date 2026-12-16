@@ -1,4 +1,5 @@
 import type { RuntimeMemorySnapshot } from "../types/graph";
+import { safeFetch } from "./safeFetch";
 
 export interface RuntimeRunNode {
   id: string;
@@ -83,7 +84,7 @@ export async function loadProjectRuntime(
   project: string,
   signal?: AbortSignal
 ): Promise<StoredRuntime> {
-  const response = await fetch(
+  const response = await safeFetch(
     `/api/runtime?project=${encodeURIComponent(project)}`,
     { signal, cache: "no-store" }
   );
@@ -116,7 +117,7 @@ export async function updateProjectMetadata(
   },
   signal?: AbortSignal
 ): Promise<void> {
-  const response = await fetch("/api/projects", {
+  const response = await safeFetch("/api/projects", {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ project, ...input }),
@@ -130,7 +131,7 @@ export async function trashProject(
   project: string,
   signal?: AbortSignal
 ): Promise<{ project: string; trashedTo: string }> {
-  const response = await fetch(
+  const response = await safeFetch(
     `/api/projects?project=${encodeURIComponent(project)}`,
     { method: "DELETE", signal }
   );
@@ -145,7 +146,7 @@ export async function saveProjectSource(
   title: string | null | undefined,
   signal?: AbortSignal
 ): Promise<void> {
-  const response = await fetch("/api/projects", {
+  const response = await safeFetch("/api/projects", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -161,7 +162,7 @@ export async function saveProjectSource(
 export async function listProjects(
   signal?: AbortSignal
 ): Promise<ProjectSummary[]> {
-  const response = await fetch("/api/projects", {
+  const response = await safeFetch("/api/projects", {
     signal,
     cache: "no-store",
   });
@@ -173,7 +174,7 @@ export async function saveProjectRuntime(
   project: string,
   request: { memory: RuntimeMemorySnapshot; run?: RuntimeRunRecord }
 ): Promise<void> {
-  const response = await fetch("/api/runtime", {
+  const response = await safeFetch("/api/runtime", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ project, ...request }),

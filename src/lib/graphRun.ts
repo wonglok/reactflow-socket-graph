@@ -1,4 +1,5 @@
 import type { GraphProcessingState } from "../types/graph";
+import { safeFetch } from "./safeFetch";
 
 async function readJson<T>(response: Response): Promise<T> {
   const payload = (await response.json().catch(() => ({}))) as {
@@ -16,7 +17,7 @@ export async function getGraphProcessingState(
   project: string,
   signal?: AbortSignal
 ): Promise<GraphProcessingState> {
-  const response = await fetch(
+  const response = await safeFetch(
     `/api/graph-run?project=${encodeURIComponent(project)}`,
     { signal, cache: "no-store" }
   );
@@ -28,7 +29,7 @@ export async function startGraphRun(
   source: string,
   signal?: AbortSignal
 ): Promise<GraphProcessingState> {
-  const response = await fetch("/api/graph-run", {
+  const response = await safeFetch("/api/graph-run", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ project, action: "run", source }),
@@ -44,7 +45,7 @@ export async function startNodeRun(
   signal?: AbortSignal,
   cascade = false
 ): Promise<GraphProcessingState> {
-  const response = await fetch("/api/graph-run", {
+  const response = await safeFetch("/api/graph-run", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -63,7 +64,7 @@ export async function stopGraphRun(
   project: string,
   signal?: AbortSignal
 ): Promise<GraphProcessingState> {
-  const response = await fetch("/api/graph-run", {
+  const response = await safeFetch("/api/graph-run", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ project, action: "stop" }),
@@ -76,7 +77,7 @@ export async function pauseGraphRun(
   project: string,
   signal?: AbortSignal
 ): Promise<GraphProcessingState> {
-  const response = await fetch("/api/graph-run", {
+  const response = await safeFetch("/api/graph-run", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ project, action: "pause" }),
@@ -89,7 +90,7 @@ export async function resumeGraphRun(
   project: string,
   signal?: AbortSignal
 ): Promise<GraphProcessingState> {
-  const response = await fetch("/api/graph-run", {
+  const response = await safeFetch("/api/graph-run", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ project, action: "resume" }),

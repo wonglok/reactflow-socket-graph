@@ -3,6 +3,7 @@ import { readlink } from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
 import { loadProjectRuntime, normalizeProjectSlug } from "./jsonDatabase";
+import { safeFetch } from "./safeFetch";
 
 const execFileAsync = promisify(execFile);
 
@@ -165,7 +166,7 @@ class McpClient {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
-      const response = await fetch(this.url, {
+      const response = await safeFetch(this.url, {
         method: "POST",
         headers: this.headers(),
         body: JSON.stringify({
@@ -179,6 +180,14 @@ class McpClient {
       const session = response.headers.get("mcp-session-id");
       if (session) this.sessionId = session;
       return await parseMcpResponse(response, id);
+    } catch (error) {
+      const message =
+        error instanceof Error && error.message
+          ? error.message
+          : String(error ?? "MCP request failed");
+      throw new Error(`MCP request "${method}" failed: ${message}`, {
+        cause: error,
+      });
     } finally {
       clearTimeout(timer);
     }

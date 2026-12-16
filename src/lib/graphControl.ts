@@ -1,3 +1,5 @@
+import { safeFetch } from "./safeFetch";
+
 export type GraphControlAction = "run" | "run_node" | "stop";
 
 export interface GraphControlCommand {
@@ -40,7 +42,7 @@ export async function getGraphControlState(
   project: string,
   signal?: AbortSignal
 ): Promise<GraphControlState> {
-  const response = await fetch(
+  const response = await safeFetch(
     `/api/graph-control?project=${encodeURIComponent(project)}`,
     { signal, cache: "no-store" }
   );
@@ -54,7 +56,7 @@ export async function acknowledgeGraphControl(
   message?: string,
   signal?: AbortSignal
 ): Promise<GraphControlState> {
-  const response = await fetch("/api/graph-control", {
+  const response = await safeFetch("/api/graph-control", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -71,7 +73,7 @@ export async function cancelGraphTasks(
   project: string,
   signal?: AbortSignal
 ): Promise<{ ok: boolean; project: string }> {
-  const response = await fetch("/api/graph-cancel", {
+  const response = await safeFetch("/api/graph-cancel", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ project }),

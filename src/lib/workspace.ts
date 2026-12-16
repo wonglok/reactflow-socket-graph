@@ -1,3 +1,5 @@
+import { safeFetch } from "./safeFetch";
+
 export interface WorkspaceFile {
   path: string;
   size: number;
@@ -32,7 +34,7 @@ export async function listWorkspace(
   project: string,
   signal?: AbortSignal
 ): Promise<WorkspaceListing> {
-  const response = await fetch(
+  const response = await safeFetch(
     `/api/workspace?project=${encodeURIComponent(project)}`,
     { signal, cache: "no-store" }
   );
@@ -52,7 +54,7 @@ export async function uploadWorkspaceEntries(
     form.append("files", entry.file, entry.file.name);
   }
 
-  const response = await fetch("/api/workspace", {
+  const response = await safeFetch("/api/workspace", {
     method: "POST",
     body: form,
     signal,
@@ -69,7 +71,7 @@ export async function uploadWorkspaceZip(
   form.set("project", project);
   form.append("zip", file, file.name);
 
-  const response = await fetch("/api/workspace", {
+  const response = await safeFetch("/api/workspace", {
     method: "POST",
     body: form,
     signal,
@@ -84,7 +86,7 @@ export async function deleteWorkspaceFile(
   filePath: string,
   signal?: AbortSignal
 ): Promise<WorkspaceListing> {
-  const response = await fetch(
+  const response = await safeFetch(
     `/api/workspace?project=${encodeURIComponent(
       project
     )}&path=${encodeURIComponent(filePath)}`,
@@ -97,7 +99,7 @@ export async function openWorkspaceFolder(
   project: string,
   signal?: AbortSignal
 ): Promise<{ project: string; directory: string; command: string }> {
-  const response = await fetch("/api/workspace-open", {
+  const response = await safeFetch("/api/workspace-open", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ project }),
@@ -115,7 +117,7 @@ async function postWorkspaceAction<T>(
   body: Record<string, unknown>,
   signal?: AbortSignal
 ): Promise<T> {
-  const response = await fetch("/api/workspace", {
+  const response = await safeFetch("/api/workspace", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),

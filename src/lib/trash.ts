@@ -1,3 +1,5 @@
+import { safeFetch } from "./safeFetch";
+
 export interface TrashItem {
   /** Trash folder name, e.g. "lead-scoring-flow-2026-12-15T23-36-22-184Z". */
   id: string;
@@ -87,7 +89,7 @@ function normalizeFailures(value: unknown): TrashActionFailure[] {
 }
 
 export async function listTrash(signal?: AbortSignal): Promise<TrashItem[]> {
-  const response = await fetch("/api/trash", {
+  const response = await safeFetch("/api/trash", {
     signal,
     cache: "no-store",
   });
@@ -103,7 +105,7 @@ async function postTrashAction(
   ids: string[],
   signal?: AbortSignal
 ): Promise<TrashActionResult> {
-  const response = await fetch("/api/trash", {
+  const response = await safeFetch("/api/trash", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ action, ids }),
