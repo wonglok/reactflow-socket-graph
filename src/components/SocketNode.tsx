@@ -151,7 +151,6 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
       </div>
 
       <div className="flex justify-between py-2">
-
         <div className="flex gap-1.5 px-2">
         </div>
         <div className="flex gap-1.5 px-2">
