@@ -1,11 +1,9 @@
 import React, { useEffect, useRef } from "react";
 import { Handle, Position, type NodeProps } from "@xyflow/react";
 import { MessageSquare, Play, Volume2, Zap } from "lucide-react";
-import type { GraphNode, SocketDefinition } from "../types/graph";
+import type { GraphNode } from "../types/graph";
 import { useGraphStore } from "../store/useGraphStore";
 import { useNodeChatStore } from "../store/useNodeChatStore";
-import { resolveConfigForNode } from "../engine/configResolver";
-import { TextNodeEditor } from "./TextNodeEditor";
 
 const KIND_STYLES: Record<string, { dot: string; badge: string }> = {
   string: {
@@ -30,22 +28,13 @@ const KIND_STYLES: Record<string, { dot: string; badge: string }> = {
   },
 };
 
-function defaultText(inputs: SocketDefinition[]) {
-  const refs = inputs.map((socket) => `@input.${socket.id}`).join(" ");
-  return refs ? `${refs} -> @output` : "@output";
-}
-
 export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
-  const updateNodeLogic = useGraphStore((state) => state.updateNodeLogic);
-  const nodes = useGraphStore((state) => state.nodes);
-  const globalConfig = useGraphStore((state) => state.globalConfig);
   const runGraph = useGraphStore((state) => state.runGraph);
   const runNode = useGraphStore((state) => state.runNode);
   const runNodeCascade = useGraphStore((state) => state.runNodeCascade);
   const isRunning = useGraphStore((state) => state.isRunning);
   const openNodeChat = useNodeChatStore((state) => state.openNodeChat);
 
-  const text = data.text ?? "";
   const isStart = data.handlerType === "start";
   const isEnd = data.handlerType === "end";
   const ended = isEnd && data.status === "success";
@@ -122,14 +111,6 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
     };
   }, [displayedStreamText, data.status]);
 
-  const nodeSuggestions = nodes
-    .filter((node) => node.id !== id)
-    .map((node) => ({
-      id: node.id,
-      label: node.data.label,
-      handlerType: node.data.handlerType,
-    }));
-
   const statusRing =
     data.status === "running"
       ? "border-sky-400 shadow-[0_0_0_3px_rgba(14,165,233,0.16)]"
@@ -169,7 +150,7 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
         </div>
       </div>
 
-      <div className="flex justify-between pt-2">
+      <div className="flex justify-between py-2">
 
         <div className="flex gap-1.5 px-2">
         </div>
@@ -221,8 +202,8 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
 
 
 
-      {/* Editable text body, or a run control for start/end nodes */}
-      {isStart || isEnd ? (
+      {/* Run control for start/end nodes */}
+      {(isStart || isEnd) && (
         <div className="px-3.5 py-3">
           <p className="text-[11px] leading-relaxed text-slate-500">
             {isStart
@@ -261,19 +242,6 @@ export function SocketNode({ id, data, selected }: NodeProps<GraphNode>) {
             </div>
           )}
         </div>
-      ) : (
-        <TextNodeEditor
-          value={text}
-          onChange={(next) => updateNodeLogic(id, next)}
-          inputs={data.inputs}
-          nodes={nodeSuggestions}
-          config={resolveConfigForNode(
-            globalConfig,
-            nodes.map((node) => node.id),
-            id
-          )}
-          placeholder={defaultText(data.inputs)}
-        />
       )}
 
 
