@@ -269,14 +269,30 @@ function FolderTreeBranch({
 function ExplorerModal({
   title,
   onClose,
+  onConfirm,
   children,
   footer,
 }: {
   title: string;
   onClose: () => void;
+  onConfirm?: () => void;
   children: React.ReactNode;
   footer?: React.ReactNode;
 }) {
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+      } else if (event.key === "Enter" && onConfirm) {
+        event.preventDefault();
+        onConfirm();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onClose, onConfirm]);
+
   return createPortal(
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/40 p-4"
@@ -339,6 +355,7 @@ export function WorkspacePanel({ projectId, onClose }: WorkspacePanelProps) {
   });
   const [newFolderOpen, setNewFolderOpen] = useState(false);
   const [newFolderName, setNewFolderName] = useState("");
+  const [deleteTargets, setDeleteTargets] = useState<string[] | null>(null);
   const [modalError, setModalError] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -519,19 +536,18 @@ export function WorkspacePanel({ projectId, onClose }: WorkspacePanelProps) {
     setSelectedPaths(allSelected ? [] : visiblePaths);
   };
 
-  const removePaths = async (paths: string[]) => {
+  const openDelete = (paths: string[]) => {
     if (busy || paths.length === 0) return;
-    if (
-      !window.confirm(
-        `Delete ${paths.length} selected item${
-          paths.length === 1 ? "" : "s"
-        } from the workspace?`
-      )
-    ) {
-      return;
-    }
+    setModalError(null);
+    setDeleteTargets(paths);
+  };
+
+  const confirmDelete = async () => {
+    const paths = deleteTargets;
+    if (busy || !paths || paths.length === 0) return;
 
     setBusy(true);
+    setModalError(null);
     setError(null);
     setNotice(null);
     try {
@@ -550,11 +566,12 @@ export function WorkspacePanel({ projectId, onClose }: WorkspacePanelProps) {
       applyListing(listing);
       setCurrentFolder(nextFolder);
       setSelectedPaths([]);
+      setDeleteTargets(null);
       setNotice(
         `Deleted ${paths.length} item${paths.length === 1 ? "" : "s"}.`
       );
     } catch (err) {
-      setError((err as Error).message);
+      setModalError((err as Error).message);
     } finally {
       setBusy(false);
     }
@@ -853,7 +870,11 @@ export function WorkspacePanel({ projectId, onClose }: WorkspacePanelProps) {
           }}
         />
 
-        {busy && !transferMode && !renameOpen && !newFolderOpen && (
+        {busy &&
+          !transferMode &&
+          !renameOpen &&
+          !newFolderOpen &&
+          !deleteTargets && (
           <div className="mt-1.5 flex items-center gap-1.5 text-[10px] text-slate-500">
             <Loader2 className="h-3 w-3 animate-spin" />
             Working...
@@ -1021,7 +1042,7 @@ export function WorkspacePanel({ projectId, onClose }: WorkspacePanelProps) {
                     type="button"
                     title="Delete selected items"
                     disabled={busy}
-                    onClick={() => void removePaths(selectedPaths)}
+                    onClick={() => openDelete(selectedPaths)}
                     className="flex items-center gap-0.5 rounded border border-rose-200 bg-white px-1.5 py-0.5 font-medium text-rose-600 transition hover:bg-rose-50 disabled:opacity-40"
                   >
                     <Trash2 className="h-2.5 w-2.5" />
@@ -1091,7 +1112,7 @@ export function WorkspacePanel({ projectId, onClose }: WorkspacePanelProps) {
                     <button
                       type="button"
                       title="Delete folder"
-                      onClick={() => void removePaths([folder.path])}
+                      onClick={() => openDelete([folder.path])}
                       disabled={busy}
                       className="rounded p-1 text-slate-400 opacity-0 transition group-hover:opacity-100 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-40"
                     >
@@ -1139,7 +1160,7 @@ export function WorkspacePanel({ projectId, onClose }: WorkspacePanelProps) {
                     <button
                       type="button"
                       title="Delete file"
-                      onClick={() => void removePaths([file.path])}
+                      onClick={() => openDelete([file.path])}
                       disabled={busy}
                       className="rounded p-1 text-slate-400 opacity-0 transition group-hover:opacity-100 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-40"
                     >
@@ -1421,6 +1442,72 @@ export function WorkspacePanel({ projectId, onClose }: WorkspacePanelProps) {
               className={`mt-1 ${inputClass}`}
             />
           </label>
+          {modalError && (
+            <div className="mt-2 rounded-md border border-rose-200 bg-rose-50 px-2 py-1 text-[10px] text-rose-700">
+              {modalError}
+            </div>
+          )}
+        </ExplorerModal>
+      )}
+
+      {deleteTargets && (
+        <ExplorerModal
+          title={`Delete ${deleteTargets.length} item${
+            deleteTargets.length === 1 ? "" : "s"
+          }`}
+          onClose={() => {
+            if (!busy) {
+              setDeleteTargets(null);
+              setModalError(null);
+            }
+          }}
+          onConfirm={() => void confirmDelete()}
+          footer={
+            <>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => {
+                  setDeleteTargets(null);
+                  setModalError(null);
+                }}
+                className="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-[10px] font-medium text-slate-600 transition hover:bg-slate-50 disabled:opacity-40"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => void confirmDelete()}
+                className="flex items-center gap-1 rounded-md bg-rose-600 px-2.5 py-1 text-[10px] font-semibold text-white transition hover:bg-rose-500 disabled:opacity-40"
+              >
+                {busy && <Loader2 className="h-3 w-3 animate-spin" />}
+                Delete
+              </button>
+            </>
+          }
+        >
+          <p className="text-[11px] leading-5 text-slate-600">
+            Delete {deleteTargets.length === 1 ? "this item" : "these items"}{" "}
+            from the workspace? This cannot be undone.
+          </p>
+          <div className="mt-2 max-h-32 overflow-auto rounded-md border border-slate-200 bg-slate-50 px-2 py-1.5">
+            {deleteTargets.map((path) => (
+              <div
+                key={path}
+                className="flex items-center gap-1 py-0.5 font-mono text-[10px] text-slate-600"
+              >
+                {folderSet.has(path) ? (
+                  <Folder className="h-3 w-3 shrink-0 text-amber-500" />
+                ) : (
+                  <FileText className="h-3 w-3 shrink-0 text-slate-400" />
+                )}
+                <span className="truncate" title={path}>
+                  {path}
+                </span>
+              </div>
+            ))}
+          </div>
           {modalError && (
             <div className="mt-2 rounded-md border border-rose-200 bg-rose-50 px-2 py-1 text-[10px] text-rose-700">
               {modalError}
