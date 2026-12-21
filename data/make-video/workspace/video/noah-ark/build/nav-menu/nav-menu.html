@@ -1,0 +1,468 @@
+<!-- ============================================================================
+  nav-menu.html — portable shared navigation + live progress panel
+  Asset    : noah-ark-nav-menu-v2   (drop-in, framework-free, no build step)
+  Base URL : /data/make-video/workspace/video/noah-ark
+  Links    : /data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.json
+  Styles   : /data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.css
+  Progress : /data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu-progress.json
+
+  HOW TO EMBED (host page <head>):
+    <link rel="stylesheet"
+          href="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.css">
+  …and paste everything below inside <body>, before your <main id="main">.
+  The markup carries the absolute base in data-nav-base, so every href,
+  stylesheet reference and progress URL stays absolute — never relative, never ../.
+  Exactly one nav entry keeps aria-current="page"; the script below re-syncs it to
+  the hosting page path, so a page can also self-host the default (Overview).
+  ========================================================================== -->
+<div
+  class="site-nav-wrap"
+  data-nav-base="/data/make-video/workspace/video/noah-ark"
+  data-nav-slug="noah-ark-nav-menu-v2"
+  data-nav-version="2.0.0"
+  data-nav-manifest="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.json"
+>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="nav-shell site-header__inner">
+      <a
+        class="site-brand"
+        href="/data/make-video/workspace/video/noah-ark/build/index.html"
+        data-nav-path="build/index.html"
+        data-nav-brand="true"
+      >
+        <span class="site-brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M3.4 14.2a8.6 8.6 0 0 1 17.2 0" />
+            <path d="M7 14.2a5 5 0 0 1 10 0" />
+            <path d="M2.4 17.8c1.6 0 2.4 1.3 4 1.3s1.6-1.3 4-1.3 1.6 1.3 4 1.3 1.6-1.3 4-1.3" />
+          </svg>
+        </span>
+        <span class="site-brand__text">
+          <span class="site-brand__eyebrow">Story build</span>
+          <span class="site-brand__title">The Covenant of the Rain</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Build sections">
+        <ul class="site-nav__list">
+          <li class="site-nav__item">
+            <a
+              class="site-nav__link"
+              href="/data/make-video/workspace/video/noah-ark/build/index.html"
+              data-nav-path="build/index.html"
+              data-slug="overview"
+              data-nav-section="overview"
+              aria-current="page"
+            >
+              <span class="site-nav__step" aria-hidden="true">01</span>
+              <span class="site-nav__label">Overview</span>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a
+              class="site-nav__link"
+              href="/data/make-video/workspace/video/noah-ark/build/characters/faces/index.html"
+              data-nav-path="build/characters/faces/index.html"
+              data-slug="characters"
+              data-nav-section="characters"
+            >
+              <span class="site-nav__step" aria-hidden="true">02</span>
+              <span class="site-nav__label">Characters</span>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a
+              class="site-nav__link"
+              href="/data/make-video/workspace/video/noah-ark/build/places/index.html"
+              data-nav-path="build/places/index.html"
+              data-slug="places"
+              data-nav-section="places"
+            >
+              <span class="site-nav__step" aria-hidden="true">03</span>
+              <span class="site-nav__label">Places</span>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a
+              class="site-nav__link"
+              href="/data/make-video/workspace/video/noah-ark/build/segment-plan/index.html"
+              data-nav-path="build/segment-plan/index.html"
+              data-slug="segment-plan"
+              data-nav-section="segment-plan"
+            >
+              <span class="site-nav__step" aria-hidden="true">04</span>
+              <span class="site-nav__label">Segment Plan</span>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a
+              class="site-nav__link"
+              href="/data/make-video/workspace/video/noah-ark/build/segment-image/index.html"
+              data-nav-path="build/segment-image/index.html"
+              data-slug="segment-image"
+              data-nav-section="segment-image"
+            >
+              <span class="site-nav__step" aria-hidden="true">05</span>
+              <span class="site-nav__label">Segment Images</span>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a
+              class="site-nav__link"
+              href="/data/make-video/workspace/video/noah-ark/build/segment-video/index.html"
+              data-nav-path="build/segment-video/index.html"
+              data-slug="segment-video"
+              data-nav-section="segment-video"
+            >
+              <span class="site-nav__step" aria-hidden="true">06</span>
+              <span class="site-nav__label">Segment Videos</span>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a
+              class="site-nav__link"
+              href="/data/make-video/workspace/video/noah-ark/final-output/index.html"
+              data-nav-path="final-output/index.html"
+              data-slug="final-output"
+              data-nav-section="final-output"
+            >
+              <span class="site-nav__step" aria-hidden="true">07</span>
+              <span class="site-nav__label">Final Output</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Shared progress panel: 1 total bar (finished stages / total stages) + 1 live
+       row per currently active node. Data comes from a static JSON file fetched
+       with a plain HTTP GET and re-requested on a short polling interval. -->
+  <section
+    class="site-progress"
+    role="region"
+    aria-label="Build progress"
+    data-progress-src="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu-progress.json"
+    data-progress-poll="5000"
+    data-progress-state="pending"
+  >
+    <div class="nav-shell site-progress__inner">
+      <div class="site-progress__total">
+        <p class="site-progress__total-label">
+          <span>Total progress</span>
+          <span class="site-progress__total-value" data-progress-total-value>0 / 7 stages · 0%</span>
+        </p>
+        <div
+          class="site-progress__track"
+          data-progress-total
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-valuetext="0 of 7 stages complete · 0%"
+          aria-label="Total build progress"
+        >
+          <span class="site-progress__fill" data-progress-total-fill></span>
+        </div>
+      </div>
+
+      <div class="site-progress__active">
+        <p class="site-progress__active-label">
+          <span>Active nodes</span>
+          <span class="site-progress__count" data-progress-active-count>0</span>
+        </p>
+        <ul class="site-progress__nodes" data-progress-nodes aria-label="Currently active build nodes">
+          <li class="site-progress__node site-progress__node--empty">No nodes running yet</li>
+        </ul>
+      </div>
+
+      <p class="site-progress__status" data-progress-status role="status" aria-live="polite">
+        Waiting for the first progress update…
+      </p>
+    </div>
+  </section>
+</div>
+
+<script>
+  /* Navigation: keep every href absolute against data-nav-base and mark the
+     hosting page with aria-current="page". */
+  (function () {
+    var wraps = document.querySelectorAll(".site-nav-wrap[data-nav-base]");
+    if (!wraps.length) return;
+
+    function normalize(path) {
+      var value = String(path || "").replace(/\/index\.html?$/i, "/");
+      if (value.length > 1) value = value.replace(/\/+$/, "");
+      return value === "" ? "/" : value;
+    }
+
+    for (var w = 0; w < wraps.length; w++) {
+      (function (wrap) {
+        if (wrap.getAttribute("data-nav-ready") === "true") return;
+        wrap.setAttribute("data-nav-ready", "true");
+
+        var base = wrap.getAttribute("data-nav-base") || "";
+        if (base && base !== "/" && base.slice(-1) !== "/") base += "/";
+
+        var links = wrap.querySelectorAll("a[data-nav-path]");
+        var here = normalize(window.location.pathname);
+        var matched = null;
+
+        for (var i = 0; i < links.length; i++) {
+          var link = links[i];
+          var rel = link.getAttribute("data-nav-path");
+          var absolute = base + rel;
+          link.setAttribute("href", absolute);
+          if (link.hasAttribute("data-nav-brand")) continue;
+          try {
+            var target = normalize(new URL(absolute, window.location.href).pathname);
+            if (target === here) matched = link;
+          } catch (error) {
+            /* keep the server-rendered href */
+          }
+        }
+
+        if (!matched) return; /* no match: keep the server-rendered aria-current */
+        var marks = wrap.querySelectorAll("[aria-current='page']");
+        for (var j = 0; j < marks.length; j++) marks[j].removeAttribute("aria-current");
+        matched.setAttribute("aria-current", "page");
+      })(wraps[w]);
+    }
+  })();
+</script>
+
+<script>
+  /* Progress panel: one total pipeline bar + one live row per active node.
+     Source: static JSON read with a plain HTTP GET (cache: "no-store" plus a
+     cache-busting query parameter), re-requested on a short polling interval.
+     No API, no server endpoint, no build step. */
+  (function () {
+    var panels = document.querySelectorAll(".site-progress[data-progress-src]");
+    if (!panels.length) return;
+
+    function clampPercent(value) {
+      var n = Number(value);
+      if (!isFinite(n)) return 0;
+      return Math.max(0, Math.min(100, Math.round(n)));
+    }
+
+    function num(value) {
+      var n = Number(value);
+      return isFinite(n) ? n : null;
+    }
+
+    function isActive(node) {
+      var status = node && node.status;
+      return status === "running" || status === "active";
+    }
+
+    function percentOf(item) {
+      var explicit = num(item.percent);
+      if (explicit !== null) return clampPercent(explicit);
+      var total = num(item.total);
+      var done = num(item.done);
+      if (total && total > 0 && done !== null) return clampPercent((done / total) * 100);
+      return 0;
+    }
+
+    function countText(item, percent) {
+      var total = num(item.total) || 0;
+      var done = num(item.done) || 0;
+      return total > 0 ? done + " / " + total + " · " + percent + "%" : percent + "%";
+    }
+
+    for (var p = 0; p < panels.length; p++) {
+      (function (panel) {
+        if (panel.getAttribute("data-progress-ready") === "true") return;
+        panel.setAttribute("data-progress-ready", "true");
+
+        var wrap = panel.closest(".site-nav-wrap");
+        var base = (wrap && wrap.getAttribute("data-nav-base")) || "";
+        if (base && base.slice(-1) !== "/") base += "/";
+
+        var src = panel.getAttribute("data-progress-src") || "";
+        var url = /^[a-z]+:\/\//i.test(src) || src.charAt(0) === "/" ? src : base + src;
+
+        var pollMs = parseInt(panel.getAttribute("data-progress-poll"), 10);
+        if (!isFinite(pollMs) || pollMs < 1000) pollMs = 5000;
+
+        var totalTrack = panel.querySelector("[data-progress-total]");
+        var totalFill = panel.querySelector("[data-progress-total-fill]");
+        var totalValue = panel.querySelector("[data-progress-total-value]");
+        var nodeList = panel.querySelector("[data-progress-nodes]");
+        var activeCount = panel.querySelector("[data-progress-active-count]");
+        var status = panel.querySelector("[data-progress-status]");
+        var seq = 0;
+        var loaded = false;
+
+        function setBar(track, fill, percent, valueText) {
+          if (fill) fill.style.inlineSize = percent + "%";
+          if (!track) return;
+          track.setAttribute("aria-valuenow", String(percent));
+          track.setAttribute("aria-valuetext", valueText);
+        }
+
+        function nodeRow(item) {
+          var label = item.label || item.id || "node";
+          var percent = percentOf(item);
+          var text = countText(item, percent);
+
+          var li = document.createElement("li");
+          li.className = "site-progress__node";
+          li.setAttribute("data-status", item.status || "running");
+          if (item.id) li.setAttribute("data-node-id", String(item.id));
+          li.setAttribute("aria-label", label + " progress: " + text);
+
+          var name = document.createElement("span");
+          name.className = "site-progress__node-name";
+          name.textContent = label;
+
+          var track = document.createElement("span");
+          track.className = "site-progress__node-track";
+          track.setAttribute("role", "progressbar");
+          track.setAttribute("aria-valuemin", "0");
+          track.setAttribute("aria-valuemax", "100");
+          track.setAttribute("aria-valuenow", String(percent));
+          track.setAttribute("aria-valuetext", text + " · " + label);
+          track.setAttribute("aria-label", label + " progress");
+
+          var fill = document.createElement("span");
+          fill.className = "site-progress__node-fill";
+          fill.style.inlineSize = percent + "%";
+          track.appendChild(fill);
+
+          var value = document.createElement("span");
+          value.className = "site-progress__node-value";
+          value.textContent = text;
+
+          li.appendChild(name);
+          li.appendChild(track);
+          li.appendChild(value);
+
+          if (item.message) {
+            var msg = document.createElement("span");
+            msg.className = "site-progress__node-msg";
+            msg.textContent = item.message;
+            li.appendChild(msg);
+          }
+          return li;
+        }
+
+        function render(data) {
+          var total = (data && data.total) || {};
+          var nodes = (data && data.nodes) || [];
+
+          var stagesTotal = num(total.stages);
+          if (stagesTotal === null) stagesTotal = num(total.total);
+          if (stagesTotal === null) stagesTotal = nodes.length;
+
+          var stagesDone = num(total.done);
+          if (stagesDone === null) {
+            stagesDone = 0;
+            for (var d = 0; d < nodes.length; d++) {
+              if (nodes[d] && nodes[d].status === "done") stagesDone++;
+            }
+          }
+
+          var percent = num(total.percent);
+          percent = percent === null
+            ? (stagesTotal > 0 ? clampPercent((stagesDone / stagesTotal) * 100) : 0)
+            : clampPercent(percent);
+
+          setBar(
+            totalTrack,
+            totalFill,
+            percent,
+            stagesDone + " of " + stagesTotal + " stages complete · " + percent + "%"
+          );
+          if (totalValue) totalValue.textContent = stagesDone + " / " + stagesTotal + " stages · " + percent + "%";
+
+          var active = [];
+          for (var i = 0; i < nodes.length; i++) {
+            if (isActive(nodes[i])) active.push(nodes[i]);
+          }
+
+          if (nodeList) {
+            nodeList.textContent = "";
+            if (!active.length) {
+              var idle = document.createElement("li");
+              idle.className = "site-progress__node site-progress__node--empty";
+              idle.textContent =
+                total.status === "done"
+                  ? "All stages complete"
+                  : total.status === "pending"
+                    ? "No nodes running yet"
+                    : "No nodes running";
+              nodeList.appendChild(idle);
+            } else {
+              for (var j = 0; j < active.length; j++) nodeList.appendChild(nodeRow(active[j]));
+            }
+          }
+
+          if (activeCount) activeCount.textContent = String(active.length);
+
+          panel.setAttribute("data-progress-state", "ready");
+          if (status) {
+            var stamp = "";
+            try {
+              stamp = new Date().toLocaleTimeString();
+            } catch (error) {
+              stamp = "";
+            }
+            status.textContent = "Live progress · " + active.length + " active · updated " + stamp;
+          }
+          loaded = true;
+        }
+
+        function unavailable() {
+          if (loaded) {
+            panel.setAttribute("data-progress-state", "stale");
+            if (status) {
+              status.textContent = "Live update failed — showing the last known values.";
+            }
+            return;
+          }
+          panel.setAttribute("data-progress-state", "unavailable");
+          if (totalValue) totalValue.textContent = "Progress unavailable";
+          if (totalTrack) totalTrack.setAttribute("aria-valuetext", "Progress unavailable");
+          if (status) {
+            status.textContent =
+              "Live progress unavailable — could not read nav-menu-progress.json (GET failed or invalid JSON).";
+          }
+        }
+
+        function load() {
+          if (typeof fetch !== "function") {
+            unavailable();
+            return;
+          }
+          var ticket = ++seq;
+          fetch(url + "?_=" + Date.now(), { cache: "no-store" })
+            .then(function (response) {
+              if (!response.ok) throw new Error("HTTP " + response.status);
+              return response.json();
+            })
+            .then(function (data) {
+              if (ticket !== seq) return; /* ignore out-of-order responses */
+              if (!data || typeof data !== "object") throw new Error("invalid manifest");
+              render(data);
+            })
+            .catch(function () {
+              if (ticket !== seq) return;
+              unavailable();
+            });
+        }
+
+        load();
+        window.setInterval(function () {
+          if (!document.hidden) load();
+        }, pollMs);
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden) load();
+        });
+      })(panels[p]);
+    }
+  })();
+</script>
