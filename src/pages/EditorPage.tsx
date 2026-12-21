@@ -529,12 +529,10 @@ export default function EditorPage() {
           )}
 
           <a
-            href={`${typeof window !== "undefined" ? window.location.protocol : "http:"}//${
-              typeof window !== "undefined" ? window.location.hostname : "localhost"
-            }:3000/data/${projectId}/workspace/`}
+            href={`/data/${projectId}/workspace/`}
             target="_blank"
             rel="noopener noreferrer"
-            title={`Open workspace directory listing on the web server (port 3000)`}
+            title="Open workspace directory listing"
             className="flex items-center gap-1.5 rounded-lg bg-purple-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-purple-500"
           >
             <Globe className="h-3.5 w-3.5" />

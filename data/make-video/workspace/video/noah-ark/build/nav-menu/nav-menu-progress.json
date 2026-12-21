@@ -3,7 +3,7 @@
   "slug": "noah-ark-nav-menu-v2-progress",
   "version": "2.0.0",
   "stage": "nav-menu",
-  "generatedAt": "2026-12-21T04:10:07.831Z",
+  "generatedAt": "2026-12-21T04:38:32.248Z",
   "project": {
     "title": "The Covenant of the Rain",
     "videoSlug": "noah-ark"
@@ -81,13 +81,13 @@
       "stage": 5,
       "slug": "segment-image",
       "status": "running",
-      "done": 6,
+      "done": 12,
       "total": 16,
-      "percent": 38,
+      "percent": 75,
       "page": "build/segment-image/index.html",
       "href": "/data/make-video/workspace/video/noah-ark/build/segment-image/index.html",
-      "message": "6/16 segment keyframes rendered at 512 x 512",
-      "updatedAt": "2026-12-21T04:10:07.831Z"
+      "message": "12/16 segment keyframes rendered at 512 x 512",
+      "updatedAt": "2026-12-21T04:38:32.248Z"
     },
     {
       "id": "segment-videos",

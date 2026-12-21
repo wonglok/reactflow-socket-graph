@@ -4,18 +4,18 @@
 set -u
 cd "$(dirname "$0")"
 BUILD=/Volumes/lok-data/clients/loklok/reactflow-socket-graph/data/make-video/workspace/video/noah-ark/build
-SLUGS=$(node -e '
+SLUGS=${*:-$(node -e '
 const p=require("'"$BUILD"'/segment-plan/segment-plan.json");
 console.log(p.segments.map(s=>s.slug).join(" "));
-')
-TOTAL=$(echo $SLUGS | wc -w | tr -d " ")
+')}
+TOTAL=$(node -e 'console.log(require("'"$BUILD"'/segment-plan/segment-plan.json").segments.length)')
 
 count_done() {
   node -e '
 const fs=require("fs");
 const p=require("'"$BUILD"'/segment-plan/segment-plan.json");
 let n=0;
-for(const s of p.segments){ if(fs.existsSync("'"$BUILD"'/segment-image/"+s.slug+".png")) n++; }
+for(const s of p.segments){ const f="'"$BUILD"'/segment-image/"+s.slug+".png"; if(fs.existsSync(f)&&fs.statSync(f).size>0) n++; }
 console.log(n);
 '
 }
