@@ -87,6 +87,10 @@ export interface StoredNodeChats {
   directory: string;
   updatedAt?: string;
   threads: Record<string, NodeChatMessage[]>;
+  /** Node chat currently open in the editor UI, if any. */
+  openNodeId: string | null;
+  /** Unsent prompt box text keyed by node id. */
+  drafts: Record<string, string>;
 }
 
 interface MemoryDocument {
@@ -126,6 +130,8 @@ interface NodeChatsDocument {
   project: string;
   updatedAt: string;
   threads: Record<string, NodeChatMessage[]>;
+  openNodeId?: string | null;
+  drafts?: Record<string, string>;
 }
 
 const MAX_RUNS = 50;
@@ -268,6 +274,16 @@ function sanitizeChatMessage(
   };
 }
 
+function isValidChatNodeId(nodeId: string): boolean {
+  return Boolean(
+    nodeId &&
+      nodeId.length <= 200 &&
+      nodeId !== "__proto__" &&
+      nodeId !== "constructor" &&
+      nodeId !== "prototype"
+  );
+}
+
 function sanitizeChatThreads(value: unknown): Record<string, NodeChatMessage[]> {
   const threads: Record<string, NodeChatMessage[]> = {};
   if (!isRecord(value)) return threads;
@@ -275,14 +291,7 @@ function sanitizeChatThreads(value: unknown): Record<string, NodeChatMessage[]> 
     0,
     MAX_CHAT_NODES
   )) {
-    if (
-      !nodeId ||
-      nodeId.length > 200 ||
-      nodeId === "__proto__" ||
-      nodeId === "constructor" ||
-      nodeId === "prototype" ||
-      !Array.isArray(rawMessages)
-    ) {
+    if (!isValidChatNodeId(nodeId) || !Array.isArray(rawMessages)) {
       continue;
     }
     const messages: NodeChatMessage[] = [];
@@ -295,6 +304,24 @@ function sanitizeChatThreads(value: unknown): Record<string, NodeChatMessage[]> 
     if (messages.length > 0) threads[nodeId] = messages;
   }
   return threads;
+}
+
+function sanitizeChatDrafts(value: unknown): Record<string, string> {
+  const drafts: Record<string, string> = {};
+  if (!isRecord(value)) return drafts;
+  for (const [nodeId, raw] of Object.entries(value).slice(0, MAX_CHAT_NODES)) {
+    if (!isValidChatNodeId(nodeId) || typeof raw !== "string") continue;
+    const text = raw.slice(0, MAX_CHAT_CONTENT);
+    if (text) drafts[nodeId] = text;
+  }
+  return drafts;
+}
+
+function sanitizeOpenNodeId(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const nodeId = value.trim();
+  if (!nodeId || !isValidChatNodeId(nodeId)) return null;
+  return nodeId;
 }
 
 function projectPaths(raw: string): {
@@ -756,62 +783,118 @@ export async function saveProjectGraphState(
   });
 }
 
-/** Load persisted per-node chat threads for a project. */
+function storedChatsFromDocument(
+  doc: unknown,
+  project: string,
+  directory: string
+): StoredNodeChats {
+  const openNodeId = isRecord(doc)
+    ? sanitizeOpenNodeId(doc.openNodeId)
+    : null;
+  const drafts = isRecord(doc)
+    ? sanitizeChatDrafts(doc.drafts)
+    : {};
+  return {
+    project,
+    directory,
+    ...(isRecord(doc) && typeof doc.updatedAt === "string"
+      ? { updatedAt: doc.updatedAt }
+      : {}),
+    threads: isRecord(doc) ? sanitizeChatThreads(doc.threads) : {},
+    openNodeId: openNodeId ?? null,
+    drafts,
+  };
+}
+
+/** Load persisted per-node chat threads, UI state, and drafts for a project. */
 export async function loadProjectNodeChats(
   rawProject: string
 ): Promise<StoredNodeChats> {
   const paths = projectPaths(rawProject);
   return withProjectLock(paths.project, async () => {
     const doc = await readJson(paths.nodeChatsFile);
-    const threads = isRecord(doc)
-      ? sanitizeChatThreads(doc.threads)
-      : {};
-    return {
-      project: paths.project,
-      directory: displayDirectory(paths.directory),
-      ...(isRecord(doc) && typeof doc.updatedAt === "string"
-        ? { updatedAt: doc.updatedAt }
-        : {}),
-      threads,
-    };
+    return storedChatsFromDocument(
+      doc,
+      paths.project,
+      displayDirectory(paths.directory)
+    );
   });
 }
 
-/** Replace one node's chat thread while preserving threads of all other nodes. */
-export async function saveProjectNodeChatThread(
+export interface NodeChatStatePatch {
+  /** Node whose chat thread is being replaced (requires messages). */
+  nodeId?: string;
+  messages?: unknown;
+  /** Set the currently open node chat; null closes it. */
+  openNodeId?: unknown;
+  /** Merge unsent prompt drafts keyed by node id (empty string clears). */
+  drafts?: unknown;
+}
+
+/**
+ * Update persisted node chat state: threads, open node id, and prompt drafts.
+ * Only the fields present in the patch are changed.
+ */
+export async function saveProjectNodeChatState(
   rawProject: string,
-  rawNodeId: string,
-  rawMessages: unknown
+  patch: NodeChatStatePatch
 ): Promise<StoredNodeChats> {
   const paths = projectPaths(rawProject);
-  const nodeId = typeof rawNodeId === "string" ? rawNodeId.trim() : "";
-  if (
-    !nodeId ||
-    nodeId.length > 200 ||
-    nodeId === "__proto__" ||
-    nodeId === "constructor" ||
-    nodeId === "prototype"
-  ) {
-    throw new JsonDbError("A valid node id is required to save chat history.");
+
+  let nodeId: string | undefined;
+  let messages: NodeChatMessage[] | undefined;
+  if (patch.nodeId !== undefined || patch.messages !== undefined) {
+    nodeId = typeof patch.nodeId === "string" ? patch.nodeId.trim() : "";
+    if (!isValidChatNodeId(nodeId)) {
+      throw new JsonDbError(
+        "A valid node id is required to save chat history."
+      );
+    }
+    if (!Array.isArray(patch.messages)) {
+      throw new JsonDbError('"messages" must be an array.');
+    }
+    messages = [];
+    for (const [index, raw] of patch.messages
+      .slice(-MAX_CHAT_MESSAGES)
+      .entries()) {
+      const message = sanitizeChatMessage(raw, `msg-${index}`);
+      if (message) messages.push(message);
+    }
   }
-  if (!Array.isArray(rawMessages)) {
-    throw new JsonDbError('"messages" must be an array.');
-  }
-  const messages: NodeChatMessage[] = [];
-  for (const [index, raw] of rawMessages
-    .slice(-MAX_CHAT_MESSAGES)
-    .entries()) {
-    const message = sanitizeChatMessage(raw, `msg-${index}`);
-    if (message) messages.push(message);
-  }
+
+  const updateOpenNodeId = patch.openNodeId !== undefined;
+  const draftPatch = isRecord(patch.drafts) ? patch.drafts : null;
 
   return withProjectLock(paths.project, async () => {
     const existing = await readJson(paths.nodeChatsFile);
     const threads = isRecord(existing)
       ? sanitizeChatThreads(existing.threads)
       : {};
-    if (messages.length > 0) threads[nodeId] = messages;
-    else delete threads[nodeId];
+    if (nodeId !== undefined && messages !== undefined) {
+      if (messages.length > 0) threads[nodeId] = messages;
+      else delete threads[nodeId];
+    }
+
+    const drafts = isRecord(existing)
+      ? sanitizeChatDrafts(existing.drafts)
+      : {};
+    if (draftPatch) {
+      for (const [id, raw] of Object.entries(draftPatch).slice(
+        0,
+        MAX_CHAT_NODES
+      )) {
+        if (!isValidChatNodeId(id) || typeof raw !== "string") continue;
+        const text = raw.slice(0, MAX_CHAT_CONTENT);
+        if (text) drafts[id] = text;
+        else delete drafts[id];
+      }
+    }
+
+    const openNodeId = updateOpenNodeId
+      ? sanitizeOpenNodeId(patch.openNodeId)
+      : isRecord(existing)
+      ? sanitizeOpenNodeId(existing.openNodeId)
+      : null;
 
     const updatedAt = new Date().toISOString();
     const doc: NodeChatsDocument = {
@@ -819,6 +902,8 @@ export async function saveProjectNodeChatThread(
       project: paths.project,
       updatedAt,
       threads,
+      openNodeId,
+      drafts,
     };
     await writeJson(paths.nodeChatsFile, doc);
     return {
@@ -826,6 +911,8 @@ export async function saveProjectNodeChatThread(
       directory: displayDirectory(paths.directory),
       updatedAt,
       threads,
+      openNodeId,
+      drafts,
     };
   });
 }

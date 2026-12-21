@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import {
   AlertCircle,
   Bot,
@@ -82,7 +82,9 @@ export function NodeChatModal() {
   const sendingByNode = useNodeChatStore((state) => state.sending);
   const progressByNode = useNodeChatStore((state) => state.progress);
   const errorsByNode = useNodeChatStore((state) => state.errors);
+  const drafts = useNodeChatStore((state) => state.drafts);
   const closeNodeChat = useNodeChatStore((state) => state.closeNodeChat);
+  const setDraft = useNodeChatStore((state) => state.setDraft);
   const clearThread = useNodeChatStore((state) => state.clearThread);
   const sendNodeChat = useNodeChatStore((state) => state.sendNodeChat);
   const stopNodeChat = useNodeChatStore((state) => state.stopNodeChat);
@@ -90,7 +92,7 @@ export function NodeChatModal() {
   const nodes = useGraphStore((state) => state.nodes);
   const projectId = useGraphStore((state) => state.projectId);
 
-  const [input, setInput] = useState("");
+  const input = openNodeId ? drafts[openNodeId] ?? "" : "";
 
   const listRef = useRef<HTMLDivElement>(null);
   const streamRef = useRef<HTMLTextAreaElement>(null);
@@ -107,10 +109,6 @@ export function NodeChatModal() {
     : undefined;
 
   const streamText = useMemo(() => buildStreamText(progress), [progress]);
-
-  useEffect(() => {
-    setInput("");
-  }, [openNodeId]);
 
   useEffect(() => {
     const list = listRef.current;
@@ -167,7 +165,6 @@ export function NodeChatModal() {
   const send = () => {
     const message = input.trim();
     if (!message || isSending) return;
-    setInput("");
     void sendNodeChat(openNodeId, message);
   };
 
@@ -364,7 +361,7 @@ export function NodeChatModal() {
           <div className="rounded-lg border border-slate-200 bg-white focus-within:border-orange-300 focus-within:ring-2 focus-within:ring-orange-100">
             <textarea
               value={input}
-              onChange={(event) => setInput(event.target.value)}
+              onChange={(event) => setDraft(openNodeId, event.target.value)}
               onKeyDown={(event) => {
                 if (
                   event.key === "Enter" &&

@@ -354,7 +354,7 @@ export function SourcePanel({ onClose }: SourcePanelProps) {
           <pre
             ref={highlightRef}
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 m-0 overflow-hidden whitespace-pre px-3 py-2 font-mono text-[11px] leading-5 text-slate-700"
+            className="pointer-events-none absolute inset-0 m-0 overflow-hidden whitespace-pre-wrap break-words [scrollbar-gutter:stable] px-3 py-2 font-mono text-[11px] leading-5 text-slate-700"
           >
             {highlighted}
           </pre>
@@ -366,13 +366,13 @@ export function SourcePanel({ onClose }: SourcePanelProps) {
             onKeyDown={handleKeyDown}
             onBlur={() => setMenu(null)}
             onClick={() => setMenu(null)}
-            wrap="off"
+            wrap="soft"
             spellCheck={false}
             autoComplete="off"
             autoCorrect="off"
             autoCapitalize="off"
             aria-label="Graph manifest source"
-            className="absolute inset-0 h-full w-full resize-none overflow-auto bg-transparent px-3 py-2 font-mono text-[11px] leading-5 text-transparent caret-sky-600 outline-none selection:bg-sky-200/70 selection:text-slate-900"
+            className="absolute inset-0 h-full w-full resize-none overflow-auto whitespace-pre-wrap break-words [scrollbar-gutter:stable] bg-transparent px-3 py-2 font-mono text-[11px] leading-5 text-transparent caret-sky-600 outline-none selection:bg-sky-200/70 selection:text-slate-900"
           />
         </div>
       </div>

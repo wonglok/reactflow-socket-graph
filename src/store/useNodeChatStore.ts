@@ -7,7 +7,8 @@ import {
 } from "../lib/agentClient";
 import {
   loadNodeChats,
-  saveNodeChatThread,
+  saveNodeChatState,
+  type NodeChatStatePatch,
   type PersistedNodeChatMessage,
 } from "../lib/nodeChats";
 import { resolveConfigForNode } from "../engine/configResolver";
@@ -23,6 +24,8 @@ interface NodeChatState {
   openNodeId: string | null;
   activeProjectId: string | null;
   threads: Record<string, NodeChatMessage[]>;
+  /** Unsent prompt box text keyed by node id. */
+  drafts: Record<string, string>;
   sending: Record<string, boolean>;
   progress: Record<string, AgentProgress | null>;
   errors: Record<string, string | null>;
@@ -30,6 +33,7 @@ interface NodeChatState {
   loadChats: (projectId: string) => Promise<void>;
   openNodeChat: (nodeId: string) => void;
   closeNodeChat: () => void;
+  setDraft: (nodeId: string, text: string) => void;
   clearThread: (nodeId: string) => void;
   sendNodeChat: (nodeId: string, message: string) => Promise<void>;
   stopNodeChat: (nodeId: string) => void;
@@ -41,8 +45,11 @@ function nextId(): string {
 
 const controllers = new Map<string, AbortController>();
 const saveQueues = new Map<string, Promise<void>>();
+const uiSaveQueues = new Map<string, Promise<void>>();
+const draftTimers = new Map<string, ReturnType<typeof setTimeout>>();
 let loadToken = 0;
 let localRevision = 0;
+let localUiRevision = 0;
 
 function queueChatSave(
   projectId: string,
@@ -61,7 +68,7 @@ function queueChatSave(
   const next = previous
     .catch(() => undefined)
     .then(async () => {
-      await saveNodeChatThread(project, nodeId, snapshot);
+      await saveNodeChatState(project, { nodeId, messages: snapshot });
     })
     .catch((error) => {
       console.warn(
@@ -73,6 +80,54 @@ function queueChatSave(
   void next.finally(() => {
     if (saveQueues.get(key) === next) saveQueues.delete(key);
   });
+}
+
+function queueUiSave(
+  projectId: string,
+  patch: NodeChatStatePatch
+): void {
+  const project = projectId.trim();
+  if (!project) return;
+  const key = `ui:${project}`;
+  const previous = uiSaveQueues.get(key) ?? Promise.resolve();
+  const next = previous
+    .catch(() => undefined)
+    .then(async () => {
+      await saveNodeChatState(project, patch);
+    })
+    .catch((error) => {
+      console.warn(
+        `[node-chat] Could not save chat UI state for "${project}":`,
+        error
+      );
+    });
+  uiSaveQueues.set(key, next);
+  void next.finally(() => {
+    if (uiSaveQueues.get(key) === next) uiSaveQueues.delete(key);
+  });
+}
+
+function persistDraft(
+  projectId: string,
+  nodeId: string,
+  text: string,
+  immediate = false
+): void {
+  const project = projectId.trim();
+  if (!project || !nodeId) return;
+  const key = `${project}:${nodeId}`;
+  const existing = draftTimers.get(key);
+  if (existing) clearTimeout(existing);
+  if (immediate) {
+    draftTimers.delete(key);
+    queueUiSave(project, { drafts: { [nodeId]: text } });
+    return;
+  }
+  const timer = setTimeout(() => {
+    draftTimers.delete(key);
+    queueUiSave(project, { drafts: { [nodeId]: text } });
+  }, 300);
+  draftTimers.set(key, timer);
 }
 
 function mergeThread(
@@ -150,6 +205,7 @@ export const useNodeChatStore = create<NodeChatState>((set, get) => ({
   openNodeId: null,
   activeProjectId: null,
   threads: {},
+  drafts: {},
   sending: {},
   progress: {},
   errors: {},
@@ -162,10 +218,12 @@ export const useNodeChatStore = create<NodeChatState>((set, get) => ({
     for (const controller of controllers.values()) controller.abort();
     controllers.clear();
     const revisionAtStart = localRevision;
+    const uiRevisionAtStart = localUiRevision;
     set({
       activeProjectId: project,
       openNodeId: null,
       threads: {},
+      drafts: {},
       sending: {},
       progress: {},
       errors: {},
@@ -178,15 +236,23 @@ export const useNodeChatStore = create<NodeChatState>((set, get) => ({
         string,
         NodeChatMessage[]
       >;
+      const uiPatch =
+        localUiRevision === uiRevisionAtStart
+          ? {
+              openNodeId:
+                typeof data.openNodeId === "string" ? data.openNodeId : null,
+              drafts: { ...(data.drafts ?? {}) },
+            }
+          : {};
       if (localRevision !== revisionAtStart) {
         const current = get().threads;
         const merged: Record<string, NodeChatMessage[]> = { ...loaded };
         for (const [nodeId, localThread] of Object.entries(current)) {
           merged[nodeId] = mergeThread(loaded[nodeId], localThread);
         }
-        set({ threads: merged });
+        set({ threads: merged, ...uiPatch });
       } else {
-        set({ threads: loaded });
+        set({ threads: loaded, ...uiPatch });
       }
     } catch (error) {
       if (token !== loadToken || get().activeProjectId !== project) return;
@@ -198,11 +264,32 @@ export const useNodeChatStore = create<NodeChatState>((set, get) => ({
   },
 
   openNodeChat: (nodeId) => {
+    localUiRevision++;
     set({ openNodeId: nodeId });
+    const project =
+      get().activeProjectId ?? useGraphStore.getState().projectId;
+    queueUiSave(project, { openNodeId: nodeId });
   },
 
   closeNodeChat: () => {
+    localUiRevision++;
     set({ openNodeId: null });
+    const project =
+      get().activeProjectId ?? useGraphStore.getState().projectId;
+    queueUiSave(project, { openNodeId: null });
+  },
+
+  setDraft: (nodeId, text) => {
+    localUiRevision++;
+    set((state) => {
+      const next = { ...state.drafts };
+      if (text) next[nodeId] = text;
+      else delete next[nodeId];
+      return { drafts: next };
+    });
+    const project =
+      get().activeProjectId ?? useGraphStore.getState().projectId;
+    persistDraft(project, nodeId, text);
   },
 
   clearThread: (nodeId) => {
@@ -256,13 +343,20 @@ export const useNodeChatStore = create<NodeChatState>((set, get) => ({
     const threadWithUser = [...thread, userMessage];
 
     localRevision++;
-    set((state) => ({
-      activeProjectId: built.project,
-      threads: { ...state.threads, [nodeId]: threadWithUser },
-      sending: { ...state.sending, [nodeId]: true },
-      progress: { ...state.progress, [nodeId]: null },
-      errors: { ...state.errors, [nodeId]: null },
-    }));
+    localUiRevision++;
+    set((state) => {
+      const drafts = { ...state.drafts };
+      delete drafts[nodeId];
+      return {
+        activeProjectId: built.project,
+        threads: { ...state.threads, [nodeId]: threadWithUser },
+        drafts,
+        sending: { ...state.sending, [nodeId]: true },
+        progress: { ...state.progress, [nodeId]: null },
+        errors: { ...state.errors, [nodeId]: null },
+      };
+    });
+    persistDraft(built.project, nodeId, "", true);
     queueChatSave(built.project, nodeId, threadWithUser);
 
     const controller = new AbortController();

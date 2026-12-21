@@ -3,7 +3,8 @@ import {
   JsonDbError,
   loadProjectNodeChats,
   normalizeProjectSlug,
-  saveProjectNodeChatThread,
+  saveProjectNodeChatState,
+  type NodeChatStatePatch,
 } from "../jsonDatabase";
 
 const MAX_BODY_BYTES = 4_000_000;
@@ -24,12 +25,12 @@ function json(
 }
 
 /**
- * Persisted per-node chat history.
+ * Persisted per-node chat history, open chat UI state, and prompt drafts.
  *
  * GET  /api/node-chats?project=<slug>
- *   -> { project, directory, updatedAt?, threads: { [nodeId]: messages[] } }
- * POST /api/node-chats { project, nodeId, messages }
- *   -> replace one node's thread and return all threads for the project
+ *   -> { project, directory, updatedAt?, threads, openNodeId, drafts }
+ * POST /api/node-chats { project, nodeId?, messages?, openNodeId?, drafts? }
+ *   -> merge the patch and return the full chat state for the project
  */
 export default defineHandler(async (event) => {
   const method = event.req.method.toUpperCase();
@@ -81,13 +82,28 @@ export default defineHandler(async (event) => {
   }
 
   try {
-    return json(
-      await saveProjectNodeChatThread(
-        rawProject,
-        typeof body.nodeId === "string" ? body.nodeId : "",
-        body.messages
-      )
-    );
+    const patch: NodeChatStatePatch = {};
+    if (body.nodeId !== undefined || body.messages !== undefined) {
+      patch.nodeId = typeof body.nodeId === "string" ? body.nodeId : "";
+      patch.messages = body.messages;
+    }
+    if ("openNodeId" in body) {
+      patch.openNodeId = body.openNodeId;
+    }
+    if ("drafts" in body) {
+      patch.drafts = body.drafts;
+    }
+    if (
+      patch.nodeId === undefined &&
+      patch.openNodeId === undefined &&
+      patch.drafts === undefined
+    ) {
+      return json(
+        { error: "Provide nodeId/messages, openNodeId, or drafts." },
+        400
+      );
+    }
+    return json(await saveProjectNodeChatState(rawProject, patch));
   } catch (error) {
     return json(
       { error: (error as Error).message },
