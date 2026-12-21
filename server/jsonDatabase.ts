@@ -103,14 +103,6 @@ interface RunsDocument {
   runs: RuntimeRunRecord[];
 }
 
-interface ManifestDocument {
-  version: 1;
-  project: string;
-  updatedAt: string;
-  source: string;
-  title?: string;
-}
-
 interface MetadataDocument {
   version: 1;
   project: string;
@@ -302,6 +294,9 @@ function projectPaths(raw: string): {
   directory: string;
   memoryFile: string;
   runsFile: string;
+  /** Legacy JSON manifest location, kept for reading older projects. */
+  legacyManifestFile: string;
+  /** Manifests are stored as plain markdown inside the project workspace. */
   manifestFile: string;
   metadataFile: string;
   processingFile: string;
@@ -324,7 +319,8 @@ function projectPaths(raw: string): {
     directory,
     memoryFile: path.join(directory, "memory.json"),
     runsFile: path.join(directory, "runs.json"),
-    manifestFile: path.join(directory, "manifest.json"),
+    legacyManifestFile: path.join(directory, "manifest.json"),
+    manifestFile: path.join(root, project, "workspace", "manifest.md"),
     metadataFile: path.join(directory, "metadata.json"),
     processingFile: path.join(directory, "processing.json"),
     nodeChatsFile: path.join(directory, "node-chats.json"),
@@ -361,6 +357,57 @@ async function writeJson(file: string, value: unknown): Promise<void> {
   await rename(temporary, file);
 }
 
+async function readText(file: string): Promise<string | null> {
+  try {
+    return await readFile(file, "utf8");
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw error;
+  }
+}
+
+async function writeText(file: string, value: string): Promise<void> {
+  await mkdir(path.dirname(file), { recursive: true });
+  const temporary = `${file}.${process.pid}.${Date.now()}.tmp`;
+  await writeFile(temporary, value, "utf8");
+  await rename(temporary, file);
+}
+
+/** Read a project's manifest source: workspace/manifest.md, or legacy JSON. */
+async function readManifestSource(
+  paths: ReturnType<typeof projectPaths>
+): Promise<{ source: string; title?: string; updatedAt?: string } | null> {
+  const text = await readText(paths.manifestFile);
+  if (text !== null) {
+    let updatedAt: string | undefined;
+    try {
+      updatedAt = (await stat(paths.manifestFile)).mtime.toISOString();
+    } catch {
+      updatedAt = undefined;
+    }
+    return {
+      source: text,
+      ...(titleFromSource(text) ? { title: titleFromSource(text) } : {}),
+      ...(updatedAt ? { updatedAt } : {}),
+    };
+  }
+
+  const manifestDoc = await readJson(paths.legacyManifestFile);
+  if (isRecord(manifestDoc) && typeof manifestDoc.source === "string") {
+    return {
+      source: manifestDoc.source,
+      ...(typeof manifestDoc.title === "string"
+        ? { title: manifestDoc.title }
+        : {}),
+      ...(typeof manifestDoc.updatedAt === "string"
+        ? { updatedAt: manifestDoc.updatedAt }
+        : {}),
+    };
+  }
+
+  return null;
+}
+
 // Serialize reads/writes per project so two quick runs cannot clobber the
 // run history file.
 const projectQueues = new Map<string, Promise<unknown>>();
@@ -388,7 +435,7 @@ export async function loadProjectRuntime(
   return withProjectLock(paths.project, async () => {
     const memoryDoc = await readJson(paths.memoryFile);
     const runsDoc = await readJson(paths.runsFile);
-    const manifestDoc = await readJson(paths.manifestFile);
+    const manifest = await readManifestSource(paths);
     const metadataDoc = await readJson(paths.metadataFile);
 
     let memory = emptyMemory();
@@ -417,16 +464,14 @@ export async function loadProjectRuntime(
 
     let source: string | undefined;
     let title: string | undefined;
-    if (isRecord(manifestDoc) && typeof manifestDoc.source === "string") {
-      source = manifestDoc.source;
-      if (typeof manifestDoc.title === "string") {
-        title = manifestDoc.title;
-      }
+    if (manifest) {
+      source = manifest.source;
+      if (manifest.title) title = manifest.title;
       if (
-        typeof manifestDoc.updatedAt === "string" &&
-        (!updatedAt || manifestDoc.updatedAt > updatedAt)
+        manifest.updatedAt &&
+        (!updatedAt || manifest.updatedAt > updatedAt)
       ) {
-        updatedAt = manifestDoc.updatedAt;
+        updatedAt = manifest.updatedAt;
       }
     }
 
@@ -855,18 +900,13 @@ export async function saveProjectSource(
     const savedAt = new Date().toISOString();
     const resolvedTitle = title?.trim() || titleFromSource(source);
 
-    const doc: ManifestDocument = {
-      version: 1,
-      project: paths.project,
-      updatedAt: savedAt,
-      source,
-      ...(resolvedTitle ? { title: resolvedTitle } : {}),
-    };
-    await writeJson(paths.manifestFile, doc);
+    await writeText(paths.manifestFile, source);
+    // Remove the legacy json/manifest.json once the markdown copy is written.
+    await rm(paths.legacyManifestFile, { force: true });
 
     return {
       project: paths.project,
-      directory: displayDirectory(paths.directory),
+      directory: displayDirectory(path.dirname(paths.manifestFile)),
       savedAt,
       ...(resolvedTitle ? { title: resolvedTitle } : {}),
     };
@@ -1093,9 +1133,12 @@ export async function listTrash(): Promise<TrashItem[]> {
     const metadata = await readTrashJson(
       path.join(target, "json", "metadata.json")
     );
-    const manifest = await readTrashJson(
-      path.join(target, "json", "manifest.json")
+    const manifestSource = await readText(
+      path.join(target, "workspace", "manifest.md")
     );
+    const legacyManifest = manifestSource
+      ? null
+      : await readTrashJson(path.join(target, "json", "manifest.json"));
 
     let title =
       isRecord(metadata) && typeof metadata.title === "string"
@@ -1105,12 +1148,15 @@ export async function listTrash(): Promise<TrashItem[]> {
       isRecord(metadata) && typeof metadata.description === "string"
         ? metadata.description
         : undefined;
-    if (
-      !title &&
-      isRecord(manifest) &&
-      typeof manifest.source === "string"
-    ) {
-      title = titleFromSource(manifest.source);
+    if (!title) {
+      if (manifestSource) {
+        title = titleFromSource(manifestSource);
+      } else if (
+        isRecord(legacyManifest) &&
+        typeof legacyManifest.source === "string"
+      ) {
+        title = titleFromSource(legacyManifest.source);
+      }
     }
 
     let deletedAt = parsed.deletedAt;

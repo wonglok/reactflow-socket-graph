@@ -20,8 +20,9 @@ Routes:
 - `/editor/:projectId` — the graph editor, scoped to one project
 
 Opening an editor autosaves its manifest to
-`data/<projectId>/json/manifest.json`. Runtime memory and run history live in
-the same folder. The sample project is `/editor/lead-scoring-flow`.
+`data/<projectId>/workspace/manifest.md`. Runtime memory and run history live
+in `data/<projectId>/json/`. The sample project is
+`/editor/lead-scoring-flow`.
 
 ## Text-Driven Manifest
 
@@ -305,15 +306,15 @@ Each project persists its data as plain JSON files. The project id comes from
 ```text
 data/<project-id>/
   json/
-    manifest.json # editor source + project title
     metadata.json # project name + description edited from /projects
     memory.json   # typed collections and key-values
     runs.json     # latest 50 runs (status, waves, node outputs, errors)
   workspace/      # uploaded files, folders, and unzipped archives
+    manifest.md   # editor manifest source (plain markdown)
 ```
 
-- Opening the editor loads `manifest.json` (or the sample when absent) and
-  autosaves edits through `POST /api/projects`.
+- Opening the editor loads `workspace/manifest.md` (or an empty manifest when
+  absent) and autosaves edits through `POST /api/projects`.
 - The **Workspace** tab uploads files, whole folders (relative paths are kept),
   and ZIP archives into `workspace/`; ZIPs are unpacked server-side.
   `PATCH /api/projects` edits the project name and description shown on

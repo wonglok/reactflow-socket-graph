@@ -134,7 +134,7 @@ export default function EditorPage() {
     };
   }, [routeProjectId, navigate, setProjectId, loadSource]);
 
-  // Autosave the manifest to data/<project>/json/manifest.json.
+  // Autosave the manifest to data/<project>/workspace/manifest.md.
   useEffect(() => {
     if (!hydrated) return;
     const timer = window.setTimeout(() => {
