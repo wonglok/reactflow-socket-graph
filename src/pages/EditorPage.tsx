@@ -45,6 +45,11 @@ import { useNodeChatStore } from "../store/useNodeChatStore";
 import type { GraphLayoutSizes } from "../syntax/graphSyntax";
 import type { GraphEdge, GraphNode } from "../types/graph";
 
+const SIDEBAR_DEFAULT_WIDTH = 440;
+const SIDEBAR_MIN_WIDTH = 340;
+const SIDEBAR_MAX_WIDTH = 900;
+const SIDEBAR_WIDTH_STORAGE_KEY = "editor-sidebar-width";
+
 const nodeTypes = {
   socketNode: SocketNode,
 };
@@ -92,10 +97,64 @@ export default function EditorPage() {
     "source"
   );
   const [showSidebar, setShowSidebar] = useState(true);
+  const [sidebarWidth, setSidebarWidth] = useState(() => {
+    if (typeof window === "undefined") return SIDEBAR_DEFAULT_WIDTH;
+    const saved = Number(
+      window.localStorage.getItem(SIDEBAR_WIDTH_STORAGE_KEY)
+    );
+    return Number.isFinite(saved) && saved >= SIDEBAR_MIN_WIDTH
+      ? Math.min(saved, SIDEBAR_MAX_WIDTH)
+      : SIDEBAR_DEFAULT_WIDTH;
+  });
+  const [sidebarResizing, setSidebarResizing] = useState(false);
   const [showManifest, setShowManifest] = useState(false);
   const [projectTitle, setProjectTitle] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
   const canvasRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        SIDEBAR_WIDTH_STORAGE_KEY,
+        String(sidebarWidth)
+      );
+    } catch {
+      // Ignore storage failures (private mode, quota).
+    }
+  }, [sidebarWidth]);
+
+  const startSidebarResize = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    const startX = event.clientX;
+    const startWidth = sidebarWidth;
+    setSidebarResizing(true);
+    document.body.style.cursor = "col-resize";
+    document.body.style.userSelect = "none";
+
+    const handleMove = (moveEvent: PointerEvent) => {
+      const maxWidth = Math.max(
+        SIDEBAR_MIN_WIDTH,
+        Math.min(SIDEBAR_MAX_WIDTH, window.innerWidth - 560)
+      );
+      const nextWidth = Math.min(
+        maxWidth,
+        Math.max(SIDEBAR_MIN_WIDTH, startWidth + moveEvent.clientX - startX)
+      );
+      setSidebarWidth(nextWidth);
+    };
+    const handleUp = () => {
+      setSidebarResizing(false);
+      document.body.style.cursor = "";
+      document.body.style.userSelect = "";
+      window.removeEventListener("pointermove", handleMove);
+      window.removeEventListener("pointerup", handleUp);
+      window.removeEventListener("pointercancel", handleUp);
+    };
+    window.addEventListener("pointermove", handleMove);
+    window.addEventListener("pointerup", handleUp);
+    window.addEventListener("pointercancel", handleUp);
+  };
 
   // Bind the editor to the project id in the URL and load its saved manifest.
   useEffect(() => {
@@ -134,7 +193,7 @@ export default function EditorPage() {
     };
   }, [routeProjectId, navigate, setProjectId, loadSource]);
 
-  // Autosave the manifest to data/<project>/workspace/manifest.md.
+  // Autosave the manifest to data/<project>/json/manifest.json.
   useEffect(() => {
     if (!hydrated) return;
     const timer = window.setTimeout(() => {
@@ -472,7 +531,10 @@ export default function EditorPage() {
 
       <main className="flex min-h-0 flex-1 gap-3 overflow-x-auto p-3">
         {showSidebar && (
-          <div className="flex h-full w-[440px] min-w-[340px] shrink-0 flex-col gap-2">
+          <div
+            className="flex h-full shrink-0 flex-col gap-2"
+            style={{ width: sidebarWidth }}
+          >
             <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
               <button
                 type="button"
@@ -522,6 +584,26 @@ export default function EditorPage() {
             <div className="h-[45%] min-h-[240px] shrink-0">
               <AgentChatPanel onClose={() => setShowSidebar(false)} />
             </div>
+          </div>
+        )}
+
+        {showSidebar && (
+          <div
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="Resize sidebar"
+            title="Drag to resize sidebar (double-click to reset)"
+            onPointerDown={startSidebarResize}
+            onDoubleClick={() => setSidebarWidth(SIDEBAR_DEFAULT_WIDTH)}
+            className="group -mx-2 flex w-3 shrink-0 cursor-col-resize touch-none items-center justify-center"
+          >
+            <div
+              className={`h-full w-1 rounded-full transition-colors ${
+                sidebarResizing
+                  ? "bg-sky-400"
+                  : "bg-transparent group-hover:bg-slate-200 hover:bg-sky-300"
+              }`}
+            />
           </div>
         )}
 

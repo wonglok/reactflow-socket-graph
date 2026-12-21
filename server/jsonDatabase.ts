@@ -103,6 +103,14 @@ interface RunsDocument {
   runs: RuntimeRunRecord[];
 }
 
+interface ManifestDocument {
+  version: 1;
+  project: string;
+  updatedAt: string;
+  source: string;
+  title?: string;
+}
+
 interface MetadataDocument {
   version: 1;
   project: string;
@@ -294,10 +302,10 @@ function projectPaths(raw: string): {
   directory: string;
   memoryFile: string;
   runsFile: string;
-  /** Legacy JSON manifest location, kept for reading older projects. */
-  legacyManifestFile: string;
-  /** Manifests are stored as plain markdown inside the project workspace. */
+  /** Editor manifest stored in the JSON database. */
   manifestFile: string;
+  /** Older plain-markdown manifest location in the project workspace. */
+  legacyWorkspaceManifestFile: string;
   metadataFile: string;
   processingFile: string;
   nodeChatsFile: string;
@@ -319,8 +327,8 @@ function projectPaths(raw: string): {
     directory,
     memoryFile: path.join(directory, "memory.json"),
     runsFile: path.join(directory, "runs.json"),
-    legacyManifestFile: path.join(directory, "manifest.json"),
-    manifestFile: path.join(root, project, "workspace", "manifest.md"),
+    manifestFile: path.join(directory, "manifest.json"),
+    legacyWorkspaceManifestFile: path.join(root, project, "workspace", "manifest.md"),
     metadataFile: path.join(directory, "metadata.json"),
     processingFile: path.join(directory, "processing.json"),
     nodeChatsFile: path.join(directory, "node-chats.json"),
@@ -366,33 +374,17 @@ async function readText(file: string): Promise<string | null> {
   }
 }
 
-async function writeText(file: string, value: string): Promise<void> {
-  await mkdir(path.dirname(file), { recursive: true });
-  const temporary = `${file}.${process.pid}.${Date.now()}.tmp`;
-  await writeFile(temporary, value, "utf8");
-  await rename(temporary, file);
-}
-
-/** Read a project's manifest source: workspace/manifest.md, or legacy JSON. */
+/** Read a project's manifest source: json/manifest.json, or legacy workspace markdown. */
 async function readManifestSource(
   paths: ReturnType<typeof projectPaths>
 ): Promise<{ source: string; title?: string; updatedAt?: string } | null> {
-  const text = await readText(paths.manifestFile);
-  if (text !== null) {
-    let updatedAt: string | undefined;
-    try {
-      updatedAt = (await stat(paths.manifestFile)).mtime.toISOString();
-    } catch {
-      updatedAt = undefined;
-    }
-    return {
-      source: text,
-      ...(titleFromSource(text) ? { title: titleFromSource(text) } : {}),
-      ...(updatedAt ? { updatedAt } : {}),
-    };
+  let manifestDoc: unknown = null;
+  try {
+    manifestDoc = await readJson(paths.manifestFile);
+  } catch {
+    // Empty or corrupt JSON manifest: fall back to the workspace markdown.
+    manifestDoc = null;
   }
-
-  const manifestDoc = await readJson(paths.legacyManifestFile);
   if (isRecord(manifestDoc) && typeof manifestDoc.source === "string") {
     return {
       source: manifestDoc.source,
@@ -402,6 +394,22 @@ async function readManifestSource(
       ...(typeof manifestDoc.updatedAt === "string"
         ? { updatedAt: manifestDoc.updatedAt }
         : {}),
+    };
+  }
+
+  const text = await readText(paths.legacyWorkspaceManifestFile);
+  if (text !== null) {
+    let updatedAt: string | undefined;
+    try {
+      updatedAt = (await stat(paths.legacyWorkspaceManifestFile)).mtime.toISOString();
+    } catch {
+      updatedAt = undefined;
+    }
+    const title = titleFromSource(text);
+    return {
+      source: text,
+      ...(title ? { title } : {}),
+      ...(updatedAt ? { updatedAt } : {}),
     };
   }
 
@@ -900,13 +908,20 @@ export async function saveProjectSource(
     const savedAt = new Date().toISOString();
     const resolvedTitle = title?.trim() || titleFromSource(source);
 
-    await writeText(paths.manifestFile, source);
-    // Remove the legacy json/manifest.json once the markdown copy is written.
-    await rm(paths.legacyManifestFile, { force: true });
+    const doc: ManifestDocument = {
+      version: 1,
+      project: paths.project,
+      updatedAt: savedAt,
+      source,
+      ...(resolvedTitle ? { title: resolvedTitle } : {}),
+    };
+    await writeJson(paths.manifestFile, doc);
+    // Remove the legacy workspace markdown once the JSON copy is written.
+    await rm(paths.legacyWorkspaceManifestFile, { force: true });
 
     return {
       project: paths.project,
-      directory: displayDirectory(path.dirname(paths.manifestFile)),
+      directory: displayDirectory(paths.directory),
       savedAt,
       ...(resolvedTitle ? { title: resolvedTitle } : {}),
     };
@@ -1133,12 +1148,12 @@ export async function listTrash(): Promise<TrashItem[]> {
     const metadata = await readTrashJson(
       path.join(target, "json", "metadata.json")
     );
-    const manifestSource = await readText(
-      path.join(target, "workspace", "manifest.md")
+    const manifest = await readTrashJson(
+      path.join(target, "json", "manifest.json")
     );
-    const legacyManifest = manifestSource
+    const manifestSource = isRecord(manifest)
       ? null
-      : await readTrashJson(path.join(target, "json", "manifest.json"));
+      : await readText(path.join(target, "workspace", "manifest.md"));
 
     let title =
       isRecord(metadata) && typeof metadata.title === "string"
@@ -1149,13 +1164,10 @@ export async function listTrash(): Promise<TrashItem[]> {
         ? metadata.description
         : undefined;
     if (!title) {
-      if (manifestSource) {
+      if (isRecord(manifest) && typeof manifest.source === "string") {
+        title = titleFromSource(manifest.source);
+      } else if (manifestSource) {
         title = titleFromSource(manifestSource);
-      } else if (
-        isRecord(legacyManifest) &&
-        typeof legacyManifest.source === "string"
-      ) {
-        title = titleFromSource(legacyManifest.source);
       }
     }
 
