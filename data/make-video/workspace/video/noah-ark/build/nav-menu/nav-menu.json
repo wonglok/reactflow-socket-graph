@@ -1,168 +1,156 @@
 {
   "slug": "noah-ark-nav-menu-v1",
+  "version": "1.1.0",
+  "kind": "shared-navigation-manifest",
   "project": {
     "title": "The Covenant of the Rain",
-    "subtitle": "Story build",
+    "brand": "The Covenant of the Rain",
+    "eyebrow": "Story build",
     "videoSlug": "noah-ark",
-    "ideaSource": "./video/noah-ark/source/idea.md"
+    "sourceIdea": "./video/noah-ark/source/idea.md"
   },
-  "buildRoot": "./video/noah-ark/build",
   "baseUrl": "/data/make-video/workspace/video/noah-ark",
+  "buildRoot": "./video/noah-ark/build",
+  "buildRootUrl": "/data/make-video/workspace/video/noah-ark/build",
+  "finalOutputPage": "/data/make-video/workspace/video/noah-ark/final-output/index.html",
   "assets": {
     "html": "./video/noah-ark/build/nav-menu/nav-menu.html",
     "css": "./video/noah-ark/build/nav-menu/nav-menu.css",
     "json": "./video/noah-ark/build/nav-menu/nav-menu.json",
+    "progress": "./video/noah-ark/build/nav-menu/nav-menu-progress.json",
     "overviewPage": "./video/noah-ark/build/nav-menu/index.html",
-    "rootOverviewPage": "./video/noah-ark/build/index.html"
+    "buildOverviewPage": "./video/noah-ark/build/index.html"
   },
   "landmark": {
     "element": "header",
     "navAriaLabel": "Build sections",
-    "currentPage": "overview",
     "currentAttribute": "aria-current=\"page\"",
-    "brandLink": "/data/make-video/workspace/video/noah-ark/build/index.html"
+    "currentSection": "overview",
+    "rootSelector": ".site-nav-wrap",
+    "baseAttribute": "data-nav-base",
+    "pathAttribute": "data-nav-path"
   },
-  "embed": {
-    "attribute": "data-nav-base",
-    "baseUrl": "/data/make-video/workspace/video/noah-ark",
-    "defaultBase": "/data/make-video/workspace/video/noah-ark",
-    "basePerPage": {
-      "build/index.html": "/data/make-video/workspace/video/noah-ark",
-      "build/nav-menu/index.html": "/data/make-video/workspace/video/noah-ark",
-      "build/characters/faces/index.html": "/data/make-video/workspace/video/noah-ark",
-      "build/places/index.html": "/data/make-video/workspace/video/noah-ark",
-      "build/segment-plan/index.html": "/data/make-video/workspace/video/noah-ark",
-      "build/segment-image/index.html": "/data/make-video/workspace/video/noah-ark",
-      "build/segment-video/index.html": "/data/make-video/workspace/video/noah-ark",
-      "build/lyrics/index.html": "/data/make-video/workspace/video/noah-ark",
-      "final-output/index.html": "/data/make-video/workspace/video/noah-ark"
+  "sections": [
+    {
+      "order": 1,
+      "slug": "overview",
+      "label": "Overview",
+      "step": "01",
+      "path": "build/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/build/index.html",
+      "description": "Pipeline map: every build stage, its outputs, and this shared navigation asset."
     },
-    "instructions": "Copy the .site-nav-wrap fragment from nav-menu.html into the page, link nav-menu.css, and set data-nav-base to the project base URL /data/make-video/workspace/video/noah-ark. Every href in the fragment is absolute against that base (build root = /data/make-video/workspace/video/noah-ark/build), so pages work from any host root."
-  },
-  "tokens": {
-    "containerMax": "76rem",
-    "breakpoints": [
-      "56rem"
-    ],
-    "minViewport": "320px",
-    "focusRing": "3px solid var(--color-focus)"
+    {
+      "order": 2,
+      "slug": "characters",
+      "label": "Characters",
+      "step": "02",
+      "path": "build/characters/faces/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/build/characters/faces/index.html",
+      "description": "Face references and character sheets for the cast of the parable."
+    },
+    {
+      "order": 3,
+      "slug": "places",
+      "label": "Places",
+      "step": "03",
+      "path": "build/places/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/build/places/index.html",
+      "description": "Empty environments: the drought valley, the ark yard, the drowned world, the mountain."
+    },
+    {
+      "order": 4,
+      "slug": "segment-plan",
+      "label": "Segment Plan",
+      "step": "04",
+      "path": "build/segment-plan/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/build/segment-plan/index.html",
+      "description": "Shot-by-shot segment breakdown with references and per-segment prompts."
+    },
+    {
+      "order": 5,
+      "slug": "segment-image",
+      "label": "Segment Images",
+      "step": "05",
+      "path": "build/segment-image/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/build/segment-image/index.html",
+      "description": "Generated 512 x 512 start frames for every segment."
+    },
+    {
+      "order": 6,
+      "slug": "segment-video",
+      "label": "Segment Videos",
+      "step": "06",
+      "path": "build/segment-video/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/build/segment-video/index.html",
+      "description": "Generated motion clips per segment, trimmed to 1.25s for stitching."
+    },
+    {
+      "order": 7,
+      "slug": "lyrics",
+      "label": "Lyrics & Music",
+      "step": "07",
+      "path": "build/lyrics/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/build/lyrics/index.html",
+      "description": "Song lyrics and the generated score that carries the story."
+    },
+    {
+      "order": 8,
+      "slug": "final-output",
+      "label": "Final Output",
+      "step": "08",
+      "path": "final-output/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/final-output/index.html",
+      "description": "Stitched master render with playback and download."
+    }
+  ],
+  "hrefPolicy": {
+    "rule": "absolute-only",
+    "base": "/data/make-video/workspace/video/noah-ark",
+    "note": "Every href rendered by the component and listed here is absolute against baseUrl. Base-relative paths live in data-nav-path / path and are never used as href values; no '../' hrefs are emitted."
   },
   "progress": {
     "manifest": "./video/noah-ark/build/nav-menu/nav-menu-progress.json",
+    "url": "/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu-progress.json",
+    "transport": "static JSON over a plain HTTP GET (fetch, cache: \"no-store\", cache-busting query parameter)",
+    "pollMs": 5000,
     "componentSelector": ".site-progress",
     "dataAttributes": {
       "source": "data-progress-src",
       "pollMs": "data-progress-poll",
       "state": "data-progress-state"
     },
-    "defaultPollMs": 5000,
+    "states": ["pending", "ready", "unavailable"],
     "shows": [
-      "total pipeline progress (completed stages / total stages, with percentage)",
-      "one row per currently active node, each with its own progress bar and done/total or percentage"
+      "one total pipeline bar (finished stages / total stages, with percentage)",
+      "one live row per currently active node (label, its own progress bar, done/total or percentage)"
     ],
-    "activeStatuses": [
-      "running",
-      "active"
-    ],
-    "totalShape": {
-      "total": "number of pipeline stages",
-      "done": "number of finished stages",
-      "percent": "0-100, optional (computed from done/total when omitted)",
-      "status": "pending | running | done | failed"
-    },
-    "nodeShape": {
-      "id": "node id from the pipeline manifest",
-      "label": "human label shown in the row",
-      "status": "pending | running | done | failed",
-      "done": "items finished in this stage",
-      "total": "items planned in this stage",
-      "percent": "0-100, optional",
-      "message": "optional short status line, shown instead of done/total",
-      "updatedAt": "ISO timestamp of the last write"
-    },
-    "fallback": "When the manifest cannot be fetched (for example file:// pages), the server-rendered values stay and the panel shows 'Progress unavailable'.",
-    "accessibility": "Total and per-node bars expose role=progressbar with aria-valuemin/max/now, aria-valuetext and per-row aria-label; bar transitions respect prefers-reduced-motion."
-  },
-  "sections": [
-    {
-      "slug": "overview",
-      "label": "Overview",
-      "step": 1,
-      "href": "/data/make-video/workspace/video/noah-ark/build/index.html",
-      "path": "index.html",
-      "file": "./video/noah-ark/build/index.html",
-      "description": "Pipeline map: every build stage, its outputs, and this navigation asset.",
-      "status": "ready"
-    },
-    {
-      "slug": "characters",
-      "label": "Characters",
-      "step": 2,
-      "href": "/data/make-video/workspace/video/noah-ark/build/characters/faces/index.html",
-      "path": "characters/faces/index.html",
-      "file": "./video/noah-ark/build/characters/faces/index.html",
-      "description": "High-trust face references for Noah, Naamah, their sons, and the wives.",
-      "status": "placeholder"
-    },
-    {
-      "slug": "places",
-      "label": "Places",
-      "step": 3,
-      "href": "/data/make-video/workspace/video/noah-ark/build/places/index.html",
-      "path": "places/index.html",
-      "file": "./video/noah-ark/build/places/index.html",
-      "description": "Arid valley, the ark yard, the drowned world, and Ararat.",
-      "status": "placeholder"
-    },
-    {
-      "slug": "segment-plan",
-      "label": "Segment Plan",
-      "step": 4,
-      "href": "/data/make-video/workspace/video/noah-ark/build/segment-plan/index.html",
-      "path": "segment-plan/index.html",
-      "file": "./video/noah-ark/build/segment-plan/index.html",
-      "description": "Shot-by-shot breakdown at 1.25s per stitched segment (15s minimum runtime).",
-      "status": "placeholder"
-    },
-    {
-      "slug": "segment-image",
-      "label": "Segment Images",
-      "step": 5,
-      "href": "/data/make-video/workspace/video/noah-ark/build/segment-image/index.html",
-      "path": "segment-image/index.html",
-      "file": "./video/noah-ark/build/segment-image/index.html",
-      "description": "512 x 512 key frames for every segment, generated at 16 steps.",
-      "status": "placeholder"
-    },
-    {
-      "slug": "segment-video",
-      "label": "Segment Videos",
-      "step": 6,
-      "href": "/data/make-video/workspace/video/noah-ark/build/segment-video/index.html",
-      "path": "segment-video/index.html",
-      "file": "./video/noah-ark/build/segment-video/index.html",
-      "description": "480 x 854 motion clips (1.5s generated, trimmed to 1.25s) per segment.",
-      "status": "placeholder"
-    },
-    {
-      "slug": "lyrics",
-      "label": "Lyrics & Music",
-      "step": 7,
-      "href": "/data/make-video/workspace/video/noah-ark/build/lyrics/index.html",
-      "path": "lyrics/index.html",
-      "file": "./video/noah-ark/build/lyrics/index.html",
-      "description": "Song lyrics, vocal take, and the score that carries the story.",
-      "status": "placeholder"
-    },
-    {
-      "slug": "final-output",
-      "label": "Final Output",
-      "step": 8,
-      "href": "/data/make-video/workspace/video/noah-ark/final-output/index.html",
-      "path": "final-output/index.html",
-      "file": "./video/noah-ark/final-output/index.html",
-      "description": "Stitched master render (final-output.mp4) with playback and download.",
-      "status": "placeholder"
+    "accessibility": {
+      "total": "role=\"progressbar\" with aria-valuemin, aria-valuemax, aria-valuenow, aria-valuetext and aria-label",
+      "nodeRow": "per-row aria-label plus role=\"progressbar\" with aria-valuemin, aria-valuemax, aria-valuenow, aria-valuetext and aria-label",
+      "motion": "bar transitions wrapped in @media (prefers-reduced-motion: no-preference)"
     }
-  ]
+  },
+  "embed": {
+    "rootSelector": ".site-nav-wrap",
+    "baseAttribute": "data-nav-base",
+    "baseUrl": "/data/make-video/workspace/video/noah-ark",
+    "instructions": [
+      "Copy the .site-nav-wrap block from nav-menu.html (markup plus its two scripts) into the page directly after <body>.",
+      "Link the stylesheet with the absolute URL /data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.css.",
+      "Keep data-nav-base set to /data/make-video/workspace/video/noah-ark so every href resolves against the project base.",
+      "Leave aria-current=\"page\" on exactly one nav link for the hosting page."
+    ]
+  },
+  "pages": {
+    "build/index.html": "overview",
+    "build/characters/faces/index.html": "characters",
+    "build/places/index.html": "places",
+    "build/segment-plan/index.html": "segment-plan",
+    "build/segment-image/index.html": "segment-image",
+    "build/segment-video/index.html": "segment-video",
+    "build/lyrics/index.html": "lyrics",
+    "final-output/index.html": "final-output",
+    "build/nav-menu/index.html": "overview"
+  }
 }

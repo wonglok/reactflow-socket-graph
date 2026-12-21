@@ -3,680 +3,315 @@
   "assetSlug": "noah-ark-segment-videos-v1",
   "videoSlug": "noah-ark",
   "sourceIdea": "./video/noah-ark/source/idea.md",
-  "sourceSegmentImages": "./video/noah-ark/build/segment-image/index.html",
   "sourcePlan": "./video/noah-ark/build/segment-plan/segment-plan.json",
   "sourcePlanIndex": "./video/noah-ark/build/segment-plan/index.html",
+  "sourceSegmentImages": "./video/noah-ark/build/segment-image/index.html",
   "buildDir": "./video/noah-ark/build/segment-video",
   "videoDir": "./video/noah-ark/build/segment-video/video",
   "indexFile": "./video/noah-ark/build/segment-video/index.html",
+  "stateFile": "./video/noah-ark/build/_temp_shared/segment-videos.state.json",
   "tempDir": "./video/noah-ark/build/_temp",
   "sharedTempDir": "./video/noah-ark/build/_temp_shared",
-  "stateFile": "./video/noah-ark/build/_temp_shared/segment-videos.state.json",
   "navMenuComponent": "./video/noah-ark/build/nav-menu/nav-menu.html",
   "navMenuStylesheet": "./video/noah-ark/build/nav-menu/nav-menu.css",
   "navProgress": "./video/noah-ark/build/nav-menu/nav-menu-progress.json",
+  "navBaseUrl": "/data/make-video/workspace/video/noah-ark",
   "generation": {
-    "skill": "./skills/video-h3-max-r2va/video-skill.md",
-    "cli": "./skills/video-h3-max-r2va/code.ts",
-    "model": "unsloth/MiniMax-H3-GGUF",
-    "variant": "minimax_h3_ref2va_pruned-Q3_K",
-    "task": "ref2va",
-    "mode": "references-to-video",
-    "width": 512,
-    "height": 960,
-    "steps": 14,
-    "frames": 124,
-    "fps": 24,
-    "seconds": 5.166666666666667,
-    "seed": null,
+    "skill": "./skills/video-ltx2.5/video-skill.md",
+    "skillName": "unsloth-ltx-2-5",
+    "cli": "./skills/video-ltx2.5/code.ts",
+    "model": "unsloth/LTX-2.5-GGUF",
+    "mode": "image-to-video",
+    "width": 576,
+    "height": 1024,
+    "steps": 10,
+    "seconds": 1.5,
     "server": "lok-macbookpro-m4.tail54627f.ts.net",
-    "fallbackServer": "m1max64g-lok.tail54627f.ts.net",
     "apiKeyEnv": "REMOTE_UNSLOTH_API_KEY",
-    "fallbackApiKeyEnv": "UNSLOTH_API_KEY"
+    "negative": "on-screen text, watermark, logo, subtitles, extra limbs, warped faces, flicker, static freeze frame, split screen"
   },
   "segmentCount": 14,
-  "totalGeneratedSeconds": 72.33,
-  "totalTrimmedSeconds": 17.5,
+  "totalDurationSeconds": 17.5,
   "segments": [
     {
       "index": 1,
       "id": "s01",
-      "slug": "noah-ark-s01-arid-valley-drought-v1",
       "segmentSlug": "arid-valley-drought",
+      "slug": "noah-ark-s01-arid-valley-drought-ltx25-v1",
       "title": "The Drought",
       "act": "Act I · Scene 1",
       "beat": "A waterless valley, a sky like a furnace.",
       "timecode": "00:00.0 – 00:01.2",
       "durationSeconds": 1.25,
-      "generatedSeconds": 5.17,
-      "startFrameSlug": "noah-ark-s01-arid-valley-drought-start",
+      "generatedSeconds": 1.5,
       "startFrame": "./video/noah-ark/build/segment-image/img/noah-ark-s01-arid-valley-drought-start.png",
+      "startFrameRel": "../segment-image/img/noah-ark-s01-arid-valley-drought-start.png",
       "posterRel": "../segment-image/img/noah-ark-s01-arid-valley-drought-start.png",
-      "references": [
-        "arid-valley"
-      ],
-      "pictures": [
-        {
-          "tag": 1,
-          "file": "video/noah-ark/build/segment-image/img/noah-ark-s01-arid-valley-drought-start.png",
-          "role": "start frame — opening composition and lighting"
-        },
-        {
-          "tag": 2,
-          "file": "video/noah-ark/build/segment-plan/refs/arid-valley.png",
-          "role": "environment reference — cracked clay valley"
-        }
-      ],
       "videoPrompt": "A slow high push-in glides low over the cracked valley floor while heat haze ripples above the dust, with only dry wind and grit and no music.",
       "ambientAudio": "Dry wind, faint grit and heat shimmer · no music",
-      "prompt": "subject_definitions:\n<Picture 1> is the opening composition and lighting reference for this shot: the same arid valley, the same ridge vantage and the same hard high-noon light, with the camera starting exactly as it is framed there. <Picture 2> is the environment reference for the arid valley; it supplies the cracked clay plates, the dry riverbed line, the bleached limestone outcrops and the dead thorn scrub. Neither picture is a frame anchor — both guide the look of this new shot.\nsummary:\n[reference generation] A 5.2-second portrait clip of the drought-stricken valley: one slow high push-in travelling low over the cracked valley floor while heat haze ripples above the dust, with only dry wind and grit and no music.\nretention_analysis:\n<Picture 1> (appears in [Shot 1]): partially_preserved - keep the opening composition, the ridge vantage and the hard overhead sunlight; allow the camera to travel forward. <Picture 2> (appears throughout): fully_preserved - keep the cracked clay plates, the dry riverbed line, the bleached outcrops and the thorn scrub; no people, animals or buildings enter the frame.\ndetailed_description:\n[Shot 1] Wide establishing shot in portrait framing, camera low and level on the valley, gliding forward and slightly upward in one slow continuous push-in. Cracked pale clay plates slide beneath the lens, dust devils turn between bleached limestone outcrops, and heat haze ripples above the dry riverbed that winds away toward hazy blue ridges. Nothing living moves; only grit skitters across the clay and the shimmer lifts off the stones. Camera comes to rest on the empty valley floor.\noverall_soundscape:\nDry wind over open ground, faint grit skittering across cracked clay, a low hollow airiness with no voices.\nnon_diegetic_music:\nN/A — no non-diegetic music.",
-      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s01-arid-valley-drought-v1.mp4",
-      "outputRel": "video/noah-ark-s01-arid-valley-drought-v1.mp4"
+      "prompt": "A slow high push-in drifts low over the cracked clay valley floor on a 35mm lens, moving forward and down until the foreground plates fill the lower frame. Hard noon light holds steady overhead while heat haze shimmers above the dry riverbed and thin veils of grit lift and skitter across the clay. Nothing living moves; the air does all the moving, with dust devils turning slowly between the bleached outcrops. Air, ground and horizon stay locked as the lens glides in one unbroken move. Audio is dry wind hissing over open ground with faint grit ticking across the clay and no music.",
+      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s01-arid-valley-drought-ltx25-v1.mp4",
+      "outputRel": "video/noah-ark-s01-arid-valley-drought-ltx25-v1.mp4"
     },
     {
       "index": 2,
       "id": "s02",
-      "slug": "noah-ark-s02-noah-high-scaffolding-peg-v1",
       "segmentSlug": "noah-high-scaffolding-peg",
+      "slug": "noah-ark-s02-noah-high-scaffolding-peg-ltx25-v1",
       "title": "Driving the Peg",
       "act": "Act I · Scene 1",
       "beat": "Noah hammers the impossible hull together, high above the dust.",
       "timecode": "00:01.2 – 00:02.5",
       "durationSeconds": 1.25,
-      "generatedSeconds": 5.17,
-      "startFrameSlug": "noah-ark-s02-noah-high-scaffolding-peg-start",
+      "generatedSeconds": 1.5,
       "startFrame": "./video/noah-ark/build/segment-image/img/noah-ark-s02-noah-high-scaffolding-peg-start.png",
+      "startFrameRel": "../segment-image/img/noah-ark-s02-noah-high-scaffolding-peg-start.png",
       "posterRel": "../segment-image/img/noah-ark-s02-noah-high-scaffolding-peg-start.png",
-      "references": [
-        "noah-patriarch",
-        "ark-high-scaffolding"
-      ],
-      "pictures": [
-        {
-          "tag": 1,
-          "file": "video/noah-ark/build/segment-image/img/noah-ark-s02-noah-high-scaffolding-peg-start.png",
-          "role": "start frame — opening composition and lighting"
-        },
-        {
-          "tag": 2,
-          "file": "video/noah-ark/build/segment-plan/refs/noah-patriarch.png",
-          "role": "character reference — Noah's face and wardrobe"
-        },
-        {
-          "tag": 3,
-          "file": "video/noah-ark/build/segment-plan/refs/ark-high-scaffolding.png",
-          "role": "location reference — high scaffolding deck"
-        }
-      ],
       "videoPrompt": "Noah swings the heavy wooden mallet down onto the peg while the camera drifts slowly in on his weathered face, with hollow thuds of wood, creaking rope and no music.",
       "ambientAudio": "Wooden thuds, rope creak, dry wind · no music",
-      "prompt": "subject_definitions:\n<Subject 1> is Noah, the weathered patriarch whose facial identity, thick silver beard, deep-set steady eyes, warm lined face, rough linen tunic and worn leather work apron come from <Picture 2>. <Picture 1> is the opening composition and lighting reference: the same scaffold framing and midday light, with the camera starting exactly as it is framed there. <Picture 3> is the location reference for the high scaffolding deck — lashed timber planks, rope coils, pegs and the pulley block against the hull's flank. No picture is a frame anchor; they guide the new shot.\nsummary:\n[reference generation] A 5.2-second portrait clip of <Subject 1> driving a wooden peg on the high scaffolding with a heavy mallet, with one slow drift-in on his weathered face, hollow thuds of wood, creaking rope and no music.\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - retain facial identity, thick silver beard, lined face, linen tunic, leather apron and heavy-set proportions. <Picture 3> (appears throughout): fully_preserved - keep the lashed scaffold planks, rails, rope coils, pegs and pulley block; allow bright dry daylight.\ndetailed_description:\n[Shot 1] Medium shot in portrait framing on the scaffold deck, camera drifting slowly inward toward <Subject 1>'s weathered face. <Subject 1> stands braced with both feet on the lashed planks, lifts the heavy wooden mallet above his shoulder and swings it down hard onto the timber peg; the peg seats with a jolt and sawdust puffs from the joint. His jaw sets, his eyes stay on the peg, and the mallet head comes to rest against the wood as the camera settles into a close medium shot of his face.\noverall_soundscape:\nHollow mallet thuds on timber, rope creaking under load, a dry wind moving through the scaffold, faint sawdust hiss.\nnon_diegetic_music:\nN/A — no non-diegetic music.",
-      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s02-noah-high-scaffolding-peg-v1.mp4",
-      "outputRel": "video/noah-ark-s02-noah-high-scaffolding-peg-v1.mp4"
+      "prompt": "A medium-wide shot on a 35mm lens tightens in one slow dolly-in toward Noah's weathered face as he works. Noah, a silver-bearded patriarch in a linen tunic and worn leather apron, swings the heavy wooden mallet down onto the peg, shoulders rolling and jaw setting, sawdust puffing from the joint and the rope flexing as the timber takes the blow, then he pauses for a beat and looks along the hull. Warm late-afternoon light rakes in from the right, rimming the rope fibres and the sawdust while deep teal shadow holds the hull recess. Audio is hollow thuds of mallet on peg, creaking rope and dry wind, with no music.",
+      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s02-noah-high-scaffolding-peg-ltx25-v1.mp4",
+      "outputRel": "video/noah-ark-s02-noah-high-scaffolding-peg-ltx25-v1.mp4"
     },
     {
       "index": 3,
       "id": "s03",
-      "slug": "noah-ark-s03-shem-japheth-pitch-v1",
       "segmentSlug": "shem-japheth-pitch",
+      "slug": "noah-ark-s03-shem-japheth-pitch-ltx25-v1",
       "title": "Boiling Pitch",
       "act": "Act I · Scene 1",
       "beat": "Shem and Japheth haul dark pitch up the pulley.",
       "timecode": "00:02.5 – 00:03.8",
       "durationSeconds": 1.25,
-      "generatedSeconds": 5.17,
-      "startFrameSlug": "noah-ark-s03-shem-japheth-pitch-start",
+      "generatedSeconds": 1.5,
       "startFrame": "./video/noah-ark/build/segment-image/img/noah-ark-s03-shem-japheth-pitch-start.png",
+      "startFrameRel": "../segment-image/img/noah-ark-s03-shem-japheth-pitch-start.png",
       "posterRel": "../segment-image/img/noah-ark-s03-shem-japheth-pitch-start.png",
-      "references": [
-        "shem-eldest-son",
-        "japheth-youngest-son",
-        "pitch-cauldron",
-        "ark-yard"
-      ],
-      "pictures": [
-        {
-          "tag": 1,
-          "file": "video/noah-ark/build/segment-image/img/noah-ark-s03-shem-japheth-pitch-start.png",
-          "role": "start frame — opening composition and lighting"
-        },
-        {
-          "tag": 2,
-          "file": "video/noah-ark/build/segment-plan/refs/shem-eldest-son.png",
-          "role": "character reference — Shem"
-        },
-        {
-          "tag": 3,
-          "file": "video/noah-ark/build/segment-plan/refs/japheth-youngest-son.png",
-          "role": "character reference — Japheth"
-        },
-        {
-          "tag": 4,
-          "file": "video/noah-ark/build/segment-plan/refs/pitch-cauldron.png",
-          "role": "location reference — pitch cauldron and pulley"
-        },
-        {
-          "tag": 5,
-          "file": "video/noah-ark/build/segment-plan/refs/ark-yard.png",
-          "role": "location reference — the ark yard and hull"
-        }
-      ],
       "videoPrompt": "Shem and Japheth haul the rope-hung bucket of boiling pitch up the pulley while the camera tracks slowly alongside them, with rope creaks, bubbling tar and no music.",
       "ambientAudio": "Rope creaks, bubbling tar, low fire · no music",
-      "prompt": "subject_definitions:\n<Subject 1> is Shem, the eldest son, whose facial identity, close dark beard, level gaze, linen wrap and pitch-stained leather bracers come from <Picture 2>. <Subject 2> is Japheth, the gentle youngest son, whose lighter tousled hair, soft open expression, sleeveless tunic and straw-dusted forearms come from <Picture 3>. <Picture 1> is the opening composition and lighting reference: the same yard framing, rope line and midday light, with the camera starting exactly as it is framed there. <Picture 4> is the location reference for the black iron pitch cauldron, its glossy resin, paddle and bucket. <Picture 5> is the location reference for the ark yard: the colossal gopher-wood hull, timber stacks, ladders and rope. No picture is a frame anchor; they guide the new shot.\nsummary:\n[reference generation] A 5.2-second portrait clip of <Subject 1> and <Subject 2> hauling the rope-hung bucket of boiling pitch up the pulley, camera tracking slowly alongside them, with rope creaks, bubbling tar, a low fire and no music.\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - retain facial identity, close dark beard, linen wrap, pitch-stained bracers and lean build. <Subject 2> (appears in [Shot 1]): fully_preserved - retain facial identity, lighter tousled hair, sleeveless tunic and straw-dusted forearms. <Picture 4> and <Picture 5> (appear throughout): fully_preserved - keep the cauldron, paddle, bucket, hull timber and yard props in place.\ndetailed_description:\n[Shot 1] Medium two-shot in portrait framing at the foot of the hull, camera tracking slowly sideways alongside the two brothers. <Subject 1> and <Subject 2> grip the rope together, set their feet, and haul the rope-hung bucket up off the cauldron lip; glossy black pitch slops inside the bucket and a thin thread of smoke rises from the iron. <Subject 2> leans back to take the weight, <Subject 1> keeps his eyes on the pulley block, and the bucket rises steadily between them as the camera comes to rest on the taut rope.\noverall_soundscape:\nRope creaking through a pulley block, heavy bubbling tar, a low fire breathing under the cauldron, grit underfoot.\nnon_diegetic_music:\nN/A — no non-diegetic music.",
-      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s03-shem-japheth-pitch-v1.mp4",
-      "outputRel": "video/noah-ark-s03-shem-japheth-pitch-v1.mp4"
+      "prompt": "A medium shot on a 35mm lens tracks slowly sideways alongside the pair as they haul. Shem, lean with a close dark beard and pitch-stained linen wrap, sets his feet and pulls hand over hand while Japheth, lighter-haired with straw dust on his forearms, braces the rope and steadies the rising bucket, both breathing hard as the load swings and clears the rail. Low firelight from beneath the cauldron throws warm orange up onto their faces and arms while greasy smoke curls through the beam and cool late-day blue rims the timber behind. The single sideways track ends framing both men against the hull. Audio is rope creaking, tar bubbling in the cauldron and a low fire, with no music.",
+      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s03-shem-japheth-pitch-ltx25-v1.mp4",
+      "outputRel": "video/noah-ark-s03-shem-japheth-pitch-ltx25-v1.mp4"
     },
     {
       "index": 4,
       "id": "s04",
-      "slug": "noah-ark-s04-ham-watches-the-city-v1",
       "segmentSlug": "ham-watches-the-city",
+      "slug": "noah-ark-s04-ham-watches-the-city-ltx25-v1",
       "title": "The Skeptic",
       "act": "Act I · Scene 1",
       "beat": "Ham sharpens his saw and stares at the world he still believes in.",
       "timecode": "00:03.8 – 00:05.0",
       "durationSeconds": 1.25,
-      "generatedSeconds": 5.17,
-      "startFrameSlug": "noah-ark-s04-ham-watches-the-city-start",
+      "generatedSeconds": 1.5,
       "startFrame": "./video/noah-ark/build/segment-image/img/noah-ark-s04-ham-watches-the-city-start.png",
+      "startFrameRel": "../segment-image/img/noah-ark-s04-ham-watches-the-city-start.png",
       "posterRel": "../segment-image/img/noah-ark-s04-ham-watches-the-city-start.png",
-      "references": [
-        "ham-middle-son",
-        "ark-yard",
-        "city-walls"
-      ],
-      "pictures": [
-        {
-          "tag": 1,
-          "file": "video/noah-ark/build/segment-image/img/noah-ark-s04-ham-watches-the-city-start.png",
-          "role": "start frame — opening composition and lighting"
-        },
-        {
-          "tag": 2,
-          "file": "video/noah-ark/build/segment-plan/refs/ham-middle-son.png",
-          "role": "character reference — Ham"
-        },
-        {
-          "tag": 3,
-          "file": "video/noah-ark/build/segment-plan/refs/ark-yard.png",
-          "role": "location reference — the ark yard"
-        },
-        {
-          "tag": 4,
-          "file": "video/noah-ark/build/segment-plan/refs/city-walls.png",
-          "role": "location reference — the distant city walls at dusk"
-        }
-      ],
       "videoPrompt": "Ham turns the saw slowly in his hands and stares off toward the distant city while the camera pushes in past his shoulder, with a soft rasp of iron, dry wind and no music.",
       "ambientAudio": "Iron rasp, dry wind, distant voices · no music",
-      "prompt": "subject_definitions:\n<Subject 1> is Ham, the restless middle son, whose facial identity, broad shoulders, close-cropped dark hair, sharp jaw, sleeveless work tunic and watchful sceptical eyes come from <Picture 2>. <Picture 1> is the opening composition and lighting reference: the same yard framing, saw in hand and dusk light, with the camera starting exactly as it is framed there. <Picture 3> is the location reference for the ark yard — the gopher-wood hull, timber stacks, ladders and rope. <Picture 4> is the location reference for the distant city: monumental mudbrick ramparts, a ziggurat silhouette and lit lamp niches on the horizon. No picture is a frame anchor; they guide the new shot.\nsummary:\n[reference generation] A 5.2-second portrait clip of <Subject 1> turning a saw slowly in his hands and staring off toward the distant city, camera pushing in past his shoulder, with a soft rasp of iron, dry wind and no music.\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - retain facial identity, close-cropped dark hair, sharp jaw, sleeveless tunic, broad build and sceptical expression. <Picture 3> and <Picture 4> (appear throughout): fully_preserved - keep the yard timber and hull on one side and the lit city ramparts on the horizon.\ndetailed_description:\n[Shot 1] Medium shot over <Subject 1>'s shoulder in portrait framing, camera pushing slowly in past his shoulder toward the horizon. <Subject 1> stands in the yard with a saw resting in both hands; he rotates the saw slowly, thumb testing the set of the teeth, and lifts his gaze off the tool toward the distant lit city. His mouth flattens and his eyes narrow, holding on the far ramparts while the saw comes to a stop in his hands. Camera settles with his profile on one side and the city small on the horizon.\noverall_soundscape:\nA soft rasp of iron as the saw turns, dry wind across the yard, faint distant voices carried from the city.\nnon_diegetic_music:\nN/A — no non-diegetic music.",
-      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s04-ham-watches-the-city-v1.mp4",
-      "outputRel": "video/noah-ark-s04-ham-watches-the-city-v1.mp4"
+      "prompt": "A medium close-up on a 35mm lens begins behind Ham's shoulder and pushes in slowly past him toward the distant skyline. Ham, broad-shouldered with close-cropped dark hair, turns the saw over slowly in his hands, thumb testing the teeth, then lifts his gaze off the yard and holds it on the far mudbrick city, his jaw working once as he exhales. Warm amber light catches one cheek while the shaded side of his face sinks into cool blue and dust drifts through the gap between. The camera never cuts, only the one slow push-in, ending tight on his profile with the city soft behind him. Audio is a soft rasp of iron teeth, dry wind and faint voices carried from the walls, with no music.",
+      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s04-ham-watches-the-city-ltx25-v1.mp4",
+      "outputRel": "video/noah-ark-s04-ham-watches-the-city-ltx25-v1.mp4"
     },
     {
       "index": 5,
       "id": "s05",
-      "slug": "noah-ark-s05-naamah-at-the-dry-well-v1",
       "segmentSlug": "naamah-at-the-dry-well",
+      "slug": "noah-ark-s05-naamah-at-the-dry-well-ltx25-v1",
       "title": "The Wells Are Dry",
       "act": "Act I",
       "beat": "Naamah lifts the last jug from a dead well.",
       "timecode": "00:05.0 – 00:06.2",
       "durationSeconds": 1.25,
-      "generatedSeconds": 5.17,
-      "startFrameSlug": "noah-ark-s05-naamah-at-the-dry-well-start",
+      "generatedSeconds": 1.5,
       "startFrame": "./video/noah-ark/build/segment-image/img/noah-ark-s05-naamah-at-the-dry-well-start.png",
+      "startFrameRel": "../segment-image/img/noah-ark-s05-naamah-at-the-dry-well-start.png",
       "posterRel": "../segment-image/img/noah-ark-s05-naamah-at-the-dry-well-start.png",
-      "references": [
-        "naamah-matriarch",
-        "miriam-wife-shem",
-        "dry-well"
-      ],
-      "pictures": [
-        {
-          "tag": 1,
-          "file": "video/noah-ark/build/segment-image/img/noah-ark-s05-naamah-at-the-dry-well-start.png",
-          "role": "start frame — opening composition and lighting"
-        },
-        {
-          "tag": 2,
-          "file": "video/noah-ark/build/segment-plan/refs/naamah-matriarch.png",
-          "role": "character reference — Naamah"
-        },
-        {
-          "tag": 3,
-          "file": "video/noah-ark/build/segment-plan/refs/miriam-wife-shem.png",
-          "role": "character reference — Miriam"
-        },
-        {
-          "tag": 4,
-          "file": "video/noah-ark/build/segment-plan/refs/dry-well.png",
-          "role": "location reference — the dry well and cracked riverbed"
-        }
-      ],
       "videoPrompt": "Naamah lifts the cracked clay jug clear of the well coping while the camera tilts up gently with her, with stone scrapes, rope strain, dry wind and no music.",
       "ambientAudio": "Stone scrape, rope strain, dry wind · no music",
-      "prompt": "subject_definitions:\n<Subject 1> is Naamah, the matriarch, whose facial identity, silver-threaded hair bound back, strong weathered hands, calm knowing eyes, layered linen shawl and plain dress come from <Picture 2>. <Subject 2> is Miriam, Shem's wife, whose dark curls escaping a linen head wrap, capable hands and earth-toned shawl come from <Picture 3>. <Picture 1> is the opening composition and lighting reference: the same well framing and hard daylight, with the camera starting exactly as it is framed there. <Picture 4> is the location reference for the dry well: the stone mouth and low wall on the cracked riverbed edge, the frayed rope, the clay jug and the dead reeds. No picture is a frame anchor; they guide the new shot.\nsummary:\n[reference generation] A 5.2-second portrait clip of <Subject 1> lifting the cracked clay jug clear of the well coping while the camera tilts up gently with her, with stone scrapes, rope strain, dry wind and no music.\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - retain facial identity, silver-threaded bound hair, linen shawl, plain dress and strong hands. <Subject 2> (appears in [Shot 1]): partially_preserved - keep facial identity, dark curls, head wrap and earth-toned shawl; she stays at the well edge, one step behind. <Picture 4> (appears throughout): fully_preserved - keep the stone well mouth, low wall, frayed rope, clay jug and dead reeds.\ndetailed_description:\n[Shot 1] Medium shot at the well in portrait framing, camera tilting up gently as <Subject 1> rises. <Subject 1> sets her feet against the stone coping, takes the frayed rope in both hands and lifts the cracked clay jug clear of the well mouth; the jug comes up empty and a puff of dust falls from its rim. <Subject 2> stands one step behind with a hand on the low wall, watching. <Subject 1>'s shoulders settle, she looks into the empty jug, then lifts her eyes to the dry riverbed. Camera rests on her face above the well mouth.\noverall_soundscape:\nStone scraping on stone, rope straining and creaking, dry wind over the riverbed, faint reed rustle.\nnon_diegetic_music:\nN/A — no non-diegetic music.",
-      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s05-naamah-at-the-dry-well-v1.mp4",
-      "outputRel": "video/noah-ark-s05-naamah-at-the-dry-well-v1.mp4"
+      "prompt": "A medium shot on a 35mm lens tilts up gently as Naamah draws a cracked clay jug clear of the well coping, the frame rising with her shoulders and arms. Naamah, silver-threaded hair bound back under a layered linen shawl, hauls hand over hand on the frayed rope, her breath steadying as the jug clears the rim and thin water slops against the clay; beside her Miriam, dark curls escaping a head wrap, keeps the rope taut and glances down the empty shaft. Harsh midday sunlight bleaches the stone, warm bounce light lifts the inner wall and fine dust drifts through the beam. Only that single upward tilt carries the shot, no cuts. Audio is stone scraping on stone, the rope straining under load, and dry wind, with no music.",
+      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s05-naamah-at-the-dry-well-ltx25-v1.mp4",
+      "outputRel": "video/noah-ark-s05-naamah-at-the-dry-well-ltx25-v1.mp4"
     },
     {
       "index": 6,
       "id": "s06",
-      "slug": "noah-ark-s06-bala-eldad-mockery-v1",
       "segmentSlug": "bala-eldad-mockery",
+      "slug": "noah-ark-s06-bala-eldad-mockery-ltx25-v1",
       "title": "The Laughingstock",
       "act": "Act I · Scene 1",
       "beat": "Bala and Eldad sneer at the family building for a sea that does not exist.",
       "timecode": "00:06.2 – 00:07.5",
       "durationSeconds": 1.25,
-      "generatedSeconds": 5.17,
-      "startFrameSlug": "noah-ark-s06-bala-eldad-mockery-start",
+      "generatedSeconds": 1.5,
       "startFrame": "./video/noah-ark/build/segment-image/img/noah-ark-s06-bala-eldad-mockery-start.png",
+      "startFrameRel": "../segment-image/img/noah-ark-s06-bala-eldad-mockery-start.png",
       "posterRel": "../segment-image/img/noah-ark-s06-bala-eldad-mockery-start.png",
-      "references": [
-        "bala-township-sneer",
-        "eldad-township-mocker",
-        "city-walls"
-      ],
-      "pictures": [
-        {
-          "tag": 1,
-          "file": "video/noah-ark/build/segment-image/img/noah-ark-s06-bala-eldad-mockery-start.png",
-          "role": "start frame — opening composition and lighting"
-        },
-        {
-          "tag": 2,
-          "file": "video/noah-ark/build/segment-plan/refs/bala-township-sneer.png",
-          "role": "character reference — Bala"
-        },
-        {
-          "tag": 3,
-          "file": "video/noah-ark/build/segment-plan/refs/eldad-township-mocker.png",
-          "role": "character reference — Eldad"
-        },
-        {
-          "tag": 4,
-          "file": "video/noah-ark/build/segment-plan/refs/city-walls.png",
-          "role": "location reference — the city walls at dusk"
-        }
-      ],
       "videoPrompt": "Bala and Eldad lean together and laugh toward the distant ark while the camera arcs slowly around them, with coarse laughter, plaza murmur and no music.",
       "ambientAudio": "Coarse laughter, plaza murmur, lamplight hiss · no music",
-      "prompt": "subject_definitions:\n<Subject 1> is Bala, a dismissive townsman in his forties, whose facial identity, oiled hair, striped head cloth and smug sneering grin come from <Picture 2>. <Subject 2> is Eldad, a mocking townsman in his fifties, whose heavier build, curled beard, one raised brow and bronze armlet come from <Picture 3>. <Picture 1> is the opening composition and lighting reference: the same plaza framing, paired stance and dusk lamp light, with the camera starting exactly as it is framed there. <Picture 4> is the location reference for the city walls: mudbrick ramparts, the gate arch and lamps lit in the niches. No picture is a frame anchor; they guide the new shot.\nsummary:\n[reference generation] A 5.2-second portrait clip of <Subject 1> and <Subject 2> leaning together and laughing toward the distant ark, camera arcing slowly around them, with coarse laughter, plaza murmur and no music.\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - retain facial identity, oiled hair, striped head cloth and sneering grin. <Subject 2> (appears in [Shot 1]): fully_preserved - retain facial identity, heavier build, curled beard, bronze armlet and raised brow. <Picture 4> (appears throughout): fully_preserved - keep the mudbrick ramparts, gate arch and lit niches.\ndetailed_description:\n[Shot 1] Medium two-shot in portrait framing under the lit wall niches, camera arcing slowly around the pair from their left. <Subject 1> leans his shoulder into <Subject 2>, tilts his head toward the distant ark and laughs with his whole face; <Subject 2> throws his chin up, raises one brow and joins the laugh, slapping his own thigh once. Lamplight flickers across their cheeks and the city wall stays steady behind them. Camera comes to rest square on the two laughing faces.\noverall_soundscape:\nCoarse male laughter, plaza murmur, lamplight hiss, grit underfoot.\nnon_diegetic_music:\nN/A — no non-diegetic music.",
-      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s06-bala-eldad-mockery-v1.mp4",
-      "outputRel": "video/noah-ark-s06-bala-eldad-mockery-v1.mp4"
+      "prompt": "A medium two-shot on a 35mm lens arcs slowly around two townsmen at the edge of the plaza. Bala, oiled hair under a striped head cloth, leans in toward Eldad and throws his head back with a smug sneering laugh, one hand slapping his thigh, then tips his chin toward the distant ark; Eldad, heavier with a curled beard and a bronze armlet, raises a brow and joins him until both laughter and sneer settle into a shared smirk. The last amber sun rims the wall tops while clay lamps glow warm in the niches and the street behind sinks into cool violet shadow with thin smoke hanging. The one slow arc ends with both men in profile against the lamplit wall. Audio is coarse laughter, plaza murmur and a faint hiss from the lamp flames, with no music.",
+      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s06-bala-eldad-mockery-ltx25-v1.mp4",
+      "outputRel": "video/noah-ark-s06-bala-eldad-mockery-ltx25-v1.mp4"
     },
     {
       "index": 7,
       "id": "s07",
-      "slug": "noah-ark-s07-animals-boarding-the-ark-v1",
       "segmentSlug": "animals-boarding-the-ark",
+      "slug": "noah-ark-s07-animals-boarding-the-ark-ltx25-v1",
       "title": "The Gathering of the Pairs",
       "act": "Act II · Scene 2",
       "beat": "Noah leads the animals up the ramp into the finished hull.",
       "timecode": "00:07.5 – 00:08.8",
       "durationSeconds": 1.25,
-      "generatedSeconds": 5.17,
-      "startFrameSlug": "noah-ark-s07-animals-boarding-the-ark-start",
+      "generatedSeconds": 1.5,
       "startFrame": "./video/noah-ark/build/segment-image/img/noah-ark-s07-animals-boarding-the-ark-start.png",
+      "startFrameRel": "../segment-image/img/noah-ark-s07-animals-boarding-the-ark-start.png",
       "posterRel": "../segment-image/img/noah-ark-s07-animals-boarding-the-ark-start.png",
-      "references": [
-        "noah-patriarch",
-        "japheth-youngest-son",
-        "ark-yard",
-        "ark-interior-hold"
-      ],
-      "pictures": [
-        {
-          "tag": 1,
-          "file": "video/noah-ark/build/segment-image/img/noah-ark-s07-animals-boarding-the-ark-start.png",
-          "role": "start frame — opening composition and lighting"
-        },
-        {
-          "tag": 2,
-          "file": "video/noah-ark/build/segment-plan/refs/noah-patriarch.png",
-          "role": "character reference — Noah"
-        },
-        {
-          "tag": 3,
-          "file": "video/noah-ark/build/segment-plan/refs/japheth-youngest-son.png",
-          "role": "character reference — Japheth"
-        },
-        {
-          "tag": 4,
-          "file": "video/noah-ark/build/segment-plan/refs/ark-yard.png",
-          "role": "location reference — the ark yard and ramp"
-        },
-        {
-          "tag": 5,
-          "file": "video/noah-ark/build/segment-plan/refs/ark-interior-hold.png",
-          "role": "location reference — the ark interior hold"
-        }
-      ],
       "videoPrompt": "Noah leads the pair of oxen up the timber ramp into the open hold while the camera tracks slowly forward behind him, with hooves on timber, lowing animals and no music.",
       "ambientAudio": "Hooves on timber, lowing, creaking ramp · no music",
-      "prompt": "subject_definitions:\n<Subject 1> is Noah, the weathered patriarch, whose facial identity, thick silver beard, lined face, rough linen tunic and worn leather apron come from <Picture 2>. <Subject 2> is Japheth, the gentle youngest son, whose lighter tousled hair, soft open expression, sleeveless tunic and straw-dusted forearms come from <Picture 3>. <Picture 1> is the opening composition and lighting reference: the same ramp framing, walking pair of oxen and warm daylight, with the camera starting exactly as it is framed there. <Picture 4> is the location reference for the ark yard — the gopher-wood hull, timber ramp, stacks and rope. <Picture 5> is the location reference for the ark interior: dark timber ribs, straw-lined stalls, troughs, hay bales and hanging iron lanterns. No picture is a frame anchor; they guide the new shot.\nsummary:\n[reference generation] A 5.2-second portrait clip of <Subject 1> leading the pair of oxen up the timber ramp into the open hold, camera tracking slowly forward behind him, with hooves on timber, lowing animals and no music.\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - retain facial identity, silver beard, linen tunic, leather apron and heavy-set build. <Subject 2> (appears in [Shot 1]): partially_preserved - keep facial identity, tousled hair and tunic; he walks at the ramp foot behind the animals. <Picture 4> and <Picture 5> (appear throughout): fully_preserved - keep the timber ramp, the hull opening and the lantern-lit hold beyond.\ndetailed_description:\n[Shot 1] Wide-to-medium shot in portrait framing behind the boarding party, camera tracking slowly forward up the timber ramp. <Subject 1> walks ahead with a rope over his shoulder, the pair of heavy oxen following nose to tail with hooves clumping on the planks, and <Subject 2> comes last at the ramp foot with a hand raised to steady the rear animal. The ramp creaks, the oxen lower once, and the dark hold with its hanging lanterns opens ahead; the group crosses the threshold into the hold as the camera settles at the doorway.\noverall_soundscape:\nHooves on timber planks, oxen lowing, a ramp creaking under load, rope straining, faint lantern creak.\nnon_diegetic_music:\nN/A — no non-diegetic music.",
-      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s07-animals-boarding-the-ark-v1.mp4",
-      "outputRel": "video/noah-ark-s07-animals-boarding-the-ark-v1.mp4"
+      "prompt": "A wide shot on a 35mm lens tracks slowly forward behind Noah as he climbs the timber ramp toward the open hold. Noah, the weathered silver-bearded patriarch in a linen tunic and leather apron, walks steadily up the planks with one hand raised to calm the pair of oxen plodding behind him while Japheth, lighter-haired with straw dust on his forearms, guides a lamb at his side; the animals' weight dips and creaks each plank as they pass into the dark doorway. Late-afternoon sunlight breaks in from the left into drifting dust shafts while warm amber bounce fills the shadowed entrance and cool blue pools beneath the planks. The camera holds one continuous forward track that ends just inside the hold. Audio is hooves striking timber, lowing animals and the creaking ramp, with no music.",
+      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s07-animals-boarding-the-ark-ltx25-v1.mp4",
+      "outputRel": "video/noah-ark-s07-animals-boarding-the-ark-ltx25-v1.mp4"
     },
     {
       "index": 8,
       "id": "s08",
-      "slug": "noah-ark-s08-hold-of-lanterns-v1",
       "segmentSlug": "hold-of-lanterns",
+      "slug": "noah-ark-s08-hold-of-lanterns-ltx25-v1",
       "title": "Inside the Hold",
       "act": "Act II · Scene 2",
       "beat": "Naamah and Keturah settle the stalls as the last light is shut out.",
       "timecode": "00:08.8 – 00:10.0",
       "durationSeconds": 1.25,
-      "generatedSeconds": 5.17,
-      "startFrameSlug": "noah-ark-s08-hold-of-lanterns-start",
+      "generatedSeconds": 1.5,
       "startFrame": "./video/noah-ark/build/segment-image/img/noah-ark-s08-hold-of-lanterns-start.png",
+      "startFrameRel": "../segment-image/img/noah-ark-s08-hold-of-lanterns-start.png",
       "posterRel": "../segment-image/img/noah-ark-s08-hold-of-lanterns-start.png",
-      "references": [
-        "naamah-matriarch",
-        "keturah-wife-ham",
-        "ark-interior-hold"
-      ],
-      "pictures": [
-        {
-          "tag": 1,
-          "file": "video/noah-ark/build/segment-image/img/noah-ark-s08-hold-of-lanterns-start.png",
-          "role": "start frame — opening composition and lighting"
-        },
-        {
-          "tag": 2,
-          "file": "video/noah-ark/build/segment-plan/refs/naamah-matriarch.png",
-          "role": "character reference — Naamah"
-        },
-        {
-          "tag": 3,
-          "file": "video/noah-ark/build/segment-plan/refs/keturah-wife-ham.png",
-          "role": "character reference — Keturah"
-        },
-        {
-          "tag": 4,
-          "file": "video/noah-ark/build/segment-plan/refs/ark-interior-hold.png",
-          "role": "location reference — the ark interior hold"
-        }
-      ],
       "videoPrompt": "Naamah walks the lamplit hold and hooks the iron lantern onto a rib while the camera follows slowly at her side, with soft animal breaths, dripping water and no music.",
       "ambientAudio": "Animal breaths, dripping water, lantern creak · no music",
-      "prompt": "subject_definitions:\n<Subject 1> is Naamah, the matriarch, whose facial identity, silver-threaded bound hair, calm knowing eyes, layered linen shawl and plain dress come from <Picture 2>. <Subject 2> is Keturah, Ham's wife, whose round face, quick eyes, striped waist sash and straw-dusted apron come from <Picture 3>. <Picture 1> is the opening composition and lighting reference: the same lamplit hold framing, lantern position and warm lantern light, with the camera starting exactly as it is framed there. <Picture 4> is the location reference for the ark interior: dark timber ribs arching over three tiers of straw-lined stalls, troughs, hay bales and hanging iron lanterns. No picture is a frame anchor; they guide the new shot.\nsummary:\n[reference generation] A 5.2-second portrait clip of <Subject 1> walking the lamplit hold and hooking the iron lantern onto a timber rib, camera following slowly at her side, with soft animal breaths, dripping water and no music.\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - retain facial identity, bound silver-threaded hair, linen shawl and plain dress. <Subject 2> (appears in [Shot 1]): partially_preserved - keep facial identity, striped sash and apron; she stays at the stall rail in the background. <Picture 4> (appears throughout): fully_preserved - keep the arched timber ribs, straw-lined stalls, troughs, hay bales and hanging lanterns.\ndetailed_description:\n[Shot 1] Medium tracking shot in portrait framing inside the hold, camera following slowly at <Subject 1>'s side. <Subject 1> walks between the straw-lined stalls carrying a lit iron lantern by its ring, stops at a bare timber rib, reaches up and hooks the lantern onto the iron nail; the flame steadies and warm light spreads across the rib and the straw. A dark animal shifts and breathes in the stall behind her, and <Subject 2> pauses at the rail in the background. Camera comes to rest on <Subject 1>'s face lit from below by the lantern.\noverall_soundscape:\nSoft animal breaths and a shift of straw, water dripping somewhere in the dark, an iron lantern creaking on its hook, quiet footsteps on timber.\nnon_diegetic_music:\nN/A — no non-diegetic music.",
-      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s08-hold-of-lanterns-v1.mp4",
-      "outputRel": "video/noah-ark-s08-hold-of-lanterns-v1.mp4"
+      "prompt": "A medium shot on a 35mm lens follows slowly at Naamah's side through the lamplit interior of the hull. Naamah, the silver-haired matriarch in a layered linen shawl, carries her lantern along the aisle, stops at a rib and reaches up to hook the iron ring over the peg, the flame steadying as it settles; behind her Keturah, round-faced and quick-eyed with a striped sash, banks fresh straw into a stall with the flat of her hand while the animals shift and settle. Warm lantern glow pools on honey planks and straw, soft global illumination lifts the deep rib shadows and cool blue darkness holds the far recesses with dust turning in the shafts. The camera makes one slow lateral follow and holds as she reaches. Audio is soft animal breath, water dripping somewhere in the dark and the creak of the lantern ring, with no music.",
+      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s08-hold-of-lanterns-ltx25-v1.mp4",
+      "outputRel": "video/noah-ark-s08-hold-of-lanterns-ltx25-v1.mp4"
     },
     {
       "index": 9,
       "id": "s09",
-      "slug": "noah-ark-s09-sealing-the-door-v1",
       "segmentSlug": "sealing-the-door",
+      "slug": "noah-ark-s09-sealing-the-door-ltx25-v1",
       "title": "The Sealing",
       "act": "Act II · Scene 3",
       "beat": "Noah leans into the great door as the sky turns to storm.",
       "timecode": "00:10.0 – 00:11.2",
       "durationSeconds": 1.25,
-      "generatedSeconds": 5.17,
-      "startFrameSlug": "noah-ark-s09-sealing-the-door-start",
+      "generatedSeconds": 1.5,
       "startFrame": "./video/noah-ark/build/segment-image/img/noah-ark-s09-sealing-the-door-start.png",
+      "startFrameRel": "../segment-image/img/noah-ark-s09-sealing-the-door-start.png",
       "posterRel": "../segment-image/img/noah-ark-s09-sealing-the-door-start.png",
-      "references": [
-        "noah-patriarch",
-        "shem-eldest-son",
-        "ark-yard"
-      ],
-      "pictures": [
-        {
-          "tag": 1,
-          "file": "video/noah-ark/build/segment-image/img/noah-ark-s09-sealing-the-door-start.png",
-          "role": "start frame — opening composition and lighting"
-        },
-        {
-          "tag": 2,
-          "file": "video/noah-ark/build/segment-plan/refs/noah-patriarch.png",
-          "role": "character reference — Noah"
-        },
-        {
-          "tag": 3,
-          "file": "video/noah-ark/build/segment-plan/refs/shem-eldest-son.png",
-          "role": "character reference — Shem"
-        },
-        {
-          "tag": 4,
-          "file": "video/noah-ark/build/segment-plan/refs/ark-yard.png",
-          "role": "location reference — the ark yard and hull door"
-        }
-      ],
       "videoPrompt": "Noah leans his whole shoulder into the great hull door and pushes it shut while the camera pushes in slowly on the closing seam, with groaning timber, rising wind and no music.",
       "ambientAudio": "Groaning timber, rising wind, first heavy raindrops · no music",
-      "prompt": "subject_definitions:\n<Subject 1> is Noah, the weathered patriarch, whose facial identity, thick silver beard, lined face, rough linen tunic and worn leather apron come from <Picture 2>. <Subject 2> is Shem, the eldest son, whose close dark beard, level gaze, linen wrap and pitch-stained bracers come from <Picture 3>. <Picture 1> is the opening composition and lighting reference: the same hull-door framing, grey light and seam position, with the camera starting exactly as it is framed there. <Picture 4> is the location reference for the ark yard: the colossal gopher-wood hull, its great door, timber stacks, ladders and rope. No picture is a frame anchor; they guide the new shot.\nsummary:\n[reference generation] A 5.2-second portrait clip of <Subject 1> leaning his whole shoulder into the great hull door and pushing it shut, camera pushing in slowly on the closing seam, with groaning timber, rising wind and no music.\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - retain facial identity, silver beard, linen tunic, leather apron and heavy-set build. <Subject 2> (appears in [Shot 1]): partially_preserved - keep facial identity, dark beard and bracers; he braces the door edge beside <Subject 1>. <Picture 4> (appears throughout): fully_preserved - keep the gopher-wood hull, the great door and the yard props.\ndetailed_description:\n[Shot 1] Medium shot in portrait framing at the hull door, camera pushing slowly inward on the closing seam. <Subject 1> plants both boots, drops his shoulder against the heavy timber door and drives into it; the door swings shut with a deep groan, <Subject 2> braces the opposite edge with both hands, and the two edges meet as a dark seam closes to a line. Dust falls from the frame, the wind lifts behind them, and the first heavy raindrops strike the timber as the camera comes to rest on the sealed seam.\noverall_soundscape:\nTimber groaning under load, boots scraping on packed earth, a rising wind, the first heavy raindrops hitting wood.\nnon_diegetic_music:\nN/A — no non-diegetic music.",
-      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s09-sealing-the-door-v1.mp4",
-      "outputRel": "video/noah-ark-s09-sealing-the-door-v1.mp4"
+      "prompt": "A medium-wide shot on a 35mm lens pushes in slowly toward the seam where the great timber door is closing. Noah, weathered and resolute in a rain-spattered linen tunic, sets his boots, leans his whole shoulder into the plank door and drives it shut with a grunt, arms braced and spine bowing, while Shem, lean with a close dark beard and pitch-stained bracers, wedges a beam against the frame and leans in beside him; together they gain ground until the gap narrows to a finger of storm light. The sky has gone bruised green-grey, the last warm light rakes the wet wood from the left and cool storm shadow swallows the yard as rain streaks the dust. The single slow push-in ends tight on that closing seam. Audio is groaning timber, wind rising in pitch and the first heavy raindrops hammering the planks, with no music.",
+      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s09-sealing-the-door-ltx25-v1.mp4",
+      "outputRel": "video/noah-ark-s09-sealing-the-door-ltx25-v1.mp4"
     },
     {
       "index": 10,
       "id": "s10",
-      "slug": "noah-ark-s10-the-deluge-v1",
       "segmentSlug": "the-deluge",
+      "slug": "noah-ark-s10-the-deluge-ltx25-v1",
       "title": "The Deluge",
       "act": "Act II · Scene 3",
       "beat": "The fountains of the great deep break open over a drowned world.",
       "timecode": "00:11.2 – 00:12.5",
       "durationSeconds": 1.25,
-      "generatedSeconds": 5.17,
-      "startFrameSlug": "noah-ark-s10-the-deluge-start",
+      "generatedSeconds": 1.5,
       "startFrame": "./video/noah-ark/build/segment-image/img/noah-ark-s10-the-deluge-start.png",
+      "startFrameRel": "../segment-image/img/noah-ark-s10-the-deluge-start.png",
       "posterRel": "../segment-image/img/noah-ark-s10-the-deluge-start.png",
-      "references": [
-        "deluge-plain"
-      ],
-      "pictures": [
-        {
-          "tag": 1,
-          "file": "video/noah-ark/build/segment-image/img/noah-ark-s10-the-deluge-start.png",
-          "role": "start frame — opening composition and lighting"
-        },
-        {
-          "tag": 2,
-          "file": "video/noah-ark/build/segment-plan/refs/deluge-plain.png",
-          "role": "location reference — the drowned plain"
-        }
-      ],
       "videoPrompt": "Rain hammers the flooded plain and a geyser of deep water bursts through the surface while the camera cranes slowly upward over the flood, with roaring rain, churning water and no music.",
       "ambientAudio": "Roaring rain, churning water, deep rumble · no music",
-      "prompt": "subject_definitions:\n<Picture 1> is the opening composition and lighting reference for this shot: the same drowned plain, the same flooded horizon and the same cold grey storm light, with the camera starting exactly as it is framed there. <Picture 2> is the environment reference for the drowned plain; it supplies the endless grey floodwater, the drowned rooftops and palms, and the deep fountain geyser breaking the surface. Neither picture is a frame anchor — both guide the look of this new shot.\nsummary:\n[reference generation] A 5.2-second portrait clip of the deluge: rain hammering the flooded plain while a geyser of deep water bursts through the surface, camera craning slowly upward over the flood, with roaring rain, churning water and no music.\nretention_analysis:\n<Picture 1> (appears in [Shot 1]): partially_preserved - keep the opening composition, the flooded horizon and the storm light; allow the camera to crane upward. <Picture 2> (appears throughout): fully_preserved - keep the grey floodwater, the drowned rooftops and palms and the fountain geyser; no people or boats enter the frame.\ndetailed_description:\n[Shot 1] Wide shot in portrait framing low over the floodwater, camera craning slowly upward. Rain hammers the surface in dense sheets, wavelets chop across the grey water, and a geyser of deep water bursts upward through the surface, throwing a column of spray and foam that collapses back into the flood. Drowned rooftops and palm crowns drift past the lens as the camera rises; the geyser subsides to a churning boil and the rain keeps falling as the camera comes to rest high over the endless water.\noverall_soundscape:\nRoaring rain on open water, churning water and spray, a deep low rumble under the surface.\nnon_diegetic_music:\nN/A — no non-diegetic music.",
-      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s10-the-deluge-v1.mp4",
-      "outputRel": "video/noah-ark-s10-the-deluge-v1.mp4"
+      "prompt": "A vast wide shot on a 35mm lens cranes slowly upward over the drowned plain, rising from the racing waterline toward the storm sky. Rain hammers the grey surface in sheets, whitecaps tear across it in long runs and in the middle distance a geyser of deep water bursts upward into a shattering column of spray before collapsing back; drowned rooftops and palm crowns rock in the current as the water keeps climbing. Flat storm light falls from the bruised sky while cold silver reflections run across the flood and a single break of pale gold glows on the far horizon through veils of rain. The camera rises in one continuous crane that ends looking down across the flood. Audio is roaring rain, churning water and a deep rumble underneath, with no music.",
+      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s10-the-deluge-ltx25-v1.mp4",
+      "outputRel": "video/noah-ark-s10-the-deluge-ltx25-v1.mp4"
     },
     {
       "index": 11,
       "id": "s11",
-      "slug": "noah-ark-s11-ham-on-the-flooded-deck-v1",
       "segmentSlug": "ham-on-the-flooded-deck",
+      "slug": "noah-ark-s11-ham-on-the-flooded-deck-ltx25-v1",
       "title": "A World Sliding Past",
       "act": "Act II · Scene 3",
       "beat": "Ham grips the rail and watches everything he loved drown.",
       "timecode": "00:12.5 – 00:13.8",
       "durationSeconds": 1.25,
-      "generatedSeconds": 5.17,
-      "startFrameSlug": "noah-ark-s11-ham-on-the-flooded-deck-start",
+      "generatedSeconds": 1.5,
       "startFrame": "./video/noah-ark/build/segment-image/img/noah-ark-s11-ham-on-the-flooded-deck-start.png",
+      "startFrameRel": "../segment-image/img/noah-ark-s11-ham-on-the-flooded-deck-start.png",
       "posterRel": "../segment-image/img/noah-ark-s11-ham-on-the-flooded-deck-start.png",
-      "references": [
-        "ham-middle-son",
-        "deluge-plain"
-      ],
-      "pictures": [
-        {
-          "tag": 1,
-          "file": "video/noah-ark/build/segment-image/img/noah-ark-s11-ham-on-the-flooded-deck-start.png",
-          "role": "start frame — opening composition and lighting"
-        },
-        {
-          "tag": 2,
-          "file": "video/noah-ark/build/segment-plan/refs/ham-middle-son.png",
-          "role": "character reference — Ham"
-        },
-        {
-          "tag": 3,
-          "file": "video/noah-ark/build/segment-plan/refs/deluge-plain.png",
-          "role": "location reference — the drowned plain"
-        }
-      ],
       "videoPrompt": "Ham grips the wet rail of the ark and watches the drowned city slide past while the camera drifts slowly to his side, with heavy rain, creaking timber and no music.",
       "ambientAudio": "Heavy rain, creaking timber, water slapping the hull · no music",
-      "prompt": "subject_definitions:\n<Subject 1> is Ham, the restless middle son, whose facial identity, broad shoulders, close-cropped dark hair, sharp jaw, sleeveless work tunic and watchful eyes come from <Picture 2>. <Picture 1> is the opening composition and lighting reference: the same deck-rail framing, rain direction and grey light, with the camera starting exactly as it is framed there. <Picture 3> is the environment reference for the drowned plain — endless grey floodwater, drowned rooftops and palm crowns under torrential rain. No picture is a frame anchor; they guide the new shot.\nsummary:\n[reference generation] A 5.2-second portrait clip of <Subject 1> gripping the wet rail of the ark and watching the drowned city slide past, camera drifting slowly to his side, with heavy rain, creaking timber and no music.\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - retain facial identity, close-cropped dark hair, sharp jaw, sleeveless tunic and broad build; rain soaks his hair and shoulders. <Picture 3> (appears throughout): fully_preserved - keep the grey floodwater, drowned rooftops and palm crowns moving past on the horizon.\ndetailed_description:\n[Shot 1] Medium shot in portrait framing at the ark's rail, camera drifting slowly sideways to <Subject 1>'s side. <Subject 1> stands with both hands clamped on the wet timber rail, rain streaming off his face and shoulders, and turns his head to follow the drowned rooftops and palm crowns as they slide past on the grey water. His grip tightens, water sluices along the rail, and he exhales and looks down at the flood. Camera comes to rest with his rain-streaked profile against the water.\noverall_soundscape:\nHeavy rain on timber and water, timber creaking under load, waves slapping the hull.\nnon_diegetic_music:\nN/A — no non-diegetic music.",
-      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s11-ham-on-the-flooded-deck-v1.mp4",
-      "outputRel": "video/noah-ark-s11-ham-on-the-flooded-deck-v1.mp4"
+      "prompt": "A medium shot on a 35mm lens drifts slowly to Ham's side along the wet rail. Ham, broad-shouldered with close-cropped dark hair and a soaked sleeveless tunic, grips the rail with both hands, knuckles white, and stares down at the sunken rooftops sliding past below, jaw tightening as a breath shudders out of him and he follows a drowned gate tower out of frame. Cold grey storm light washes his face while rain streams off his hair, warm lamp glow spills up from the hold behind him and heavy spray fills the air between. The camera makes one slow lateral drift and settles at his shoulder as the flood keeps moving past. Audio is heavy rain, creaking timber and water slapping the hull, with no music.",
+      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s11-ham-on-the-flooded-deck-ltx25-v1.mp4",
+      "outputRel": "video/noah-ark-s11-ham-on-the-flooded-deck-ltx25-v1.mp4"
     },
     {
       "index": 12,
       "id": "s12",
-      "slug": "noah-ark-s12-the-dove-released-v1",
       "segmentSlug": "the-dove-released",
+      "slug": "noah-ark-s12-the-dove-released-ltx25-v1",
       "title": "The Dove Is Sent",
       "act": "Act III · Scene 5",
       "beat": "The Precious Sweet Holy Spirit rises from the ark over the flood.",
       "timecode": "00:13.8 – 00:15.0",
       "durationSeconds": 1.25,
-      "generatedSeconds": 5.17,
-      "startFrameSlug": "noah-ark-s12-the-dove-released-start",
+      "generatedSeconds": 1.5,
       "startFrame": "./video/noah-ark/build/segment-image/img/noah-ark-s12-the-dove-released-start.png",
+      "startFrameRel": "../segment-image/img/noah-ark-s12-the-dove-released-start.png",
       "posterRel": "../segment-image/img/noah-ark-s12-the-dove-released-start.png",
-      "references": [
-        "holy-spirit-dove",
-        "deluge-plain"
-      ],
-      "pictures": [
-        {
-          "tag": 1,
-          "file": "video/noah-ark/build/segment-image/img/noah-ark-s12-the-dove-released-start.png",
-          "role": "start frame — opening composition and lighting"
-        },
-        {
-          "tag": 2,
-          "file": "video/noah-ark/build/segment-plan/refs/holy-spirit-dove.png",
-          "role": "hero reference — the luminous white dove"
-        },
-        {
-          "tag": 3,
-          "file": "video/noah-ark/build/segment-plan/refs/deluge-plain.png",
-          "role": "location reference — the drowned plain"
-        }
-      ],
       "videoPrompt": "The white dove bursts from the ark's window and beats upward over the endless flood while the camera rises slowly with it, with wingbeats, rushing wind and no music.",
       "ambientAudio": "Wingbeats, rushing wind, rain fading behind · no music",
-      "prompt": "subject_definitions:\n<Subject 1> is the Precious Sweet Holy Spirit as a luminous white dove, whose plump rounded breast, sculpted feather clumps, large glossy dark eyes and soft holy halo of light come from <Picture 2>. <Picture 1> is the opening composition and lighting reference: the same ark-window framing, dove position and grey storm light, with the camera starting exactly as it is framed there. <Picture 3> is the environment reference for the drowned plain — endless grey floodwater under torrential rain. No picture is a frame anchor; they guide the new shot.\nsummary:\n[reference generation] A 5.2-second portrait clip of <Subject 1> bursting from the ark's window and beating upward over the endless flood, camera rising slowly with it, with wingbeats, rushing wind and no music.\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - retain the white dove's plump breast, sculpted feather clumps, glossy dark eyes and soft holy halo of light. <Picture 3> (appears throughout): fully_preserved - keep the grey floodwater and drowned rooftops below, with rain fading as the camera climbs.\ndetailed_description:\n[Shot 1] Medium shot in portrait framing at the ark's open window, camera rising slowly with the bird. <Subject 1> bursts out of the window frame with a hard beat of both wings, banks upward over the floodwater and climbs in a widening spiral, wings flashing and the soft halo brightening around the body as the rain thins above the water. The dove's dark eyes stay forward, its wings lock into a steady beat, and it climbs away over the drowned plain as the camera comes to rest below and behind it.\noverall_soundscape:\nSharp wingbeats close to the microphone, rushing wind, rain fading behind, water hissing far below.\nnon_diegetic_music:\nN/A — no non-diegetic music.",
-      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s12-the-dove-released-v1.mp4",
-      "outputRel": "video/noah-ark-s12-the-dove-released-v1.mp4"
+      "prompt": "A medium shot on a 35mm lens rises slowly with the luminous white dove as it leaves the ark's open window and beats upward over the endless flood. The dove, plump and rounded with sculpted feather clumps and large glossy dark eyes, pushes off the sill with a strong downstroke, wings beating hard as it climbs, its body tilting into the wind and its halo of light flaring with every stroke while the floodwater churns away below. Cold storm light from behind rims each feather in amber and cool blue fills the shadows, rain veils drifting through the frame. The camera holds one slow upward rise that keeps the bird centred against the storm sky. Audio is the rush of wingbeats, buffeting wind and rain fading behind, with no music.",
+      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s12-the-dove-released-ltx25-v1.mp4",
+      "outputRel": "video/noah-ark-s12-the-dove-released-ltx25-v1.mp4"
     },
     {
       "index": 13,
       "id": "s13",
-      "slug": "noah-ark-s13-dove-and-olive-leaf-v1",
       "segmentSlug": "dove-and-olive-leaf",
+      "slug": "noah-ark-s13-dove-and-olive-leaf-ltx25-v1",
       "title": "The Olive Leaf",
       "act": "Act III · Scene 5",
       "beat": "A green sprig in the beak: the waters have gone.",
       "timecode": "00:15.0 – 00:16.2",
       "durationSeconds": 1.25,
-      "generatedSeconds": 5.17,
-      "startFrameSlug": "noah-ark-s13-dove-and-olive-leaf-start",
+      "generatedSeconds": 1.5,
       "startFrame": "./video/noah-ark/build/segment-image/img/noah-ark-s13-dove-and-olive-leaf-start.png",
+      "startFrameRel": "../segment-image/img/noah-ark-s13-dove-and-olive-leaf-start.png",
       "posterRel": "../segment-image/img/noah-ark-s13-dove-and-olive-leaf-start.png",
-      "references": [
-        "holy-spirit-dove",
-        "olive-terrace"
-      ],
-      "pictures": [
-        {
-          "tag": 1,
-          "file": "video/noah-ark/build/segment-image/img/noah-ark-s13-dove-and-olive-leaf-start.png",
-          "role": "start frame — opening composition and lighting"
-        },
-        {
-          "tag": 2,
-          "file": "video/noah-ark/build/segment-plan/refs/holy-spirit-dove.png",
-          "role": "hero reference — the luminous white dove"
-        },
-        {
-          "tag": 3,
-          "file": "video/noah-ark/build/segment-plan/refs/olive-terrace.png",
-          "role": "location reference — the olive terrace"
-        }
-      ],
       "videoPrompt": "The dove settles on the olive branch and folds a fresh green sprig in its beak while the camera pushes in slowly through the wet leaves, with dripping leaves, soft wingbeats and no music.",
       "ambientAudio": "Dripping leaves, soft wingbeats, morning birdsong · no music",
-      "prompt": "subject_definitions:\n<Subject 1> is the Precious Sweet Holy Spirit as a luminous white dove, whose plump rounded breast, sculpted feather clumps, large glossy dark eyes and soft holy halo of light come from <Picture 2>. <Picture 1> is the opening composition and lighting reference: the same olive-branch framing, dove pose and pale morning light, with the camera starting exactly as it is framed there. <Picture 3> is the location reference for the olive terrace — a gnarled rain-washed olive tree on a stone-walled terrace above receding floodwater, wet flagstones and dripping leaves. No picture is a frame anchor; they guide the new shot.\nsummary:\n[reference generation] A 5.2-second portrait clip of <Subject 1> settling on the olive branch and folding a fresh green sprig in its beak, camera pushing in slowly through the wet leaves, with dripping leaves, soft wingbeats and no music.\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - retain the white dove's plump breast, sculpted feather clumps, glossy dark eyes and soft holy halo. <Picture 3> (appears throughout): fully_preserved - keep the gnarled olive tree, wet flagstones and the receding floodwater behind the wall.\ndetailed_description:\n[Shot 1] Close shot in portrait framing inside the wet olive canopy, camera pushing in slowly through the leaves. <Subject 1> lands on the gnarled branch, wings folding in two soft beats, then reaches down and picks a fresh green olive sprig, folding it neatly into its beak. Water drips from the leaves around it, the halo warms the branch, and the bird turns its head once toward the terrace wall before going still with the sprig held. Camera comes to rest tight on the dove and the leaf.\noverall_soundscape:\nWater dripping from leaves onto stone, soft wingbeats and feather rustle, a single distant morning birdsong.\nnon_diegetic_music:\nN/A — no non-diegetic music.",
-      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s13-dove-and-olive-leaf-v1.mp4",
-      "outputRel": "video/noah-ark-s13-dove-and-olive-leaf-v1.mp4"
+      "prompt": "A medium close shot on a 35mm lens pushes in slowly through wet silver-green leaves as the luminous white dove settles on the olive branch. The dove, rounded and soft-feathered with large glossy eyes, brakes with open wings, grips the branch and folds a fresh green sprig firmly in its beak, then tucks its wings with the feathers settling and turns its head once as raindrops fall around it. Clean post-storm sunlight pours through the canopy in golden shafts while warm bounce glints off the wet flagstones and cool shadow holds the leaves. The single slow push-in ends framing the bird and the sprig through the foliage. Audio is water dripping from leaves, soft wingbeats and distant morning birdsong, with no music.",
+      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s13-dove-and-olive-leaf-ltx25-v1.mp4",
+      "outputRel": "video/noah-ark-s13-dove-and-olive-leaf-ltx25-v1.mp4"
     },
     {
       "index": 14,
       "id": "s14",
-      "slug": "noah-ark-s14-covenant-rainbow-altar-v1",
       "segmentSlug": "covenant-rainbow-altar",
+      "slug": "noah-ark-s14-covenant-rainbow-altar-ltx25-v1",
       "title": "The Covenant of the Rain",
       "act": "Act III · Scene 6",
       "beat": "The bow in the cloud: a promise over the new world.",
       "timecode": "00:16.2 – 00:17.5",
       "durationSeconds": 1.25,
-      "generatedSeconds": 5.17,
-      "startFrameSlug": "noah-ark-s14-covenant-rainbow-altar-start",
+      "generatedSeconds": 1.5,
       "startFrame": "./video/noah-ark/build/segment-image/img/noah-ark-s14-covenant-rainbow-altar-start.png",
+      "startFrameRel": "../segment-image/img/noah-ark-s14-covenant-rainbow-altar-start.png",
       "posterRel": "../segment-image/img/noah-ark-s14-covenant-rainbow-altar-start.png",
-      "references": [
-        "noah-patriarch",
-        "naamah-matriarch",
-        "shem-eldest-son",
-        "ham-middle-son",
-        "japheth-youngest-son",
-        "covenant-altar"
-      ],
-      "pictures": [
-        {
-          "tag": 1,
-          "file": "video/noah-ark/build/segment-image/img/noah-ark-s14-covenant-rainbow-altar-start.png",
-          "role": "start frame — opening composition and lighting"
-        },
-        {
-          "tag": 2,
-          "file": "video/noah-ark/build/segment-plan/refs/noah-patriarch.png",
-          "role": "character reference — Noah"
-        },
-        {
-          "tag": 3,
-          "file": "video/noah-ark/build/segment-plan/refs/naamah-matriarch.png",
-          "role": "character reference — Naamah"
-        },
-        {
-          "tag": 4,
-          "file": "video/noah-ark/build/segment-plan/refs/shem-eldest-son.png",
-          "role": "character reference — Shem"
-        },
-        {
-          "tag": 5,
-          "file": "video/noah-ark/build/segment-plan/refs/ham-middle-son.png",
-          "role": "character reference — Ham"
-        },
-        {
-          "tag": 6,
-          "file": "video/noah-ark/build/segment-plan/refs/japheth-youngest-son.png",
-          "role": "character reference — Japheth"
-        },
-        {
-          "tag": 7,
-          "file": "video/noah-ark/build/segment-plan/refs/covenant-altar.png",
-          "role": "location reference — the covenant altar under the rainbow"
-        }
-      ],
       "videoPrompt": "Noah raises his open hands before the stone altar as the rainbow brightens over the drying land while the camera cranes slowly up past him, with a low wind, a crackling fire and no music.",
       "ambientAudio": "Low wind, crackling fire, distant water lapping · no music",
-      "prompt": "subject_definitions:\n<Subject 1> is Noah, the weathered patriarch, whose facial identity, thick silver beard, lined face, linen tunic and worn leather apron come from <Picture 2>. <Subject 2> is Naamah, the matriarch, whose bound silver-threaded hair, calm knowing eyes and layered linen shawl come from <Picture 3>. <Subject 3> is Shem, the eldest son, from <Picture 4> (close dark beard, linen wrap, pitch-stained bracers). <Subject 4> is Ham, the middle son, from <Picture 5> (close-cropped dark hair, sharp jaw, sleeveless tunic). <Subject 5> is Japheth, the youngest son, from <Picture 6> (lighter tousled hair, soft open expression). <Picture 1> is the opening composition and lighting reference: the same altar framing, family grouping and rainbow light, with the camera starting exactly as it is framed there. <Picture 7> is the location reference for the covenant altar — a rough stacked-stone altar on newly dried ground beneath a luminous double rainbow. No picture is a frame anchor; they guide the new shot.\nsummary:\n[reference generation] A 5.2-second portrait clip of <Subject 1> raising his open hands before the stone altar as the rainbow brightens over the drying land, camera craning slowly up past him, with a low wind, a crackling fire and no music.\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - retain facial identity, silver beard, linen tunic, leather apron and heavy-set build. <Subject 2>, <Subject 3>, <Subject 4> and <Subject 5> (appear in [Shot 1]): fully_preserved - retain each face, hair and wardrobe; they stand still behind <Subject 1>. <Picture 7> (appears throughout): fully_preserved - keep the stacked-stone altar, the drying ground and the luminous double rainbow.\ndetailed_description:\n[Shot 1] Wide-to-medium shot in portrait framing at the altar, camera craning slowly upward past <Subject 1>. <Subject 1> stands before the stacked-stone altar, lifts both open hands to shoulder height and raises his face to the sky; the fire on the altar stones flares and sparks, and the double rainbow brightens and sharpens across the drying land. <Subject 2>, <Subject 3>, <Subject 4> and <Subject 5> stand in a quiet row behind him, watching the light change. Camera comes to rest with <Subject 1>'s raised hands low in frame and the rainbow arcing above him.\noverall_soundscape:\nA low wind over dried ground, a fire crackling and popping on the altar stones, distant water lapping at the flood's edge.\nnon_diegetic_music:\nN/A — no non-diegetic music.",
-      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s14-covenant-rainbow-altar-v1.mp4",
-      "outputRel": "video/noah-ark-s14-covenant-rainbow-altar-v1.mp4"
+      "prompt": "A wide shot on a 35mm lens cranes slowly up past Noah before the stacked-stone altar on newly dried ground. Noah, the weathered silver-bearded patriarch, raises his open hands slowly above his head, palms up, and holds them there as the wind moves his tunic and the altar fire crackles and throws sparks; behind him Naamah and their three sons stand in a quiet line with rain-damp linen stirring while the bow in the cloud sharpens over the drying land. Low golden evening sun breaks from the left, warm amber light catches the altar stones and cool violet cloud shadow lies across the mudflats. The camera makes one continuous crane that rises past his shoulder to include the rainbow in the sky. Audio is a low wind, the crackling fire and distant water lapping, with no music.",
+      "output": "./video/noah-ark/build/segment-video/video/noah-ark-s14-covenant-rainbow-altar-ltx25-v1.mp4",
+      "outputRel": "video/noah-ark-s14-covenant-rainbow-altar-ltx25-v1.mp4"
     }
   ]
 }

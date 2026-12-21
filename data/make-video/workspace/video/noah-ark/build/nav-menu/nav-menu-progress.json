@@ -1,6 +1,14 @@
 {
   "slug": "noah-ark-nav-menu-v1",
-  "updatedAt": "2026-12-20T16:55:44.543Z",
+  "version": "1.1.0",
+  "kind": "nav-menu-progress",
+  "videoSlug": "noah-ark",
+  "project": {
+    "title": "The Covenant of the Rain",
+    "baseUrl": "/data/make-video/workspace/video/noah-ark"
+  },
+  "url": "/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu-progress.json",
+  "updatedAt": "2026-12-21T02:52:07.175Z",
   "total": {
     "stages": 8,
     "done": 4,
@@ -10,83 +18,114 @@
   "nodes": [
     {
       "id": "nav_menu",
-      "label": "Navigation Menu",
-      "status": "done",
-      "done": 4,
-      "total": 4,
-      "percent": 100,
-      "message": "component, styles, link manifest and overview page ready",
-      "updatedAt": "2025-12-20T22:15:00Z"
-    },
-    {
-      "id": "characters_faces",
-      "label": "Character Faces",
+      "stage": "navigation-menu-overview",
+      "label": "Navigation Menu Overview",
       "status": "pending",
       "done": 0,
       "total": 0,
       "percent": 0,
       "message": "waiting",
-      "updatedAt": "2025-12-20T22:15:00Z"
+      "page": "build/nav-menu/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/build/nav-menu/index.html",
+      "updatedAt": "2026-12-21T01:40:03Z"
+    },
+    {
+      "id": "characters_faces",
+      "stage": "characters",
+      "label": "Characters",
+      "status": "done",
+      "done": 10,
+      "total": 10,
+      "percent": 100,
+      "message": "10/10 face references ready",
+      "page": "build/characters/faces/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/build/characters/faces/index.html",
+      "updatedAt": "2026-12-21T02:06:15Z"
     },
     {
       "id": "places",
+      "stage": "places",
       "label": "Places",
       "status": "done",
       "done": 11,
       "total": 11,
       "percent": 100,
-      "message": "11 empty environments · 512x512 · 16 steps",
-      "updatedAt": "2025-12-20T22:30:00Z"
+      "message": "11/11 place environments rendered",
+      "page": "build/places/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/build/places/index.html",
+      "updatedAt": "2026-12-21T02:17:38Z"
     },
     {
       "id": "segment_plan",
+      "stage": "segment-plan",
       "label": "Segment Plan",
       "status": "done",
       "done": 14,
       "total": 14,
       "percent": 100,
-      "message": "14 segments · 17.5s · 20 references @ 512x512",
-      "updatedAt": "2026-12-20T14:36:57Z"
+      "message": "14 segments · 17.5s planned",
+      "page": "build/segment-plan/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/build/segment-plan/index.html",
+      "updatedAt": "2026-12-21T02:19:23Z"
     },
     {
       "id": "segment_images",
+      "stage": "segment-images",
       "label": "Segment Images",
       "status": "done",
       "done": 14,
       "total": 14,
       "percent": 100,
-      "message": "14 start frames · 512x512 · 16 steps",
-      "updatedAt": "2026-12-20T16:03:29.037Z"
+      "message": "14/14 start frames · 512x512 · 16 steps · servers unreachable, verified frames retained",
+      "page": "build/segment-image/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/build/segment-image/index.html",
+      "updatedAt": "2026-12-21T02:24:14.166Z"
     },
     {
       "id": "segment_videos",
+      "stage": "segment-videos",
       "label": "Segment Videos",
       "status": "running",
-      "done": 0,
+      "done": 5,
       "total": 14,
-      "percent": 0,
-      "message": "generating 0/14 clips · 2 failed",
-      "updatedAt": "2026-12-20T16:55:44.543Z"
+      "percent": 36,
+      "message": "rendering 5/14 clips · LTX-2.5 576x1024",
+      "page": "build/segment-video/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/build/segment-video/index.html",
+      "updatedAt": "2026-12-21T02:52:07.175Z"
     },
     {
       "id": "lyrics_music",
+      "stage": "lyrics-and-music",
       "label": "Lyrics & Music",
       "status": "pending",
       "done": 0,
       "total": 0,
       "percent": 0,
       "message": "waiting",
-      "updatedAt": "2025-12-20T22:15:00Z"
+      "page": "build/lyrics/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/build/lyrics/index.html",
+      "updatedAt": "2026-12-21T01:40:03Z"
     },
     {
       "id": "final_render",
-      "label": "Final Render",
+      "stage": "final-output",
+      "label": "Final Output",
       "status": "pending",
       "done": 0,
       "total": 0,
       "percent": 0,
       "message": "waiting",
-      "updatedAt": "2025-12-20T22:15:00Z"
+      "page": "final-output/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/final-output/index.html",
+      "updatedAt": "2026-12-21T01:40:03Z"
     }
-  ]
+  ],
+  "meta": {
+    "seededBy": "nav_menu node",
+    "seedState": "all stages pending with 0 done / 0 total",
+    "transport": "static JSON over a plain HTTP GET (fetch, cache: \"no-store\", cache-busting query parameter)",
+    "pollMs": 5000,
+    "notes": "Each pipeline node updates its own row by id and recomputes total.done / total.percent / total.status."
+  }
 }

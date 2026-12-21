@@ -11,7 +11,6 @@ import {
   Pencil,
   Plus,
   RefreshCw,
-  Sparkles,
   Trash2,
   X,
 } from "lucide-react";
@@ -181,13 +180,6 @@ export default function ProjectsPage() {
             <Trash2 className="h-3.5 w-3.5" />
             Trash bucket
           </Link>
-          <Link
-            to="/editor/lead-scoring-flow"
-            className="flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-700"
-          >
-            <Sparkles className="h-3.5 w-3.5" />
-            Open sample
-          </Link>
         </div>
       </header>
 
@@ -294,16 +286,8 @@ export default function ProjectsPage() {
               No projects yet
             </h2>
             <p className="mx-auto mt-1.5 max-w-md text-[12px] leading-6 text-slate-500">
-              Create a project above, or open the sample to start with a
-              working lead-scoring flow.
+              Create a project above to get started.
             </p>
-            <Link
-              to="/editor/lead-scoring-flow"
-              className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
-            >
-              Open the sample
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
           </div>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Segment Videos &middot; The Covenant of the Rain</title>
+    <meta
+      name="description"
+      content="1 of 14 segment videos for the noah-ark story build — 576 x 1024 portrait, Unsloth LTX-2.5 image-to-video, 10 steps, 1.5s per clip, trimmed to 1.25s in the final render."
+    />
+    <link rel="stylesheet" href="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.css" />
+    <style>
+      /* ---- Page-local tokens (built on nav-menu.css) ---- */
+      :root {
+        --sv-done: #2f7d55;
+        --sv-pending: #a97a24;
+        --sv-failed: #a3372c;
+        --sv-radius: 0.85rem;
+        --sv-max: 72rem;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--color-bg, #faf6ef);
+        color: var(--color-text, #17222e);
+        font-family: var(--nav-font, system-ui, sans-serif);
+        font-size: var(--text-base, 1rem);
+        line-height: 1.6;
+        overflow-wrap: break-word;
+        -webkit-font-smoothing: antialiased;
+      }
+      img, svg, video { display: block; max-width: 100%; }
+      a { color: var(--color-primary, #1f4e6b); }
+      a:focus-visible, summary:focus-visible, video:focus-visible {
+        outline: 3px solid var(--color-focus, #0b62a8);
+        outline-offset: 2px;
+        border-radius: 0.25rem;
+      }
+      code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; }
+      .wrap { width: min(100% - 2rem, var(--sv-max)); margin-inline: auto; }
+      main { padding-block: clamp(1.5rem, 3vw, 3rem) 4rem; }
+      h1, h2, h3 { line-height: 1.2; }
+      h1 { font-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.75rem); margin: 0 0 0.5rem; }
+      h2 { font-size: clamp(1.25rem, 1.05rem + 1vw, 1.75rem); margin: 0 0 1rem; }
+      h3 { font-size: 1.05rem; margin: 0.25rem 0 0.35rem; }
+
+      .skip-link {
+        position: absolute;
+        inset-inline-start: 0.75rem;
+        top: -4rem;
+        z-index: 30;
+        padding: 0.6rem 1rem;
+        background: #fffdf8;
+        border: 2px solid var(--color-focus, #0b62a8);
+        border-radius: 0.4rem;
+      }
+      .skip-link:focus { top: 0.75rem; }
+
+      .hero { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+      .eyebrow {
+        margin: 0 0 0.35rem;
+        font-size: 0.8rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--color-text-muted, #475569);
+      }
+      .lede { max-width: 65ch; margin: 0 0 1.25rem; color: var(--color-text-muted, #475569); }
+      .hero__meta {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+        gap: 0.75rem 1.25rem;
+        margin: 0 0 1.5rem;
+        padding: 1rem 1.15rem;
+        background: var(--color-surface, #fffdf8);
+        border: 1px solid var(--color-border, #e2e8f0);
+        border-radius: var(--sv-radius);
+      }
+      .hero__meta dt {
+        margin: 0;
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--color-text-muted, #475569);
+      }
+      .hero__meta dd { margin: 0.15rem 0 0; font-weight: 600; }
+
+      .progress { margin: 0 0 0.5rem; }
+      .progress__row { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; justify-content: space-between; }
+      .progress__label { margin: 0; font-weight: 600; }
+      .progress__value { margin: 0; font-variant-numeric: tabular-nums; }
+      .progress__track {
+        margin-top: 0.5rem;
+        height: 0.65rem;
+        background: rgb(23 34 46 / 0.1);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .progress__fill {
+        display: block;
+        height: 100%;
+        width: 7%;
+        background: linear-gradient(90deg, #2f7d55, #3f9d6e);
+        border-radius: inherit;
+        transition: width 300ms ease;
+      }
+
+      .clips {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+        gap: clamp(1rem, 2vw, 1.5rem);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .clip {
+        display: flex;
+        flex-direction: column;
+        background: var(--color-surface, #fffdf8);
+        border: 1px solid var(--color-border, #e2e8f0);
+        border-radius: var(--sv-radius);
+        box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.08);
+        overflow: hidden;
+      }
+      .clip__media { background: #10161d; }
+      .clip__video { width: 100%; aspect-ratio: 9 / 16; background: #10161d; }
+      .clip__placeholder { margin: 0; padding: 0.75rem; color: #e8eef2; font-size: 0.9rem; }
+      .clip__poster { margin-top: 0.6rem; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 0.5rem; }
+      .badge {
+        display: inline-block;
+        margin-right: 0.4rem;
+        padding: 0.1rem 0.5rem;
+        border-radius: 999px;
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #fffdf8;
+      }
+      .badge--done { background: var(--sv-done); }
+      .badge--pending { background: var(--sv-pending); }
+      .badge--failed { background: var(--sv-failed); }
+      .clip__body { display: flex; flex-direction: column; gap: 0.35rem; padding: 1rem 1.05rem 1.15rem; }
+      .clip__eyebrow { margin: 0; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted, #475569); }
+      .clip__step { font-weight: 700; color: var(--color-primary, #1f4e6b); }
+      .clip__beat { margin: 0 0 0.4rem; color: var(--color-text-muted, #475569); }
+      .clip__meta { display: grid; grid-template-columns: 1fr; gap: 0.4rem 0.75rem; margin: 0; font-size: 0.88rem; }
+      .clip__meta div { min-width: 0; }
+      .clip__meta dt { font-size: 0.7rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--color-text-muted, #475569); }
+      .clip__meta dd { margin: 0; overflow-wrap: anywhere; }
+      .clip__prompt { margin-top: 0.5rem; font-size: 0.88rem; }
+      .clip__prompt summary { cursor: pointer; font-weight: 600; }
+      .clip__prompt-note { color: var(--color-text-muted, #475569); }
+      .clip__prompt-text { margin: 0.5rem 0 0; padding: 0.75rem; background: rgb(23 34 46 / 0.05); border-radius: 0.5rem; white-space: pre-wrap; }
+
+      .panel {
+        margin-top: clamp(1.5rem, 3vw, 2.5rem);
+        padding: 1.25rem 1.35rem;
+        background: var(--color-surface, #fffdf8);
+        border: 1px solid var(--color-border, #e2e8f0);
+        border-radius: var(--sv-radius);
+      }
+      .panel ul { margin: 0; padding-inline-start: 1.15rem; }
+      .panel li + li { margin-top: 0.4rem; }
+
+      .site-footer { padding-block: 1.5rem 2.5rem; color: var(--color-text-muted, #475569); font-size: 0.9rem; }
+
+      @media (min-width: 48rem) {
+        .clip__meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .progress__fill { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+<div class="site-nav-wrap"> … </div> block below
+          (including its two inline script blocks) into the page, right after
+          <body>, before <main>.
+       2. Link the shared stylesheet (absolute URL):
+          <link rel="stylesheet"
+                href="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.css">
+       3. Set data-nav-base on .site-nav-wrap to the project base URL
+          (/data/make-video/workspace/video/noah-ark). Every rendered href in
+          this component is already absolute against that base, and the script
+          re-bases them from data-nav-base, so pages work from any host root.
+          data-nav-path holds the base-relative path used for that re-basing
+          (and for detecting the current page); it is never used as an href.
+       4. Mark the hosting section by leaving aria-current (value "page") on
+          exactly one link; the script also syncs it to the current URL.
+       5. The progress panel reads the static JSON manifest
+          /data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu-progress.json
+          with a plain fetch GET (cache: "no-store" + cache-busting query
+          param) and re-requests it on a short polling interval. It shows one
+          total pipeline bar plus one live row per currently active node.
+          Server-rendered values stay as the initial state; a clear fallback
+          state appears when the GET fails, is non-OK, or the JSON is invalid.
+          Tune with data-progress-src / data-progress-poll.
+     ========================================================================== -->
+<div
+  class="site-nav-wrap"
+  data-nav-base="/data/make-video/workspace/video/noah-ark"
+  data-nav-slug="noah-ark-nav-menu-v1"
+  data-nav-version="1.1.0"
+>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a
+        class="site-brand"
+        href="/data/make-video/workspace/video/noah-ark/build/index.html"
+        data-nav-path="build/index.html"
+        data-nav-brand="true"
+      >
+        <span class="site-brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M3 14c2.2 0 4.4-.8 6.2-2.2C11 10.3 12.4 8.4 13 6l1.2 2.6c1.6 3.4 3.6 4.8 6.8 5.4-3.2.6-5.2 2-6.8 5.4L13 22c-.6-2.4-2-4.3-3.8-5.8C7.4 13.2 5.2 14 3 14Z" />
+            <circle cx="17.5" cy="4.5" r="1.4" />
+          </svg>
+        </span>
+        <span class="site-brand__text">
+          <span class="site-brand__eyebrow">Story build</span>
+          <span class="site-brand__title">The Covenant of the Rain</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Build sections">
+        <ul class="site-nav__list">
+          <li class="site-nav__item">
+            <a
+              class="site-nav__link"
+              href="/data/make-video/workspace/video/noah-ark/build/index.html"
+              data-nav-path="build/index.html"
+              data-slug="overview"
+              data-nav-section="overview"
+            >
+              <span class="site-nav__step" aria-hidden="true">01</span>
+              <span class="site-nav__label">Overview</span>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a
+              class="site-nav__link"
+              href="/data/make-video/workspace/video/noah-ark/build/characters/faces/index.html"
+              data-nav-path="build/characters/faces/index.html"
+              data-slug="characters"
+              data-nav-section="characters"
+            >
+              <span class="site-nav__step" aria-hidden="true">02</span>
+              <span class="site-nav__label">Characters</span>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a
+              class="site-nav__link"
+              href="/data/make-video/workspace/video/noah-ark/build/places/index.html"
+              data-nav-path="build/places/index.html"
+              data-slug="places"
+              data-nav-section="places"
+            >
+              <span class="site-nav__step" aria-hidden="true">03</span>
+              <span class="site-nav__label">Places</span>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a
+              class="site-nav__link"
+              href="/data/make-video/workspace/video/noah-ark/build/segment-plan/index.html"
+              data-nav-path="build/segment-plan/index.html"
+              data-slug="segment-plan"
+              data-nav-section="segment-plan"
+            >
+              <span class="site-nav__step" aria-hidden="true">04</span>
+              <span class="site-nav__label">Segment Plan</span>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a
+              class="site-nav__link"
+              href="/data/make-video/workspace/video/noah-ark/build/segment-image/index.html"
+              data-nav-path="build/segment-image/index.html"
+              data-slug="segment-image"
+              data-nav-section="segment-image"
+            >
+              <span class="site-nav__step" aria-hidden="true">05</span>
+              <span class="site-nav__label">Segment Images</span>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a
+              class="site-nav__link"
+              href="/data/make-video/workspace/video/noah-ark/build/segment-video/index.html"
+              data-nav-path="build/segment-video/index.html"
+              data-slug="segment-video"
+              data-nav-section="segment-video" aria-current="page"
+            >
+              <span class="site-nav__step" aria-hidden="true">06</span>
+              <span class="site-nav__label">Segment Videos</span>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a
+              class="site-nav__link"
+              href="/data/make-video/workspace/video/noah-ark/build/lyrics/index.html"
+              data-nav-path="build/lyrics/index.html"
+              data-slug="lyrics"
+              data-nav-section="lyrics"
+            >
+              <span class="site-nav__step" aria-hidden="true">07</span>
+              <span class="site-nav__label">Lyrics &amp; Music</span>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a
+              class="site-nav__link"
+              href="/data/make-video/workspace/video/noah-ark/final-output/index.html"
+              data-nav-path="final-output/index.html"
+              data-slug="final-output"
+              data-nav-section="final-output"
+            >
+              <span class="site-nav__step" aria-hidden="true">08</span>
+              <span class="site-nav__label">Final Output</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section
+    class="site-progress"
+    role="region"
+    aria-label="Build progress"
+    data-progress-src="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu-progress.json"
+    data-progress-poll="5000"
+    data-progress-state="pending"
+  >
+    <div class="site-progress__inner">
+      <div class="site-progress__total">
+        <p class="site-progress__total-label">
+          <span>Total progress</span>
+          <span class="site-progress__total-value" data-progress-total-value>0 / 8 stages · 0%</span>
+        </p>
+        <div
+          class="site-progress__track"
+          data-progress-total
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-valuetext="0 of 8 stages complete · 0%"
+          aria-label="Total build progress"
+        >
+          <span class="site-progress__fill" data-progress-total-fill></span>
+        </div>
+      </div>
+
+      <div class="site-progress__active">
+        <p class="site-progress__active-label">
+          <span>Active nodes</span>
+          <span class="site-progress__count" data-progress-active-count>0</span>
+        </p>
+        <ul class="site-progress__nodes" data-progress-nodes aria-label="Currently active build nodes">
+          <li class="site-progress__node site-progress__node--empty">No nodes running yet</li>
+        </ul>
+      </div>
+
+      <p class="site-progress__status" data-progress-status role="status" aria-live="polite">
+        Waiting for the first progress update…
+      </p>
+    </div>
+  </section>
+</div>
+
+<script>
+  /* Keep every nav href absolute against data-nav-base and sync aria-current. */
+  (function () {
+    if (window.__navMenuV1) return;
+    window.__navMenuV1 = true;
+    var wrap = document.querySelector(".site-nav-wrap");
+    if (!wrap) return;
+    var base = wrap.getAttribute("data-nav-base") || "";
+    if (base && base !== "/" && base.slice(-1) !== "/") base += "/";
+    var normalize = function (path) {
+      return path.replace(/\/index\.html?$/i, "/").replace(/\/+$/, "/");
+    };
+    var links = wrap.querySelectorAll("a[data-nav-path]");
+    for (var i = 0; i < links.length; i++) {
+      var link = links[i];
+      var rel = link.getAttribute("data-nav-path");
+      link.setAttribute("href", base + rel);
+      if (link.hasAttribute("data-nav-brand")) continue;
+      try {
+        var target = normalize(new URL(base + rel, window.location.href).pathname);
+        if (target === normalize(window.location.pathname)) {
+          var marks = wrap.querySelectorAll("[aria-current='page']");
+          for (var j = 0; j < marks.length; j++) marks[j].removeAttribute("aria-current");
+          link.setAttribute("aria-current", "page");
+        }
+      } catch (error) {
+        /* keep the server-rendered aria-current */
+      }
+    }
+  })();
+</script>
+
+<script>
+  /* Progress panel: one total pipeline bar + one live row per active node.
+     Data source: static JSON manifest fetched with a plain GET (no API,
+     no build step), re-requested on a short polling interval. */
+  (function () {
+    if (window.__navMenuProgressV1) return;
+    window.__navMenuProgressV1 = true;
+
+    var panel = document.querySelector(".site-progress");
+    if (!panel) return;
+
+    var wrap = panel.closest(".site-nav-wrap");
+    var base = (wrap && wrap.getAttribute("data-nav-base")) || "";
+    if (base && base.slice(-1) !== "/") base += "/";
+
+    var src = panel.getAttribute("data-progress-src") || "build/nav-menu/nav-menu-progress.json";
+    /* Absolute URL: absolute path/URL kept as-is, otherwise resolved on the base. */
+    var url = /^[a-z]+:\/\//i.test(src) || src.charAt(0) === "/" ? src : base + src;
+
+    var pollMs = parseInt(panel.getAttribute("data-progress-poll"), 10);
+    if (!isFinite(pollMs) || pollMs < 1000) pollMs = 5000;
+
+    var totalTrack = panel.querySelector("[data-progress-total]");
+    var totalFill = panel.querySelector("[data-progress-total-fill]");
+    var totalValue = panel.querySelector("[data-progress-total-value]");
+    var nodeList = panel.querySelector("[data-progress-nodes]");
+    var activeCount = panel.querySelector("[data-progress-active-count]");
+    var status = panel.querySelector("[data-progress-status]");
+    var loaded = false;
+
+    function clamp(value) {
+      var n = Number(value);
+      if (!isFinite(n)) return 0;
+      return Math.max(0, Math.min(100, Math.round(n)));
+    }
+
+    function number(value) {
+      var n = Number(value);
+      return isFinite(n) ? n : null;
+    }
+
+    function isActive(node) {
+      var s = node && node.status;
+      return s === "running" || s === "active";
+    }
+
+    function percentOf(item) {
+      var explicit = number(item.percent);
+      if (explicit !== null) return clamp(explicit);
+      var total = number(item.total);
+      var done = number(item.done);
+      if (total && total > 0 && done !== null) return clamp((done / total) * 100);
+      return 0;
+    }
+
+    function countText(item, percent) {
+      var total = number(item.total) || 0;
+      var done = number(item.done) || 0;
+      return total > 0 ? done + " / " + total + " · " + percent + "%" : percent + "%";
+    }
+
+    function setBar(track, fill, percent, valueText) {
+      if (fill) fill.style.inlineSize = percent + "%";
+      track.setAttribute("aria-valuenow", String(percent));
+      track.setAttribute("aria-valuetext", valueText);
+    }
+
+    function nodeRow(item) {
+      var label = item.label || item.id || "node";
+      var percent = percentOf(item);
+      var text = countText(item, percent);
+
+      var li = document.createElement("li");
+      li.className = "site-progress__node";
+      li.setAttribute("data-status", item.status || "running");
+      li.setAttribute("data-node-id", item.id || "");
+      li.setAttribute("aria-label", label + " progress: " + text);
+
+      var name = document.createElement("span");
+      name.className = "site-progress__node-name";
+      name.textContent = label;
+
+      var track = document.createElement("span");
+      track.className = "site-progress__node-track";
+      track.setAttribute("role", "progressbar");
+      track.setAttribute("aria-valuemin", "0");
+      track.setAttribute("aria-valuemax", "100");
+      track.setAttribute("aria-label", label + " progress");
+      setBar(track, null, percent, text + " · " + label);
+
+      var fill = document.createElement("span");
+      fill.className = "site-progress__node-fill";
+      fill.style.inlineSize = percent + "%";
+      track.appendChild(fill);
+
+      var value = document.createElement("span");
+      value.className = "site-progress__node-value";
+      value.textContent = text;
+
+      li.appendChild(name);
+      li.appendChild(track);
+      li.appendChild(value);
+
+      if (item.message) {
+        var msg = document.createElement("span");
+        msg.className = "site-progress__node-msg";
+        msg.textContent = item.message;
+        li.appendChild(msg);
+      }
+      return li;
+    }
+
+    function render(data) {
+      var total = (data && data.total) || {};
+      var nodes = (data && data.nodes) || [];
+
+      var stagesTotal = number(total.stages);
+      if (stagesTotal === null) stagesTotal = number(total.total);
+      if (stagesTotal === null) stagesTotal = nodes.length;
+      var stagesDone = number(total.done);
+      if (stagesDone === null) {
+        stagesDone = 0;
+        for (var d = 0; d < nodes.length; d++) {
+          if (nodes[d] && nodes[d].status === "done") stagesDone++;
+        }
+      }
+      var percent = number(total.percent);
+      percent = percent === null ? (stagesTotal > 0 ? clamp((stagesDone / stagesTotal) * 100) : 0) : clamp(percent);
+
+      setBar(totalTrack, totalFill, percent, stagesDone + " of " + stagesTotal + " stages complete · " + percent + "%");
+      totalValue.textContent = stagesDone + " / " + stagesTotal + " stages · " + percent + "%";
+
+      var active = [];
+      for (var i = 0; i < nodes.length; i++) if (isActive(nodes[i])) active.push(nodes[i]);
+
+      nodeList.textContent = "";
+      if (!active.length) {
+        var idle = document.createElement("li");
+        idle.className = "site-progress__node site-progress__node--empty";
+        idle.textContent =
+          total.status === "done"
+            ? "All stages complete"
+            : total.status === "pending"
+              ? "No nodes running yet"
+              : "No nodes running";
+        nodeList.appendChild(idle);
+      } else {
+        for (var j = 0; j < active.length; j++) nodeList.appendChild(nodeRow(active[j]));
+      }
+
+      activeCount.textContent = String(active.length);
+      panel.setAttribute("data-progress-state", "ready");
+      if (status) {
+        var stamp = "";
+        try {
+          stamp = new Date().toLocaleTimeString();
+        } catch (error) {
+          stamp = "";
+        }
+        status.textContent = "Live progress · " + active.length + " active · updated " + stamp;
+      }
+      loaded = true;
+    }
+
+    function unavailable() {
+      if (loaded) return;
+      panel.setAttribute("data-progress-state", "unavailable");
+      totalValue.textContent = "Progress unavailable";
+      totalTrack.setAttribute("aria-valuetext", "Progress unavailable");
+      if (status) status.textContent = "Live progress unavailable — showing the last known values.";
+    }
+
+    function load() {
+      if (typeof fetch !== "function") {
+        unavailable();
+        return;
+      }
+      fetch(url + "?_=" + Date.now(), { cache: "no-store" })
+        .then(function (response) {
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          return response.json();
+        })
+        .then(function (data) {
+          if (!data || typeof data !== "object") throw new Error("invalid manifest");
+          render(data);
+        })
+        .catch(unavailable);
+    }
+
+    load();
+    window.setInterval(function () {
+      if (!document.hidden) load();
+    }, pollMs);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) load();
+    });
+  })();
+</script>
+    <main id="main" class="wrap">
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">Stage 06 &middot; Segment videos</p>
+        <h1 id="page-title">Segment Videos</h1>
+        <p class="lede">
+          One Unsloth LTX-2.5 image-to-video clip per segment, rendered in portrait
+          576 &times; 1024 from that segment's own start frame, with a
+          single flowing prompt built from the segment plan. Each clip carries its own
+          generated ambience; the 1.25s cut is taken in the final render.
+        </p>
+        <dl class="hero__meta">
+          <div><dt>Segments</dt><dd>1 / 14 rendered</dd></div>
+          <div><dt>Model</dt><dd>unsloth/LTX-2.5-GGUF</dd></div>
+          <div><dt>Mode</dt><dd>image-to-video &middot; first frame only</dd></div>
+          <div><dt>Clip</dt><dd>576 &times; 1024 &middot; 10 steps &middot; 1.5s</dd></div>
+          <div><dt>Server</dt><dd><code>lok-macbookpro-m4.tail54627f.ts.net</code></dd></div>
+          <div><dt>Key</dt><dd><code>$REMOTE_UNSLOTH_API_KEY</code></dd></div>
+        </dl>
+        <div class="progress">
+          <div class="progress__row">
+            <p class="progress__label">Clip generation progress</p>
+            <p class="progress__value" data-sv-progress>1 / 14 &middot; 7%</p>
+          </div>
+          <div
+            class="progress__track"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="7"
+            aria-valuetext="1 of 14 segment clips rendered"
+            aria-label="Segment video generation progress"
+          >
+            <span class="progress__fill"></span>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="clips-heading">
+        <h2 id="clips-heading">The clips</h2>
+        <ul class="clips">
+        <li class="clip" data-status="done">
+        <div class="clip__media"><video class="clip__video" controls preload="metadata" playsinline poster="../segment-image/img/noah-ark-s01-arid-valley-drought-start.png">
+            <source src="video/noah-ark-s01-arid-valley-drought-ltx25-v1.mp4" type="video/mp4" />
+            Your browser cannot play this clip. <a href="video/noah-ark-s01-arid-valley-drought-ltx25-v1.mp4">Download the MP4</a>.
+          </video></div>
+        <div class="clip__body">
+          <p class="clip__eyebrow"><span class="clip__step">S01</span> &middot; Act I · Scene 1 &middot; 00:00.0 – 00:01.2</p>
+          <h3 class="clip__title">The Drought</h3>
+          <p class="clip__beat">A waterless valley, a sky like a furnace.</p>
+          <dl class="clip__meta">
+            <div><dt>Slug</dt><dd><code>noah-ark-s01-arid-valley-drought-ltx25-v1</code></dd></div>
+            <div><dt>Clip</dt><dd>576&times;1024 &middot; 10 steps &middot; 1.375s</dd></div>
+            <div><dt>Audio</dt><dd>Dry wind, faint grit and heat shimmer · no music</dd></div>
+            <div><dt>Seed</dt><dd>1904105111203104</dd></div>
+            <div><dt>File</dt><dd><code>video/noah-ark-s01-arid-valley-drought-ltx25-v1.mp4</code> &middot; 0.53 MiB</dd></div>
+          </dl>
+          <details class="clip__prompt">
+            <summary>Image-to-video prompt (LTX-2.5, six-element formula)</summary>
+            <p class="clip__prompt-note">Start frame: <code>./video/noah-ark/build/segment-image/img/noah-ark-s01-arid-valley-drought-start.png</code> passed as the single first frame &mdash; no reference images.</p>
+            <pre class="clip__prompt-text">A slow high push-in drifts low over the cracked clay valley floor on a 35mm lens, moving forward and down until the foreground plates fill the lower frame. Hard noon light holds steady overhead while heat haze shimmers above the dry riverbed and thin veils of grit lift and skitter across the clay. Nothing living moves; the air does all the moving, with dust devils turning slowly between the bleached outcrops. Air, ground and horizon stay locked as the lens glides in one unbroken move. Audio is dry wind hissing over open ground with faint grit ticking across the clay and no music.</pre>
+          </details>
+        </div>
+      </li>
+        <li class="clip" data-status="pending">
+        <div class="clip__media"><p class="clip__placeholder" role="note">
+            <span class="badge badge--pending">pending</span>
+            Clip not rendered yet &mdash; the start frame is shown instead.
+            <img class="clip__poster" src="../segment-image/img/noah-ark-s02-noah-high-scaffolding-peg-start.png" alt="Start frame for segment s02: Driving the Peg" width="512" height="512" loading="lazy" />
+          </p></div>
+        <div class="clip__body">
+          <p class="clip__eyebrow"><span class="clip__step">S02</span> &middot; Act I · Scene 1 &middot; 00:01.2 – 00:02.5</p>
+          <h3 class="clip__title">Driving the Peg</h3>
+          <p class="clip__beat">Noah hammers the impossible hull together, high above the dust.</p>
+          <dl class="clip__meta">
+            <div><dt>Slug</dt><dd><code>noah-ark-s02-noah-high-scaffolding-peg-ltx25-v1</code></dd></div>
+            <div><dt>Clip</dt><dd>576&times;1024 &middot; 10 steps</dd></div>
+            <div><dt>Audio</dt><dd>Wooden thuds, rope creak, dry wind · no music</dd></div>
+            <div><dt>Seed</dt><dd>&mdash;</dd></div>
+            <div><dt>File</dt><dd><code>video/noah-ark-s02-noah-high-scaffolding-peg-ltx25-v1.mp4</code></dd></div>
+          </dl>
+          <details class="clip__prompt">
+            <summary>Image-to-video prompt (LTX-2.5, six-element formula)</summary>
+            <p class="clip__prompt-note">Start frame: <code>./video/noah-ark/build/segment-image/img/noah-ark-s02-noah-high-scaffolding-peg-start.png</code> passed as the single first frame &mdash; no reference images.</p>
+            <pre class="clip__prompt-text">A medium-wide shot on a 35mm lens tightens in one slow dolly-in toward Noah's weathered face as he works. Noah, a silver-bearded patriarch in a linen tunic and worn leather apron, swings the heavy wooden mallet down onto the peg, shoulders rolling and jaw setting, sawdust puffing from the joint and the rope flexing as the timber takes the blow, then he pauses for a beat and looks along the hull. Warm late-afternoon light rakes in from the right, rimming the rope fibres and the sawdust while deep teal shadow holds the hull recess. Audio is hollow thuds of mallet on peg, creaking rope and dry wind, with no music.</pre>
+          </details>
+        </div>
+      </li>
+        <li class="clip" data-status="pending">
+        <div class="clip__media"><p class="clip__placeholder" role="note">
+            <span class="badge badge--pending">pending</span>
+            Clip not rendered yet &mdash; the start frame is shown instead.
+            <img class="clip__poster" src="../segment-image/img/noah-ark-s03-shem-japheth-pitch-start.png" alt="Start frame for segment s03: Boiling Pitch" width="512" height="512" loading="lazy" />
+          </p></div>
+        <div class="clip__body">
+          <p class="clip__eyebrow"><span class="clip__step">S03</span> &middot; Act I · Scene 1 &middot; 00:02.5 – 00:03.8</p>
+          <h3 class="clip__title">Boiling Pitch</h3>
+          <p class="clip__beat">Shem and Japheth haul dark pitch up the pulley.</p>
+          <dl class="clip__meta">
+            <div><dt>Slug</dt><dd><code>noah-ark-s03-shem-japheth-pitch-ltx25-v1</code></dd></div>
+            <div><dt>Clip</dt><dd>576&times;1024 &middot; 10 steps</dd></div>
+            <div><dt>Audio</dt><dd>Rope creaks, bubbling tar, low fire · no music</dd></div>
+            <div><dt>Seed</dt><dd>&mdash;</dd></div>
+            <div><dt>File</dt><dd><code>video/noah-ark-s03-shem-japheth-pitch-ltx25-v1.mp4</code></dd></div>
+          </dl>
+          <details class="clip__prompt">
+            <summary>Image-to-video prompt (LTX-2.5, six-element formula)</summary>
+            <p class="clip__prompt-note">Start frame: <code>./video/noah-ark/build/segment-image/img/noah-ark-s03-shem-japheth-pitch-start.png</code> passed as the single first frame &mdash; no reference images.</p>
+            <pre class="clip__prompt-text">A medium shot on a 35mm lens tracks slowly sideways alongside the pair as they haul. Shem, lean with a close dark beard and pitch-stained linen wrap, sets his feet and pulls hand over hand while Japheth, lighter-haired with straw dust on his forearms, braces the rope and steadies the rising bucket, both breathing hard as the load swings and clears the rail. Low firelight from beneath the cauldron throws warm orange up onto their faces and arms while greasy smoke curls through the beam and cool late-day blue rims the timber behind. The single sideways track ends framing both men against the hull. Audio is rope creaking, tar bubbling in the cauldron and a low fire, with no music.</pre>
+          </details>
+        </div>
+      </li>
+        <li class="clip" data-status="pending">
+        <div class="clip__media"><p class="clip__placeholder" role="note">
+            <span class="badge badge--pending">pending</span>
+            Clip not rendered yet &mdash; the start frame is shown instead.
+            <img class="clip__poster" src="../segment-image/img/noah-ark-s04-ham-watches-the-city-start.png" alt="Start frame for segment s04: The Skeptic" width="512" height="512" loading="lazy" />
+          </p></div>
+        <div class="clip__body">
+          <p class="clip__eyebrow"><span class="clip__step">S04</span> &middot; Act I · Scene 1 &middot; 00:03.8 – 00:05.0</p>
+          <h3 class="clip__title">The Skeptic</h3>
+          <p class="clip__beat">Ham sharpens his saw and stares at the world he still believes in.</p>
+          <dl class="clip__meta">
+            <div><dt>Slug</dt><dd><code>noah-ark-s04-ham-watches-the-city-ltx25-v1</code></dd></div>
+            <div><dt>Clip</dt><dd>576&times;1024 &middot; 10 steps</dd></div>
+            <div><dt>Audio</dt><dd>Iron rasp, dry wind, distant voices · no music</dd></div>
+            <div><dt>Seed</dt><dd>&mdash;</dd></div>
+            <div><dt>File</dt><dd><code>video/noah-ark-s04-ham-watches-the-city-ltx25-v1.mp4</code></dd></div>
+          </dl>
+          <details class="clip__prompt">
+            <summary>Image-to-video prompt (LTX-2.5, six-element formula)</summary>
+            <p class="clip__prompt-note">Start frame: <code>./video/noah-ark/build/segment-image/img/noah-ark-s04-ham-watches-the-city-start.png</code> passed as the single first frame &mdash; no reference images.</p>
+            <pre class="clip__prompt-text">A medium close-up on a 35mm lens begins behind Ham's shoulder and pushes in slowly past him toward the distant skyline. Ham, broad-shouldered with close-cropped dark hair, turns the saw over slowly in his hands, thumb testing the teeth, then lifts his gaze off the yard and holds it on the far mudbrick city, his jaw working once as he exhales. Warm amber light catches one cheek while the shaded side of his face sinks into cool blue and dust drifts through the gap between. The camera never cuts, only the one slow push-in, ending tight on his profile with the city soft behind him. Audio is a soft rasp of iron teeth, dry wind and faint voices carried from the walls, with no music.</pre>
+          </details>
+        </div>
+      </li>
+        <li class="clip" data-status="pending">
+        <div class="clip__media"><p class="clip__placeholder" role="note">
+            <span class="badge badge--pending">pending</span>
+            Clip not rendered yet &mdash; the start frame is shown instead.
+            <img class="clip__poster" src="../segment-image/img/noah-ark-s05-naamah-at-the-dry-well-start.png" alt="Start frame for segment s05: The Wells Are Dry" width="512" height="512" loading="lazy" />
+          </p></div>
+        <div class="clip__body">
+          <p class="clip__eyebrow"><span class="clip__step">S05</span> &middot; Act I &middot; 00:05.0 – 00:06.2</p>
+          <h3 class="clip__title">The Wells Are Dry</h3>
+          <p class="clip__beat">Naamah lifts the last jug from a dead well.</p>
+          <dl class="clip__meta">
+            <div><dt>Slug</dt><dd><code>noah-ark-s05-naamah-at-the-dry-well-ltx25-v1</code></dd></div>
+            <div><dt>Clip</dt><dd>576&times;1024 &middot; 10 steps</dd></div>
+            <div><dt>Audio</dt><dd>Stone scrape, rope strain, dry wind · no music</dd></div>
+            <div><dt>Seed</dt><dd>&mdash;</dd></div>
+            <div><dt>File</dt><dd><code>video/noah-ark-s05-naamah-at-the-dry-well-ltx25-v1.mp4</code></dd></div>
+          </dl>
+          <details class="clip__prompt">
+            <summary>Image-to-video prompt (LTX-2.5, six-element formula)</summary>
+            <p class="clip__prompt-note">Start frame: <code>./video/noah-ark/build/segment-image/img/noah-ark-s05-naamah-at-the-dry-well-start.png</code> passed as the single first frame &mdash; no reference images.</p>
+            <pre class="clip__prompt-text">A medium shot on a 35mm lens tilts up gently as Naamah draws a cracked clay jug clear of the well coping, the frame rising with her shoulders and arms. Naamah, silver-threaded hair bound back under a layered linen shawl, hauls hand over hand on the frayed rope, her breath steadying as the jug clears the rim and thin water slops against the clay; beside her Miriam, dark curls escaping a head wrap, keeps the rope taut and glances down the empty shaft. Harsh midday sunlight bleaches the stone, warm bounce light lifts the inner wall and fine dust drifts through the beam. Only that single upward tilt carries the shot, no cuts. Audio is stone scraping on stone, the rope straining under load, and dry wind, with no music.</pre>
+          </details>
+        </div>
+      </li>
+        <li class="clip" data-status="pending">
+        <div class="clip__media"><p class="clip__placeholder" role="note">
+            <span class="badge badge--pending">pending</span>
+            Clip not rendered yet &mdash; the start frame is shown instead.
+            <img class="clip__poster" src="../segment-image/img/noah-ark-s06-bala-eldad-mockery-start.png" alt="Start frame for segment s06: The Laughingstock" width="512" height="512" loading="lazy" />
+          </p></div>
+        <div class="clip__body">
+          <p class="clip__eyebrow"><span class="clip__step">S06</span> &middot; Act I · Scene 1 &middot; 00:06.2 – 00:07.5</p>
+          <h3 class="clip__title">The Laughingstock</h3>
+          <p class="clip__beat">Bala and Eldad sneer at the family building for a sea that does not exist.</p>
+          <dl class="clip__meta">
+            <div><dt>Slug</dt><dd><code>noah-ark-s06-bala-eldad-mockery-ltx25-v1</code></dd></div>
+            <div><dt>Clip</dt><dd>576&times;1024 &middot; 10 steps</dd></div>
+            <div><dt>Audio</dt><dd>Coarse laughter, plaza murmur, lamplight hiss · no music</dd></div>
+            <div><dt>Seed</dt><dd>&mdash;</dd></div>
+            <div><dt>File</dt><dd><code>video/noah-ark-s06-bala-eldad-mockery-ltx25-v1.mp4</code></dd></div>
+          </dl>
+          <details class="clip__prompt">
+            <summary>Image-to-video prompt (LTX-2.5, six-element formula)</summary>
+            <p class="clip__prompt-note">Start frame: <code>./video/noah-ark/build/segment-image/img/noah-ark-s06-bala-eldad-mockery-start.png</code> passed as the single first frame &mdash; no reference images.</p>
+            <pre class="clip__prompt-text">A medium two-shot on a 35mm lens arcs slowly around two townsmen at the edge of the plaza. Bala, oiled hair under a striped head cloth, leans in toward Eldad and throws his head back with a smug sneering laugh, one hand slapping his thigh, then tips his chin toward the distant ark; Eldad, heavier with a curled beard and a bronze armlet, raises a brow and joins him until both laughter and sneer settle into a shared smirk. The last amber sun rims the wall tops while clay lamps glow warm in the niches and the street behind sinks into cool violet shadow with thin smoke hanging. The one slow arc ends with both men in profile against the lamplit wall. Audio is coarse laughter, plaza murmur and a faint hiss from the lamp flames, with no music.</pre>
+          </details>
+        </div>
+      </li>
+        <li class="clip" data-status="pending">
+        <div class="clip__media"><p class="clip__placeholder" role="note">
+            <span class="badge badge--pending">pending</span>
+            Clip not rendered yet &mdash; the start frame is shown instead.
+            <img class="clip__poster" src="../segment-image/img/noah-ark-s07-animals-boarding-the-ark-start.png" alt="Start frame for segment s07: The Gathering of the Pairs" width="512" height="512" loading="lazy" />
+          </p></div>
+        <div class="clip__body">
+          <p class="clip__eyebrow"><span class="clip__step">S07</span> &middot; Act II · Scene 2 &middot; 00:07.5 – 00:08.8</p>
+          <h3 class="clip__title">The Gathering of the Pairs</h3>
+          <p class="clip__beat">Noah leads the animals up the ramp into the finished hull.</p>
+          <dl class="clip__meta">
+            <div><dt>Slug</dt><dd><code>noah-ark-s07-animals-boarding-the-ark-ltx25-v1</code></dd></div>
+            <div><dt>Clip</dt><dd>576&times;1024 &middot; 10 steps</dd></div>
+            <div><dt>Audio</dt><dd>Hooves on timber, lowing, creaking ramp · no music</dd></div>
+            <div><dt>Seed</dt><dd>&mdash;</dd></div>
+            <div><dt>File</dt><dd><code>video/noah-ark-s07-animals-boarding-the-ark-ltx25-v1.mp4</code></dd></div>
+          </dl>
+          <details class="clip__prompt">
+            <summary>Image-to-video prompt (LTX-2.5, six-element formula)</summary>
+            <p class="clip__prompt-note">Start frame: <code>./video/noah-ark/build/segment-image/img/noah-ark-s07-animals-boarding-the-ark-start.png</code> passed as the single first frame &mdash; no reference images.</p>
+            <pre class="clip__prompt-text">A wide shot on a 35mm lens tracks slowly forward behind Noah as he climbs the timber ramp toward the open hold. Noah, the weathered silver-bearded patriarch in a linen tunic and leather apron, walks steadily up the planks with one hand raised to calm the pair of oxen plodding behind him while Japheth, lighter-haired with straw dust on his forearms, guides a lamb at his side; the animals' weight dips and creaks each plank as they pass into the dark doorway. Late-afternoon sunlight breaks in from the left into drifting dust shafts while warm amber bounce fills the shadowed entrance and cool blue pools beneath the planks. The camera holds one continuous forward track that ends just inside the hold. Audio is hooves striking timber, lowing animals and the creaking ramp, with no music.</pre>
+          </details>
+        </div>
+      </li>
+        <li class="clip" data-status="pending">
+        <div class="clip__media"><p class="clip__placeholder" role="note">
+            <span class="badge badge--pending">pending</span>
+            Clip not rendered yet &mdash; the start frame is shown instead.
+            <img class="clip__poster" src="../segment-image/img/noah-ark-s08-hold-of-lanterns-start.png" alt="Start frame for segment s08: Inside the Hold" width="512" height="512" loading="lazy" />
+          </p></div>
+        <div class="clip__body">
+          <p class="clip__eyebrow"><span class="clip__step">S08</span> &middot; Act II · Scene 2 &middot; 00:08.8 – 00:10.0</p>
+          <h3 class="clip__title">Inside the Hold</h3>
+          <p class="clip__beat">Naamah and Keturah settle the stalls as the last light is shut out.</p>
+          <dl class="clip__meta">
+            <div><dt>Slug</dt><dd><code>noah-ark-s08-hold-of-lanterns-ltx25-v1</code></dd></div>
+            <div><dt>Clip</dt><dd>576&times;1024 &middot; 10 steps</dd></div>
+            <div><dt>Audio</dt><dd>Animal breaths, dripping water, lantern creak · no music</dd></div>
+            <div><dt>Seed</dt><dd>&mdash;</dd></div>
+            <div><dt>File</dt><dd><code>video/noah-ark-s08-hold-of-lanterns-ltx25-v1.mp4</code></dd></div>
+          </dl>
+          <details class="clip__prompt">
+            <summary>Image-to-video prompt (LTX-2.5, six-element formula)</summary>
+            <p class="clip__prompt-note">Start frame: <code>./video/noah-ark/build/segment-image/img/noah-ark-s08-hold-of-lanterns-start.png</code> passed as the single first frame &mdash; no reference images.</p>
+            <pre class="clip__prompt-text">A medium shot on a 35mm lens follows slowly at Naamah's side through the lamplit interior of the hull. Naamah, the silver-haired matriarch in a layered linen shawl, carries her lantern along the aisle, stops at a rib and reaches up to hook the iron ring over the peg, the flame steadying as it settles; behind her Keturah, round-faced and quick-eyed with a striped sash, banks fresh straw into a stall with the flat of her hand while the animals shift and settle. Warm lantern glow pools on honey planks and straw, soft global illumination lifts the deep rib shadows and cool blue darkness holds the far recesses with dust turning in the shafts. The camera makes one slow lateral follow and holds as she reaches. Audio is soft animal breath, water dripping somewhere in the dark and the creak of the lantern ring, with no music.</pre>
+          </details>
+        </div>
+      </li>
+        <li class="clip" data-status="pending">
+        <div class="clip__media"><p class="clip__placeholder" role="note">
+            <span class="badge badge--pending">pending</span>
+            Clip not rendered yet &mdash; the start frame is shown instead.
+            <img class="clip__poster" src="../segment-image/img/noah-ark-s09-sealing-the-door-start.png" alt="Start frame for segment s09: The Sealing" width="512" height="512" loading="lazy" />
+          </p></div>
+        <div class="clip__body">
+          <p class="clip__eyebrow"><span class="clip__step">S09</span> &middot; Act II · Scene 3 &middot; 00:10.0 – 00:11.2</p>
+          <h3 class="clip__title">The Sealing</h3>
+          <p class="clip__beat">Noah leans into the great door as the sky turns to storm.</p>
+          <dl class="clip__meta">
+            <div><dt>Slug</dt><dd><code>noah-ark-s09-sealing-the-door-ltx25-v1</code></dd></div>
+            <div><dt>Clip</dt><dd>576&times;1024 &middot; 10 steps</dd></div>
+            <div><dt>Audio</dt><dd>Groaning timber, rising wind, first heavy raindrops · no music</dd></div>
+            <div><dt>Seed</dt><dd>&mdash;</dd></div>
+            <div><dt>File</dt><dd><code>video/noah-ark-s09-sealing-the-door-ltx25-v1.mp4</code></dd></div>
+          </dl>
+          <details class="clip__prompt">
+            <summary>Image-to-video prompt (LTX-2.5, six-element formula)</summary>
+            <p class="clip__prompt-note">Start frame: <code>./video/noah-ark/build/segment-image/img/noah-ark-s09-sealing-the-door-start.png</code> passed as the single first frame &mdash; no reference images.</p>
+            <pre class="clip__prompt-text">A medium-wide shot on a 35mm lens pushes in slowly toward the seam where the great timber door is closing. Noah, weathered and resolute in a rain-spattered linen tunic, sets his boots, leans his whole shoulder into the plank door and drives it shut with a grunt, arms braced and spine bowing, while Shem, lean with a close dark beard and pitch-stained bracers, wedges a beam against the frame and leans in beside him; together they gain ground until the gap narrows to a finger of storm light. The sky has gone bruised green-grey, the last warm light rakes the wet wood from the left and cool storm shadow swallows the yard as rain streaks the dust. The single slow push-in ends tight on that closing seam. Audio is groaning timber, wind rising in pitch and the first heavy raindrops hammering the planks, with no music.</pre>
+          </details>
+        </div>
+      </li>
+        <li class="clip" data-status="pending">
+        <div class="clip__media"><p class="clip__placeholder" role="note">
+            <span class="badge badge--pending">pending</span>
+            Clip not rendered yet &mdash; the start frame is shown instead.
+            <img class="clip__poster" src="../segment-image/img/noah-ark-s10-the-deluge-start.png" alt="Start frame for segment s10: The Deluge" width="512" height="512" loading="lazy" />
+          </p></div>
+        <div class="clip__body">
+          <p class="clip__eyebrow"><span class="clip__step">S10</span> &middot; Act II · Scene 3 &middot; 00:11.2 – 00:12.5</p>
+          <h3 class="clip__title">The Deluge</h3>
+          <p class="clip__beat">The fountains of the great deep break open over a drowned world.</p>
+          <dl class="clip__meta">
+            <div><dt>Slug</dt><dd><code>noah-ark-s10-the-deluge-ltx25-v1</code></dd></div>
+            <div><dt>Clip</dt><dd>576&times;1024 &middot; 10 steps</dd></div>
+            <div><dt>Audio</dt><dd>Roaring rain, churning water, deep rumble · no music</dd></div>
+            <div><dt>Seed</dt><dd>&mdash;</dd></div>
+            <div><dt>File</dt><dd><code>video/noah-ark-s10-the-deluge-ltx25-v1.mp4</code></dd></div>
+          </dl>
+          <details class="clip__prompt">
+            <summary>Image-to-video prompt (LTX-2.5, six-element formula)</summary>
+            <p class="clip__prompt-note">Start frame: <code>./video/noah-ark/build/segment-image/img/noah-ark-s10-the-deluge-start.png</code> passed as the single first frame &mdash; no reference images.</p>
+            <pre class="clip__prompt-text">A vast wide shot on a 35mm lens cranes slowly upward over the drowned plain, rising from the racing waterline toward the storm sky. Rain hammers the grey surface in sheets, whitecaps tear across it in long runs and in the middle distance a geyser of deep water bursts upward into a shattering column of spray before collapsing back; drowned rooftops and palm crowns rock in the current as the water keeps climbing. Flat storm light falls from the bruised sky while cold silver reflections run across the flood and a single break of pale gold glows on the far horizon through veils of rain. The camera rises in one continuous crane that ends looking down across the flood. Audio is roaring rain, churning water and a deep rumble underneath, with no music.</pre>
+          </details>
+        </div>
+      </li>
+        <li class="clip" data-status="pending">
+        <div class="clip__media"><p class="clip__placeholder" role="note">
+            <span class="badge badge--pending">pending</span>
+            Clip not rendered yet &mdash; the start frame is shown instead.
+            <img class="clip__poster" src="../segment-image/img/noah-ark-s11-ham-on-the-flooded-deck-start.png" alt="Start frame for segment s11: A World Sliding Past" width="512" height="512" loading="lazy" />
+          </p></div>
+        <div class="clip__body">
+          <p class="clip__eyebrow"><span class="clip__step">S11</span> &middot; Act II · Scene 3 &middot; 00:12.5 – 00:13.8</p>
+          <h3 class="clip__title">A World Sliding Past</h3>
+          <p class="clip__beat">Ham grips the rail and watches everything he loved drown.</p>
+          <dl class="clip__meta">
+            <div><dt>Slug</dt><dd><code>noah-ark-s11-ham-on-the-flooded-deck-ltx25-v1</code></dd></div>
+            <div><dt>Clip</dt><dd>576&times;1024 &middot; 10 steps</dd></div>
+            <div><dt>Audio</dt><dd>Heavy rain, creaking timber, water slapping the hull · no music</dd></div>
+            <div><dt>Seed</dt><dd>&mdash;</dd></div>
+            <div><dt>File</dt><dd><code>video/noah-ark-s11-ham-on-the-flooded-deck-ltx25-v1.mp4</code></dd></div>
+          </dl>
+          <details class="clip__prompt">
+            <summary>Image-to-video prompt (LTX-2.5, six-element formula)</summary>
+            <p class="clip__prompt-note">Start frame: <code>./video/noah-ark/build/segment-image/img/noah-ark-s11-ham-on-the-flooded-deck-start.png</code> passed as the single first frame &mdash; no reference images.</p>
+            <pre class="clip__prompt-text">A medium shot on a 35mm lens drifts slowly to Ham's side along the wet rail. Ham, broad-shouldered with close-cropped dark hair and a soaked sleeveless tunic, grips the rail with both hands, knuckles white, and stares down at the sunken rooftops sliding past below, jaw tightening as a breath shudders out of him and he follows a drowned gate tower out of frame. Cold grey storm light washes his face while rain streams off his hair, warm lamp glow spills up from the hold behind him and heavy spray fills the air between. The camera makes one slow lateral drift and settles at his shoulder as the flood keeps moving past. Audio is heavy rain, creaking timber and water slapping the hull, with no music.</pre>
+          </details>
+        </div>
+      </li>
+        <li class="clip" data-status="pending">
+        <div class="clip__media"><p class="clip__placeholder" role="note">
+            <span class="badge badge--pending">pending</span>
+            Clip not rendered yet &mdash; the start frame is shown instead.
+            <img class="clip__poster" src="../segment-image/img/noah-ark-s12-the-dove-released-start.png" alt="Start frame for segment s12: The Dove Is Sent" width="512" height="512" loading="lazy" />
+          </p></div>
+        <div class="clip__body">
+          <p class="clip__eyebrow"><span class="clip__step">S12</span> &middot; Act III · Scene 5 &middot; 00:13.8 – 00:15.0</p>
+          <h3 class="clip__title">The Dove Is Sent</h3>
+          <p class="clip__beat">The Precious Sweet Holy Spirit rises from the ark over the flood.</p>
+          <dl class="clip__meta">
+            <div><dt>Slug</dt><dd><code>noah-ark-s12-the-dove-released-ltx25-v1</code></dd></div>
+            <div><dt>Clip</dt><dd>576&times;1024 &middot; 10 steps</dd></div>
+            <div><dt>Audio</dt><dd>Wingbeats, rushing wind, rain fading behind · no music</dd></div>
+            <div><dt>Seed</dt><dd>&mdash;</dd></div>
+            <div><dt>File</dt><dd><code>video/noah-ark-s12-the-dove-released-ltx25-v1.mp4</code></dd></div>
+          </dl>
+          <details class="clip__prompt">
+            <summary>Image-to-video prompt (LTX-2.5, six-element formula)</summary>
+            <p class="clip__prompt-note">Start frame: <code>./video/noah-ark/build/segment-image/img/noah-ark-s12-the-dove-released-start.png</code> passed as the single first frame &mdash; no reference images.</p>
+            <pre class="clip__prompt-text">A medium shot on a 35mm lens rises slowly with the luminous white dove as it leaves the ark's open window and beats upward over the endless flood. The dove, plump and rounded with sculpted feather clumps and large glossy dark eyes, pushes off the sill with a strong downstroke, wings beating hard as it climbs, its body tilting into the wind and its halo of light flaring with every stroke while the floodwater churns away below. Cold storm light from behind rims each feather in amber and cool blue fills the shadows, rain veils drifting through the frame. The camera holds one slow upward rise that keeps the bird centred against the storm sky. Audio is the rush of wingbeats, buffeting wind and rain fading behind, with no music.</pre>
+          </details>
+        </div>
+      </li>
+        <li class="clip" data-status="pending">
+        <div class="clip__media"><p class="clip__placeholder" role="note">
+            <span class="badge badge--pending">pending</span>
+            Clip not rendered yet &mdash; the start frame is shown instead.
+            <img class="clip__poster" src="../segment-image/img/noah-ark-s13-dove-and-olive-leaf-start.png" alt="Start frame for segment s13: The Olive Leaf" width="512" height="512" loading="lazy" />
+          </p></div>
+        <div class="clip__body">
+          <p class="clip__eyebrow"><span class="clip__step">S13</span> &middot; Act III · Scene 5 &middot; 00:15.0 – 00:16.2</p>
+          <h3 class="clip__title">The Olive Leaf</h3>
+          <p class="clip__beat">A green sprig in the beak: the waters have gone.</p>
+          <dl class="clip__meta">
+            <div><dt>Slug</dt><dd><code>noah-ark-s13-dove-and-olive-leaf-ltx25-v1</code></dd></div>
+            <div><dt>Clip</dt><dd>576&times;1024 &middot; 10 steps</dd></div>
+            <div><dt>Audio</dt><dd>Dripping leaves, soft wingbeats, morning birdsong · no music</dd></div>
+            <div><dt>Seed</dt><dd>&mdash;</dd></div>
+            <div><dt>File</dt><dd><code>video/noah-ark-s13-dove-and-olive-leaf-ltx25-v1.mp4</code></dd></div>
+          </dl>
+          <details class="clip__prompt">
+            <summary>Image-to-video prompt (LTX-2.5, six-element formula)</summary>
+            <p class="clip__prompt-note">Start frame: <code>./video/noah-ark/build/segment-image/img/noah-ark-s13-dove-and-olive-leaf-start.png</code> passed as the single first frame &mdash; no reference images.</p>
+            <pre class="clip__prompt-text">A medium close shot on a 35mm lens pushes in slowly through wet silver-green leaves as the luminous white dove settles on the olive branch. The dove, rounded and soft-feathered with large glossy eyes, brakes with open wings, grips the branch and folds a fresh green sprig firmly in its beak, then tucks its wings with the feathers settling and turns its head once as raindrops fall around it. Clean post-storm sunlight pours through the canopy in golden shafts while warm bounce glints off the wet flagstones and cool shadow holds the leaves. The single slow push-in ends framing the bird and the sprig through the foliage. Audio is water dripping from leaves, soft wingbeats and distant morning birdsong, with no music.</pre>
+          </details>
+        </div>
+      </li>
+        <li class="clip" data-status="pending">
+        <div class="clip__media"><p class="clip__placeholder" role="note">
+            <span class="badge badge--pending">pending</span>
+            Clip not rendered yet &mdash; the start frame is shown instead.
+            <img class="clip__poster" src="../segment-image/img/noah-ark-s14-covenant-rainbow-altar-start.png" alt="Start frame for segment s14: The Covenant of the Rain" width="512" height="512" loading="lazy" />
+          </p></div>
+        <div class="clip__body">
+          <p class="clip__eyebrow"><span class="clip__step">S14</span> &middot; Act III · Scene 6 &middot; 00:16.2 – 00:17.5</p>
+          <h3 class="clip__title">The Covenant of the Rain</h3>
+          <p class="clip__beat">The bow in the cloud: a promise over the new world.</p>
+          <dl class="clip__meta">
+            <div><dt>Slug</dt><dd><code>noah-ark-s14-covenant-rainbow-altar-ltx25-v1</code></dd></div>
+            <div><dt>Clip</dt><dd>576&times;1024 &middot; 10 steps</dd></div>
+            <div><dt>Audio</dt><dd>Low wind, crackling fire, distant water lapping · no music</dd></div>
+            <div><dt>Seed</dt><dd>&mdash;</dd></div>
+            <div><dt>File</dt><dd><code>video/noah-ark-s14-covenant-rainbow-altar-ltx25-v1.mp4</code></dd></div>
+          </dl>
+          <details class="clip__prompt">
+            <summary>Image-to-video prompt (LTX-2.5, six-element formula)</summary>
+            <p class="clip__prompt-note">Start frame: <code>./video/noah-ark/build/segment-image/img/noah-ark-s14-covenant-rainbow-altar-start.png</code> passed as the single first frame &mdash; no reference images.</p>
+            <pre class="clip__prompt-text">A wide shot on a 35mm lens cranes slowly up past Noah before the stacked-stone altar on newly dried ground. Noah, the weathered silver-bearded patriarch, raises his open hands slowly above his head, palms up, and holds them there as the wind moves his tunic and the altar fire crackles and throws sparks; behind him Naamah and their three sons stand in a quiet line with rain-damp linen stirring while the bow in the cloud sharpens over the drying land. Low golden evening sun breaks from the left, warm amber light catches the altar stones and cool violet cloud shadow lies across the mudflats. The camera makes one continuous crane that rises past his shoulder to include the rainbow in the sky. Audio is a low wind, the crackling fire and distant water lapping, with no music.</pre>
+          </details>
+        </div>
+      </li>
+        </ul>
+      </section>
+
+      <section class="panel" aria-labelledby="notes-heading">
+        <h2 id="notes-heading">How these clips were made</h2>
+        <ul>
+          <li>Skill: <code>./skills/video-ltx2.5/video-skill.md</code> (<code>unsloth-ltx-2-5</code>), image-to-video with <code>--first-frame</code> only &mdash; LTX-2.5 takes no reference images and no last frame.</li>
+          <li>Each prompt comes from that segment's own <code>videoPrompt</code> in <code>./video/noah-ark/build/segment-plan/index.html</code>, expanded into one flowing present-tense paragraph with the prompt guide's six elements: shot, lighting, action, character, camera move and audio.</li>
+          <li>Start frames come from <code>./video/noah-ark/build/segment-image/index.html</code>; the clip size stays at 576 &times; 1024 (a multiple of 64) and the model fits the start frame into it.</li>
+          <li>One clip renders at a time: the stage waits for the LTX-2.5 model to be loaded and idle on <code>lok-macbookpro-m4.tail54627f.ts.net</code> before every submission.</li>
+          <li>Outputs: <code>./video/noah-ark/build/segment-video/video/&lt;segment-slug&gt;.mp4</code>; state: <code>./video/noah-ark/build/_temp_shared/segment-videos.state.json</code>.</li>
+          <li>The final render node trims each clip to 1.25s and concatenates them into <code>./video/noah-ark/final-output/final-output.mp4</code>.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <p>
+        The Covenant of the Rain &middot; segment videos stage &middot; generated on
+        <code>lok-macbookpro-m4.tail54627f.ts.net</code> with Unsloth LTX-2.5.
+      </p>
+    </footer>
+  </body>
+</html>

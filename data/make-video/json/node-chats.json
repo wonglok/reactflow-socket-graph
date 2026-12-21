@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "make-video",
-  "updatedAt": "2026-12-20T15:05:41.746Z",
+  "updatedAt": "2026-12-21T02:40:56.837Z",
   "threads": {
     "promotion_sheet": [
       {
@@ -30,6 +30,38 @@
         "id": "mxvza7ou-pvuws1",
         "role": "assistant",
         "content": "Fixed the broken drop-in comment header in the Segment Images page.\n\n**Bug found** (`video/noah-ark/build/segment-image/index.html`, right after the skip link): the nav-menu fragment's instruction comment had lost its first lines — the `<!-- ====…` opener, the title/asset-slug/project lines, `Embed:` and item 1's start — while the trailing `-->` remained. The result was that raw comment text (`<div class=\"site-nav-wrap\"> … </div> into the page`, `2. Link the stylesheet: …`, etc.) rendered as visible body text, plus a stray `-->`, and a bogus empty `<div class=\"site-nav-wrap\">` was injected into the DOM before the real one.\n\n**Changes (only this file):**\n1. Restored the full comment header verbatim from the canonical fragment `build/nav-menu/nav-menu.html` (`nav-menu.html — portable shared navigation (drop-in fragment)`, asset slug, project, `Embed:` items 1–5), so the block is properly commented again — comment count is now 1 open / 1 close, and no `-->` leaks into the document.\n2. Removed the duplicate `aria-current=\"page\"`: the Overview link still carried a stale marker, so the page had two. Only the hosting section (`data-nav-section=\"segment-image\"`) keeps it now, matching comment item 4 and every sibling page (each has exactly one).\n3. Pointed the stylesheet at the base-absolute path `/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.css` instead of the relative `../nav-menu/nav-menu.css`, matching comment items 2–3 and all sibling pages so it resolves from any host root.\n\n**Verified:** exactly one real `.site-nav-wrap` in the DOM; `data-nav-base=\"/data/make-video/workspace/video/noah-ark\"`; progress panel intact (`data-progress-src=\"build/nav-menu/nav-menu-progress.json\"`, `data-progress-poll=\"5000\"`, one total bar + active-node rows); a real HTML parse of everything before `<main>` now yields only real content (skip link, 8 nav labels, progress labels) — no leaked comment text. Structure otherwise untouched: 14 segment cards, 3 rendered start frames (s01–s03) and 11 pending placeholders preserved, progress still 3/14 · 21%."
+      },
+      {
+        "id": "mxwlrmpv-tk6ub1",
+        "role": "user",
+        "content": "please help fix the html of nav menu at : data/make-video/workspace/video/noah-ark/build/segment-image/index.html"
+      },
+      {
+        "id": "mxwlspen-j1pg05",
+        "role": "assistant",
+        "content": "Fixed. Here's what was wrong and what I changed in `video/noah-ark/build/segment-image/index.html`:\n\n**Problems found**\n1. **Broken nav-menu comment header.** The embedded nav fragment lost its opening `<!-- …` lines when it was copied in. Lines 324–338 of the page were therefore raw, un-commented text (`<div class=\"site-nav-wrap\"> … </div> into the page`, `2. Link the stylesheet: …`, etc.), so the \"embed instructions\" were rendered as visible body text at the top of the page. The stray `<main>` inside that leaked text was even being parsed as a second `<main>` element, leaving the document's tag nesting unbalanced.\n2. **Two links marked as current.** Both the *Overview* and *Segment Images* nav links carried `aria-current=\"page\"` in the server-rendered markup, violating the component's \"single aria-current\" rule (before JS ran, two sections showed as active).\n\n**Changes (only this file)**\n- Restored the full shared component header comment (`nav-menu.html — portable shared navigation`, asset slug `noah-ark-nav-menu-v1`, embed steps 1–5), so the instructions are a real HTML comment again instead of page text.\n- Removed `aria-current=\"page\"` from the Overview link, keeping it only on Segment Images (the hosting page), matching `config.nav_menu`/node instructions.\n\n**Verified after the fix**\n- HTML now parses with zero unclosed/mismatched tags (no phantom second `<main>`).\n- Exactly one `aria-current=\"page\"`, on the Segment Images link.\n- The nav fragment is byte-equivalent (after whitespace/comment normalisation) to the source-of-truth `build/nav-menu/nav-menu.html`, with only the two intentional `aria-current` differences (component points at Overview, this page points at Segment Images).\n- Links, stylesheet, and the progress manifest (`data-progress-src=\"build/nav-menu/nav-menu-progress.json\"` resolved against `data-nav-base`) are intact and unchanged.\n\nFile touched: `video/noah-ark/build/segment-image/index.html` (nothing else modified; no images or outputs regenerated).\n\nOptional follow-up I did **not** change, since you only asked about this page: `build/index.html` also has two `aria-current=\"page\"` attributes (same duplicate-current issue). Say the word and I'll clean that one up too."
+      },
+      {
+        "id": "mxwny20o-rmiyrk",
+        "role": "user",
+        "content": "please help fix: /data/make-video/workspace/video/noah-ark/build/segment-image/index.html html"
+      },
+      {
+        "id": "mxwnz0kf-n90iif",
+        "role": "assistant",
+        "content": "Fixed `video/noah-ark/build/segment-image/index.html`.\n\n**What was wrong:** the shared nav-menu block was pasted into the page without its opening HTML comment marker. The page contained a stray `-->` at (previously) line 346 but no matching `<!--`, so the nav-menu install instructions (`…</div> block below`, `2. Link the shared stylesheet…`, `5. The progress panel reads…`) were rendered as visible body text, plus a junk empty `<div class=\"site-nav-wrap\">` and an in-body `<link rel=\"stylesheet\">` before the real navigation.\n\n**Fix applied:** replaced those leaked lines with a single well-formed comment block (restoring the full nav-menu header/embed notes, re-pointed to this page) preceding the real `.site-nav-wrap` markup. No other markup, styles, data, slugs, prompts, or images were touched.\n\n**Verified:**\n- comment markers balanced (1 open / 1 close), comment body contains no illegal `--`.\n- HTML parser pass: no unclosed tags, no stray end tags, no duplicate `id`s.\n- nav region intact and correct: absolute `href`s against `/data/make-video/workspace/video/noah-ark`, `aria-current=\"page\"` on the Segment Images link only, progress manifest `nav-menu-progress.json` polling untouched.\n- 14 segment cards still reference their `img/*-start.png` files, all present at 512×512.\n\n**Note (not changed):** `video/noah-ark/build/segment-video/index.html` has the identical stray-`-->` defect (only file with a matching symptom). Say the word and I'll apply the same fix there."
+      }
+    ],
+    "nav_menu": [
+      {
+        "id": "mxwnzpes-ftkecz",
+        "role": "user",
+        "content": "please fix all index.html"
+      },
+      {
+        "id": "mxwo4b9b-o18xjg",
+        "role": "system",
+        "content": "Request stopped."
       }
     ]
   }

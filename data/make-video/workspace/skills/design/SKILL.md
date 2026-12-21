@@ -1,118 +1,144 @@
 ---
-name: responsive-html-design
-description: Design and build responsive, accessible, production-grade HTML and CSS interfaces. Use when the user asks to create, design, refactor, or style web pages, landing pages, dashboards, UI components, or HTML/CSS layouts, or wants mobile-first responsive web design.
+name: frontend-design
+description: Design and build distinctive, production-quality web frontends (landing pages, dashboards, web apps, marketing sites). Use when asked to design a page, build UI, style a component, pick colors or typography, create a layout, or improve an existing frontend's visual quality.
 ---
 
-# Responsive HTML Design
+# Frontend Design Skill
 
-Design and build clean, semantic, mobile-first HTML and CSS interfaces that adapt fluidly across viewports while maintaining visual polish, accessibility, and maintainability.
+Build interfaces that look deliberate, not templated. Every visual decision —
+type, color, spacing, motion — should serve the product's purpose and audience.
 
-## When to Use
+## 1. Start with intent (before any code)
 
-- Building a new webpage, landing page, portfolio, form, or dashboard from scratch
-- Refactoring static or fixed-width HTML into a responsive layout
-- Creating reusable, responsive UI components (navbars, cards, grids, modals, hero sections)
-- Improving visual hierarchy, typography, spacing, and accessibility in existing HTML/CSS
+Answer these in one short paragraph or bullet list:
 
-## Core Workflow
+1. **What is this?** Page type (landing, dashboard, docs, tool, portfolio), primary action, and success metric.
+2. **Who is it for?** Audience taste level and context of use (quick glance, deep work, mobile on the go).
+3. **What feeling?** Pick one or two: calm, precise, bold, warm, technical, editorial, playful, premium.
+4. **What's the constraint?** Stack, framework, existing design system, brand assets, performance budget.
+5. **What's the one thing?** The single focal point a visitor should notice in the first 2 seconds.
 
-### 1. Structure with Semantic HTML5
+If the user gives no direction, choose a **specific point of view** and commit to it
+(e.g. "editorial Swiss grid with oversized serif headlines" or "dense terminal-inspired
+dark UI with monospace accents"). A generic "clean modern SaaS" default is a failure.
 
-Start with a clean, meaningful document skeleton before writing any CSS:
+## 2. Design system first
 
-- Include `<!DOCTYPE html>`, `<html lang="en">`, `<meta charset="UTF-8">`, and `<meta name="viewport" content="width=device-width, initial-scale=1.0">`.
-- Use semantic landmarks (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`) instead of nested `<div>` soup.
-- Maintain a single `<h1>` per page and a logical heading hierarchy (`h1` -> `h2` -> `h3`) without skipping levels.
-- Pair every form control with a `<label>` (`for`/`id` or wrapping), and provide descriptive `alt` text on meaningful images (`alt=""` for decorative images).
+Define tokens before building components. Put them in CSS custom properties
+(works with Tailwind v4 `@theme`, plain CSS, or any framework).
 
-### 2. Establish Design Tokens with CSS Custom Properties
+### Color
 
-Define a cohesive system in `:root` so colors, spacing, typography, and radii stay consistent and easy to theme:
+- Build a **limited palette**: 1 neutral scale (9–11 steps), 1 primary/brand hue,
+  1–2 semantic accent hues (success, warning, danger), plus surface/border/text tokens.
+- Use **OKLCH** for perceptually even scales when possible; specify hex fallbacks if browser support matters.
+- Contrast minimums: body text **4.5:1**, large text and UI controls **3:1** against its actual background.
+- **60-30-10 rule**: ~60% neutral/surface, ~30% secondary/text, ~10% accent. Accent is for
+  actions and emphasis only — never paint everything with the brand color.
+- Support light and dark only if both are genuinely designed. A poorly inverted dark mode is worse than none.
+- Avoid the default look: pure black on pure white, default Tailwind `slate-900`/`sky-600` combos,
+  or purple-to-blue gradients unless the brand explicitly calls for it.
 
-```css
-:root {
-  /* Colors */
-  --color-bg: #ffffff;
-  --color-surface: #f8fafc;
-  --color-text: #0f172a;
-  --color-text-muted: #475569;
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
-  --color-border: #e2e8f0;
+### Typography
 
-  /* Fluid Typography */
-  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
-  --text-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem);
-  --text-xl: clamp(1.5rem, 1.25rem + 1.2vw, 2.25rem);
-  --text-2xl: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
+- Choose a pairing with contrast in role, not just weight:
+  - Display/headline face (distinct personality) + body face (highly legible) + optional mono for data/code.
+  - Or a single versatile family used across a wide weight/width range.
+- Define a **type scale** (e.g. 1.125 or 1.25 ratio) with locked line-heights and tracking.
+  Large headlines need tighter tracking (-0.02em to -0.04em); small text needs looser tracking.
+- Body line length **55–75 characters** (`max-width: 60–70ch`). Prose line-height ~1.5–1.7;
+  headings 1.1–1.25.
+- Load at most 2 families / 3–4 weights. Self-host or use `font-display: swap`; preload critical faces.
+- Set a sensible numeric/data style (`font-variant-numeric: tabular-nums`) for tables and metrics.
 
-  /* Spacing & Layout */
-  --space-xs: 0.5rem;
-  --space-sm: 1rem;
-  --space-md: 1.5rem;
-  --space-lg: 3rem;
-  --space-xl: 5rem;
-  --container-max: 75rem;
-  --radius-sm: 0.375rem;
-  --radius-md: 0.75rem;
-  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.08);
-  --shadow-md: 0 10px 25px -5px rgb(0 0 0 / 0.1);
-}
-```
+### Spacing, radius, elevation
 
-### 3. Apply Modern CSS Reset & Base Rules
+- Use a **4px or 8px spacing scale**; define named steps (xs, sm, md, lg, xl, 2xl) and use only those.
+- Spacing encodes grouping: inside a component < between components < between sections.
+  Section padding on desktop typically 64–128px vertical; mobile 40–64px.
+- Pick one radius language (sharp 0–2px, soft 8–12px, or pill) and apply consistently.
+  Mixed radii look accidental.
+- Keep elevation subtle and rare: borders and surface contrast first, shadows second.
+  Use one or two shadow tokens, never ad-hoc shadows.
 
-Prevent box-model surprises and horizontal overflow from the start:
+### Motion
 
-```css
-*, *::before, *::after {
-  box-sizing: border-box;
-}
+- Motion conveys state change and hierarchy, not decoration.
+- Durations: micro-interactions 100–150ms, transitions 200–300ms, larger entrances 300–500ms.
+- Easing: `ease-out` for entering, `ease-in` for exiting, custom cubic-bezier for personality.
+- Animate only `transform` and `opacity` where possible. Never animate layout properties on scroll.
+- Respect `@media (prefers-reduced-motion: reduce)` — disable non-essential motion and parallax.
+- Hover/focus/active states are mandatory for every interactive element.
 
-body {
-  margin: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: var(--text-base);
-  line-height: 1.6;
-  color: var(--color-text);
-  background-color: var(--color-bg);
-  -webkit-font-smoothing: antialiased;
-}
+## 3. Layout & composition
 
-img, picture, video, svg {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-```
+- **Establish hierarchy** with size, weight, color contrast, and whitespace — not everything at once.
+- Use **asymmetry or an intentional grid** (12-col or 8pt baseline). Predictable alignment beats decoration.
+- Make the hero earn the scroll: one clear value proposition, one primary CTA, supporting proof point
+  or product visual. No carousel, no autoplay video with sound, no vague slogans.
+- Break the grid **once** for emphasis (an oversized number, a bleeding image, an overlapping card)
+  rather than everywhere.
+- Prefer CSS Grid for 2D layouts and Flexbox for 1D rows/stacks. Use `clamp()` for fluid type and spacing
+  (`clamp(1.5rem, 2.5vw + 1rem, 3rem)`) instead of many breakpoints.
+- Design mobile-first or at least verify 360px, 768px, 1024px, 1440px, 1920px.
+  No horizontal scroll, no clipped text, tap targets ≥ 44×44px.
+- Touch targets and spacing should keep primary actions within easy thumb reach on mobile.
 
-### 4. Build Mobile-First Responsive Layouts
+## 4. Component & content craft
 
-Write base styles for narrow viewports (320px+) first, then layer `min-width` media queries only where layout structure genuinely needs to change:
+- **Copy is design.** Write specific, human headlines and labels; avoid placeholder lorem ipsum.
+  Buttons use verbs ("Start free trial", "Save changes"), not "Submit" or "Click here".
+- States: design empty, loading (skeletons over spinners for content areas), error, and success.
+  A beautiful page that breaks on empty data is unfinished.
+- Forms: visible labels (not placeholder-only), inline validation on blur, helpful error text below
+  the field, disabled/enabled submit logic clear.
+- Images: set `width`/`height` or `aspect-ratio` to prevent layout shift, use `loading="lazy"` below
+  the fold, provide meaningful `alt` text. Prefer real or generated imagery over generic stock icons.
+- Use icons from one consistent set at 1–2 sizes; don't mix filled and outline styles.
+- Data displays: right-align numbers, tabular numerals, subtle row separators instead of heavy borders,
+  emphasize the key metric and de-emphasize labels.
+- Focus states visible and high-contrast (`:focus-visible`). Never remove outlines without a replacement.
 
-- **Containers:** Center content with `width: min(100% - 2rem, var(--container-max)); margin-inline: auto;`.
-- **Intrinsic Grids:** Prefer `grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));` over rigid column counts so cards wrap automatically without extra breakpoints.
-- **Flexbox for 1D Alignment:** Use `display: flex; flex-wrap: wrap; gap: var(--space-sm);` for navigation bars, button groups, and metadata rows.
-- **Breakpoints:** Keep breakpoints minimal and content-driven (e.g., `48rem` / 768px for tablets, `64rem` / 1024px for desktop). Avoid device-specific pixel dimensions.
+## 5. Accessibility baseline (non-negotiable)
 
-### 5. Enforce Visual Polish & Accessibility
+- Semantic HTML first: `<nav>`, `<main>`, `<section>`, `<button>`, `<a>`, headings in order.
+- Every interactive element reachable by keyboard with logical tab order.
+- Color is never the only signal (add icon, underline, text, or pattern).
+- Respect user font-size settings; avoid fixed pixel heights on text containers.
+- Test with a screen-reader mental model: meaningful link text, labeled inputs, `aria-*` only when native semantics fail.
 
-- **Readable Line Length:** Constrain body copy to `max-width: 65ch` so paragraphs remain comfortable to scan on wide screens.
-- **Touch Targets & Interactive States:** Ensure buttons and links have at least `44px` by `44px` clickable area, clear `:hover` / `:focus-visible` outlines, and smooth transitions (`transition: background-color 0.2s ease, transform 0.2s ease;`).
-- **Color Contrast:** Maintain at least a 4.5:1 contrast ratio for normal text and 3:1 for large text and UI boundaries.
-- **Reduced Motion:** Respect user preferences by wrapping decorative animations in `@media (prefers-reduced-motion: no-preference)`.
+## 6. Anti-patterns to avoid
 
-## Quality Checklist
+- Generic AI-generated look: centered hero + three identical cards + gradient blob + glowing
+  border + purple/indigo-on-black. Unless the brief asks for it, do something more specific.
+- Too many fonts, too many colors, too many radii, too many shadows.
+- Tiny gray text (`#999` on `#fff`) for important content.
+- Huge decorative illustrations with no product substance.
+- Animation on everything; parallax; scroll-jacking.
+- Placeholder links (`href="#"`) and dead buttons in a deliverable — wire them or remove them.
+- Inconsistent spacing from magic numbers (`mt-[13px]`) instead of the scale.
+- Overuse of uppercase letter-spaced eyebrow labels and pill badges on every section.
 
-Before delivering HTML/CSS output, verify:
+## 7. Delivery workflow
 
-1. Zero horizontal scrollbars at 320px, 768px, and 1440px widths.
-2. No fixed pixel widths (`width: 800px`) that break mobile viewports; use `max-width`, `%`, `rem`, or `clamp()`.
-3. All interactive elements are keyboard-focusable with visible `:focus-visible` states.
-4. CSS is cleanly organized (Tokens -> Reset -> Layout -> Components -> Utilities) with no unused rules.
+1. Write tokens (`:root` variables or Tailwind theme) and a short rationale (2–3 bullets).
+2. Build the page/component top-down: layout shell → sections → components → states.
+3. Verify: responsive at the breakpoints in §3, keyboard navigation, contrast, reduced motion.
+4. Polish pass: check alignment, rhythm of vertical spacing, consistent radii/borders, hover/focus states,
+   loading/empty/error states, and real copy everywhere.
+5. If the stack has a dev server, run it and inspect the rendered result in a browser before calling it done.
 
-## Gotchas
+## 8. Stack notes
 
-- **Horizontal overflow from fixed elements or long strings:** Always pair `minmax(0, 1fr)` in CSS Grid tracks and `overflow-wrap: break-word` on headings/links so long URLs or words never blow out mobile containers.
-- **Using `100vh` on mobile browsers:** Mobile address bars cause `100vh` to clip content; use `min-height: 100dvh` instead.
-- **Over-relying on media queries:** Use `clamp()`, `min()`, `max()`, and `auto-fit` grid tracks first so layouts scale smoothly between breakpoints rather than jumping abruptly.
+- **Tailwind v4**: define design tokens in CSS with `@theme { --color-brand-500: oklch(...); --font-display: ...; }`
+  and use them as utilities; avoid arbitrary values when a token exists.
+- **Plain CSS**: custom properties + cascade layers (`@layer reset, base, components, utilities`) + nesting.
+- **React**: keep presentational components small; variants via props/class maps, not inline styles
+  for anything a token can express. Use `clsx`/`tailwind-merge` if available.
+- **Fonts**: `next/font` or self-hosted `@font-face` with subsetting. Avoid blocking render on remote fonts.
+
+## Quality bar
+
+The result should look like it was designed by someone with a point of view: consistent tokens,
+confident hierarchy, restrained color, deliberate type, and complete states. When in doubt,
+remove decoration and strengthen type, spacing, and contrast.

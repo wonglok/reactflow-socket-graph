@@ -1,6 +1,6 @@
 /* ==========================================================================
-   nav-menu.css — shared build navigation
-   Asset slug: noah-ark-nav-menu-v1
+   nav-menu.css — shared build navigation + live progress panel
+   Asset slug: noah-ark-nav-menu-v1 (v1.1.0)
    Order: Tokens -> Reset -> Layout -> Component -> Utilities
    ========================================================================== */
 
@@ -409,6 +409,46 @@
   white-space: nowrap;
 }
 
+/* Node message: hidden on narrow viewports so rows stay readable at 320px */
+.site-progress__node-msg {
+  display: none;
+  min-width: 0;
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.site-progress__status {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.site-progress[data-progress-state="unavailable"] .site-progress__status {
+  color: #8a3a12;
+  font-weight: 650;
+}
+
+.site-progress[data-progress-state="unavailable"] .site-progress__total-value {
+  color: #8a3a12;
+}
+
+@media (min-width: 48rem) {
+  .site-progress__node {
+    container-type: inline-size;
+  }
+}
+
+/* Only show a node message when its own row is wide enough to fit it. */
+@container (min-width: 21rem) {
+  .site-progress__node-msg {
+    display: inline-block;
+    max-inline-size: 22ch;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .site-progress__fill,
   .site-progress__node-fill {
@@ -420,5 +460,9 @@
   .site-progress__inner {
     grid-template-columns: minmax(13rem, 18rem) minmax(0, 1fr);
     align-items: center;
+  }
+
+  .site-progress__status {
+    grid-column: 1 / -1;
   }
 }

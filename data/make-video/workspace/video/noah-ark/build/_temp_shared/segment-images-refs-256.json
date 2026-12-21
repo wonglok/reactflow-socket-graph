@@ -1,0 +1,514 @@
+{
+  "stage": "segment_images",
+  "step": "reference-rescale-256",
+  "tool": "ffmpeg",
+  "targetSize": "256 x 256",
+  "tempDir": "video/noah-ark/build/_temp",
+  "segments": [
+    {
+      "segmentId": "s01",
+      "segmentSlug": "arid-valley-drought",
+      "imageSlug": "noah-ark-s01-arid-valley-drought-start",
+      "tempDir": "video/noah-ark/build/_temp/segment-s01-arid-valley-drought/refs-256",
+      "references": [
+        {
+          "slug": "arid-valley",
+          "kind": "place",
+          "source": "./video/noah-ark/build/segment-plan/refs/arid-valley.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s01-arid-valley-drought/refs-256/arid-valley.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 133131
+        }
+      ]
+    },
+    {
+      "segmentId": "s02",
+      "segmentSlug": "noah-high-scaffolding-peg",
+      "imageSlug": "noah-ark-s02-noah-high-scaffolding-peg-start",
+      "tempDir": "video/noah-ark/build/_temp/segment-s02-noah-high-scaffolding-peg/refs-256",
+      "references": [
+        {
+          "slug": "noah-patriarch",
+          "kind": "character",
+          "source": "./video/noah-ark/build/segment-plan/refs/noah-patriarch.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s02-noah-high-scaffolding-peg/refs-256/noah-patriarch.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 128581
+        },
+        {
+          "slug": "ark-high-scaffolding",
+          "kind": "place",
+          "source": "./video/noah-ark/build/segment-plan/refs/ark-high-scaffolding.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s02-noah-high-scaffolding-peg/refs-256/ark-high-scaffolding.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 138654
+        }
+      ]
+    },
+    {
+      "segmentId": "s03",
+      "segmentSlug": "shem-japheth-pitch",
+      "imageSlug": "noah-ark-s03-shem-japheth-pitch-start",
+      "tempDir": "video/noah-ark/build/_temp/segment-s03-shem-japheth-pitch/refs-256",
+      "references": [
+        {
+          "slug": "shem-eldest-son",
+          "kind": "character",
+          "source": "./video/noah-ark/build/segment-plan/refs/shem-eldest-son.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s03-shem-japheth-pitch/refs-256/shem-eldest-son.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 120604
+        },
+        {
+          "slug": "japheth-youngest-son",
+          "kind": "character",
+          "source": "./video/noah-ark/build/segment-plan/refs/japheth-youngest-son.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s03-shem-japheth-pitch/refs-256/japheth-youngest-son.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 122881
+        },
+        {
+          "slug": "pitch-cauldron",
+          "kind": "place",
+          "source": "./video/noah-ark/build/segment-plan/refs/pitch-cauldron.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s03-shem-japheth-pitch/refs-256/pitch-cauldron.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 134764
+        },
+        {
+          "slug": "ark-yard",
+          "kind": "place",
+          "source": "./video/noah-ark/build/segment-plan/refs/ark-yard.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s03-shem-japheth-pitch/refs-256/ark-yard.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 131958
+        }
+      ]
+    },
+    {
+      "segmentId": "s04",
+      "segmentSlug": "ham-watches-the-city",
+      "imageSlug": "noah-ark-s04-ham-watches-the-city-start",
+      "tempDir": "video/noah-ark/build/_temp/segment-s04-ham-watches-the-city/refs-256",
+      "references": [
+        {
+          "slug": "ham-middle-son",
+          "kind": "character",
+          "source": "./video/noah-ark/build/segment-plan/refs/ham-middle-son.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s04-ham-watches-the-city/refs-256/ham-middle-son.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 119088
+        },
+        {
+          "slug": "ark-yard",
+          "kind": "place",
+          "source": "./video/noah-ark/build/segment-plan/refs/ark-yard.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s04-ham-watches-the-city/refs-256/ark-yard.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 131958
+        },
+        {
+          "slug": "city-walls",
+          "kind": "place",
+          "source": "./video/noah-ark/build/segment-plan/refs/city-walls.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s04-ham-watches-the-city/refs-256/city-walls.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 117537
+        }
+      ]
+    },
+    {
+      "segmentId": "s05",
+      "segmentSlug": "naamah-at-the-dry-well",
+      "imageSlug": "noah-ark-s05-naamah-at-the-dry-well-start",
+      "tempDir": "video/noah-ark/build/_temp/segment-s05-naamah-at-the-dry-well/refs-256",
+      "references": [
+        {
+          "slug": "naamah-matriarch",
+          "kind": "character",
+          "source": "./video/noah-ark/build/segment-plan/refs/naamah-matriarch.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s05-naamah-at-the-dry-well/refs-256/naamah-matriarch.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 119279
+        },
+        {
+          "slug": "miriam-wife-shem",
+          "kind": "character",
+          "source": "./video/noah-ark/build/segment-plan/refs/miriam-wife-shem.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s05-naamah-at-the-dry-well/refs-256/miriam-wife-shem.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 113608
+        },
+        {
+          "slug": "dry-well",
+          "kind": "place",
+          "source": "./video/noah-ark/build/segment-plan/refs/dry-well.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s05-naamah-at-the-dry-well/refs-256/dry-well.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 144861
+        }
+      ]
+    },
+    {
+      "segmentId": "s06",
+      "segmentSlug": "bala-eldad-mockery",
+      "imageSlug": "noah-ark-s06-bala-eldad-mockery-start",
+      "tempDir": "video/noah-ark/build/_temp/segment-s06-bala-eldad-mockery/refs-256",
+      "references": [
+        {
+          "slug": "bala-township-sneer",
+          "kind": "character",
+          "source": "./video/noah-ark/build/segment-plan/refs/bala-township-sneer.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s06-bala-eldad-mockery/refs-256/bala-township-sneer.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 129756
+        },
+        {
+          "slug": "eldad-township-mocker",
+          "kind": "character",
+          "source": "./video/noah-ark/build/segment-plan/refs/eldad-township-mocker.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s06-bala-eldad-mockery/refs-256/eldad-township-mocker.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 132903
+        },
+        {
+          "slug": "city-walls",
+          "kind": "place",
+          "source": "./video/noah-ark/build/segment-plan/refs/city-walls.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s06-bala-eldad-mockery/refs-256/city-walls.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 117537
+        }
+      ]
+    },
+    {
+      "segmentId": "s07",
+      "segmentSlug": "animals-boarding-the-ark",
+      "imageSlug": "noah-ark-s07-animals-boarding-the-ark-start",
+      "tempDir": "video/noah-ark/build/_temp/segment-s07-animals-boarding-the-ark/refs-256",
+      "references": [
+        {
+          "slug": "noah-patriarch",
+          "kind": "character",
+          "source": "./video/noah-ark/build/segment-plan/refs/noah-patriarch.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s07-animals-boarding-the-ark/refs-256/noah-patriarch.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 128581
+        },
+        {
+          "slug": "japheth-youngest-son",
+          "kind": "character",
+          "source": "./video/noah-ark/build/segment-plan/refs/japheth-youngest-son.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s07-animals-boarding-the-ark/refs-256/japheth-youngest-son.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 122881
+        },
+        {
+          "slug": "ark-yard",
+          "kind": "place",
+          "source": "./video/noah-ark/build/segment-plan/refs/ark-yard.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s07-animals-boarding-the-ark/refs-256/ark-yard.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 131958
+        },
+        {
+          "slug": "ark-interior-hold",
+          "kind": "place",
+          "source": "./video/noah-ark/build/segment-plan/refs/ark-interior-hold.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s07-animals-boarding-the-ark/refs-256/ark-interior-hold.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 125227
+        }
+      ]
+    },
+    {
+      "segmentId": "s08",
+      "segmentSlug": "hold-of-lanterns",
+      "imageSlug": "noah-ark-s08-hold-of-lanterns-start",
+      "tempDir": "video/noah-ark/build/_temp/segment-s08-hold-of-lanterns/refs-256",
+      "references": [
+        {
+          "slug": "naamah-matriarch",
+          "kind": "character",
+          "source": "./video/noah-ark/build/segment-plan/refs/naamah-matriarch.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s08-hold-of-lanterns/refs-256/naamah-matriarch.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 119279
+        },
+        {
+          "slug": "keturah-wife-ham",
+          "kind": "character",
+          "source": "./video/noah-ark/build/segment-plan/refs/keturah-wife-ham.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s08-hold-of-lanterns/refs-256/keturah-wife-ham.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 128890
+        },
+        {
+          "slug": "ark-interior-hold",
+          "kind": "place",
+          "source": "./video/noah-ark/build/segment-plan/refs/ark-interior-hold.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s08-hold-of-lanterns/refs-256/ark-interior-hold.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 125227
+        }
+      ]
+    },
+    {
+      "segmentId": "s09",
+      "segmentSlug": "sealing-the-door",
+      "imageSlug": "noah-ark-s09-sealing-the-door-start",
+      "tempDir": "video/noah-ark/build/_temp/segment-s09-sealing-the-door/refs-256",
+      "references": [
+        {
+          "slug": "noah-patriarch",
+          "kind": "character",
+          "source": "./video/noah-ark/build/segment-plan/refs/noah-patriarch.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s09-sealing-the-door/refs-256/noah-patriarch.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 128581
+        },
+        {
+          "slug": "shem-eldest-son",
+          "kind": "character",
+          "source": "./video/noah-ark/build/segment-plan/refs/shem-eldest-son.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s09-sealing-the-door/refs-256/shem-eldest-son.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 120604
+        },
+        {
+          "slug": "ark-yard",
+          "kind": "place",
+          "source": "./video/noah-ark/build/segment-plan/refs/ark-yard.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s09-sealing-the-door/refs-256/ark-yard.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 131958
+        }
+      ]
+    },
+    {
+      "segmentId": "s10",
+      "segmentSlug": "the-deluge",
+      "imageSlug": "noah-ark-s10-the-deluge-start",
+      "tempDir": "video/noah-ark/build/_temp/segment-s10-the-deluge/refs-256",
+      "references": [
+        {
+          "slug": "deluge-plain",
+          "kind": "place",
+          "source": "./video/noah-ark/build/segment-plan/refs/deluge-plain.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s10-the-deluge/refs-256/deluge-plain.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 118743
+        }
+      ]
+    },
+    {
+      "segmentId": "s11",
+      "segmentSlug": "ham-on-the-flooded-deck",
+      "imageSlug": "noah-ark-s11-ham-on-the-flooded-deck-start",
+      "tempDir": "video/noah-ark/build/_temp/segment-s11-ham-on-the-flooded-deck/refs-256",
+      "references": [
+        {
+          "slug": "ham-middle-son",
+          "kind": "character",
+          "source": "./video/noah-ark/build/segment-plan/refs/ham-middle-son.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s11-ham-on-the-flooded-deck/refs-256/ham-middle-son.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 119088
+        },
+        {
+          "slug": "deluge-plain",
+          "kind": "place",
+          "source": "./video/noah-ark/build/segment-plan/refs/deluge-plain.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s11-ham-on-the-flooded-deck/refs-256/deluge-plain.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 118743
+        }
+      ]
+    },
+    {
+      "segmentId": "s12",
+      "segmentSlug": "the-dove-released",
+      "imageSlug": "noah-ark-s12-the-dove-released-start",
+      "tempDir": "video/noah-ark/build/_temp/segment-s12-the-dove-released/refs-256",
+      "references": [
+        {
+          "slug": "holy-spirit-dove",
+          "kind": "hero",
+          "source": "./video/noah-ark/build/segment-plan/refs/holy-spirit-dove.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s12-the-dove-released/refs-256/holy-spirit-dove.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 83361
+        },
+        {
+          "slug": "deluge-plain",
+          "kind": "place",
+          "source": "./video/noah-ark/build/segment-plan/refs/deluge-plain.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s12-the-dove-released/refs-256/deluge-plain.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 118743
+        }
+      ]
+    },
+    {
+      "segmentId": "s13",
+      "segmentSlug": "dove-and-olive-leaf",
+      "imageSlug": "noah-ark-s13-dove-and-olive-leaf-start",
+      "tempDir": "video/noah-ark/build/_temp/segment-s13-dove-and-olive-leaf/refs-256",
+      "references": [
+        {
+          "slug": "holy-spirit-dove",
+          "kind": "hero",
+          "source": "./video/noah-ark/build/segment-plan/refs/holy-spirit-dove.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s13-dove-and-olive-leaf/refs-256/holy-spirit-dove.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 83361
+        },
+        {
+          "slug": "olive-terrace",
+          "kind": "place",
+          "source": "./video/noah-ark/build/segment-plan/refs/olive-terrace.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s13-dove-and-olive-leaf/refs-256/olive-terrace.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 151384
+        }
+      ]
+    },
+    {
+      "segmentId": "s14",
+      "segmentSlug": "covenant-rainbow-altar",
+      "imageSlug": "noah-ark-s14-covenant-rainbow-altar-start",
+      "tempDir": "video/noah-ark/build/_temp/segment-s14-covenant-rainbow-altar/refs-256",
+      "references": [
+        {
+          "slug": "noah-patriarch",
+          "kind": "character",
+          "source": "./video/noah-ark/build/segment-plan/refs/noah-patriarch.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s14-covenant-rainbow-altar/refs-256/noah-patriarch.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 128581
+        },
+        {
+          "slug": "naamah-matriarch",
+          "kind": "character",
+          "source": "./video/noah-ark/build/segment-plan/refs/naamah-matriarch.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s14-covenant-rainbow-altar/refs-256/naamah-matriarch.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 119279
+        },
+        {
+          "slug": "shem-eldest-son",
+          "kind": "character",
+          "source": "./video/noah-ark/build/segment-plan/refs/shem-eldest-son.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s14-covenant-rainbow-altar/refs-256/shem-eldest-son.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 120604
+        },
+        {
+          "slug": "ham-middle-son",
+          "kind": "character",
+          "source": "./video/noah-ark/build/segment-plan/refs/ham-middle-son.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s14-covenant-rainbow-altar/refs-256/ham-middle-son.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 119088
+        },
+        {
+          "slug": "japheth-youngest-son",
+          "kind": "character",
+          "source": "./video/noah-ark/build/segment-plan/refs/japheth-youngest-son.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s14-covenant-rainbow-altar/refs-256/japheth-youngest-son.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 122881
+        },
+        {
+          "slug": "covenant-altar",
+          "kind": "place",
+          "source": "./video/noah-ark/build/segment-plan/refs/covenant-altar.png",
+          "sourceSize": "512 x 512",
+          "rescaled": "video/noah-ark/build/_temp/segment-s14-covenant-rainbow-altar/refs-256/covenant-altar.png",
+          "rescaledSize": "256 x 256",
+          "upscaled": false,
+          "bytes": 122055
+        }
+      ]
+    }
+  ],
+  "segmentCount": 14,
+  "referenceCount": 39,
+  "failures": 0
+}

@@ -2,30 +2,84 @@
   "stage": "nav-menu",
   "status": "done",
   "slug": "noah-ark-nav-menu-v1",
+  "version": "1.1.0",
   "videoSlug": "noah-ark",
+  "projectTitle": "The Covenant of the Rain",
+  "baseUrl": "/data/make-video/workspace/video/noah-ark",
+  "buildRoot": "/data/make-video/workspace/video/noah-ark/build",
   "component": "./video/noah-ark/build/nav-menu/nav-menu.html",
   "stylesheet": "./video/noah-ark/build/nav-menu/nav-menu.css",
   "manifest": "./video/noah-ark/build/nav-menu/nav-menu.json",
+  "progressManifest": "./video/noah-ark/build/nav-menu/nav-menu-progress.json",
   "overview": "./video/noah-ark/build/nav-menu/index.html",
   "buildRootOverview": "./video/noah-ark/build/index.html",
-  "embedBaseByDepth": {
-    "buildRoot": "",
-    "section": "../",
-    "nested": "../../",
-    "finalOutput": "../build/"
+  "finalOutput": "./video/noah-ark/final-output/index.html",
+  "hrefPolicy": {
+    "rule": "absolute-only",
+    "base": "/data/make-video/workspace/video/noah-ark",
+    "baseAttribute": "data-nav-base",
+    "pathAttribute": "data-nav-path",
+    "note": "Every href rendered by the component, the overview page and the link manifest is absolute against baseUrl; no relative or '../' hrefs are emitted."
   },
-  "currentPageAttribute": "aria-current=\"page\"",
+  "currentPageAttribute": "aria-current",
+  "currentPageValue": "page",
   "sections": 8,
+  "sectionOrder": [
+    "overview",
+    "characters",
+    "places",
+    "segment-plan",
+    "segment-image",
+    "segment-video",
+    "lyrics",
+    "final-output"
+  ],
+  "progress": {
+    "url": "/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu-progress.json",
+    "transport": "static JSON over a plain HTTP GET (fetch, cache: \"no-store\", cache-busting query parameter)",
+    "pollMs": 5000,
+    "stages": 8,
+    "seedState": "all stages pending, 0 done / 0 total",
+    "states": ["pending", "ready", "unavailable"],
+    "updateContract": "each pipeline node updates its own row by id (nav_menu, characters_faces, places, segment_plan, segment_images, segment_videos, lyrics_music, final_render) and recomputes total.done / total.percent / total.status"
+  },
+  "embed": {
+    "rootSelector": ".site-nav-wrap",
+    "baseAttribute": "data-nav-base",
+    "baseUrl": "/data/make-video/workspace/video/noah-ark",
+    "stylesheet": "/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.css",
+    "note": "Copy the .site-nav-wrap block (markup + two scripts) after <body>; keep data-nav-base absolute so the same fragment works from any page depth."
+  },
+  "embeddedIn": [
+    "build/index.html",
+    "build/characters/faces/index.html",
+    "build/places/index.html",
+    "build/segment-plan/index.html",
+    "build/segment-image/index.html",
+    "build/segment-video/index.html",
+    "build/lyrics/index.html",
+    "final-output/index.html",
+    "build/nav-menu/index.html"
+  ],
   "verified": {
-    "linksResolve": "9/9 pages, 8 sections + brand",
+    "pagesChecked": 9,
+    "linkTargetsResolve": "8 section pages + brand link, all HTTP 200",
     "ariaCurrentPerPage": 1,
+    "absoluteHrefsOnly": true,
     "horizontalOverflowAt320px": false,
-    "checkedViewports": [
-      "320",
-      "768",
-      "1024",
-      "1440"
-    ],
-    "componentScriptParses": true
+    "checkedViewports": [320, 375, 768, 1024, 1440],
+    "progressPanelStates": {
+      "seeded": "ready · 0 / 8 stages · 0%",
+      "multiNode": "3 simultaneous active rows with per-row aria-label, own bar and done/total",
+      "http404": "unavailable with visible fallback text",
+      "invalidJson": "unavailable with visible fallback text"
+    },
+    "componentScriptParses": true,
+    "reducedMotionSafe": true,
+    "touchTargetMinPx": 44,
+    "auditScripts": [
+      "./video/noah-ark/build/_temp/probe-nav-menu.mjs",
+      "./video/noah-ark/build/_temp/audit-nav-pages.mjs"
+    ]
   }
 }

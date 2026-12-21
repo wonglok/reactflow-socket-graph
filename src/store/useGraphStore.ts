@@ -26,7 +26,6 @@ import {
   removeWireFromSource,
 } from "../syntax/graphSyntax";
 import { createDefaultRuntime } from "../engine/GraphRuntime";
-import { SAMPLE_SOURCE } from "../data/sampleSource";
 import {
   playDoneSound,
   prepareDoneSound,
@@ -143,7 +142,9 @@ function applySource(source: string, previousNodes: GraphNode[]) {
   };
 }
 
-const initial = parseGraphSource(SAMPLE_SOURCE);
+const EMPTY_SOURCE = "";
+
+const initial = parseGraphSource(EMPTY_SOURCE);
 
 export const useGraphStore = create<GraphStoreState>((set, get) => ({
   nodes: initial.manifest.nodes,
@@ -151,7 +152,7 @@ export const useGraphStore = create<GraphStoreState>((set, get) => ({
   globalConfig: initial.manifest.config ?? {},
   guardrails: initial.manifest.guardrails ?? [],
   memory: initial.manifest.memory ?? emptyMemory(),
-  source: SAMPLE_SOURCE,
+  source: EMPTY_SOURCE,
   graphTitle: initial.manifest.title ?? null,
   projectId: projectSlugForTitle(initial.manifest.title ?? null),
   sourceDiagnostics: initial.diagnostics,
@@ -287,10 +288,10 @@ export const useGraphStore = create<GraphStoreState>((set, get) => ({
   },
 
   resetSource: () => {
-    const parsed = parseGraphSource(SAMPLE_SOURCE);
+    const parsed = parseGraphSource(EMPTY_SOURCE);
     lastProcessingSignature = "";
     set({
-      source: SAMPLE_SOURCE,
+      source: EMPTY_SOURCE,
       nodes: parsed.manifest.nodes,
       edges: parsed.manifest.edges,
       globalConfig: parsed.manifest.config ?? {},
