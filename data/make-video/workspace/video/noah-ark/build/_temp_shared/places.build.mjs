@@ -8,7 +8,18 @@ const here = dirname(fileURLToPath(import.meta.url));
 const videoDir = resolve(here, "../..");
 const BASE = "/data/make-video/workspace/video/noah-ark";
 const manifest = JSON.parse(readFileSync(join(videoDir, "build/places/places.json"), "utf8"));
-const navMenu = readFileSync(join(videoDir, "build/nav-menu/nav-menu.html"), "utf8").trim();
+const navMenuRaw = readFileSync(join(videoDir, "build/nav-menu/nav-menu.html"), "utf8").trim();
+const navMenu = markCurrent(navMenuRaw, "build/places/index.html");
+
+/* The shared component ships with aria-current on the overview entry; re-mark the
+   entry that owns this page so the server-rendered HTML is correct before JS runs. */
+function markCurrent(markup, relPath) {
+  let out = markup.replace(/\n\s+aria-current="page"/g, "");
+  const safe = relPath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp(`(<a\\b[^>]*data-nav-path="${safe}"[^>]*?)(\\s*>)`);
+  if (re.test(out)) out = out.replace(re, "$1\n              aria-current=\"page\"$2");
+  return out;
+}
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 

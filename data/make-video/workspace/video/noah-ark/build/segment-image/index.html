@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Segment Images · The Covenant of the Rain</title>
-    <meta name="description" content="Segment Images — stage 5 of the Noah build pipeline." />
+    <meta name="description" content="Segment Images — 6 of 16 start-frame keyframes rendered at 512 × 512, 16 steps, from the segment plan and its rescaled 256 × 256 references." />
     <link rel="stylesheet" href="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.css" />
     <style>
       .page {
@@ -36,16 +36,8 @@
         text-transform: uppercase;
         color: var(--color-accent);
       }
-      .hero h1 {
-        margin-block-end: var(--space-sm);
-        font-size: var(--text-fluid-display);
-        color: var(--color-text);
-      }
-      .hero__lede {
-        max-width: 64ch;
-        color: var(--color-text-muted);
-        font-size: var(--text-lg);
-      }
+      .hero h1 { margin-block-end: var(--space-sm); font-size: var(--text-fluid-display); color: var(--color-text); }
+      .hero__lede { max-width: 64ch; color: var(--color-text-muted); font-size: var(--text-lg); }
       .hero__meta {
         display: grid;
         gap: var(--space-sm) var(--space-lg);
@@ -62,104 +54,114 @@
         text-transform: uppercase;
         color: var(--color-text-muted);
       }
-      .hero__meta dd { margin-block-start: var(--space-2xs); font-weight: 600; }
+      .hero__meta dd { margin-block-start: var(--space-2xs); font-weight: 600; overflow-wrap: anywhere; }
+      .hero__bar {
+        margin-block-start: var(--space-md);
+        block-size: 0.65rem;
+        border-radius: var(--radius-pill);
+        background-color: var(--color-surface-2);
+        border: 1px solid var(--color-border);
+        overflow: hidden;
+      }
+      .hero__bar span { display: block; block-size: 100%; inline-size: 38%; background-color: var(--color-primary); }
       .panel {
         padding: clamp(1rem, 0.8rem + 1vw, 1.75rem);
         background-color: var(--color-surface);
         border: 1px solid var(--color-border);
         border-radius: var(--radius-lg);
       }
-      .panel h2 {
-        margin-block-end: var(--space-sm);
-        font-size: var(--text-xl);
-      }
+      .panel h2 { margin-block-end: var(--space-sm); font-size: var(--text-xl); }
       .panel p { max-width: 70ch; color: var(--color-text-muted); }
       .panel p + p { margin-block-start: var(--space-sm); }
-      .panel ul, .panel ol {
-        margin-block-start: var(--space-sm);
-        padding-inline-start: 1.15rem;
-        color: var(--color-text-muted);
-        max-width: 70ch;
-      }
+      .panel ul { margin-block-start: var(--space-sm); padding-inline-start: 1.15rem; color: var(--color-text-muted); max-width: 70ch; }
       .panel li + li { margin-block-start: var(--space-xs); }
-      .cards {
+      .shots {
         display: grid;
         gap: var(--space-md);
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-        list-style: none;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+        margin-block-start: var(--space-md);
         padding: 0;
+        list-style: none;
       }
-      .card {
+      .shot {
         display: flex;
         flex-direction: column;
-        gap: var(--space-xs);
-        padding: var(--space-md);
+        min-inline-size: 0;
         background-color: var(--color-surface);
         border: 1px solid var(--color-border);
-        border-radius: var(--radius-md);
+        border-radius: var(--radius-lg);
         box-shadow: var(--shadow-sm);
+        overflow: hidden;
       }
-      .card[data-current="true"] {
-        border-color: var(--color-primary);
-        box-shadow: inset 0 0 0 1px var(--color-primary);
+      .shot[data-state="pending"] { border-style: dashed; }
+      .shot__figure { margin: 0; }
+      .shot__img {
+        display: block;
+        inline-size: 100%;
+        block-size: auto;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        background-color: var(--color-surface-2);
       }
-      .card__step {
+      .shot__pending {
+        display: grid;
+        place-items: center;
+        margin: 0;
+        aspect-ratio: 1 / 1;
+        padding: var(--space-sm);
+        background-color: var(--color-surface-2);
+        color: var(--color-text-muted);
+        font-size: var(--text-sm);
+        text-align: center;
+      }
+      .shot__cap {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: var(--space-xs);
+        padding: var(--space-sm) var(--space-md) 0;
+      }
+      .shot__step {
         font-family: var(--nav-mono);
         font-size: var(--text-xs);
         font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
         color: var(--color-accent);
       }
-      .card__title { font-size: var(--text-lg); }
-      .card__desc { color: var(--color-text-muted); font-size: var(--text-sm); }
-      .card__path { color: var(--color-text-muted); font-size: var(--text-xs); }
-      .card__path code {
-        padding: 0.1rem 0.3rem;
-        background-color: var(--color-surface-2);
-        border-radius: var(--radius-sm);
-      }
-      .card__foot {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: var(--space-xs);
-        margin-block-start: auto;
-        padding-block-start: var(--space-xs);
-      }
-      .card__link {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-        min-height: 2.75rem;
-        padding: 0.4rem 0.9rem;
-        background-color: var(--color-primary);
-        color: var(--color-on-primary);
-        border-radius: var(--radius-pill);
-        font-size: var(--text-sm);
-        font-weight: 650;
-        text-decoration: none;
-      }
-      .card__link:hover { background-color: var(--color-primary-hover); color: var(--color-on-primary); }
-      .chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.3rem;
-        padding: 0.15rem 0.55rem;
+      .shot__title { font-size: var(--text-lg); font-weight: 650; color: var(--color-text); }
+      .shot__body { display: flex; flex-direction: column; gap: var(--space-xs); padding: var(--space-sm) var(--space-md) var(--space-md); }
+      .shot__slug { margin: 0; font-size: var(--text-xs); color: var(--color-text-muted); overflow-wrap: anywhere; }
+      .shot__slug code { padding: 0.1rem 0.35rem; background-color: var(--color-surface-2); border-radius: var(--radius-sm); }
+      .shot__summary { margin: 0; color: var(--color-text); font-size: var(--text-sm); }
+      .shot__prompt { margin: 0; color: var(--color-text-muted); font-size: var(--text-xs); line-height: 1.6; }
+      .shot__refs { font-size: var(--text-xs); color: var(--color-text-muted); }
+      .shot__refs summary { cursor: pointer; min-height: 2.75rem; display: flex; align-items: center; font-weight: 650; }
+      .shot__refs ul { margin: var(--space-2xs) 0 0; padding-inline-start: 1.15rem; }
+      .shot__refs li { overflow-wrap: anywhere; }
+      .ref__kind {
+        display: inline-block;
+        padding: 0.05rem 0.4rem;
         border: 1px solid var(--color-border);
         border-radius: var(--radius-pill);
         background-color: var(--color-surface-2);
-        color: var(--color-text-muted);
-        font-size: var(--text-xs);
+        font-size: 0.7rem;
         font-weight: 650;
       }
-      .chip--current { border-color: var(--color-primary); background-color: var(--color-primary-soft); color: var(--color-primary); }
-      .chip--pending { border-color: var(--color-border-strong); }
-      .stage-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: var(--text-sm);
-        overflow-wrap: anywhere;
+      .shot__meta {
+        display: grid;
+        gap: var(--space-2xs) var(--space-sm);
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+        margin: 0;
+        padding-block-start: var(--space-xs);
+        border-block-start: 1px solid var(--color-border);
+        font-size: var(--text-xs);
       }
+      .shot__meta dt { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted); }
+      .shot__meta dd { margin: var(--space-2xs) 0 0; font-weight: 600; overflow-wrap: anywhere; }
+      .shot__meta code { font-family: var(--nav-mono); }
+      .table-wrap { overflow-x: auto; margin-block-start: var(--space-sm); }
+      .stage-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); overflow-wrap: anywhere; }
       .stage-table caption { text-align: start; color: var(--color-text-muted); font-size: var(--text-xs); padding-block-end: var(--space-xs); }
       .stage-table th, .stage-table td {
         text-align: start;
@@ -167,46 +169,19 @@
         border-block-end: 1px solid var(--color-border);
         vertical-align: top;
       }
-      .stage-table thead th {
-        font-size: var(--text-xs);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--color-text-muted);
-      }
+      .stage-table thead th { font-size: var(--text-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted); }
       .stage-table tbody tr:last-child th, .stage-table tbody tr:last-child td { border-block-end: 0; }
       .stage-table__num { font-family: var(--nav-mono); font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
-      .code-block {
-        margin-block-start: var(--space-sm);
-        padding: var(--space-sm);
-        background-color: var(--color-surface-2);
-        border: 1px solid var(--color-border);
-        border-radius: var(--radius-md);
-        overflow-x: auto;
-        font-size: var(--text-xs);
-        line-height: 1.55;
+      .state { display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 650; }
+      .state--ready { color: var(--color-primary); }
+      .state--pending { color: var(--color-text-muted); }
+      @media (prefers-reduced-motion: no-preference) {
+        .shot { transition: box-shadow 0.2s ease, transform 0.2s ease; }
+        .shot:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
       }
-      .code-block code { white-space: pre; }
-      
     </style>
   </head>
   <body>
-<!-- ============================================================================
-  nav-menu.html — portable shared navigation + live progress panel
-  Asset    : noah-ark-nav-menu-v2   (drop-in, framework-free, no build step)
-  Base URL : /data/make-video/workspace/video/noah-ark
-  Links    : /data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.json
-  Styles   : /data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.css
-  Progress : /data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu-progress.json
-
-  HOW TO EMBED (host page <head>):
-    <link rel="stylesheet"
-          href="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.css">
-  …and paste everything below inside <body>, before your <main id="main">.
-  The markup carries the absolute base in data-nav-base, so every href,
-  stylesheet reference and progress URL stays absolute — never relative, never ../.
-  Exactly one nav entry keeps aria-current="page"; the script below re-syncs it to
-  the hosting page path, so a page can also self-host the default (Overview).
-  ========================================================================== -->
 <div
   class="site-nav-wrap"
   data-nav-base="/data/make-video/workspace/video/noah-ark"
@@ -246,6 +221,7 @@
               data-nav-path="build/index.html"
               data-slug="overview"
               data-nav-section="overview"
+              aria-current="page"
             >
               <span class="site-nav__step" aria-hidden="true">01</span>
               <span class="site-nav__label">Overview</span>
@@ -294,7 +270,6 @@
               data-nav-path="build/segment-image/index.html"
               data-slug="segment-image"
               data-nav-section="segment-image"
-              aria-current="page"
             >
               <span class="site-nav__step" aria-hidden="true">05</span>
               <span class="site-nav__label">Segment Images</span>
@@ -659,42 +634,624 @@
   })();
 </script>
 
-
     <main class="page" id="main">
       <p class="back"><a href="/data/make-video/workspace/video/noah-ark/build/index.html"><span aria-hidden="true">←</span> Build overview</a></p>
+
       <section class="hero" aria-labelledby="page-title">
-        <p class="hero__eyebrow">Step 05 · awaiting this stage's node</p>
+        <p class="hero__eyebrow">Step 05 · Segment Images</p>
         <h1 id="page-title">Segment Images</h1>
-        <p class="hero__lede">One keyframe per segment (512 × 512, 16 steps) that locks composition, light and colour before motion.</p>
+        <p class="hero__lede">One start-frame keyframe per segment — 512 × 512 at 16 steps — locking composition, light and colour before motion. Each keyframe is generated from that segment's start-frame prompt plus its own references, every reference rescaled to exactly 256 × 256 with ffmpeg (whole frame kept, never cropped, stretched or upscaled) so generation stays fast.</p>
         <dl class="hero__meta">
           <div><dt>Page</dt><dd><code>build/segment-image/index.html</code></dd></div>
           <div><dt>Stage id</dt><dd><code>segment-images</code></dd></div>
-          <div><dt>Status</dt><dd>Seeded as pending</dd></div>
+          <div><dt>Keyframes</dt><dd>6 / 16 · 38%</dd></div>
+          <div><dt>Model</dt><dd>unsloth/flux-3-image-klein-GGUF</dd></div>
+          <div><dt>Resolution</dt><dd>512 × 512 · 16 steps</dd></div>
+          <div><dt>References</dt><dd>33 individual files · 256 × 256</dd></div>
+          <div><dt>Status</dt><dd>Running — keyframes still being generated</dd></div>
         </dl>
+        <div class="hero__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="38" aria-valuetext="6 of 16 segment keyframes rendered · 38%" aria-label="Segment keyframe progress">
+          <span></span>
+        </div>
       </section>
 
-      <section class="panel" aria-labelledby="what-heading">
-        <h2 id="what-heading">What happens on this page</h2>
-        <p>One keyframe per segment (512 × 512, 16 steps) that locks composition, light and colour before motion.</p>
-        <p>This is the navigation stub published by the <code>nav-menu</code> stage so that every menu entry resolves.
-        The node that owns this stage replaces the page content and keeps the shared navigation and progress panel.</p>
-      </section>
-
-      <section class="panel" aria-labelledby="checklist-heading">
-        <h2 id="checklist-heading">Stage checklist</h2>
+      <section class="panel" aria-labelledby="how-heading">
+        <h2 id="how-heading">How each keyframe is made</h2>
         <ul>
-          <li>Owned by the <code>segment-images</code> node.</li>
-          <li>Reads the shared navigation from <a href="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.html">nav-menu.html</a>.</li>
-          <li>Reports progress by writing <code>segment-images</code> into <a href="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu-progress.json">nav-menu-progress.json</a>.</li>
-          <li>Returns to the <a href="/data/make-video/workspace/video/noah-ark/build/index.html">build overview</a> for the pipeline map.</li>
+          <li>Read the segment plan: <a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/index.html">build/segment-plan/index.html</a> — 16 segments, 33 individual reference images.</li>
+          <li>Rescale every reference for a segment to exactly 256 × 256 px with ffmpeg into <code>build/_temp/&lt;segment-slug&gt;/refs/</code>, keeping the whole image content — no cropping, stretching, overlapping, duplication, and never upscaled beyond its original size.</li>
+          <li>Generate the start-frame image at 512 × 512 with 16 steps on <code>lok-macbookpro-m4.tail54627f.ts.net</code> (fallback <code>m1max64g-lok.tail54627f.ts.net</code>), passing only the rescaled references.</li>
+          <li>Review every rendered keyframe against its prompt, references and the shared art style; reuse a good existing file unchanged and regenerate anything missing, empty, unreadable, corrupted or visually broken.</li>
+          <li>Publish the results here, one card per segment slug, and keep the shared navigation and progress manifest current.</li>
         </ul>
       </section>
 
+      <section aria-labelledby="shots-heading">
+        <h2 id="shots-heading">Segment keyframes</h2>
+        <p class="hero__lede">6 of 16 keyframes rendered. Every card is keyed by its segment slug, so each file can be referenced precisely.</p>
+        <ol class="shots">
+        <li class="shot" id="s01" data-slug="s01-dry-valley" data-state="ready">
+          <figure class="shot__figure">
+            <img class="shot__img" src="/data/make-video/workspace/video/noah-ark/build/segment-image/s01-dry-valley.png" width="512" height="512" loading="lazy" decoding="async" alt="Start-frame keyframe for segment s01 — No Rain on the Valley." />
+            <figcaption class="shot__cap">
+              <span class="shot__step">s01 · Act I · the valley</span>
+              <span class="shot__title">No Rain on the Valley</span>
+            </figcaption>
+          </figure>
+          <div class="shot__body">
+            <p class="shot__slug"><code>s01-dry-valley.png</code></p>
+            <p class="shot__summary">A relentless sun over cracked earth; the half-built ark stands small against the mesas.</p>
+            <p class="shot__prompt">A wide establishing shot of the arid valley: hexagonal plates of cracked clay running to eroded ochre mesas, a bone-dry wadi snaking through the foreground, fine dust veils drifting in hard noon light, and the distant curved ribs of a half-built gopher-wood ark small against the horizon at frame right. No people in frame. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+            <details class="shot__refs">
+              <summary>1 reference · 256 × 256 rescale</summary>
+              <ul>
+            <li><span class="ref__kind">place</span> <code>s01-desert-ridge-valley</code></li>
+              </ul>
+            </details>
+            <dl class="shot__meta">
+              <div><dt>File</dt><dd><code>build/segment-image/s01-dry-valley.png</code></dd></div>
+              <div><dt>Size</dt><dd>668,482 bytes</dd></div>
+              <div><dt>Duration</dt><dd>1.25 s</dd></div>
+              <div><dt>Refs</dt><dd>1</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="shot" id="s02" data-slug="s02-skeleton-of-wood" data-state="ready">
+          <figure class="shot__figure">
+            <img class="shot__img" src="/data/make-video/workspace/video/noah-ark/build/segment-image/s02-skeleton-of-wood.png" width="512" height="512" loading="lazy" decoding="async" alt="Start-frame keyframe for segment s02 — A Ship on Dry Ground." />
+            <figcaption class="shot__cap">
+              <span class="shot__step">s02 · Act I · the ark yard</span>
+              <span class="shot__title">A Ship on Dry Ground</span>
+            </figcaption>
+          </figure>
+          <div class="shot__body">
+            <p class="shot__slug"><code>s02-skeleton-of-wood.png</code></p>
+            <p class="shot__summary">The impossible ribcage of gopher wood, empty scaffolding swaying in the wind.</p>
+            <p class="shot__prompt">A low-angle wide shot inside the ribcage of the half-built ark: four hundred and fifty feet of curved pale-timber ribs arching overhead like a sleeping leviathan's spine, lashed scaffolding towers, rope pulleys and coils of hemp on the cracked valley floor below, dust motes drifting through warm late-afternoon light between the ribs. No people in frame. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+            <details class="shot__refs">
+              <summary>1 reference · 256 × 256 rescale</summary>
+              <ul>
+            <li><span class="ref__kind">place</span> <code>s02-ark-skeleton-scaffolding</code></li>
+              </ul>
+            </details>
+            <dl class="shot__meta">
+              <div><dt>File</dt><dd><code>build/segment-image/s02-skeleton-of-wood.png</code></dd></div>
+              <div><dt>Size</dt><dd>669,050 bytes</dd></div>
+              <div><dt>Duration</dt><dd>1.25 s</dd></div>
+              <div><dt>Refs</dt><dd>1</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="shot" id="s03" data-slug="s03-noah-at-the-mallet" data-state="ready">
+          <figure class="shot__figure">
+            <img class="shot__img" src="/data/make-video/workspace/video/noah-ark/build/segment-image/s03-noah-at-the-mallet.png" width="512" height="512" loading="lazy" decoding="async" alt="Start-frame keyframe for segment s03 — Hold It True." />
+            <figcaption class="shot__cap">
+              <span class="shot__step">s03 · Act I · the ark yard</span>
+              <span class="shot__title">Hold It True</span>
+            </figcaption>
+          </figure>
+          <div class="shot__body">
+            <p class="shot__slug"><code>s03-noah-at-the-mallet.png</code></p>
+            <p class="shot__summary">Noah on the high scaffold, driving a peg into a joint.</p>
+            <p class="shot__prompt">A low-angle medium shot of Noah, a weathered patriarch of six hundred years with a full grey beard, grey hair, deep-set unwavering eyes and calloused hands, in a coarse cream tunic under a heavy grey-blue shawl, standing on high lashed scaffolding with a heavy wooden mallet raised over a carved joinery peg in a great arched rib of pale gopher wood, chaff and dust drifting through shafts of hard noon light, the ark's skeleton and the ochre valley far below. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+            <details class="shot__refs">
+              <summary>2 references · 256 × 256 rescale</summary>
+              <ul>
+            <li><span class="ref__kind">character</span> <code>s03-noah</code></li>
+            <li><span class="ref__kind">place</span> <code>s03-ark-skeleton-scaffolding</code></li>
+              </ul>
+            </details>
+            <dl class="shot__meta">
+              <div><dt>File</dt><dd><code>build/segment-image/s03-noah-at-the-mallet.png</code></dd></div>
+              <div><dt>Size</dt><dd>676,029 bytes</dd></div>
+              <div><dt>Duration</dt><dd>1.25 s</dd></div>
+              <div><dt>Refs</dt><dd>2</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="shot" id="s04" data-slug="s04-sealing-the-seams" data-state="ready">
+          <figure class="shot__figure">
+            <img class="shot__img" src="/data/make-video/workspace/video/noah-ark/build/segment-image/s04-sealing-the-seams.png" width="512" height="512" loading="lazy" decoding="async" alt="Start-frame keyframe for segment s04 — Keep Painting the Pitch." />
+            <figcaption class="shot__cap">
+              <span class="shot__step">s04 · Act I · the ark yard</span>
+              <span class="shot__title">Keep Painting the Pitch</span>
+            </figcaption>
+          </figure>
+          <div class="shot__body">
+            <p class="shot__slug"><code>s04-sealing-the-seams.png</code></p>
+            <p class="shot__summary">Shem works the pitch cauldron at ground level; the seams must be sealed.</p>
+            <p class="shot__prompt">A medium shot of Shem, the eldest son, a lean man in his nineties with thick dark curly hair greying at the temples and a close-cropped beard, in a cream tunic with a rope belt, at the ground-level work site under a sagging linen awning, pouring dark bubbling pitch from a clay cauldron along a hull seam with a stained wooden bucket beside him, stacks of pale gopher-wood planks, mallets and a measuring cord on a low bench, warm smoke curling into hard afternoon light. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+            <details class="shot__refs">
+              <summary>2 references · 256 × 256 rescale</summary>
+              <ul>
+            <li><span class="ref__kind">character</span> <code>s04-shem</code></li>
+            <li><span class="ref__kind">place</span> <code>s04-ark-yard-work-site</code></li>
+              </ul>
+            </details>
+            <dl class="shot__meta">
+              <div><dt>File</dt><dd><code>build/segment-image/s04-sealing-the-seams.png</code></dd></div>
+              <div><dt>Size</dt><dd>688,886 bytes</dd></div>
+              <div><dt>Duration</dt><dd>1.25 s</dd></div>
+              <div><dt>Refs</dt><dd>2</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="shot" id="s05" data-slug="s05-where-is-the-water" data-state="ready">
+          <figure class="shot__figure">
+            <img class="shot__img" src="/data/make-video/workspace/video/noah-ark/build/segment-image/s05-where-is-the-water.png" width="512" height="512" loading="lazy" decoding="async" alt="Start-frame keyframe for segment s05 — Where Is the Water?." />
+            <figcaption class="shot__cap">
+              <span class="shot__step">s05 · Act I · the dry wells</span>
+              <span class="shot__title">Where Is the Water?</span>
+            </figcaption>
+          </figure>
+          <div class="shot__body">
+            <p class="shot__slug"><code>s05-where-is-the-water.png</code></p>
+            <p class="shot__summary">Ham sharpens a saw in the shade and stares at the dead riverbed.</p>
+            <p class="shot__prompt">A medium shot of Ham, the middle son, broad-shouldered with long black wavy hair and a full dark beard, in a sleeveless party-coloured vest over a rough linen shirt, seated on an upturned crate in the shade of the ark yard with a long saw and a whetstone in his hands, chin lifted toward the dried riverbed beyond, where cracked clay, three stone well heads and a thin trickle of dark mud catch the low golden sun. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+            <details class="shot__refs">
+              <summary>2 references · 256 × 256 rescale</summary>
+              <ul>
+            <li><span class="ref__kind">character</span> <code>s05-ham</code></li>
+            <li><span class="ref__kind">place</span> <code>s05-dry-wells-riverbed</code></li>
+              </ul>
+            </details>
+            <dl class="shot__meta">
+              <div><dt>File</dt><dd><code>build/segment-image/s05-where-is-the-water.png</code></dd></div>
+              <div><dt>Size</dt><dd>649,089 bytes</dd></div>
+              <div><dt>Duration</dt><dd>1.25 s</dd></div>
+              <div><dt>Refs</dt><dd>2</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="shot" id="s06" data-slug="s06-the-laughing-crowd" data-state="ready">
+          <figure class="shot__figure">
+            <img class="shot__img" src="/data/make-video/workspace/video/noah-ark/build/segment-image/s06-the-laughing-crowd.png" width="512" height="512" loading="lazy" decoding="async" alt="Start-frame keyframe for segment s06 — Build It, Old Man." />
+            <figcaption class="shot__cap">
+              <span class="shot__step">s06 · Act I · the city walls</span>
+              <span class="shot__title">Build It, Old Man</span>
+            </figcaption>
+          </figure>
+          <div class="shot__body">
+            <p class="shot__slug"><code>s06-the-laughing-crowd.png</code></p>
+            <p class="shot__summary">Bala and Eldad jeer from the edge of the yard, the corrupt city glowing behind them.</p>
+            <p class="shot__prompt">An over-the-shoulder low angle behind Bala, the loud merchant, a stout man in his forties with a full black beard, a striped crimson-and-indigo robe and a gold earring and Eldad, the city's dismissive elder, lean and grey-bearded in his fifties, in a blue-grey robe with a knitted skullcap, both laughing at the edge of the ark yard, the mudbrick ramparts, gate towers and tiered ziggurat of the distant city rising warm and amber-lit across the valley at dusk. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+            <details class="shot__refs">
+              <summary>3 references · 256 × 256 rescale</summary>
+              <ul>
+            <li><span class="ref__kind">character</span> <code>s06-bala</code></li>
+            <li><span class="ref__kind">character</span> <code>s06-eldad</code></li>
+            <li><span class="ref__kind">place</span> <code>s06-distant-city-walls</code></li>
+              </ul>
+            </details>
+            <dl class="shot__meta">
+              <div><dt>File</dt><dd><code>build/segment-image/s06-the-laughing-crowd.png</code></dd></div>
+              <div><dt>Size</dt><dd>709,479 bytes</dd></div>
+              <div><dt>Duration</dt><dd>1.25 s</dd></div>
+              <div><dt>Refs</dt><dd>3</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="shot" id="s07" data-slug="s07-hands-that-keep-the-camp" data-state="pending">
+          <figure class="shot__figure">
+            <p class="shot__pending" role="status">Keyframe not generated yet</p>
+            <figcaption class="shot__cap">
+              <span class="shot__step">s07 · Act I · the work site</span>
+              <span class="shot__title">We Finish This Together</span>
+            </figcaption>
+          </figure>
+          <div class="shot__body">
+            <p class="shot__slug"><code>s07-hands-that-keep-the-camp.png</code></p>
+            <p class="shot__summary">Naamah and Miriam load the stores; the household keeps the build alive.</p>
+            <p class="shot__prompt">A medium shot of Naamah, Noah's wife in her late fifties, grey braided hair under a cream linen head-wrap, a rust-red shawl over a plain grey robe and Miriam, the youngest wife, dark wavy hair, a lilac-blue dress and a plain canvas apron, heaving a heavy grain sack onto a wooden cart in the shaded ark yard, stacked clay jars, bundled reeds and ropes of hemp around them, warm stripes of afternoon light falling through the awning gaps. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+            <details class="shot__refs">
+              <summary>3 references · 256 × 256 rescale</summary>
+              <ul>
+            <li><span class="ref__kind">character</span> <code>s07-naamah</code></li>
+            <li><span class="ref__kind">character</span> <code>s07-miriam</code></li>
+            <li><span class="ref__kind">place</span> <code>s07-ark-yard-work-site</code></li>
+              </ul>
+            </details>
+            <dl class="shot__meta">
+              <div><dt>File</dt><dd><code>build/segment-image/s07-hands-that-keep-the-camp.png</code></dd></div>
+              <div><dt>Size</dt><dd>—</dd></div>
+              <div><dt>Duration</dt><dd>1.25 s</dd></div>
+              <div><dt>Refs</dt><dd>3</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="shot" id="s08" data-slug="s08-the-pairs-come-at-dusk" data-state="pending">
+          <figure class="shot__figure">
+            <p class="shot__pending" role="status">Keyframe not generated yet</p>
+            <figcaption class="shot__cap">
+              <span class="shot__step">s08 · Act I · the gathering</span>
+              <span class="shot__title">Come, Gently Now</span>
+            </figcaption>
+          </figure>
+          <div class="shot__body">
+            <p class="shot__slug"><code>s08-the-pairs-come-at-dusk.png</code></p>
+            <p class="shot__summary">Japheth brings the pairs up the ramp at violet dusk.</p>
+            <p class="shot__prompt">A wide shot at violet dusk of Japheth, the youngest son, bright-eyed and soft-featured with wavy brown hair and a short beard, in a pale green-grey robe, standing beside a lowered wooden boarding ramp and waving a pair of goats and a pair of gazelles up into the dark hull of the ark, dust floating in the last warm light and distant birds spiralling in the upper frame. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+            <details class="shot__refs">
+              <summary>2 references · 256 × 256 rescale</summary>
+              <ul>
+            <li><span class="ref__kind">character</span> <code>s08-japheth</code></li>
+            <li><span class="ref__kind">place</span> <code>s08-ark-skeleton-scaffolding</code></li>
+              </ul>
+            </details>
+            <dl class="shot__meta">
+              <div><dt>File</dt><dd><code>build/segment-image/s08-the-pairs-come-at-dusk.png</code></dd></div>
+              <div><dt>Size</dt><dd>—</dd></div>
+              <div><dt>Duration</dt><dd>1.25 s</dd></div>
+              <div><dt>Refs</dt><dd>2</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="shot" id="s09" data-slug="s09-shut-the-last-door" data-state="pending">
+          <figure class="shot__figure">
+            <p class="shot__pending" role="status">Keyframe not generated yet</p>
+            <figcaption class="shot__cap">
+              <span class="shot__step">s09 · Act I · the sealing</span>
+              <span class="shot__title">Seal Us In</span>
+            </figcaption>
+          </figure>
+          <div class="shot__body">
+            <p class="shot__slug"><code>s09-shut-the-last-door.png</code></p>
+            <p class="shot__summary">Father and eldest son heave the last door plank closed behind the family.</p>
+            <p class="shot__prompt">A medium shot of Noah, a weathered patriarch of six hundred years with a full grey beard, grey hair, deep-set unwavering eyes and calloused hands, in a coarse cream tunic under a heavy grey-blue shawl and Shem, the eldest son, a lean man in his nineties with thick dark curly hair greying at the temples and a close-cropped beard, in a cream tunic with a rope belt, leaning their shoulders into a vast timber door plank at the flank of the finished hull, a second plank held ready against the ribs, the sealed dark ark rising above them and the empty valley dust-hazed behind. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+            <details class="shot__refs">
+              <summary>3 references · 256 × 256 rescale</summary>
+              <ul>
+            <li><span class="ref__kind">character</span> <code>s09-noah</code></li>
+            <li><span class="ref__kind">character</span> <code>s09-shem</code></li>
+            <li><span class="ref__kind">place</span> <code>s09-ark-yard-work-site</code></li>
+              </ul>
+            </details>
+            <dl class="shot__meta">
+              <div><dt>File</dt><dd><code>build/segment-image/s09-shut-the-last-door.png</code></dd></div>
+              <div><dt>Size</dt><dd>—</dd></div>
+              <div><dt>Duration</dt><dd>1.25 s</dd></div>
+              <div><dt>Refs</dt><dd>3</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="shot" id="s10" data-slug="s10-the-fountains-break-open" data-state="pending">
+          <figure class="shot__figure">
+            <p class="shot__pending" role="status">Keyframe not generated yet</p>
+            <figcaption class="shot__cap">
+              <span class="shot__step">s10 · Act II · the deluge</span>
+              <span class="shot__title">The Deep Breaks Open</span>
+            </figcaption>
+          </figure>
+          <div class="shot__body">
+            <p class="shot__slug"><code>s10-the-fountains-break-open.png</code></p>
+            <p class="shot__summary">The fountains of the great deep burst and the rain begins.</p>
+            <p class="shot__prompt">A dramatic wide shot of open storm water: endless grey-green swells rolling toward a misty horizon where the tops of submerged mudbrick rooftops break the surface, columns of foaming water bursting upward from the deep and rain falling in dense silver sheets under one cold break in the clouds. No people in frame. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+            <details class="shot__refs">
+              <summary>1 reference · 256 × 256 rescale</summary>
+              <ul>
+            <li><span class="ref__kind">place</span> <code>s10-deluge-open-water</code></li>
+              </ul>
+            </details>
+            <dl class="shot__meta">
+              <div><dt>File</dt><dd><code>build/segment-image/s10-the-fountains-break-open.png</code></dd></div>
+              <div><dt>Size</dt><dd>—</dd></div>
+              <div><dt>Duration</dt><dd>1.25 s</dd></div>
+              <div><dt>Refs</dt><dd>1</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="shot" id="s11" data-slug="s11-i-was-wrong" data-state="pending">
+          <figure class="shot__figure">
+            <p class="shot__pending" role="status">Keyframe not generated yet</p>
+            <figcaption class="shot__cap">
+              <span class="shot__step">s11 · Act II · aboard the ark</span>
+              <span class="shot__title">I Was Wrong</span>
+            </figcaption>
+          </figure>
+          <div class="shot__body">
+            <p class="shot__slug"><code>s11-i-was-wrong.png</code></p>
+            <p class="shot__summary">Ham watches the drowned valley through the hatch and admits the truth.</p>
+            <p class="shot__prompt">A medium close-up of Ham, the middle son, broad-shouldered with long black wavy hair and a full dark beard, in a sleeveless party-coloured vest over a rough linen shirt, gripping the frame of a small hatch in the ark's dark timber wall, rain running down his face as he stares out at the drowned valley and a broken palm crown above the swells, cold storm light rimming his shoulders. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+            <details class="shot__refs">
+              <summary>2 references · 256 × 256 rescale</summary>
+              <ul>
+            <li><span class="ref__kind">character</span> <code>s11-ham</code></li>
+            <li><span class="ref__kind">place</span> <code>s11-deluge-open-water</code></li>
+              </ul>
+            </details>
+            <dl class="shot__meta">
+              <div><dt>File</dt><dd><code>build/segment-image/s11-i-was-wrong.png</code></dd></div>
+              <div><dt>Size</dt><dd>—</dd></div>
+              <div><dt>Duration</dt><dd>1.25 s</dd></div>
+              <div><dt>Refs</dt><dd>2</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="shot" id="s12" data-slug="s12-hold-each-other-close" data-state="pending">
+          <figure class="shot__figure">
+            <p class="shot__pending" role="status">Keyframe not generated yet</p>
+            <figcaption class="shot__cap">
+              <span class="shot__step">s12 · Act II · the hold</span>
+              <span class="shot__title">Hold Each Other Close</span>
+            </figcaption>
+          </figure>
+          <div class="shot__body">
+            <p class="shot__slug"><code>s12-hold-each-other-close.png</code></p>
+            <p class="shot__summary">Naamah carries the lantern down the stall corridor while the rain hammers the roof.</p>
+            <p class="shot__prompt">A medium shot inside the ark's hold: Naamah, Noah's wife in her late fifties, grey braided hair under a cream linen head-wrap, a rust-red shawl over a plain grey robe, lifting a brass oil lantern to light the corridor of arched gopher-wood beams, open stalls with fresh straw, clay water troughs and bundled hay, pale blue rainlight from a high window meeting the amber lantern glow. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+            <details class="shot__refs">
+              <summary>2 references · 256 × 256 rescale</summary>
+              <ul>
+            <li><span class="ref__kind">character</span> <code>s12-naamah</code></li>
+            <li><span class="ref__kind">place</span> <code>s12-ark-interior-hold</code></li>
+              </ul>
+            </details>
+            <dl class="shot__meta">
+              <div><dt>File</dt><dd><code>build/segment-image/s12-hold-each-other-close.png</code></dd></div>
+              <div><dt>Size</dt><dd>—</dd></div>
+              <div><dt>Duration</dt><dd>1.25 s</dd></div>
+              <div><dt>Refs</dt><dd>2</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="shot" id="s13" data-slug="s13-the-wind-remembers" data-state="pending">
+          <figure class="shot__figure">
+            <p class="shot__pending" role="status">Keyframe not generated yet</p>
+            <figcaption class="shot__cap">
+              <span class="shot__step">s13 · Act III · Ararat</span>
+              <span class="shot__title">The Wind Remembers Mercy</span>
+            </figcaption>
+          </figure>
+          <div class="shot__body">
+            <p class="shot__slug"><code>s13-the-wind-remembers.png</code></p>
+            <p class="shot__summary">The waters fall; the ark rests on the ridge and the mist begins to part.</p>
+            <p class="shot__prompt">A wide shot of the grounded ark resting across the saddle of a high rocky ridge at first light, its huge planking beaded with moisture, wet stone patched with moss and alpine scrub, mist pouring over the ridgeline in slow layered veils, distant snow-capped peaks beyond, and Noah, a weathered patriarch of six hundred years with a full grey beard, grey hair, deep-set unwavering eyes and calloused hands, in a coarse cream tunic under a heavy grey-blue shawl small on the wet deck. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+            <details class="shot__refs">
+              <summary>2 references · 256 × 256 rescale</summary>
+              <ul>
+            <li><span class="ref__kind">character</span> <code>s13-noah</code></li>
+            <li><span class="ref__kind">place</span> <code>s13-ararat-ridge-rest</code></li>
+              </ul>
+            </details>
+            <dl class="shot__meta">
+              <div><dt>File</dt><dd><code>build/segment-image/s13-the-wind-remembers.png</code></dd></div>
+              <div><dt>Size</dt><dd>—</dd></div>
+              <div><dt>Duration</dt><dd>1.25 s</dd></div>
+              <div><dt>Refs</dt><dd>2</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="shot" id="s14" data-slug="s14-the-dove-goes-out" data-state="pending">
+          <figure class="shot__figure">
+            <p class="shot__pending" role="status">Keyframe not generated yet</p>
+            <figcaption class="shot__cap">
+              <span class="shot__step">s14 · Act III · the dove</span>
+              <span class="shot__title">Fly Home, Little One</span>
+            </figcaption>
+          </figure>
+          <div class="shot__body">
+            <p class="shot__slug"><code>s14-the-dove-goes-out.png</code></p>
+            <p class="shot__summary">Japheth opens his hands and the dove lifts away over the ridge.</p>
+            <p class="shot__prompt">A medium close-up of Japheth, the youngest son, bright-eyed and soft-featured with wavy brown hair and a short beard, in a pale green-grey robe, on the ridge of Ararat at first light with both palms open as a white dove lifts from his hands, wet rock and alpine scrub behind him, mist thinning over distant snow-capped peaks in warm sunrise gold. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+            <details class="shot__refs">
+              <summary>2 references · 256 × 256 rescale</summary>
+              <ul>
+            <li><span class="ref__kind">character</span> <code>s14-japheth</code></li>
+            <li><span class="ref__kind">place</span> <code>s14-ararat-ridge-rest</code></li>
+              </ul>
+            </details>
+            <dl class="shot__meta">
+              <div><dt>File</dt><dd><code>build/segment-image/s14-the-dove-goes-out.png</code></dd></div>
+              <div><dt>Size</dt><dd>—</dd></div>
+              <div><dt>Duration</dt><dd>1.25 s</dd></div>
+              <div><dt>Refs</dt><dd>2</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="shot" id="s15" data-slug="s15-an-olive-leaf" data-state="pending">
+          <figure class="shot__figure">
+            <p class="shot__pending" role="status">Keyframe not generated yet</p>
+            <figcaption class="shot__cap">
+              <span class="shot__step">s15 · Act III · the sign</span>
+              <span class="shot__title">An Olive Leaf</span>
+            </figcaption>
+          </figure>
+          <div class="shot__body">
+            <p class="shot__slug"><code>s15-an-olive-leaf.png</code></p>
+            <p class="shot__summary">The dove returns to Japheth's hands with a green olive leaf in its beak.</p>
+            <p class="shot__prompt">A medium close-up of Japheth, the youngest son, bright-eyed and soft-featured with wavy brown hair and a short beard, in a pale green-grey robe, cradling a white dove in both hands with a fresh green olive leaf in its beak, a luminous rainbow arcing across the clearing sky beyond the stone plateau and shallow rain pools mirroring it. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+            <details class="shot__refs">
+              <summary>2 references · 256 × 256 rescale</summary>
+              <ul>
+            <li><span class="ref__kind">character</span> <code>s15-japheth</code></li>
+            <li><span class="ref__kind">place</span> <code>s15-altar-plateau-rainbow</code></li>
+              </ul>
+            </details>
+            <dl class="shot__meta">
+              <div><dt>File</dt><dd><code>build/segment-image/s15-an-olive-leaf.png</code></dd></div>
+              <div><dt>Size</dt><dd>—</dd></div>
+              <div><dt>Duration</dt><dd>1.25 s</dd></div>
+              <div><dt>Refs</dt><dd>2</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="shot" id="s16" data-slug="s16-the-covenant-holds" data-state="pending">
+          <figure class="shot__figure">
+            <p class="shot__pending" role="status">Keyframe not generated yet</p>
+            <figcaption class="shot__cap">
+              <span class="shot__step">s16 · Act III · the covenant</span>
+              <span class="shot__title">Never Again by Flood</span>
+            </figcaption>
+          </figure>
+          <div class="shot__body">
+            <p class="shot__slug"><code>s16-the-covenant-holds.png</code></p>
+            <p class="shot__summary">The family stands at the stone altar under the rainbow; the promise is sealed.</p>
+            <p class="shot__prompt">A wide shot of the uncut stone altar on the drained plateau with the family gathered around it, Noah, a weathered patriarch of six hundred years with a full grey beard, grey hair, deep-set unwavering eyes and calloused hands, in a coarse cream tunic under a heavy grey-blue shawl and Naamah, Noah's wife in her late fifties, grey braided hair under a cream linen head-wrap, a rust-red shawl over a plain grey robe lifting their faces and hands as a luminous rainbow arches over the receding mist, young olive trees and fresh green shoots beyond the standing rain pools. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+            <details class="shot__refs">
+              <summary>3 references · 256 × 256 rescale</summary>
+              <ul>
+            <li><span class="ref__kind">character</span> <code>s16-noah</code></li>
+            <li><span class="ref__kind">character</span> <code>s16-naamah</code></li>
+            <li><span class="ref__kind">place</span> <code>s16-altar-plateau-rainbow</code></li>
+              </ul>
+            </details>
+            <dl class="shot__meta">
+              <div><dt>File</dt><dd><code>build/segment-image/s16-the-covenant-holds.png</code></dd></div>
+              <div><dt>Size</dt><dd>—</dd></div>
+              <div><dt>Duration</dt><dd>1.25 s</dd></div>
+              <div><dt>Refs</dt><dd>3</dd></div>
+            </dl>
+          </div>
+        </li>
+        </ol>
+      </section>
+
+      <section class="panel" aria-labelledby="index-heading">
+        <h2 id="index-heading">Keyframe index</h2>
+        <div class="table-wrap">
+          <table class="stage-table">
+            <caption>Every segment start-frame image by slug, in plan order.</caption>
+            <thead>
+              <tr><th scope="col">#</th><th scope="col">Slug</th><th scope="col">Title</th><th scope="col">Refs</th><th scope="col">File</th><th scope="col">State</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="stage-table__num">s01</th>
+                <td><a href="#s01"><code>s01-dry-valley</code></a></td>
+                <td>No Rain on the Valley</td>
+                <td class="stage-table__num">1</td>
+                <td><code>build/segment-image/s01-dry-valley.png</code></td>
+                <td><span class="state state--ready">rendered</span></td>
+              </tr>
+              <tr>
+                <th scope="row" class="stage-table__num">s02</th>
+                <td><a href="#s02"><code>s02-skeleton-of-wood</code></a></td>
+                <td>A Ship on Dry Ground</td>
+                <td class="stage-table__num">1</td>
+                <td><code>build/segment-image/s02-skeleton-of-wood.png</code></td>
+                <td><span class="state state--ready">rendered</span></td>
+              </tr>
+              <tr>
+                <th scope="row" class="stage-table__num">s03</th>
+                <td><a href="#s03"><code>s03-noah-at-the-mallet</code></a></td>
+                <td>Hold It True</td>
+                <td class="stage-table__num">2</td>
+                <td><code>build/segment-image/s03-noah-at-the-mallet.png</code></td>
+                <td><span class="state state--ready">rendered</span></td>
+              </tr>
+              <tr>
+                <th scope="row" class="stage-table__num">s04</th>
+                <td><a href="#s04"><code>s04-sealing-the-seams</code></a></td>
+                <td>Keep Painting the Pitch</td>
+                <td class="stage-table__num">2</td>
+                <td><code>build/segment-image/s04-sealing-the-seams.png</code></td>
+                <td><span class="state state--ready">rendered</span></td>
+              </tr>
+              <tr>
+                <th scope="row" class="stage-table__num">s05</th>
+                <td><a href="#s05"><code>s05-where-is-the-water</code></a></td>
+                <td>Where Is the Water?</td>
+                <td class="stage-table__num">2</td>
+                <td><code>build/segment-image/s05-where-is-the-water.png</code></td>
+                <td><span class="state state--ready">rendered</span></td>
+              </tr>
+              <tr>
+                <th scope="row" class="stage-table__num">s06</th>
+                <td><a href="#s06"><code>s06-the-laughing-crowd</code></a></td>
+                <td>Build It, Old Man</td>
+                <td class="stage-table__num">3</td>
+                <td><code>build/segment-image/s06-the-laughing-crowd.png</code></td>
+                <td><span class="state state--ready">rendered</span></td>
+              </tr>
+              <tr>
+                <th scope="row" class="stage-table__num">s07</th>
+                <td><a href="#s07"><code>s07-hands-that-keep-the-camp</code></a></td>
+                <td>We Finish This Together</td>
+                <td class="stage-table__num">3</td>
+                <td><code>build/segment-image/s07-hands-that-keep-the-camp.png</code></td>
+                <td><span class="state state--pending">pending</span></td>
+              </tr>
+              <tr>
+                <th scope="row" class="stage-table__num">s08</th>
+                <td><a href="#s08"><code>s08-the-pairs-come-at-dusk</code></a></td>
+                <td>Come, Gently Now</td>
+                <td class="stage-table__num">2</td>
+                <td><code>build/segment-image/s08-the-pairs-come-at-dusk.png</code></td>
+                <td><span class="state state--pending">pending</span></td>
+              </tr>
+              <tr>
+                <th scope="row" class="stage-table__num">s09</th>
+                <td><a href="#s09"><code>s09-shut-the-last-door</code></a></td>
+                <td>Seal Us In</td>
+                <td class="stage-table__num">3</td>
+                <td><code>build/segment-image/s09-shut-the-last-door.png</code></td>
+                <td><span class="state state--pending">pending</span></td>
+              </tr>
+              <tr>
+                <th scope="row" class="stage-table__num">s10</th>
+                <td><a href="#s10"><code>s10-the-fountains-break-open</code></a></td>
+                <td>The Deep Breaks Open</td>
+                <td class="stage-table__num">1</td>
+                <td><code>build/segment-image/s10-the-fountains-break-open.png</code></td>
+                <td><span class="state state--pending">pending</span></td>
+              </tr>
+              <tr>
+                <th scope="row" class="stage-table__num">s11</th>
+                <td><a href="#s11"><code>s11-i-was-wrong</code></a></td>
+                <td>I Was Wrong</td>
+                <td class="stage-table__num">2</td>
+                <td><code>build/segment-image/s11-i-was-wrong.png</code></td>
+                <td><span class="state state--pending">pending</span></td>
+              </tr>
+              <tr>
+                <th scope="row" class="stage-table__num">s12</th>
+                <td><a href="#s12"><code>s12-hold-each-other-close</code></a></td>
+                <td>Hold Each Other Close</td>
+                <td class="stage-table__num">2</td>
+                <td><code>build/segment-image/s12-hold-each-other-close.png</code></td>
+                <td><span class="state state--pending">pending</span></td>
+              </tr>
+              <tr>
+                <th scope="row" class="stage-table__num">s13</th>
+                <td><a href="#s13"><code>s13-the-wind-remembers</code></a></td>
+                <td>The Wind Remembers Mercy</td>
+                <td class="stage-table__num">2</td>
+                <td><code>build/segment-image/s13-the-wind-remembers.png</code></td>
+                <td><span class="state state--pending">pending</span></td>
+              </tr>
+              <tr>
+                <th scope="row" class="stage-table__num">s14</th>
+                <td><a href="#s14"><code>s14-the-dove-goes-out</code></a></td>
+                <td>Fly Home, Little One</td>
+                <td class="stage-table__num">2</td>
+                <td><code>build/segment-image/s14-the-dove-goes-out.png</code></td>
+                <td><span class="state state--pending">pending</span></td>
+              </tr>
+              <tr>
+                <th scope="row" class="stage-table__num">s15</th>
+                <td><a href="#s15"><code>s15-an-olive-leaf</code></a></td>
+                <td>An Olive Leaf</td>
+                <td class="stage-table__num">2</td>
+                <td><code>build/segment-image/s15-an-olive-leaf.png</code></td>
+                <td><span class="state state--pending">pending</span></td>
+              </tr>
+              <tr>
+                <th scope="row" class="stage-table__num">s16</th>
+                <td><a href="#s16"><code>s16-the-covenant-holds</code></a></td>
+                <td>Never Again by Flood</td>
+                <td class="stage-table__num">3</td>
+                <td><code>build/segment-image/s16-the-covenant-holds.png</code></td>
+                <td><span class="state state--pending">pending</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
       <div class="nav-shell site-footer__inner">
-        <p>The Covenant of the Rain · shared navigation asset <strong>noah-ark-nav-menu-v2</strong> · <a href="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.json">nav-menu.json</a></p>
+        <p>The Covenant of the Rain · stage 05 Segment Images · 6/16 keyframes at 512 × 512 · shared navigation asset <strong>noah-ark-nav-menu-v2</strong> · <a href="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.json">nav-menu.json</a></p>
       </div>
     </footer>
   </body>

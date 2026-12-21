@@ -3,7 +3,7 @@
   "slug": "noah-ark-nav-menu-v2-progress",
   "version": "2.0.0",
   "stage": "nav-menu",
-  "generatedAt": "2026-12-21T03:33:40.339Z",
+  "generatedAt": "2026-12-21T04:10:07.831Z",
   "project": {
     "title": "The Covenant of the Rain",
     "videoSlug": "noah-ark"
@@ -14,8 +14,8 @@
   "total": {
     "label": "Total progress",
     "stages": 7,
-    "done": 1,
-    "percent": 14,
+    "done": 3,
+    "percent": 43,
     "status": "running"
   },
   "active": 1,
@@ -39,53 +39,55 @@
       "stage": 2,
       "slug": "characters",
       "status": "done",
-      "done": 0,
+      "done": 10,
       "total": 10,
-      "percent": 0,
+      "percent": 100,
       "page": "build/characters/faces/index.html",
       "href": "/data/make-video/workspace/video/noah-ark/build/characters/faces/index.html",
-      "message": "0/10 character faces rendered",
-      "updatedAt": "2026-12-21T03:32:04.282Z"
+      "message": "10/10 character faces rendered",
+      "updatedAt": "2026-12-21T03:46:29.819Z"
     },
     {
       "id": "places",
       "label": "Places",
       "stage": 3,
       "slug": "places",
-      "status": "running",
-      "done": 9,
+      "status": "done",
+      "done": 10,
       "total": 10,
-      "percent": 90,
+      "percent": 100,
       "page": "build/places/index.html",
       "href": "/data/make-video/workspace/video/noah-ark/build/places/index.html",
-      "message": "The Ridge of Ararat ready · 9 of 10",
-      "updatedAt": "2026-12-21T03:33:40.338Z"
+      "message": "10 of 10 empty environment plates rendered",
+      "updatedAt": "2026-12-21T03:40:09.235Z"
     },
     {
       "id": "segment-plan",
       "label": "Segment Plan",
       "stage": 4,
       "slug": "segment-plan",
-      "status": "pending",
-      "done": 0,
-      "total": 0,
-      "percent": 0,
+      "status": "done",
+      "done": 16,
+      "total": 16,
+      "percent": 100,
       "page": "build/segment-plan/index.html",
       "href": "/data/make-video/workspace/video/noah-ark/build/segment-plan/index.html",
-      "message": "Not started"
+      "message": "16/16 segments planned · song 20.00 s · 33 reference images at 512 x 512",
+      "updatedAt": "2026-12-21T03:49:26.899Z"
     },
     {
       "id": "segment-images",
       "label": "Segment Images",
       "stage": 5,
       "slug": "segment-image",
-      "status": "pending",
-      "done": 0,
-      "total": 0,
-      "percent": 0,
+      "status": "running",
+      "done": 6,
+      "total": 16,
+      "percent": 38,
       "page": "build/segment-image/index.html",
       "href": "/data/make-video/workspace/video/noah-ark/build/segment-image/index.html",
-      "message": "Not started"
+      "message": "6/16 segment keyframes rendered at 512 x 512",
+      "updatedAt": "2026-12-21T04:10:07.831Z"
     },
     {
       "id": "segment-videos",

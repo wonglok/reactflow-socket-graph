@@ -3,7 +3,7 @@
   "slug": "noah-ark-characters-faces",
   "version": "1.0.0",
   "stage": "characters_faces",
-  "generatedAt": "2026-12-21T03:32:04.282Z",
+  "generatedAt": "2026-12-21T03:46:29.818Z",
   "project": {
     "title": "The Covenant of the Rain",
     "videoSlug": "noah-ark"
@@ -33,9 +33,9 @@
       "seed": 610600001,
       "file": "noah.png",
       "href": "/data/make-video/workspace/video/noah-ark/build/characters/faces/noah.png",
-      "status": "failed",
-      "bytes": 0,
-      "note": "attempt 3 failed: Command failed: node /Volumes/lok-data/clients/loklok/reactflow-socket-graph/data/make-video/workspace/skills/image-flux-ai/execution-code.ts --prompt Eye-level medium close-up portrait of Noah, a wea"
+      "status": "done",
+      "bytes": 712337,
+      "note": "reused existing image (visual review passed)"
     },
     {
       "slug": "naamah",
@@ -51,9 +51,9 @@
       "seed": 610600002,
       "file": "naamah.png",
       "href": "/data/make-video/workspace/video/noah-ark/build/characters/faces/naamah.png",
-      "status": "missing",
-      "bytes": 0,
-      "note": "unreadable (ENOENT: no such file or directory, stat '/Volumes/lok-data/clients/loklok/reactflow-socket-graph/data/make-video/workspa)"
+      "status": "done",
+      "bytes": 671669,
+      "note": "reused existing image (visual review passed)"
     },
     {
       "slug": "shem",
@@ -70,9 +70,9 @@
       "seed": 610600003,
       "file": "shem.png",
       "href": "/data/make-video/workspace/video/noah-ark/build/characters/faces/shem.png",
-      "status": "missing",
-      "bytes": 0,
-      "note": "unreadable (ENOENT: no such file or directory, stat '/Volumes/lok-data/clients/loklok/reactflow-socket-graph/data/make-video/workspa)"
+      "status": "done",
+      "bytes": 673530,
+      "note": "reused existing image (visual review passed)"
     },
     {
       "slug": "ham",
@@ -89,9 +89,9 @@
       "seed": 610600004,
       "file": "ham.png",
       "href": "/data/make-video/workspace/video/noah-ark/build/characters/faces/ham.png",
-      "status": "missing",
-      "bytes": 0,
-      "note": "unreadable (ENOENT: no such file or directory, stat '/Volumes/lok-data/clients/loklok/reactflow-socket-graph/data/make-video/workspa)"
+      "status": "done",
+      "bytes": 637900,
+      "note": "reused existing image (visual review passed)"
     },
     {
       "slug": "japheth",
@@ -107,9 +107,9 @@
       "seed": 610600005,
       "file": "japheth.png",
       "href": "/data/make-video/workspace/video/noah-ark/build/characters/faces/japheth.png",
-      "status": "missing",
-      "bytes": 0,
-      "note": "unreadable (ENOENT: no such file or directory, stat '/Volumes/lok-data/clients/loklok/reactflow-socket-graph/data/make-video/workspa)"
+      "status": "done",
+      "bytes": 702829,
+      "note": "reused existing image (visual review passed)"
     },
     {
       "slug": "miriam",
@@ -125,9 +125,9 @@
       "seed": 610600006,
       "file": "miriam.png",
       "href": "/data/make-video/workspace/video/noah-ark/build/characters/faces/miriam.png",
-      "status": "missing",
-      "bytes": 0,
-      "note": "unreadable (ENOENT: no such file or directory, stat '/Volumes/lok-data/clients/loklok/reactflow-socket-graph/data/make-video/workspa)"
+      "status": "done",
+      "bytes": 655592,
+      "note": "reused existing image (visual review passed)"
     },
     {
       "slug": "keturah",
@@ -143,9 +143,9 @@
       "seed": 610600007,
       "file": "keturah.png",
       "href": "/data/make-video/workspace/video/noah-ark/build/characters/faces/keturah.png",
-      "status": "missing",
-      "bytes": 0,
-      "note": "unreadable (ENOENT: no such file or directory, stat '/Volumes/lok-data/clients/loklok/reactflow-socket-graph/data/make-video/workspa)"
+      "status": "done",
+      "bytes": 664819,
+      "note": "reused existing image (visual review passed)"
     },
     {
       "slug": "zara",
@@ -161,9 +161,9 @@
       "seed": 610600008,
       "file": "zara.png",
       "href": "/data/make-video/workspace/video/noah-ark/build/characters/faces/zara.png",
-      "status": "missing",
-      "bytes": 0,
-      "note": "unreadable (ENOENT: no such file or directory, stat '/Volumes/lok-data/clients/loklok/reactflow-socket-graph/data/make-video/workspa)"
+      "status": "done",
+      "bytes": 644151,
+      "note": "reused existing image (visual review passed)"
     },
     {
       "slug": "bala",
@@ -180,9 +180,9 @@
       "seed": 610600009,
       "file": "bala.png",
       "href": "/data/make-video/workspace/video/noah-ark/build/characters/faces/bala.png",
-      "status": "missing",
-      "bytes": 0,
-      "note": "unreadable (ENOENT: no such file or directory, stat '/Volumes/lok-data/clients/loklok/reactflow-socket-graph/data/make-video/workspa)"
+      "status": "done",
+      "bytes": 711317,
+      "note": "reused existing image (visual review passed)"
     },
     {
       "slug": "eldad",
@@ -199,9 +199,9 @@
       "seed": 610600010,
       "file": "eldad.png",
       "href": "/data/make-video/workspace/video/noah-ark/build/characters/faces/eldad.png",
-      "status": "missing",
-      "bytes": 0,
-      "note": "unreadable (ENOENT: no such file or directory, stat '/Volumes/lok-data/clients/loklok/reactflow-socket-graph/data/make-video/workspa)"
+      "status": "done",
+      "bytes": 602176,
+      "note": "reused existing image (visual review passed)"
     }
   ]
 }

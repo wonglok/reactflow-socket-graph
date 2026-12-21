@@ -1,0 +1,1170 @@
+{
+  "asset": "segment-plan",
+  "slug": "noah-ark-segment-plan",
+  "version": "1.0.0",
+  "stage": "segment-plan",
+  "generatedAt": "2026-12-21T03:49:26.895Z",
+  "project": {
+    "title": "The Covenant of the Rain",
+    "videoSlug": "noah-ark"
+  },
+  "base": "/data/make-video/workspace/video/noah-ark",
+  "buildDir": "build/segment-plan",
+  "indexPage": "build/segment-plan/index.html",
+  "source": {
+    "idea": "video/noah-ark/source/idea.md",
+    "script": "video/noah-ark/source/script.md",
+    "context": "video/noah-ark/source/context.md",
+    "faces": "build/characters/faces/index.html",
+    "places": "build/places/index.html"
+  },
+  "language": "English",
+  "artStyle": "High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.",
+  "segmentDurationSeconds": 1.25,
+  "generatedDurationSeconds": 1.5,
+  "minDurationSeconds": 15,
+  "songDurationSeconds": 20.0,
+  "total": 16,
+  "referenceImageSize": "512 x 512",
+  "referenceCount": 33,
+  "referenceRule": "one individual image file per reference, exactly 512 x 512 px, whole image content kept, never cropped, stretched, overlapped, packed into an atlas or duplicated inside a segment",
+  "videoPromptRule": "one short present-tense sentence per segment: one continuous shot, one clear subject action, one camera move, the ambient sound named and no music; no tag lists, no numbered cuts, no conflicting camera directions",
+  "pipeline": {
+    "trim": "1.25 s",
+    "generate": "1.5 s",
+    "resolution": "576 x 1024",
+    "stitch": "ffmpeg"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "order": 1,
+      "slug": "s01-dry-valley",
+      "title": "No Rain on the Valley",
+      "act": "Act I \u00b7 the valley",
+      "summary": "A relentless sun over cracked earth; the half-built ark stands small against the mesas.",
+      "durationSeconds": 1.25,
+      "generatedSeconds": 1.5,
+      "place": {
+        "slug": "desert-ridge-valley",
+        "name": "The Arid Valley Ridge",
+        "file": "build/places/desert-ridge-valley.png"
+      },
+      "characters": [],
+      "startFramePrompt": "A wide establishing shot of the arid valley: hexagonal plates of cracked clay running to eroded ochre mesas, a bone-dry wadi snaking through the foreground, fine dust veils drifting in hard noon light, and the distant curved ribs of a half-built gopher-wood ark small against the horizon at frame right. No people in frame. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.",
+      "videoPrompt": "Dust veils drift across the cracked valley floor as the camera pushes slowly forward, with dry wind scraping grit over the stones and no music.",
+      "dialogue": true,
+      "scriptLines": [
+        {
+          "speaker": "Narrator",
+          "speakerKind": "narrator",
+          "onScreen": false,
+          "line": "No rain on this valley.",
+          "language": "English",
+          "delivery": "warm low male voice, slow and measured, plain and unhurried",
+          "timing": "lands at 0.15 s \u2013 1.05 s"
+        }
+      ],
+      "voiceOver": {
+        "speaker": "Narrator",
+        "mode": "off-screen voice over",
+        "tone": "warm low male baritone, calm and unhurried",
+        "pace": "slow, one line per beat"
+      },
+      "references": [
+        {
+          "order": 1,
+          "file": "refs/s01-dry-valley/s01-desert-ridge-valley.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s01-dry-valley/s01-desert-ridge-valley.png",
+          "slug": "s01-desert-ridge-valley",
+          "size": "512 x 512",
+          "kind": "place",
+          "name": "The Arid Valley Ridge \u2014 Act I \u00b7 Scene 1",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/places/desert-ridge-valley.png",
+          "depicts": "Environment reference for The Arid Valley Ridge: The sun-scorched valley floor where the ark is built: cracked earth, dust haze and a bone-dry wadi. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        }
+      ],
+      "referencesDoc": "build/segment-plan/refs/s01-dry-valley/references.md",
+      "page": "build/segment-plan/index.html#s01"
+    },
+    {
+      "id": "s02",
+      "order": 2,
+      "slug": "s02-skeleton-of-wood",
+      "title": "A Ship on Dry Ground",
+      "act": "Act I \u00b7 the ark yard",
+      "summary": "The impossible ribcage of gopher wood, empty scaffolding swaying in the wind.",
+      "durationSeconds": 1.25,
+      "generatedSeconds": 1.5,
+      "place": {
+        "slug": "ark-skeleton-scaffolding",
+        "name": "The Ark Skeleton",
+        "file": "build/places/ark-skeleton-scaffolding.png"
+      },
+      "characters": [],
+      "startFramePrompt": "A low-angle wide shot inside the ribcage of the half-built ark: four hundred and fifty feet of curved pale-timber ribs arching overhead like a sleeping leviathan's spine, lashed scaffolding towers, rope pulleys and coils of hemp on the cracked valley floor below, dust motes drifting through warm late-afternoon light between the ribs. No people in frame. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.",
+      "videoPrompt": "The scaffolding ropes sway against the great timber ribs as the camera tilts slowly up, with creaking wood and gritty wind and no music.",
+      "dialogue": false,
+      "scriptLines": [
+        {
+          "speaker": "no dialogue",
+          "line": null,
+          "note": "instrumental beat, ambient sound only"
+        }
+      ],
+      "voiceOver": {
+        "speaker": "no dialogue",
+        "mode": "instrumental beat",
+        "tone": "wind and straining timber carry the moment instead of a voice",
+        "pace": "no words; the music and the creak of wood hold the beat"
+      },
+      "references": [
+        {
+          "order": 1,
+          "file": "refs/s02-skeleton-of-wood/s02-ark-skeleton-scaffolding.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s02-skeleton-of-wood/s02-ark-skeleton-scaffolding.png",
+          "slug": "s02-ark-skeleton-scaffolding",
+          "size": "512 x 512",
+          "kind": "place",
+          "name": "The Ark Skeleton \u2014 Act I \u00b7 Scene 1",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/places/ark-skeleton-scaffolding.png",
+          "depicts": "Environment reference for The Ark Skeleton: The half-built ark ribcage: four hundred cubits of gopher wood ribs and scaffolding towers. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        }
+      ],
+      "referencesDoc": "build/segment-plan/refs/s02-skeleton-of-wood/references.md",
+      "page": "build/segment-plan/index.html#s02"
+    },
+    {
+      "id": "s03",
+      "order": 3,
+      "slug": "s03-noah-at-the-mallet",
+      "title": "Hold It True",
+      "act": "Act I \u00b7 the ark yard",
+      "summary": "Noah on the high scaffold, driving a peg into a joint.",
+      "durationSeconds": 1.25,
+      "generatedSeconds": 1.5,
+      "place": {
+        "slug": "ark-skeleton-scaffolding",
+        "name": "The Ark Skeleton",
+        "file": "build/places/ark-skeleton-scaffolding.png"
+      },
+      "characters": [
+        {
+          "slug": "noah",
+          "name": "Noah",
+          "role": "Patriarch \u00b7 the ark builder"
+        }
+      ],
+      "startFramePrompt": "A low-angle medium shot of Noah, a weathered patriarch of six hundred years with a full grey beard, grey hair, deep-set unwavering eyes and calloused hands, in a coarse cream tunic under a heavy grey-blue shawl, standing on high lashed scaffolding with a heavy wooden mallet raised over a carved joinery peg in a great arched rib of pale gopher wood, chaff and dust drifting through shafts of hard noon light, the ark's skeleton and the ochre valley far below. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.",
+      "videoPrompt": "Noah swings the mallet down onto the joinery peg as the camera creeps slowly in, with heavy mallet thuds and creaking timber and no music.",
+      "dialogue": true,
+      "scriptLines": [
+        {
+          "speaker": "Noah",
+          "speakerKind": "character",
+          "onScreen": true,
+          "line": "Hold it true, sons.",
+          "language": "English",
+          "delivery": "low, worn and absolutely certain, thrown down to the yard below",
+          "timing": "lands at 0.20 s \u2013 1.00 s"
+        }
+      ],
+      "voiceOver": {
+        "speaker": "Noah",
+        "mode": "on-screen (spoken aloud on the scaffold)",
+        "tone": "low weary baritone, resolute, no waver",
+        "pace": "slow, one firm phrase"
+      },
+      "references": [
+        {
+          "order": 1,
+          "file": "refs/s03-noah-at-the-mallet/s03-noah.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s03-noah-at-the-mallet/s03-noah.png",
+          "slug": "s03-noah",
+          "size": "512 x 512",
+          "kind": "character",
+          "name": "Noah \u2014 Patriarch \u00b7 the ark builder",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/characters/faces/noah.png",
+          "depicts": "Character face reference for Noah (Patriarch \u00b7 the ark builder): A weathered, resolute man with calloused hands and unwavering eyes., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Noah in this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        },
+        {
+          "order": 2,
+          "file": "refs/s03-noah-at-the-mallet/s03-ark-skeleton-scaffolding.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s03-noah-at-the-mallet/s03-ark-skeleton-scaffolding.png",
+          "slug": "s03-ark-skeleton-scaffolding",
+          "size": "512 x 512",
+          "kind": "place",
+          "name": "The Ark Skeleton \u2014 Act I \u00b7 Scene 1",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/places/ark-skeleton-scaffolding.png",
+          "depicts": "Environment reference for The Ark Skeleton: The half-built ark ribcage: four hundred cubits of gopher wood ribs and scaffolding towers. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        }
+      ],
+      "referencesDoc": "build/segment-plan/refs/s03-noah-at-the-mallet/references.md",
+      "page": "build/segment-plan/index.html#s03"
+    },
+    {
+      "id": "s04",
+      "order": 4,
+      "slug": "s04-sealing-the-seams",
+      "title": "Keep Painting the Pitch",
+      "act": "Act I \u00b7 the ark yard",
+      "summary": "Shem works the pitch cauldron at ground level; the seams must be sealed.",
+      "durationSeconds": 1.25,
+      "generatedSeconds": 1.5,
+      "place": {
+        "slug": "ark-yard-work-site",
+        "name": "The Ark Yard Work Site",
+        "file": "build/places/ark-yard-work-site.png"
+      },
+      "characters": [
+        {
+          "slug": "shem",
+          "name": "Shem",
+          "role": "Eldest son \u00b7 master builder"
+        }
+      ],
+      "startFramePrompt": "A medium shot of Shem, the eldest son, a lean man in his nineties with thick dark curly hair greying at the temples and a close-cropped beard, in a cream tunic with a rope belt, at the ground-level work site under a sagging linen awning, pouring dark bubbling pitch from a clay cauldron along a hull seam with a stained wooden bucket beside him, stacks of pale gopher-wood planks, mallets and a measuring cord on a low bench, warm smoke curling into hard afternoon light. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.",
+      "videoPrompt": "Shem pours dark pitch along the hull seam as the camera tracks slowly right with the bucket, with bubbling pitch and soft steam and no music.",
+      "dialogue": true,
+      "scriptLines": [
+        {
+          "speaker": "Shem",
+          "speakerKind": "character",
+          "onScreen": true,
+          "line": "Keep painting the pitch.",
+          "language": "English",
+          "delivery": "quiet, methodical, level, eyes on the work and not on the speaker",
+          "timing": "lands at 0.18 s \u2013 1.00 s"
+        }
+      ],
+      "voiceOver": {
+        "speaker": "Shem",
+        "mode": "on-screen (spoken at the cauldron)",
+        "tone": "even mid-low male, patient and practical",
+        "pace": "unhurried and flat, workman's rhythm"
+      },
+      "references": [
+        {
+          "order": 1,
+          "file": "refs/s04-sealing-the-seams/s04-shem.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s04-sealing-the-seams/s04-shem.png",
+          "slug": "s04-shem",
+          "size": "512 x 512",
+          "kind": "character",
+          "name": "Shem \u2014 Eldest son \u00b7 master builder",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/characters/faces/shem.png",
+          "depicts": "Character face reference for Shem (Eldest son \u00b7 master builder): The eldest son; methodical, quiet, a master builder., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Shem in this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        },
+        {
+          "order": 2,
+          "file": "refs/s04-sealing-the-seams/s04-ark-yard-work-site.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s04-sealing-the-seams/s04-ark-yard-work-site.png",
+          "slug": "s04-ark-yard-work-site",
+          "size": "512 x 512",
+          "kind": "place",
+          "name": "The Ark Yard Work Site \u2014 Act I \u00b7 Scene 1",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/places/ark-yard-work-site.png",
+          "depicts": "Environment reference for The Ark Yard Work Site: Ground level of the shipyard: boiling pitch cauldron, timber stacks, buckets, crates and shade awnings. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        }
+      ],
+      "referencesDoc": "build/segment-plan/refs/s04-sealing-the-seams/references.md",
+      "page": "build/segment-plan/index.html#s04"
+    },
+    {
+      "id": "s05",
+      "order": 5,
+      "slug": "s05-where-is-the-water",
+      "title": "Where Is the Water?",
+      "act": "Act I \u00b7 the dry wells",
+      "summary": "Ham sharpens a saw in the shade and stares at the dead riverbed.",
+      "durationSeconds": 1.25,
+      "generatedSeconds": 1.5,
+      "place": {
+        "slug": "dry-wells-riverbed",
+        "name": "The Dry Wells and Riverbed",
+        "file": "build/places/dry-wells-riverbed.png"
+      },
+      "characters": [
+        {
+          "slug": "ham",
+          "name": "Ham",
+          "role": "Middle son \u00b7 the skeptic"
+        }
+      ],
+      "startFramePrompt": "A medium shot of Ham, the middle son, broad-shouldered with long black wavy hair and a full dark beard, in a sleeveless party-coloured vest over a rough linen shirt, seated on an upturned crate in the shade of the ark yard with a long saw and a whetstone in his hands, chin lifted toward the dried riverbed beyond, where cracked clay, three stone well heads and a thin trickle of dark mud catch the low golden sun. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.",
+      "videoPrompt": "Ham drags the whetstone along the saw blade as the camera drifts slowly around him, with a scraping rasp and dry wind and no music.",
+      "dialogue": true,
+      "scriptLines": [
+        {
+          "speaker": "Ham",
+          "speakerKind": "character",
+          "onScreen": true,
+          "line": "Where is the water?",
+          "language": "English",
+          "delivery": "restless and sharp, irritation rising on the last word",
+          "timing": "lands at 0.12 s \u2013 0.95 s"
+        }
+      ],
+      "voiceOver": {
+        "speaker": "Ham",
+        "mode": "on-screen (spoken in the yard)",
+        "tone": "bright restless male, skeptical, a little raw",
+        "pace": "quick and clipped, pushing forward"
+      },
+      "references": [
+        {
+          "order": 1,
+          "file": "refs/s05-where-is-the-water/s05-ham.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s05-where-is-the-water/s05-ham.png",
+          "slug": "s05-ham",
+          "size": "512 x 512",
+          "kind": "character",
+          "name": "Ham \u2014 Middle son \u00b7 the skeptic",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/characters/faces/ham.png",
+          "depicts": "Character face reference for Ham (Middle son \u00b7 the skeptic): The middle son; restless, skeptical, deeply attached to the world as it is., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Ham in this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        },
+        {
+          "order": 2,
+          "file": "refs/s05-where-is-the-water/s05-dry-wells-riverbed.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s05-where-is-the-water/s05-dry-wells-riverbed.png",
+          "slug": "s05-dry-wells-riverbed",
+          "size": "512 x 512",
+          "kind": "place",
+          "name": "The Dry Wells and Riverbed \u2014 Act I \u00b7 Scene 1",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/places/dry-wells-riverbed.png",
+          "depicts": "Environment reference for The Dry Wells and Riverbed: Cracked riverbed and abandoned wells: a mud trickle, dead reeds and stone well heads. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        }
+      ],
+      "referencesDoc": "build/segment-plan/refs/s05-where-is-the-water/references.md",
+      "page": "build/segment-plan/index.html#s05"
+    },
+    {
+      "id": "s06",
+      "order": 6,
+      "slug": "s06-the-laughing-crowd",
+      "title": "Build It, Old Man",
+      "act": "Act I \u00b7 the city walls",
+      "summary": "Bala and Eldad jeer from the edge of the yard, the corrupt city glowing behind them.",
+      "durationSeconds": 1.25,
+      "generatedSeconds": 1.5,
+      "place": {
+        "slug": "distant-city-walls",
+        "name": "The Distant City Walls",
+        "file": "build/places/distant-city-walls.png"
+      },
+      "characters": [
+        {
+          "slug": "bala",
+          "name": "Bala",
+          "role": "Townsperson \u00b7 the loud merchant"
+        },
+        {
+          "slug": "eldad",
+          "name": "Eldad",
+          "role": "Townsperson \u00b7 the dismissive elder"
+        }
+      ],
+      "startFramePrompt": "An over-the-shoulder low angle behind Bala, the loud merchant, a stout man in his forties with a full black beard, a striped crimson-and-indigo robe and a gold earring and Eldad, the city's dismissive elder, lean and grey-bearded in his fifties, in a blue-grey robe with a knitted skullcap, both laughing at the edge of the ark yard, the mudbrick ramparts, gate towers and tiered ziggurat of the distant city rising warm and amber-lit across the valley at dusk. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.",
+      "videoPrompt": "Bala throws his head back in a sneering laugh as the camera creeps slowly forward past Eldad's shoulder, with jeering voices and dry market noise and no music.",
+      "dialogue": true,
+      "scriptLines": [
+        {
+          "speaker": "Bala",
+          "speakerKind": "character",
+          "onScreen": true,
+          "line": "Build it, old man!",
+          "language": "English",
+          "delivery": "loud, jeering and bright, aimed across the yard for a crowd to hear",
+          "timing": "lands at 0.18 s \u2013 1.00 s"
+        }
+      ],
+      "voiceOver": {
+        "speaker": "Bala",
+        "mode": "on-screen (shouted in the crowd)",
+        "tone": "brash bright baritone, mocking, playing to the crowd",
+        "pace": "fast and swaggering"
+      },
+      "references": [
+        {
+          "order": 1,
+          "file": "refs/s06-the-laughing-crowd/s06-bala.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s06-the-laughing-crowd/s06-bala.png",
+          "slug": "s06-bala",
+          "size": "512 x 512",
+          "kind": "character",
+          "name": "Bala \u2014 Townsperson \u00b7 the loud merchant",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/characters/faces/bala.png",
+          "depicts": "Character face reference for Bala (Townsperson \u00b7 the loud merchant): Townspeople representing a loud, dismissive, and corrupt society., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Bala in this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        },
+        {
+          "order": 2,
+          "file": "refs/s06-the-laughing-crowd/s06-eldad.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s06-the-laughing-crowd/s06-eldad.png",
+          "slug": "s06-eldad",
+          "size": "512 x 512",
+          "kind": "character",
+          "name": "Eldad \u2014 Townsperson \u00b7 the dismissive elder",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/characters/faces/eldad.png",
+          "depicts": "Character face reference for Eldad (Townsperson \u00b7 the dismissive elder): Townspeople representing a loud, dismissive, and corrupt society., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Eldad in this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        },
+        {
+          "order": 3,
+          "file": "refs/s06-the-laughing-crowd/s06-distant-city-walls.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s06-the-laughing-crowd/s06-distant-city-walls.png",
+          "slug": "s06-distant-city-walls",
+          "size": "512 x 512",
+          "kind": "place",
+          "name": "The Distant City Walls \u2014 Act I \u00b7 Scene 1",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/places/distant-city-walls.png",
+          "depicts": "Environment reference for The Distant City Walls: The corrupt city seen across the valley at dusk: mudbrick ramparts, gate towers and a ziggurat. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        }
+      ],
+      "referencesDoc": "build/segment-plan/refs/s06-the-laughing-crowd/references.md",
+      "page": "build/segment-plan/index.html#s06"
+    },
+    {
+      "id": "s07",
+      "order": 7,
+      "slug": "s07-hands-that-keep-the-camp",
+      "title": "We Finish This Together",
+      "act": "Act I \u00b7 the work site",
+      "summary": "Naamah and Miriam load the stores; the household keeps the build alive.",
+      "durationSeconds": 1.25,
+      "generatedSeconds": 1.5,
+      "place": {
+        "slug": "ark-yard-work-site",
+        "name": "The Ark Yard Work Site",
+        "file": "build/places/ark-yard-work-site.png"
+      },
+      "characters": [
+        {
+          "slug": "naamah",
+          "name": "Naamah",
+          "role": "Noah's wife \u00b7 the family's spine"
+        },
+        {
+          "slug": "miriam",
+          "name": "Miriam",
+          "role": "Wife \u00b7 keeper of the household"
+        }
+      ],
+      "startFramePrompt": "A medium shot of Naamah, Noah's wife in her late fifties, grey braided hair under a cream linen head-wrap, a rust-red shawl over a plain grey robe and Miriam, the youngest wife, dark wavy hair, a lilac-blue dress and a plain canvas apron, heaving a heavy grain sack onto a wooden cart in the shaded ark yard, stacked clay jars, bundled reeds and ropes of hemp around them, warm stripes of afternoon light falling through the awning gaps. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.",
+      "videoPrompt": "Naamah heaves the grain sack up onto the cart as the camera pans slowly left with the load, with shifting cloth, sacks and low voices and no music.",
+      "dialogue": true,
+      "scriptLines": [
+        {
+          "speaker": "Naamah",
+          "speakerKind": "character",
+          "onScreen": true,
+          "line": "We finish this together.",
+          "language": "English",
+          "delivery": "firm and warm, matter-of-fact, no room for argument",
+          "timing": "lands at 0.15 s \u2013 1.10 s"
+        }
+      ],
+      "voiceOver": {
+        "speaker": "Naamah",
+        "mode": "on-screen (spoken in the yard)",
+        "tone": "warm low female, steady and protective",
+        "pace": "measured and even, a promise not a plea"
+      },
+      "references": [
+        {
+          "order": 1,
+          "file": "refs/s07-hands-that-keep-the-camp/s07-naamah.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s07-hands-that-keep-the-camp/s07-naamah.png",
+          "slug": "s07-naamah",
+          "size": "512 x 512",
+          "kind": "character",
+          "name": "Naamah \u2014 Noah's wife \u00b7 the family's spine",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/characters/faces/naamah.png",
+          "depicts": "Character face reference for Naamah (Noah's wife \u00b7 the family's spine): Noah's pragmatic, fiercely protective wife., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Naamah in this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        },
+        {
+          "order": 2,
+          "file": "refs/s07-hands-that-keep-the-camp/s07-miriam.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s07-hands-that-keep-the-camp/s07-miriam.png",
+          "slug": "s07-miriam",
+          "size": "512 x 512",
+          "kind": "character",
+          "name": "Miriam \u2014 Wife \u00b7 keeper of the household",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/characters/faces/miriam.png",
+          "depicts": "Character face reference for Miriam (Wife \u00b7 keeper of the household): One of the wives: strong, resourceful women who keep the family grounded., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Miriam in this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        },
+        {
+          "order": 3,
+          "file": "refs/s07-hands-that-keep-the-camp/s07-ark-yard-work-site.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s07-hands-that-keep-the-camp/s07-ark-yard-work-site.png",
+          "slug": "s07-ark-yard-work-site",
+          "size": "512 x 512",
+          "kind": "place",
+          "name": "The Ark Yard Work Site \u2014 Act I \u00b7 Scene 1",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/places/ark-yard-work-site.png",
+          "depicts": "Environment reference for The Ark Yard Work Site: Ground level of the shipyard: boiling pitch cauldron, timber stacks, buckets, crates and shade awnings. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        }
+      ],
+      "referencesDoc": "build/segment-plan/refs/s07-hands-that-keep-the-camp/references.md",
+      "page": "build/segment-plan/index.html#s07"
+    },
+    {
+      "id": "s08",
+      "order": 8,
+      "slug": "s08-the-pairs-come-at-dusk",
+      "title": "Come, Gently Now",
+      "act": "Act I \u00b7 the gathering",
+      "summary": "Japheth brings the pairs up the ramp at violet dusk.",
+      "durationSeconds": 1.25,
+      "generatedSeconds": 1.5,
+      "place": {
+        "slug": "ark-skeleton-scaffolding",
+        "name": "The Ark Skeleton",
+        "file": "build/places/ark-skeleton-scaffolding.png"
+      },
+      "characters": [
+        {
+          "slug": "japheth",
+          "name": "Japheth",
+          "role": "Youngest son \u00b7 gentle with the animals"
+        }
+      ],
+      "startFramePrompt": "A wide shot at violet dusk of Japheth, the youngest son, bright-eyed and soft-featured with wavy brown hair and a short beard, in a pale green-grey robe, standing beside a lowered wooden boarding ramp and waving a pair of goats and a pair of gazelles up into the dark hull of the ark, dust floating in the last warm light and distant birds spiralling in the upper frame. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.",
+      "videoPrompt": "Japheth waves the pair of goats up the boarding ramp as the camera rises slowly with them, with soft hoofbeats and evening insects and no music.",
+      "dialogue": true,
+      "scriptLines": [
+        {
+          "speaker": "Japheth",
+          "speakerKind": "character",
+          "onScreen": true,
+          "line": "Come, gently now.",
+          "language": "English",
+          "delivery": "soft and coaxing, half-sung to the animals",
+          "timing": "lands at 0.20 s \u2013 1.00 s"
+        }
+      ],
+      "voiceOver": {
+        "speaker": "Japheth",
+        "mode": "on-screen (spoken at the ramp)",
+        "tone": "young light tenor, tender and encouraging",
+        "pace": "slow and gentle, drawn out"
+      },
+      "references": [
+        {
+          "order": 1,
+          "file": "refs/s08-the-pairs-come-at-dusk/s08-japheth.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s08-the-pairs-come-at-dusk/s08-japheth.png",
+          "slug": "s08-japheth",
+          "size": "512 x 512",
+          "kind": "character",
+          "name": "Japheth \u2014 Youngest son \u00b7 gentle with the animals",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/characters/faces/japheth.png",
+          "depicts": "Character face reference for Japheth (Youngest son \u00b7 gentle with the animals): The youngest son; idealistic, gentle with the animals., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Japheth in this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        },
+        {
+          "order": 2,
+          "file": "refs/s08-the-pairs-come-at-dusk/s08-ark-skeleton-scaffolding.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s08-the-pairs-come-at-dusk/s08-ark-skeleton-scaffolding.png",
+          "slug": "s08-ark-skeleton-scaffolding",
+          "size": "512 x 512",
+          "kind": "place",
+          "name": "The Ark Skeleton \u2014 Act I \u00b7 Scene 1",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/places/ark-skeleton-scaffolding.png",
+          "depicts": "Environment reference for The Ark Skeleton: The half-built ark ribcage: four hundred cubits of gopher wood ribs and scaffolding towers. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        }
+      ],
+      "referencesDoc": "build/segment-plan/refs/s08-the-pairs-come-at-dusk/references.md",
+      "page": "build/segment-plan/index.html#s08"
+    },
+    {
+      "id": "s09",
+      "order": 9,
+      "slug": "s09-shut-the-last-door",
+      "title": "Seal Us In",
+      "act": "Act I \u00b7 the sealing",
+      "summary": "Father and eldest son heave the last door plank closed behind the family.",
+      "durationSeconds": 1.25,
+      "generatedSeconds": 1.5,
+      "place": {
+        "slug": "ark-yard-work-site",
+        "name": "The Ark Yard Work Site",
+        "file": "build/places/ark-yard-work-site.png"
+      },
+      "characters": [
+        {
+          "slug": "noah",
+          "name": "Noah",
+          "role": "Patriarch \u00b7 the ark builder"
+        },
+        {
+          "slug": "shem",
+          "name": "Shem",
+          "role": "Eldest son \u00b7 master builder"
+        }
+      ],
+      "startFramePrompt": "A medium shot of Noah, a weathered patriarch of six hundred years with a full grey beard, grey hair, deep-set unwavering eyes and calloused hands, in a coarse cream tunic under a heavy grey-blue shawl and Shem, the eldest son, a lean man in his nineties with thick dark curly hair greying at the temples and a close-cropped beard, in a cream tunic with a rope belt, leaning their shoulders into a vast timber door plank at the flank of the finished hull, a second plank held ready against the ribs, the sealed dark ark rising above them and the empty valley dust-hazed behind. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.",
+      "videoPrompt": "Noah shoulders the great door plank closed as the camera pushes slowly in, with groaning timber and a deep wooden boom and no music.",
+      "dialogue": true,
+      "scriptLines": [
+        {
+          "speaker": "Noah",
+          "speakerKind": "character",
+          "onScreen": true,
+          "line": "Seal us in.",
+          "language": "English",
+          "delivery": "grave and steady, the last order given without force",
+          "timing": "lands at 0.15 s \u2013 1.00 s"
+        }
+      ],
+      "voiceOver": {
+        "speaker": "Noah",
+        "mode": "on-screen (spoken at the door)",
+        "tone": "low weary baritone, solemn and final",
+        "pace": "very slow, weighted"
+      },
+      "references": [
+        {
+          "order": 1,
+          "file": "refs/s09-shut-the-last-door/s09-noah.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s09-shut-the-last-door/s09-noah.png",
+          "slug": "s09-noah",
+          "size": "512 x 512",
+          "kind": "character",
+          "name": "Noah \u2014 Patriarch \u00b7 the ark builder",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/characters/faces/noah.png",
+          "depicts": "Character face reference for Noah (Patriarch \u00b7 the ark builder): A weathered, resolute man with calloused hands and unwavering eyes., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Noah in this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        },
+        {
+          "order": 2,
+          "file": "refs/s09-shut-the-last-door/s09-shem.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s09-shut-the-last-door/s09-shem.png",
+          "slug": "s09-shem",
+          "size": "512 x 512",
+          "kind": "character",
+          "name": "Shem \u2014 Eldest son \u00b7 master builder",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/characters/faces/shem.png",
+          "depicts": "Character face reference for Shem (Eldest son \u00b7 master builder): The eldest son; methodical, quiet, a master builder., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Shem in this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        },
+        {
+          "order": 3,
+          "file": "refs/s09-shut-the-last-door/s09-ark-yard-work-site.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s09-shut-the-last-door/s09-ark-yard-work-site.png",
+          "slug": "s09-ark-yard-work-site",
+          "size": "512 x 512",
+          "kind": "place",
+          "name": "The Ark Yard Work Site \u2014 Act I \u00b7 Scene 1",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/places/ark-yard-work-site.png",
+          "depicts": "Environment reference for The Ark Yard Work Site: Ground level of the shipyard: boiling pitch cauldron, timber stacks, buckets, crates and shade awnings. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        }
+      ],
+      "referencesDoc": "build/segment-plan/refs/s09-shut-the-last-door/references.md",
+      "page": "build/segment-plan/index.html#s09"
+    },
+    {
+      "id": "s10",
+      "order": 10,
+      "slug": "s10-the-fountains-break-open",
+      "title": "The Deep Breaks Open",
+      "act": "Act II \u00b7 the deluge",
+      "summary": "The fountains of the great deep burst and the rain begins.",
+      "durationSeconds": 1.25,
+      "generatedSeconds": 1.5,
+      "place": {
+        "slug": "deluge-open-water",
+        "name": "The Deluge",
+        "file": "build/places/deluge-open-water.png"
+      },
+      "characters": [],
+      "startFramePrompt": "A dramatic wide shot of open storm water: endless grey-green swells rolling toward a misty horizon where the tops of submerged mudbrick rooftops break the surface, columns of foaming water bursting upward from the deep and rain falling in dense silver sheets under one cold break in the clouds. No people in frame. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.",
+      "videoPrompt": "Water plumes burst from the deep and rain drives across the swells as the camera lifts slowly over the crests, with rolling thunder and rushing water and no music.",
+      "dialogue": true,
+      "scriptLines": [
+        {
+          "speaker": "Narrator",
+          "speakerKind": "narrator",
+          "onScreen": false,
+          "line": "The deep breaks open.",
+          "language": "English",
+          "delivery": "deep and solemn, deliberate, no dramatising",
+          "timing": "lands at 0.15 s \u2013 1.05 s"
+        }
+      ],
+      "voiceOver": {
+        "speaker": "Narrator",
+        "mode": "off-screen voice over",
+        "tone": "warm low male baritone, grave and clear",
+        "pace": "slow and deliberate, heavier than in Act I"
+      },
+      "references": [
+        {
+          "order": 1,
+          "file": "refs/s10-the-fountains-break-open/s10-deluge-open-water.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s10-the-fountains-break-open/s10-deluge-open-water.png",
+          "slug": "s10-deluge-open-water",
+          "size": "512 x 512",
+          "kind": "place",
+          "name": "The Deluge \u2014 Act II \u00b7 the flood",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/places/deluge-open-water.png",
+          "depicts": "Environment reference for The Deluge: The drowned world: endless storm water over submerged rooftops, torrential rain and bursting springs. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        }
+      ],
+      "referencesDoc": "build/segment-plan/refs/s10-the-fountains-break-open/references.md",
+      "page": "build/segment-plan/index.html#s10"
+    },
+    {
+      "id": "s11",
+      "order": 11,
+      "slug": "s11-i-was-wrong",
+      "title": "I Was Wrong",
+      "act": "Act II \u00b7 aboard the ark",
+      "summary": "Ham watches the drowned valley through the hatch and admits the truth.",
+      "durationSeconds": 1.25,
+      "generatedSeconds": 1.5,
+      "place": {
+        "slug": "deluge-open-water",
+        "name": "The Deluge",
+        "file": "build/places/deluge-open-water.png"
+      },
+      "characters": [
+        {
+          "slug": "ham",
+          "name": "Ham",
+          "role": "Middle son \u00b7 the skeptic"
+        }
+      ],
+      "startFramePrompt": "A medium close-up of Ham, the middle son, broad-shouldered with long black wavy hair and a full dark beard, in a sleeveless party-coloured vest over a rough linen shirt, gripping the frame of a small hatch in the ark's dark timber wall, rain running down his face as he stares out at the drowned valley and a broken palm crown above the swells, cold storm light rimming his shoulders. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.",
+      "videoPrompt": "Ham stares out through the hatch at the drowned valley as the camera pushes slowly in toward his face, with rain hammering the hull and low wind and no music.",
+      "dialogue": true,
+      "scriptLines": [
+        {
+          "speaker": "Ham",
+          "speakerKind": "character",
+          "onScreen": true,
+          "line": "I was wrong.",
+          "language": "English",
+          "delivery": "quiet and shaken, almost swallowed by the rain, no self-pity",
+          "timing": "lands at 0.25 s \u2013 1.10 s"
+        }
+      ],
+      "voiceOver": {
+        "speaker": "Ham",
+        "mode": "on-screen (spoken at the hatch, half to himself)",
+        "tone": "low, hollow and honest; brightness gone",
+        "pace": "slow, with a breath before the words"
+      },
+      "references": [
+        {
+          "order": 1,
+          "file": "refs/s11-i-was-wrong/s11-ham.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s11-i-was-wrong/s11-ham.png",
+          "slug": "s11-ham",
+          "size": "512 x 512",
+          "kind": "character",
+          "name": "Ham \u2014 Middle son \u00b7 the skeptic",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/characters/faces/ham.png",
+          "depicts": "Character face reference for Ham (Middle son \u00b7 the skeptic): The middle son; restless, skeptical, deeply attached to the world as it is., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Ham in this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        },
+        {
+          "order": 2,
+          "file": "refs/s11-i-was-wrong/s11-deluge-open-water.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s11-i-was-wrong/s11-deluge-open-water.png",
+          "slug": "s11-deluge-open-water",
+          "size": "512 x 512",
+          "kind": "place",
+          "name": "The Deluge \u2014 Act II \u00b7 the flood",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/places/deluge-open-water.png",
+          "depicts": "Environment reference for The Deluge: The drowned world: endless storm water over submerged rooftops, torrential rain and bursting springs. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        }
+      ],
+      "referencesDoc": "build/segment-plan/refs/s11-i-was-wrong/references.md",
+      "page": "build/segment-plan/index.html#s11"
+    },
+    {
+      "id": "s12",
+      "order": 12,
+      "slug": "s12-hold-each-other-close",
+      "title": "Hold Each Other Close",
+      "act": "Act II \u00b7 the hold",
+      "summary": "Naamah carries the lantern down the stall corridor while the rain hammers the roof.",
+      "durationSeconds": 1.25,
+      "generatedSeconds": 1.5,
+      "place": {
+        "slug": "ark-interior-hold",
+        "name": "Inside the Ark",
+        "file": "build/places/ark-interior-hold.png"
+      },
+      "characters": [
+        {
+          "slug": "naamah",
+          "name": "Naamah",
+          "role": "Noah's wife \u00b7 the family's spine"
+        }
+      ],
+      "startFramePrompt": "A medium shot inside the ark's hold: Naamah, Noah's wife in her late fifties, grey braided hair under a cream linen head-wrap, a rust-red shawl over a plain grey robe, lifting a brass oil lantern to light the corridor of arched gopher-wood beams, open stalls with fresh straw, clay water troughs and bundled hay, pale blue rainlight from a high window meeting the amber lantern glow. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.",
+      "videoPrompt": "Naamah walks the lantern down the stall corridor as the camera tracks slowly after her, with creaking beams, rain on the roof and rustling straw and no music.",
+      "dialogue": true,
+      "scriptLines": [
+        {
+          "speaker": "Naamah",
+          "speakerKind": "character",
+          "onScreen": true,
+          "line": "Hold each other close.",
+          "language": "English",
+          "delivery": "low and warm, steadying the family, unhurried",
+          "timing": "lands at 0.18 s \u2013 1.10 s"
+        }
+      ],
+      "voiceOver": {
+        "speaker": "Naamah",
+        "mode": "on-screen (spoken in the hold)",
+        "tone": "warm low female, calm and mothering under pressure",
+        "pace": "slow and even, soothing"
+      },
+      "references": [
+        {
+          "order": 1,
+          "file": "refs/s12-hold-each-other-close/s12-naamah.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s12-hold-each-other-close/s12-naamah.png",
+          "slug": "s12-naamah",
+          "size": "512 x 512",
+          "kind": "character",
+          "name": "Naamah \u2014 Noah's wife \u00b7 the family's spine",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/characters/faces/naamah.png",
+          "depicts": "Character face reference for Naamah (Noah's wife \u00b7 the family's spine): Noah's pragmatic, fiercely protective wife., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Naamah in this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        },
+        {
+          "order": 2,
+          "file": "refs/s12-hold-each-other-close/s12-ark-interior-hold.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s12-hold-each-other-close/s12-ark-interior-hold.png",
+          "slug": "s12-ark-interior-hold",
+          "size": "512 x 512",
+          "kind": "place",
+          "name": "Inside the Ark \u2014 Act II \u00b7 the voyage",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/places/ark-interior-hold.png",
+          "depicts": "Environment reference for Inside the Ark: The ark's timber hold: arched beams, empty stalls, hay, water troughs and lantern light. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        }
+      ],
+      "referencesDoc": "build/segment-plan/refs/s12-hold-each-other-close/references.md",
+      "page": "build/segment-plan/index.html#s12"
+    },
+    {
+      "id": "s13",
+      "order": 13,
+      "slug": "s13-the-wind-remembers",
+      "title": "The Wind Remembers Mercy",
+      "act": "Act III \u00b7 Ararat",
+      "summary": "The waters fall; the ark rests on the ridge and the mist begins to part.",
+      "durationSeconds": 1.25,
+      "generatedSeconds": 1.5,
+      "place": {
+        "slug": "ararat-ridge-rest",
+        "name": "The Ridge of Ararat",
+        "file": "build/places/ararat-ridge-rest.png"
+      },
+      "characters": [
+        {
+          "slug": "noah",
+          "name": "Noah",
+          "role": "Patriarch \u00b7 the ark builder"
+        }
+      ],
+      "startFramePrompt": "A wide shot of the grounded ark resting across the saddle of a high rocky ridge at first light, its huge planking beaded with moisture, wet stone patched with moss and alpine scrub, mist pouring over the ridgeline in slow layered veils, distant snow-capped peaks beyond, and Noah, a weathered patriarch of six hundred years with a full grey beard, grey hair, deep-set unwavering eyes and calloused hands, in a coarse cream tunic under a heavy grey-blue shawl small on the wet deck. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.",
+      "videoPrompt": "Noah steps out onto the wet deck of the grounded ark as the camera drifts slowly right, with dripping water, cold wind and a distant bird and no music.",
+      "dialogue": true,
+      "scriptLines": [
+        {
+          "speaker": "Narrator",
+          "speakerKind": "narrator",
+          "onScreen": false,
+          "line": "The wind remembers mercy.",
+          "language": "English",
+          "delivery": "warm and quiet, gently hopeful, a release after the storm",
+          "timing": "lands at 0.15 s \u2013 1.10 s"
+        }
+      ],
+      "voiceOver": {
+        "speaker": "Narrator",
+        "mode": "off-screen voice over",
+        "tone": "warm low male baritone, softened, tender",
+        "pace": "slow, with a lift on the last word"
+      },
+      "references": [
+        {
+          "order": 1,
+          "file": "refs/s13-the-wind-remembers/s13-noah.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s13-the-wind-remembers/s13-noah.png",
+          "slug": "s13-noah",
+          "size": "512 x 512",
+          "kind": "character",
+          "name": "Noah \u2014 Patriarch \u00b7 the ark builder",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/characters/faces/noah.png",
+          "depicts": "Character face reference for Noah (Patriarch \u00b7 the ark builder): A weathered, resolute man with calloused hands and unwavering eyes., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Noah in this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        },
+        {
+          "order": 2,
+          "file": "refs/s13-the-wind-remembers/s13-ararat-ridge-rest.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s13-the-wind-remembers/s13-ararat-ridge-rest.png",
+          "slug": "s13-ararat-ridge-rest",
+          "size": "512 x 512",
+          "kind": "place",
+          "name": "The Ridge of Ararat \u2014 Act III \u00b7 the waters recede",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/places/ararat-ridge-rest.png",
+          "depicts": "Environment reference for The Ridge of Ararat: The ark grounded on a high rocky ridge: wet stone, moss, drifting mist and snow above. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        }
+      ],
+      "referencesDoc": "build/segment-plan/refs/s13-the-wind-remembers/references.md",
+      "page": "build/segment-plan/index.html#s13"
+    },
+    {
+      "id": "s14",
+      "order": 14,
+      "slug": "s14-the-dove-goes-out",
+      "title": "Fly Home, Little One",
+      "act": "Act III \u00b7 the dove",
+      "summary": "Japheth opens his hands and the dove lifts away over the ridge.",
+      "durationSeconds": 1.25,
+      "generatedSeconds": 1.5,
+      "place": {
+        "slug": "ararat-ridge-rest",
+        "name": "The Ridge of Ararat",
+        "file": "build/places/ararat-ridge-rest.png"
+      },
+      "characters": [
+        {
+          "slug": "japheth",
+          "name": "Japheth",
+          "role": "Youngest son \u00b7 gentle with the animals"
+        }
+      ],
+      "startFramePrompt": "A medium close-up of Japheth, the youngest son, bright-eyed and soft-featured with wavy brown hair and a short beard, in a pale green-grey robe, on the ridge of Ararat at first light with both palms open as a white dove lifts from his hands, wet rock and alpine scrub behind him, mist thinning over distant snow-capped peaks in warm sunrise gold. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.",
+      "videoPrompt": "The dove lifts from Japheth's open palms as the camera tilts slowly up after it, with wingbeats, cold wind and a soft hush and no music.",
+      "dialogue": true,
+      "scriptLines": [
+        {
+          "speaker": "Japheth",
+          "speakerKind": "character",
+          "onScreen": true,
+          "line": "Fly home, little one.",
+          "language": "English",
+          "delivery": "soft and hopeful, breath held, almost a whisper",
+          "timing": "lands at 0.20 s \u2013 1.10 s"
+        }
+      ],
+      "voiceOver": {
+        "speaker": "Japheth",
+        "mode": "on-screen (spoken on the ridge)",
+        "tone": "young light tenor, hushed and hopeful",
+        "pace": "slow and gentle, one breath"
+      },
+      "references": [
+        {
+          "order": 1,
+          "file": "refs/s14-the-dove-goes-out/s14-japheth.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s14-the-dove-goes-out/s14-japheth.png",
+          "slug": "s14-japheth",
+          "size": "512 x 512",
+          "kind": "character",
+          "name": "Japheth \u2014 Youngest son \u00b7 gentle with the animals",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/characters/faces/japheth.png",
+          "depicts": "Character face reference for Japheth (Youngest son \u00b7 gentle with the animals): The youngest son; idealistic, gentle with the animals., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Japheth in this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        },
+        {
+          "order": 2,
+          "file": "refs/s14-the-dove-goes-out/s14-ararat-ridge-rest.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s14-the-dove-goes-out/s14-ararat-ridge-rest.png",
+          "slug": "s14-ararat-ridge-rest",
+          "size": "512 x 512",
+          "kind": "place",
+          "name": "The Ridge of Ararat \u2014 Act III \u00b7 the waters recede",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/places/ararat-ridge-rest.png",
+          "depicts": "Environment reference for The Ridge of Ararat: The ark grounded on a high rocky ridge: wet stone, moss, drifting mist and snow above. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        }
+      ],
+      "referencesDoc": "build/segment-plan/refs/s14-the-dove-goes-out/references.md",
+      "page": "build/segment-plan/index.html#s14"
+    },
+    {
+      "id": "s15",
+      "order": 15,
+      "slug": "s15-an-olive-leaf",
+      "title": "An Olive Leaf",
+      "act": "Act III \u00b7 the sign",
+      "summary": "The dove returns to Japheth's hands with a green olive leaf in its beak.",
+      "durationSeconds": 1.25,
+      "generatedSeconds": 1.5,
+      "place": {
+        "slug": "altar-plateau-rainbow",
+        "name": "The Altar Plateau and the Rainbow",
+        "file": "build/places/altar-plateau-rainbow.png"
+      },
+      "characters": [
+        {
+          "slug": "japheth",
+          "name": "Japheth",
+          "role": "Youngest son \u00b7 gentle with the animals"
+        }
+      ],
+      "startFramePrompt": "A medium close-up of Japheth, the youngest son, bright-eyed and soft-featured with wavy brown hair and a short beard, in a pale green-grey robe, cradling a white dove in both hands with a fresh green olive leaf in its beak, a luminous rainbow arcing across the clearing sky beyond the stone plateau and shallow rain pools mirroring it. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.",
+      "videoPrompt": "The dove settles onto Japheth's hands with the olive leaf in its beak as the camera pushes slowly in, with soft wingbeats and dripping pools and no music.",
+      "dialogue": true,
+      "scriptLines": [
+        {
+          "speaker": "Japheth",
+          "speakerKind": "character",
+          "onScreen": true,
+          "line": "An olive leaf!",
+          "language": "English",
+          "delivery": "bright and breathless, joy breaking open, a laugh inside the words",
+          "timing": "lands at 0.20 s \u2013 1.00 s"
+        }
+      ],
+      "voiceOver": {
+        "speaker": "Japheth",
+        "mode": "on-screen (spoken on the plateau)",
+        "tone": "young light tenor, lifted and joyful",
+        "pace": "quick, open and bright"
+      },
+      "references": [
+        {
+          "order": 1,
+          "file": "refs/s15-an-olive-leaf/s15-japheth.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s15-an-olive-leaf/s15-japheth.png",
+          "slug": "s15-japheth",
+          "size": "512 x 512",
+          "kind": "character",
+          "name": "Japheth \u2014 Youngest son \u00b7 gentle with the animals",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/characters/faces/japheth.png",
+          "depicts": "Character face reference for Japheth (Youngest son \u00b7 gentle with the animals): The youngest son; idealistic, gentle with the animals., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Japheth in this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        },
+        {
+          "order": 2,
+          "file": "refs/s15-an-olive-leaf/s15-altar-plateau-rainbow.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s15-an-olive-leaf/s15-altar-plateau-rainbow.png",
+          "slug": "s15-altar-plateau-rainbow",
+          "size": "512 x 512",
+          "kind": "place",
+          "name": "The Altar Plateau and the Rainbow \u2014 Act III \u00b7 the covenant",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/places/altar-plateau-rainbow.png",
+          "depicts": "Environment reference for The Altar Plateau and the Rainbow: A stone altar on the drained plateau with a rainbow arching over the emptied land. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        }
+      ],
+      "referencesDoc": "build/segment-plan/refs/s15-an-olive-leaf/references.md",
+      "page": "build/segment-plan/index.html#s15"
+    },
+    {
+      "id": "s16",
+      "order": 16,
+      "slug": "s16-the-covenant-holds",
+      "title": "Never Again by Flood",
+      "act": "Act III \u00b7 the covenant",
+      "summary": "The family stands at the stone altar under the rainbow; the promise is sealed.",
+      "durationSeconds": 1.25,
+      "generatedSeconds": 1.5,
+      "place": {
+        "slug": "altar-plateau-rainbow",
+        "name": "The Altar Plateau and the Rainbow",
+        "file": "build/places/altar-plateau-rainbow.png"
+      },
+      "characters": [
+        {
+          "slug": "noah",
+          "name": "Noah",
+          "role": "Patriarch \u00b7 the ark builder"
+        },
+        {
+          "slug": "naamah",
+          "name": "Naamah",
+          "role": "Noah's wife \u00b7 the family's spine"
+        }
+      ],
+      "startFramePrompt": "A wide shot of the uncut stone altar on the drained plateau with the family gathered around it, Noah, a weathered patriarch of six hundred years with a full grey beard, grey hair, deep-set unwavering eyes and calloused hands, in a coarse cream tunic under a heavy grey-blue shawl and Naamah, Noah's wife in her late fifties, grey braided hair under a cream linen head-wrap, a rust-red shawl over a plain grey robe lifting their faces and hands as a luminous rainbow arches over the receding mist, young olive trees and fresh green shoots beyond the standing rain pools. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.",
+      "videoPrompt": "Noah lifts his open hand toward the rainbow as the camera tilts slowly up from the altar, with soft wind and dripping water and no music.",
+      "dialogue": true,
+      "scriptLines": [
+        {
+          "speaker": "Narrator",
+          "speakerKind": "narrator",
+          "onScreen": false,
+          "line": "Never again by flood.",
+          "language": "English",
+          "delivery": "solemn and warm, the promise settled and final",
+          "timing": "lands at 0.20 s \u2013 1.10 s"
+        }
+      ],
+      "voiceOver": {
+        "speaker": "Narrator",
+        "mode": "off-screen voice over",
+        "tone": "warm low male baritone, calm and conclusive",
+        "pace": "slow and resolute, a closing cadence"
+      },
+      "references": [
+        {
+          "order": 1,
+          "file": "refs/s16-the-covenant-holds/s16-noah.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s16-the-covenant-holds/s16-noah.png",
+          "slug": "s16-noah",
+          "size": "512 x 512",
+          "kind": "character",
+          "name": "Noah \u2014 Patriarch \u00b7 the ark builder",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/characters/faces/noah.png",
+          "depicts": "Character face reference for Noah (Patriarch \u00b7 the ark builder): A weathered, resolute man with calloused hands and unwavering eyes., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Noah in this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        },
+        {
+          "order": 2,
+          "file": "refs/s16-the-covenant-holds/s16-naamah.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s16-the-covenant-holds/s16-naamah.png",
+          "slug": "s16-naamah",
+          "size": "512 x 512",
+          "kind": "character",
+          "name": "Naamah \u2014 Noah's wife \u00b7 the family's spine",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/characters/faces/naamah.png",
+          "depicts": "Character face reference for Naamah (Noah's wife \u00b7 the family's spine): Noah's pragmatic, fiercely protective wife., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Naamah in this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        },
+        {
+          "order": 3,
+          "file": "refs/s16-the-covenant-holds/s16-altar-plateau-rainbow.png",
+          "url": "/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s16-the-covenant-holds/s16-altar-plateau-rainbow.png",
+          "slug": "s16-altar-plateau-rainbow",
+          "size": "512 x 512",
+          "kind": "place",
+          "name": "The Altar Plateau and the Rainbow \u2014 Act III \u00b7 the covenant",
+          "sourceFile": "/data/make-video/workspace/video/noah-ark/build/places/altar-plateau-rainbow.png",
+          "depicts": "Environment reference for The Altar Plateau and the Rainbow: A stone altar on the drained plateau with a rainbow arching over the emptied land. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.",
+          "status": "written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated"
+        }
+      ],
+      "referencesDoc": "build/segment-plan/refs/s16-the-covenant-holds/references.md",
+      "page": "build/segment-plan/index.html#s16"
+    }
+  ]
+}

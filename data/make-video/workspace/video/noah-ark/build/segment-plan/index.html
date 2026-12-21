@@ -4,209 +4,155 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Segment Plan · The Covenant of the Rain</title>
-    <meta name="description" content="Segment Plan — stage 4 of the Noah build pipeline." />
+    <meta name="description" content="Shot-by-shot segment plan for The Covenant of the Rain: 16 segments, 20.00 seconds, one start-frame prompt, one image-to-video prompt, spoken script lines with speakers and a voice-over plan per segment, plus every individual 512 x 512 reference image." />
     <link rel="stylesheet" href="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.css" />
     <style>
+      :root { --page-accent: var(--color-accent); }
       .page {
         width: min(100% - (var(--nav-gutter) * 2), var(--container-max));
         margin-inline: auto;
-        padding-block: var(--space-lg) var(--space-xl);
+        padding-block: var(--space-lg) var(--space-2xl);
       }
-      .page > section + section { margin-block-start: var(--space-lg); }
+      .page > section + section { margin-block-start: var(--space-xl); }
       .back { margin-block-end: var(--space-sm); }
-      .back a {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-xs);
-        min-height: 2.75rem;
-        font-weight: 650;
-      }
+      .back a { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 2.75rem; font-weight: 650; }
+
       .hero {
-        padding: clamp(1.25rem, 0.9rem + 2vw, 2.5rem);
+        position: relative;
+        overflow: hidden;
+        padding: clamp(1.25rem, 0.9rem + 2.4vw, 2.75rem);
         background-color: var(--color-surface);
+        background-image:
+          radial-gradient(120% 90% at 88% -10%, var(--color-accent-soft) 0%, transparent 58%),
+          radial-gradient(90% 80% at -10% 120%, var(--color-primary-soft) 0%, transparent 60%);
         border: 1px solid var(--color-border);
         border-radius: var(--radius-lg);
         box-shadow: var(--shadow-md);
       }
       .hero__eyebrow {
-        margin-block-end: var(--space-2xs);
-        font-size: var(--text-xs);
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--color-accent);
+        font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.14em;
+        text-transform: uppercase; color: var(--color-accent);
       }
-      .hero h1 {
-        margin-block-end: var(--space-sm);
-        font-size: var(--text-fluid-display);
-        color: var(--color-text);
-      }
-      .hero__lede {
-        max-width: 64ch;
-        color: var(--color-text-muted);
-        font-size: var(--text-lg);
-      }
+      .hero h1 { margin-block: var(--space-2xs) var(--space-sm); font-family: var(--nav-display);
+        font-size: var(--text-fluid-display); line-height: 1.15; text-wrap: balance; }
+      .hero__lede { max-width: 68ch; color: var(--color-text-muted); font-size: var(--text-lg); }
       .hero__meta {
-        display: grid;
-        gap: var(--space-sm) var(--space-lg);
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-        margin-block-start: var(--space-lg);
-        padding-block-start: var(--space-md);
+        display: grid; gap: var(--space-md) var(--space-xl);
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+        margin-block-start: var(--space-lg); padding-block-start: var(--space-md);
         border-block-start: 1px solid var(--color-border);
-        font-size: var(--text-sm);
       }
-      .hero__meta dt {
-        font-size: var(--text-xs);
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--color-text-muted);
-      }
-      .hero__meta dd { margin-block-start: var(--space-2xs); font-weight: 600; }
+      .hero__meta dt { font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.1em;
+        text-transform: uppercase; color: var(--color-text-muted); }
+      .hero__meta dd { margin-block-start: var(--space-2xs); font-weight: 600; font-variant-numeric: tabular-nums; }
+
       .panel {
         padding: clamp(1rem, 0.8rem + 1vw, 1.75rem);
         background-color: var(--color-surface);
         border: 1px solid var(--color-border);
         border-radius: var(--radius-lg);
       }
-      .panel h2 {
-        margin-block-end: var(--space-sm);
-        font-size: var(--text-xl);
-      }
-      .panel p { max-width: 70ch; color: var(--color-text-muted); }
+      .panel h2 { margin-block-end: var(--space-sm); font-size: var(--text-xl); }
+      .panel h3 { margin-block: var(--space-md) var(--space-xs); font-size: var(--text-lg); }
+      .panel p { max-width: 74ch; color: var(--color-text-muted); }
       .panel p + p { margin-block-start: var(--space-sm); }
-      .panel ul, .panel ol {
-        margin-block-start: var(--space-sm);
-        padding-inline-start: 1.15rem;
-        color: var(--color-text-muted);
-        max-width: 70ch;
+      .panel a { color: var(--color-link); text-underline-offset: 0.18em; }
+      .panel a:hover { color: var(--color-link-hover); }
+      .panel code { font-family: var(--nav-mono); font-size: 0.92em; }
+      .panel ul, .panel ol { padding-inline-start: 1.15rem; }
+      .panel li + li { margin-block-start: var(--space-2xs); }
+
+      .table-wrap { overflow-x: auto; margin-block-start: var(--space-sm); }
+      table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: var(--text-sm); }
+      caption { text-align: start; padding-block-end: var(--space-xs); color: var(--color-text-muted); font-size: var(--text-sm); }
+      th, td { text-align: start; padding: 0.55rem 0.7rem; border-block-end: 1px solid var(--color-border); vertical-align: top; }
+      thead th { background-color: var(--color-surface-2); font-size: var(--text-xs);
+        letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
+      td .mono, th .mono { font-family: var(--nav-mono); }
+      tbody tr:nth-child(even) td { background-color: color-mix(in srgb, var(--color-surface-2) 45%, transparent); }
+
+      .chiprow { display: flex; flex-wrap: wrap; gap: var(--space-2xs); margin-block-start: var(--space-xs);
+        padding: 0; list-style: none; }
+      .chip {
+        display: inline-flex; align-items: center; gap: 0.35rem;
+        padding: 0.18rem 0.55rem; border: 1px solid var(--color-border-strong);
+        border-radius: 999px; background-color: var(--color-surface-2);
+        font-size: var(--text-xs); font-weight: 650; color: var(--color-text);
       }
-      .panel li + li { margin-block-start: var(--space-xs); }
-      .cards {
-        display: grid;
-        gap: var(--space-md);
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-        list-style: none;
-        padding: 0;
-      }
-      .card {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-xs);
-        padding: var(--space-md);
+      .chip--time { background-color: var(--color-accent-soft); border-color: var(--color-accent-bright); }
+      .chip--voice { background-color: var(--color-primary-soft); border-color: var(--color-primary); color: var(--color-primary-hover); }
+      .chip--mute { background-color: var(--color-surface); border-style: dashed; color: var(--color-text-muted); }
+
+      .segment {
+        padding: clamp(1rem, 0.75rem + 1vw, 1.6rem);
         background-color: var(--color-surface);
         border: 1px solid var(--color-border);
-        border-radius: var(--radius-md);
+        border-radius: var(--radius-lg);
         box-shadow: var(--shadow-sm);
       }
-      .card[data-current="true"] {
-        border-color: var(--color-primary);
-        box-shadow: inset 0 0 0 1px var(--color-primary);
+      .segment + .segment { margin-block-start: var(--space-lg); }
+      .segment__index { font-family: var(--nav-mono); font-size: var(--text-xs); font-weight: 700;
+        letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent); }
+      .segment h3 { margin-block: var(--space-2xs) var(--space-xs); font-size: var(--text-xl); text-wrap: balance; }
+      .segment__summary { color: var(--color-text-muted); max-width: 72ch; }
+      .segment__grid { display: grid; gap: var(--space-lg); margin-block-start: var(--space-md); }
+      .segment__col { min-width: 0; }
+      .segment h4 {
+        margin-block: var(--space-md) var(--space-xs); font-size: var(--text-sm); font-weight: 750;
+        letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted);
       }
-      .card__step {
-        font-family: var(--nav-mono);
-        font-size: var(--text-xs);
-        font-weight: 700;
-        color: var(--color-accent);
+      .segment h4:first-child { margin-block-start: 0; }
+      .prompt {
+        margin-block-start: var(--space-2xs); padding: var(--space-sm);
+        background-color: var(--color-surface-2); border: 1px solid var(--color-border);
+        border-radius: var(--radius-md); color: var(--color-text); max-width: 78ch;
       }
-      .card__title { font-size: var(--text-lg); }
-      .card__desc { color: var(--color-text-muted); font-size: var(--text-sm); }
-      .card__path { color: var(--color-text-muted); font-size: var(--text-xs); }
-      .card__path code {
-        padding: 0.1rem 0.3rem;
-        background-color: var(--color-surface-2);
-        border-radius: var(--radius-sm);
+      .prompt--video { background-color: var(--color-primary-soft); border-color: var(--color-primary); }
+      .refgrid { display: grid; gap: var(--space-md);
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); margin-block-start: var(--space-sm); }
+      .ref { margin: 0; padding: var(--space-xs); background-color: var(--color-surface-2);
+        border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+      .ref__frame { display: block; overflow: hidden; border-radius: var(--radius-sm); background-color: var(--color-surface-3); }
+      .ref__frame img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; }
+      .ref figcaption { margin-block-start: var(--space-xs); font-size: var(--text-xs); color: var(--color-text-muted); }
+      .ref figcaption strong { display: block; color: var(--color-text); font-size: var(--text-sm); }
+      .ref .mono { font-family: var(--nav-mono); overflow-wrap: anywhere; }
+      .ref__kind { display: inline-block; margin-block-start: 0.25rem; padding: 0.1rem 0.45rem;
+        border: 1px solid var(--color-border-strong); border-radius: 999px;
+        font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+      .ref__depicts { display: block; margin-block-start: 0.35rem; }
+
+      .script { padding: 0; list-style: none; margin-block-start: var(--space-2xs); }
+      .script li { padding: var(--space-sm); border-inline-start: 3px solid var(--color-accent-bright);
+        background-color: var(--color-surface-2); border-radius: var(--radius-sm); max-width: 78ch; }
+      .script li + li { margin-block-start: var(--space-xs); }
+      .line { display: block; font-family: var(--nav-display); font-size: var(--text-lg); color: var(--color-text); }
+      .line::before { content: "\201C"; }
+      .line::after { content: "\201D"; }
+      .meta { display: grid; gap: 0.3rem; margin-block-start: var(--space-xs); }
+      .meta div { display: grid; grid-template-columns: minmax(6rem, 10rem) 1fr; gap: var(--space-xs); font-size: var(--text-xs); }
+      .meta dt { font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
+      .meta dd { margin: 0; color: var(--color-text); }
+      .vo { margin-block-start: var(--space-2xs); padding: var(--space-sm); border: 1px dashed var(--color-border-strong);
+        border-radius: var(--radius-md); background-color: var(--color-surface); }
+      .muted { color: var(--color-text-muted); font-size: var(--text-sm); }
+      .visually-hidden {
+        position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+        overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
       }
-      .card__foot {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: var(--space-xs);
-        margin-block-start: auto;
-        padding-block-start: var(--space-xs);
+      .filelink { display: inline-flex; align-items: center; min-height: 2.5rem; font-weight: 650; }
+
+      @media (min-width: 62rem) {
+        .segment__grid { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: var(--space-xl); }
+        .segment__col--refs { position: sticky; top: var(--space-md); align-self: start; }
       }
-      .card__link {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-        min-height: 2.75rem;
-        padding: 0.4rem 0.9rem;
-        background-color: var(--color-primary);
-        color: var(--color-on-primary);
-        border-radius: var(--radius-pill);
-        font-size: var(--text-sm);
-        font-weight: 650;
-        text-decoration: none;
+      @media (prefers-reduced-motion: no-preference) {
+        .ref__frame img { transition: transform 0.25s ease; }
+        .ref__frame:hover img, .ref__frame:focus-visible img { transform: scale(1.04); }
       }
-      .card__link:hover { background-color: var(--color-primary-hover); color: var(--color-on-primary); }
-      .chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.3rem;
-        padding: 0.15rem 0.55rem;
-        border: 1px solid var(--color-border);
-        border-radius: var(--radius-pill);
-        background-color: var(--color-surface-2);
-        color: var(--color-text-muted);
-        font-size: var(--text-xs);
-        font-weight: 650;
-      }
-      .chip--current { border-color: var(--color-primary); background-color: var(--color-primary-soft); color: var(--color-primary); }
-      .chip--pending { border-color: var(--color-border-strong); }
-      .stage-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: var(--text-sm);
-        overflow-wrap: anywhere;
-      }
-      .stage-table caption { text-align: start; color: var(--color-text-muted); font-size: var(--text-xs); padding-block-end: var(--space-xs); }
-      .stage-table th, .stage-table td {
-        text-align: start;
-        padding: var(--space-xs) var(--space-sm);
-        border-block-end: 1px solid var(--color-border);
-        vertical-align: top;
-      }
-      .stage-table thead th {
-        font-size: var(--text-xs);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--color-text-muted);
-      }
-      .stage-table tbody tr:last-child th, .stage-table tbody tr:last-child td { border-block-end: 0; }
-      .stage-table__num { font-family: var(--nav-mono); font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
-      .code-block {
-        margin-block-start: var(--space-sm);
-        padding: var(--space-sm);
-        background-color: var(--color-surface-2);
-        border: 1px solid var(--color-border);
-        border-radius: var(--radius-md);
-        overflow-x: auto;
-        font-size: var(--text-xs);
-        line-height: 1.55;
-      }
-      .code-block code { white-space: pre; }
-      
-    </style>
+</style>
   </head>
   <body>
-<!-- ============================================================================
-  nav-menu.html — portable shared navigation + live progress panel
-  Asset    : noah-ark-nav-menu-v2   (drop-in, framework-free, no build step)
-  Base URL : /data/make-video/workspace/video/noah-ark
-  Links    : /data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.json
-  Styles   : /data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.css
-  Progress : /data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu-progress.json
-
-  HOW TO EMBED (host page <head>):
-    <link rel="stylesheet"
-          href="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.css">
-  …and paste everything below inside <body>, before your <main id="main">.
-  The markup carries the absolute base in data-nav-base, so every href,
-  stylesheet reference and progress URL stays absolute — never relative, never ../.
-  Exactly one nav entry keeps aria-current="page"; the script below re-syncs it to
-  the hosting page path, so a page can also self-host the default (Overview).
-  ========================================================================== -->
 <div
   class="site-nav-wrap"
   data-nav-base="/data/make-video/workspace/video/noah-ark"
@@ -658,43 +604,1224 @@
     }
   })();
 </script>
-
-
     <main class="page" id="main">
       <p class="back"><a href="/data/make-video/workspace/video/noah-ark/build/index.html"><span aria-hidden="true">←</span> Build overview</a></p>
+
       <section class="hero" aria-labelledby="page-title">
-        <p class="hero__eyebrow">Step 04 · awaiting this stage's node</p>
-        <h1 id="page-title">Segment Plan</h1>
-        <p class="hero__lede">The shot list: 1.5-second generation beats, trimmed to 1.25 seconds before stitching, sequenced to the covenant arc.</p>
+        <p class="hero__eyebrow">Stage 4 · Segment Plan</p>
+        <h1 id="page-title">The Covenant of the Rain — shot plan</h1>
+        <p class="hero__lede">16 segments, each generated at 1.50 s and trimmed to 1.25 s before stitching, for a
+        finished song of 20.00 s. Every segment carries its own start-frame prompt, its reference list, one unique
+        image-to-video prompt, the spoken lines with their speaker, delivery and landing time, and a voice-over
+        plan — ready for the segment-videos stage to speak exactly as written.</p>
         <dl class="hero__meta">
-          <div><dt>Page</dt><dd><code>build/segment-plan/index.html</code></dd></div>
-          <div><dt>Stage id</dt><dd><code>segment-plan</code></dd></div>
-          <div><dt>Status</dt><dd>Seeded as pending</dd></div>
+          <div><dt>Segments</dt><dd>16 planned</dd></div>
+          <div><dt>Song length</dt><dd>20.00 s (minimum 15 s)</dd></div>
+          <div><dt>Per segment</dt><dd>1.50 s → 1.25 s trimmed</dd></div>
+          <div><dt>Reference images</dt><dd>33 files at 512 x 512</dd></div>
+          <div><dt>Spoken lines</dt><dd>15 (4 Narrator, 11 in-scene)</dd></div>
+          <div><dt>Plan data</dt><dd><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/segment-plan.json">segment-plan.json</a></dd></div>
         </dl>
       </section>
 
-      <section class="panel" aria-labelledby="what-heading">
-        <h2 id="what-heading">What happens on this page</h2>
-        <p>The shot list: 1.5-second generation beats, trimmed to 1.25 seconds before stitching, sequenced to the covenant arc.</p>
-        <p>This is the navigation stub published by the <code>nav-menu</code> stage so that every menu entry resolves.
-        The node that owns this stage replaces the page content and keeps the shared navigation and progress panel.</p>
+      <section class="panel" aria-labelledby="run-order">
+        <h2 id="run-order">Run order</h2>
+        <p>The Narrator carries the through-line — no rain, a ship on dry ground, judgement, mercy, covenant — and
+        each character speaks only inside their own scene. Lines never repeat and every line moves the story.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Segment order, length, references and who speaks.</caption>
+            <thead><tr><th scope="col">#</th><th scope="col">Segment</th><th scope="col">Length</th>
+            <th scope="col">Place</th><th scope="col">Characters</th><th scope="col">Speaks</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">01</th><td><a href="#s01">No Rain on the Valley</a></td><td class="mono">1.25 s</td><td>The Arid Valley Ridge</td><td>—</td><td>Narrator</td></tr>
+              <tr><th scope="row">02</th><td><a href="#s02">A Ship on Dry Ground</a></td><td class="mono">1.25 s</td><td>The Ark Skeleton</td><td>—</td><td>no dialogue</td></tr>
+              <tr><th scope="row">03</th><td><a href="#s03">Hold It True</a></td><td class="mono">1.25 s</td><td>The Ark Skeleton</td><td>Noah</td><td>Noah</td></tr>
+              <tr><th scope="row">04</th><td><a href="#s04">Keep Painting the Pitch</a></td><td class="mono">1.25 s</td><td>The Ark Yard Work Site</td><td>Shem</td><td>Shem</td></tr>
+              <tr><th scope="row">05</th><td><a href="#s05">Where Is the Water?</a></td><td class="mono">1.25 s</td><td>The Dry Wells and Riverbed</td><td>Ham</td><td>Ham</td></tr>
+              <tr><th scope="row">06</th><td><a href="#s06">Build It, Old Man</a></td><td class="mono">1.25 s</td><td>The Distant City Walls</td><td>Bala, Eldad</td><td>Bala</td></tr>
+              <tr><th scope="row">07</th><td><a href="#s07">We Finish This Together</a></td><td class="mono">1.25 s</td><td>The Ark Yard Work Site</td><td>Naamah, Miriam</td><td>Naamah</td></tr>
+              <tr><th scope="row">08</th><td><a href="#s08">Come, Gently Now</a></td><td class="mono">1.25 s</td><td>The Ark Skeleton</td><td>Japheth</td><td>Japheth</td></tr>
+              <tr><th scope="row">09</th><td><a href="#s09">Seal Us In</a></td><td class="mono">1.25 s</td><td>The Ark Yard Work Site</td><td>Noah, Shem</td><td>Noah</td></tr>
+              <tr><th scope="row">10</th><td><a href="#s10">The Deep Breaks Open</a></td><td class="mono">1.25 s</td><td>The Deluge</td><td>—</td><td>Narrator</td></tr>
+              <tr><th scope="row">11</th><td><a href="#s11">I Was Wrong</a></td><td class="mono">1.25 s</td><td>The Deluge</td><td>Ham</td><td>Ham</td></tr>
+              <tr><th scope="row">12</th><td><a href="#s12">Hold Each Other Close</a></td><td class="mono">1.25 s</td><td>Inside the Ark</td><td>Naamah</td><td>Naamah</td></tr>
+              <tr><th scope="row">13</th><td><a href="#s13">The Wind Remembers Mercy</a></td><td class="mono">1.25 s</td><td>The Ridge of Ararat</td><td>Noah</td><td>Narrator</td></tr>
+              <tr><th scope="row">14</th><td><a href="#s14">Fly Home, Little One</a></td><td class="mono">1.25 s</td><td>The Ridge of Ararat</td><td>Japheth</td><td>Japheth</td></tr>
+              <tr><th scope="row">15</th><td><a href="#s15">An Olive Leaf</a></td><td class="mono">1.25 s</td><td>The Altar Plateau and the Rainbow</td><td>Japheth</td><td>Japheth</td></tr>
+              <tr><th scope="row">16</th><td><a href="#s16">Never Again by Flood</a></td><td class="mono">1.25 s</td><td>The Altar Plateau and the Rainbow</td><td>Noah, Naamah</td><td>Narrator</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
-      <section class="panel" aria-labelledby="checklist-heading">
-        <h2 id="checklist-heading">Stage checklist</h2>
-        <ul>
-          <li>Owned by the <code>segment-plan</code> node.</li>
-          <li>Reads the shared navigation from <a href="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.html">nav-menu.html</a>.</li>
-          <li>Reports progress by writing <code>segment-plan</code> into <a href="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu-progress.json">nav-menu-progress.json</a>.</li>
-          <li>Returns to the <a href="/data/make-video/workspace/video/noah-ark/build/index.html">build overview</a> for the pipeline map.</li>
-        </ul>
+      <section class="panel" aria-labelledby="ref-index">
+        <h2 id="ref-index">Reference images</h2>
+        <p>Every reference used by a segment is its own individual image file, resized to exactly <strong>512 x
+        512 px</strong> with the whole frame kept — no cropping, no stretching, no overlapping and no atlas packing.
+        The same source plate is duplicated only across different segments, never inside one segment. Full written
+        descriptions live beside the files: <a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/references.md">references.md</a> (index)
+        plus one <code>references.md</code> per segment folder.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>33 individual reference files, all 512 x 512.</caption>
+            <thead><tr><th scope="col">File name</th><th scope="col">Slug</th><th scope="col">Size</th>
+            <th scope="col">Segment</th><th scope="col">Depicts</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s01-dry-valley/s01-desert-ridge-valley.png">s01-desert-ridge-valley.png</a></th><td class="mono">s01-desert-ridge-valley</td><td class="mono">512 x 512</td><td>S01</td><td>Environment reference for The Arid Valley Ridge: The sun-scorched valley floor where the ark is built: cracked earth, dust haze and a bone-dry wadi. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s02-skeleton-of-wood/s02-ark-skeleton-scaffolding.png">s02-ark-skeleton-scaffolding.png</a></th><td class="mono">s02-ark-skeleton-scaffolding</td><td class="mono">512 x 512</td><td>S02</td><td>Environment reference for The Ark Skeleton: The half-built ark ribcage: four hundred cubits of gopher wood ribs and scaffolding towers. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s03-noah-at-the-mallet/s03-noah.png">s03-noah.png</a></th><td class="mono">s03-noah</td><td class="mono">512 x 512</td><td>S03</td><td>Character face reference for Noah (Patriarch · the ark builder): A weathered, resolute man with calloused hands and unwavering eyes., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Noah in this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s03-noah-at-the-mallet/s03-ark-skeleton-scaffolding.png">s03-ark-skeleton-scaffolding.png</a></th><td class="mono">s03-ark-skeleton-scaffolding</td><td class="mono">512 x 512</td><td>S03</td><td>Environment reference for The Ark Skeleton: The half-built ark ribcage: four hundred cubits of gopher wood ribs and scaffolding towers. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s04-sealing-the-seams/s04-shem.png">s04-shem.png</a></th><td class="mono">s04-shem</td><td class="mono">512 x 512</td><td>S04</td><td>Character face reference for Shem (Eldest son · master builder): The eldest son; methodical, quiet, a master builder., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Shem in this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s04-sealing-the-seams/s04-ark-yard-work-site.png">s04-ark-yard-work-site.png</a></th><td class="mono">s04-ark-yard-work-site</td><td class="mono">512 x 512</td><td>S04</td><td>Environment reference for The Ark Yard Work Site: Ground level of the shipyard: boiling pitch cauldron, timber stacks, buckets, crates and shade awnings. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s05-where-is-the-water/s05-ham.png">s05-ham.png</a></th><td class="mono">s05-ham</td><td class="mono">512 x 512</td><td>S05</td><td>Character face reference for Ham (Middle son · the skeptic): The middle son; restless, skeptical, deeply attached to the world as it is., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Ham in this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s05-where-is-the-water/s05-dry-wells-riverbed.png">s05-dry-wells-riverbed.png</a></th><td class="mono">s05-dry-wells-riverbed</td><td class="mono">512 x 512</td><td>S05</td><td>Environment reference for The Dry Wells and Riverbed: Cracked riverbed and abandoned wells: a mud trickle, dead reeds and stone well heads. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s06-the-laughing-crowd/s06-bala.png">s06-bala.png</a></th><td class="mono">s06-bala</td><td class="mono">512 x 512</td><td>S06</td><td>Character face reference for Bala (Townsperson · the loud merchant): Townspeople representing a loud, dismissive, and corrupt society., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Bala in this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s06-the-laughing-crowd/s06-eldad.png">s06-eldad.png</a></th><td class="mono">s06-eldad</td><td class="mono">512 x 512</td><td>S06</td><td>Character face reference for Eldad (Townsperson · the dismissive elder): Townspeople representing a loud, dismissive, and corrupt society., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Eldad in this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s06-the-laughing-crowd/s06-distant-city-walls.png">s06-distant-city-walls.png</a></th><td class="mono">s06-distant-city-walls</td><td class="mono">512 x 512</td><td>S06</td><td>Environment reference for The Distant City Walls: The corrupt city seen across the valley at dusk: mudbrick ramparts, gate towers and a ziggurat. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s07-hands-that-keep-the-camp/s07-naamah.png">s07-naamah.png</a></th><td class="mono">s07-naamah</td><td class="mono">512 x 512</td><td>S07</td><td>Character face reference for Naamah (Noah's wife · the family's spine): Noah's pragmatic, fiercely protective wife., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Naamah in this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s07-hands-that-keep-the-camp/s07-miriam.png">s07-miriam.png</a></th><td class="mono">s07-miriam</td><td class="mono">512 x 512</td><td>S07</td><td>Character face reference for Miriam (Wife · keeper of the household): One of the wives: strong, resourceful women who keep the family grounded., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Miriam in this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s07-hands-that-keep-the-camp/s07-ark-yard-work-site.png">s07-ark-yard-work-site.png</a></th><td class="mono">s07-ark-yard-work-site</td><td class="mono">512 x 512</td><td>S07</td><td>Environment reference for The Ark Yard Work Site: Ground level of the shipyard: boiling pitch cauldron, timber stacks, buckets, crates and shade awnings. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s08-the-pairs-come-at-dusk/s08-japheth.png">s08-japheth.png</a></th><td class="mono">s08-japheth</td><td class="mono">512 x 512</td><td>S08</td><td>Character face reference for Japheth (Youngest son · gentle with the animals): The youngest son; idealistic, gentle with the animals., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Japheth in this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s08-the-pairs-come-at-dusk/s08-ark-skeleton-scaffolding.png">s08-ark-skeleton-scaffolding.png</a></th><td class="mono">s08-ark-skeleton-scaffolding</td><td class="mono">512 x 512</td><td>S08</td><td>Environment reference for The Ark Skeleton: The half-built ark ribcage: four hundred cubits of gopher wood ribs and scaffolding towers. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s09-shut-the-last-door/s09-noah.png">s09-noah.png</a></th><td class="mono">s09-noah</td><td class="mono">512 x 512</td><td>S09</td><td>Character face reference for Noah (Patriarch · the ark builder): A weathered, resolute man with calloused hands and unwavering eyes., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Noah in this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s09-shut-the-last-door/s09-shem.png">s09-shem.png</a></th><td class="mono">s09-shem</td><td class="mono">512 x 512</td><td>S09</td><td>Character face reference for Shem (Eldest son · master builder): The eldest son; methodical, quiet, a master builder., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Shem in this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s09-shut-the-last-door/s09-ark-yard-work-site.png">s09-ark-yard-work-site.png</a></th><td class="mono">s09-ark-yard-work-site</td><td class="mono">512 x 512</td><td>S09</td><td>Environment reference for The Ark Yard Work Site: Ground level of the shipyard: boiling pitch cauldron, timber stacks, buckets, crates and shade awnings. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s10-the-fountains-break-open/s10-deluge-open-water.png">s10-deluge-open-water.png</a></th><td class="mono">s10-deluge-open-water</td><td class="mono">512 x 512</td><td>S10</td><td>Environment reference for The Deluge: The drowned world: endless storm water over submerged rooftops, torrential rain and bursting springs. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s11-i-was-wrong/s11-ham.png">s11-ham.png</a></th><td class="mono">s11-ham</td><td class="mono">512 x 512</td><td>S11</td><td>Character face reference for Ham (Middle son · the skeptic): The middle son; restless, skeptical, deeply attached to the world as it is., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Ham in this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s11-i-was-wrong/s11-deluge-open-water.png">s11-deluge-open-water.png</a></th><td class="mono">s11-deluge-open-water</td><td class="mono">512 x 512</td><td>S11</td><td>Environment reference for The Deluge: The drowned world: endless storm water over submerged rooftops, torrential rain and bursting springs. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s12-hold-each-other-close/s12-naamah.png">s12-naamah.png</a></th><td class="mono">s12-naamah</td><td class="mono">512 x 512</td><td>S12</td><td>Character face reference for Naamah (Noah's wife · the family's spine): Noah's pragmatic, fiercely protective wife., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Naamah in this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s12-hold-each-other-close/s12-ark-interior-hold.png">s12-ark-interior-hold.png</a></th><td class="mono">s12-ark-interior-hold</td><td class="mono">512 x 512</td><td>S12</td><td>Environment reference for Inside the Ark: The ark's timber hold: arched beams, empty stalls, hay, water troughs and lantern light. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s13-the-wind-remembers/s13-noah.png">s13-noah.png</a></th><td class="mono">s13-noah</td><td class="mono">512 x 512</td><td>S13</td><td>Character face reference for Noah (Patriarch · the ark builder): A weathered, resolute man with calloused hands and unwavering eyes., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Noah in this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s13-the-wind-remembers/s13-ararat-ridge-rest.png">s13-ararat-ridge-rest.png</a></th><td class="mono">s13-ararat-ridge-rest</td><td class="mono">512 x 512</td><td>S13</td><td>Environment reference for The Ridge of Ararat: The ark grounded on a high rocky ridge: wet stone, moss, drifting mist and snow above. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s14-the-dove-goes-out/s14-japheth.png">s14-japheth.png</a></th><td class="mono">s14-japheth</td><td class="mono">512 x 512</td><td>S14</td><td>Character face reference for Japheth (Youngest son · gentle with the animals): The youngest son; idealistic, gentle with the animals., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Japheth in this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s14-the-dove-goes-out/s14-ararat-ridge-rest.png">s14-ararat-ridge-rest.png</a></th><td class="mono">s14-ararat-ridge-rest</td><td class="mono">512 x 512</td><td>S14</td><td>Environment reference for The Ridge of Ararat: The ark grounded on a high rocky ridge: wet stone, moss, drifting mist and snow above. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s15-an-olive-leaf/s15-japheth.png">s15-japheth.png</a></th><td class="mono">s15-japheth</td><td class="mono">512 x 512</td><td>S15</td><td>Character face reference for Japheth (Youngest son · gentle with the animals): The youngest son; idealistic, gentle with the animals., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Japheth in this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s15-an-olive-leaf/s15-altar-plateau-rainbow.png">s15-altar-plateau-rainbow.png</a></th><td class="mono">s15-altar-plateau-rainbow</td><td class="mono">512 x 512</td><td>S15</td><td>Environment reference for The Altar Plateau and the Rainbow: A stone altar on the drained plateau with a rainbow arching over the emptied land. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s16-the-covenant-holds/s16-noah.png">s16-noah.png</a></th><td class="mono">s16-noah</td><td class="mono">512 x 512</td><td>S16</td><td>Character face reference for Noah (Patriarch · the ark builder): A weathered, resolute man with calloused hands and unwavering eyes., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Noah in this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s16-the-covenant-holds/s16-naamah.png">s16-naamah.png</a></th><td class="mono">s16-naamah</td><td class="mono">512 x 512</td><td>S16</td><td>Character face reference for Naamah (Noah's wife · the family's spine): Noah's pragmatic, fiercely protective wife., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Naamah in this segment.</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s16-the-covenant-holds/s16-altar-plateau-rainbow.png">s16-altar-plateau-rainbow.png</a></th><td class="mono">s16-altar-plateau-rainbow</td><td class="mono">512 x 512</td><td>S16</td><td>Environment reference for The Altar Plateau and the Rainbow: A stone altar on the drained plateau with a rainbow arching over the emptied land. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="segments-heading">
+        <h2 id="segments-heading" class="visually-hidden">Segments</h2>
+
+        <article class="segment" id="s01" aria-labelledby="s01-title">
+          <p class="segment__index">Segment 01 of 16 · Act I · the valley</p>
+          <h3 id="s01-title">No Rain on the Valley</h3>
+          <p class="segment__summary">A relentless sun over cracked earth; the half-built ark stands small against the mesas.</p>
+          <ul class="chiprow">
+            <li class="chip chip--time">1.25 s on screen (generated 1.50 s)</li>
+            <li class="chip">Place: The Arid Valley Ridge</li>
+            <li class="chip">No characters in frame</li>
+            <li class="chip chip--voice">Narrator</li>
+            <li class="chip"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s01-dry-valley/references.md">references.md</a></li>
+          </ul>
+          <div class="segment__grid">
+            <div class="segment__col segment__col--refs">
+              <h4>References (512 x 512, individual files)</h4>
+              <div class="refgrid">
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s01-dry-valley/s01-desert-ridge-valley.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s01-dry-valley/s01-desert-ridge-valley.png" alt="place reference for segment S01: The Arid Valley Ridge — Act I · Scene 1" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>The Arid Valley Ridge — Act I · Scene 1</strong>
+                    <span class="mono">s01-desert-ridge-valley.png · 512 x 512</span>
+                    <span class="ref__kind">place</span>
+                    <span class="ref__depicts">Environment reference for The Arid Valley Ridge: The sun-scorched valley floor where the ark is built: cracked earth, dust haze and a bone-dry wadi. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s01-dry-valley/s01-desert-ridge-valley.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="segment__col segment__col--spec">
+              <h4>Start-frame image prompt</h4>
+              <p class="prompt">A wide establishing shot of the arid valley: hexagonal plates of cracked clay running to eroded ochre mesas, a bone-dry wadi snaking through the foreground, fine dust veils drifting in hard noon light, and the distant curved ribs of a half-built gopher-wood ark small against the horizon at frame right. No people in frame. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+              <h4>Video prompt · image to video</h4>
+              <p class="prompt prompt--video">Dust veils drift across the cracked valley floor as the camera pushes slowly forward, with dry wind scraping grit over the stones and no music.</p>
+              <h4>Script — 1 line</h4>
+              <ul class="script">
+                <li>
+                  <span class="line">No rain on this valley.</span>
+                  <dl class="meta">
+                    <div><dt>Speaker</dt><dd>Narrator — voice over, off screen</dd></div>
+                    <div><dt>Delivery</dt><dd>warm low male voice, slow and measured, plain and unhurried</dd></div>
+                    <div><dt>Lands</dt><dd>lands at 0.15 s – 1.05 s</dd></div>
+                  </dl>
+                </li>
+              </ul>
+              <h4>Voice-over plan</h4>
+              <dl class="vo meta">
+                <div><dt>Speaker</dt><dd>Narrator</dd></div>
+                <div><dt>Frame</dt><dd>off-screen voice over</dd></div>
+                <div><dt>Vocal tone</dt><dd>warm low male baritone, calm and unhurried</dd></div>
+                <div><dt>Pace</dt><dd>slow, one line per beat</dd></div>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <article class="segment" id="s02" aria-labelledby="s02-title">
+          <p class="segment__index">Segment 02 of 16 · Act I · the ark yard</p>
+          <h3 id="s02-title">A Ship on Dry Ground</h3>
+          <p class="segment__summary">The impossible ribcage of gopher wood, empty scaffolding swaying in the wind.</p>
+          <ul class="chiprow">
+            <li class="chip chip--time">1.25 s on screen (generated 1.50 s)</li>
+            <li class="chip">Place: The Ark Skeleton</li>
+            <li class="chip">No characters in frame</li>
+            <li class="chip chip--voice">no dialogue</li>
+            <li class="chip"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s02-skeleton-of-wood/references.md">references.md</a></li>
+          </ul>
+          <div class="segment__grid">
+            <div class="segment__col segment__col--refs">
+              <h4>References (512 x 512, individual files)</h4>
+              <div class="refgrid">
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s02-skeleton-of-wood/s02-ark-skeleton-scaffolding.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s02-skeleton-of-wood/s02-ark-skeleton-scaffolding.png" alt="place reference for segment S02: The Ark Skeleton — Act I · Scene 1" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>The Ark Skeleton — Act I · Scene 1</strong>
+                    <span class="mono">s02-ark-skeleton-scaffolding.png · 512 x 512</span>
+                    <span class="ref__kind">place</span>
+                    <span class="ref__depicts">Environment reference for The Ark Skeleton: The half-built ark ribcage: four hundred cubits of gopher wood ribs and scaffolding towers. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s02-skeleton-of-wood/s02-ark-skeleton-scaffolding.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="segment__col segment__col--spec">
+              <h4>Start-frame image prompt</h4>
+              <p class="prompt">A low-angle wide shot inside the ribcage of the half-built ark: four hundred and fifty feet of curved pale-timber ribs arching overhead like a sleeping leviathan's spine, lashed scaffolding towers, rope pulleys and coils of hemp on the cracked valley floor below, dust motes drifting through warm late-afternoon light between the ribs. No people in frame. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+              <h4>Video prompt · image to video</h4>
+              <p class="prompt prompt--video">The scaffolding ropes sway against the great timber ribs as the camera tilts slowly up, with creaking wood and gritty wind and no music.</p>
+              <h4>Script — no dialogue</h4>
+              <p class="vo"><strong>no dialogue</strong> — this segment is an instrumental beat; only the ambient sound of the shot plays under the music.</p>
+              <h4>Voice-over plan</h4>
+              <dl class="vo meta">
+                <div><dt>Speaker</dt><dd>no dialogue</dd></div>
+                <div><dt>Frame</dt><dd>instrumental beat</dd></div>
+                <div><dt>Vocal tone</dt><dd>wind and straining timber carry the moment instead of a voice</dd></div>
+                <div><dt>Pace</dt><dd>no words; the music and the creak of wood hold the beat</dd></div>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <article class="segment" id="s03" aria-labelledby="s03-title">
+          <p class="segment__index">Segment 03 of 16 · Act I · the ark yard</p>
+          <h3 id="s03-title">Hold It True</h3>
+          <p class="segment__summary">Noah on the high scaffold, driving a peg into a joint.</p>
+          <ul class="chiprow">
+            <li class="chip chip--time">1.25 s on screen (generated 1.50 s)</li>
+            <li class="chip">Place: The Ark Skeleton</li>
+            <li class="chip">Characters: Noah</li>
+            <li class="chip chip--voice">Noah</li>
+            <li class="chip"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s03-noah-at-the-mallet/references.md">references.md</a></li>
+          </ul>
+          <div class="segment__grid">
+            <div class="segment__col segment__col--refs">
+              <h4>References (512 x 512, individual files)</h4>
+              <div class="refgrid">
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s03-noah-at-the-mallet/s03-noah.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s03-noah-at-the-mallet/s03-noah.png" alt="character reference for segment S03: Noah — Patriarch · the ark builder" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>Noah — Patriarch · the ark builder</strong>
+                    <span class="mono">s03-noah.png · 512 x 512</span>
+                    <span class="ref__kind">character</span>
+                    <span class="ref__depicts">Character face reference for Noah (Patriarch · the ark builder): A weathered, resolute man with calloused hands and unwavering eyes., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Noah in this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s03-noah-at-the-mallet/s03-noah.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s03-noah-at-the-mallet/s03-ark-skeleton-scaffolding.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s03-noah-at-the-mallet/s03-ark-skeleton-scaffolding.png" alt="place reference for segment S03: The Ark Skeleton — Act I · Scene 1" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>The Ark Skeleton — Act I · Scene 1</strong>
+                    <span class="mono">s03-ark-skeleton-scaffolding.png · 512 x 512</span>
+                    <span class="ref__kind">place</span>
+                    <span class="ref__depicts">Environment reference for The Ark Skeleton: The half-built ark ribcage: four hundred cubits of gopher wood ribs and scaffolding towers. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s03-noah-at-the-mallet/s03-ark-skeleton-scaffolding.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="segment__col segment__col--spec">
+              <h4>Start-frame image prompt</h4>
+              <p class="prompt">A low-angle medium shot of Noah, a weathered patriarch of six hundred years with a full grey beard, grey hair, deep-set unwavering eyes and calloused hands, in a coarse cream tunic under a heavy grey-blue shawl, standing on high lashed scaffolding with a heavy wooden mallet raised over a carved joinery peg in a great arched rib of pale gopher wood, chaff and dust drifting through shafts of hard noon light, the ark's skeleton and the ochre valley far below. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+              <h4>Video prompt · image to video</h4>
+              <p class="prompt prompt--video">Noah swings the mallet down onto the joinery peg as the camera creeps slowly in, with heavy mallet thuds and creaking timber and no music.</p>
+              <h4>Script — 1 line</h4>
+              <ul class="script">
+                <li>
+                  <span class="line">Hold it true, sons.</span>
+                  <dl class="meta">
+                    <div><dt>Speaker</dt><dd>Noah — on screen in this segment</dd></div>
+                    <div><dt>Delivery</dt><dd>low, worn and absolutely certain, thrown down to the yard below</dd></div>
+                    <div><dt>Lands</dt><dd>lands at 0.20 s – 1.00 s</dd></div>
+                  </dl>
+                </li>
+              </ul>
+              <h4>Voice-over plan</h4>
+              <dl class="vo meta">
+                <div><dt>Speaker</dt><dd>Noah</dd></div>
+                <div><dt>Frame</dt><dd>on-screen (spoken aloud on the scaffold)</dd></div>
+                <div><dt>Vocal tone</dt><dd>low weary baritone, resolute, no waver</dd></div>
+                <div><dt>Pace</dt><dd>slow, one firm phrase</dd></div>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <article class="segment" id="s04" aria-labelledby="s04-title">
+          <p class="segment__index">Segment 04 of 16 · Act I · the ark yard</p>
+          <h3 id="s04-title">Keep Painting the Pitch</h3>
+          <p class="segment__summary">Shem works the pitch cauldron at ground level; the seams must be sealed.</p>
+          <ul class="chiprow">
+            <li class="chip chip--time">1.25 s on screen (generated 1.50 s)</li>
+            <li class="chip">Place: The Ark Yard Work Site</li>
+            <li class="chip">Characters: Shem</li>
+            <li class="chip chip--voice">Shem</li>
+            <li class="chip"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s04-sealing-the-seams/references.md">references.md</a></li>
+          </ul>
+          <div class="segment__grid">
+            <div class="segment__col segment__col--refs">
+              <h4>References (512 x 512, individual files)</h4>
+              <div class="refgrid">
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s04-sealing-the-seams/s04-shem.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s04-sealing-the-seams/s04-shem.png" alt="character reference for segment S04: Shem — Eldest son · master builder" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>Shem — Eldest son · master builder</strong>
+                    <span class="mono">s04-shem.png · 512 x 512</span>
+                    <span class="ref__kind">character</span>
+                    <span class="ref__depicts">Character face reference for Shem (Eldest son · master builder): The eldest son; methodical, quiet, a master builder., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Shem in this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s04-sealing-the-seams/s04-shem.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s04-sealing-the-seams/s04-ark-yard-work-site.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s04-sealing-the-seams/s04-ark-yard-work-site.png" alt="place reference for segment S04: The Ark Yard Work Site — Act I · Scene 1" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>The Ark Yard Work Site — Act I · Scene 1</strong>
+                    <span class="mono">s04-ark-yard-work-site.png · 512 x 512</span>
+                    <span class="ref__kind">place</span>
+                    <span class="ref__depicts">Environment reference for The Ark Yard Work Site: Ground level of the shipyard: boiling pitch cauldron, timber stacks, buckets, crates and shade awnings. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s04-sealing-the-seams/s04-ark-yard-work-site.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="segment__col segment__col--spec">
+              <h4>Start-frame image prompt</h4>
+              <p class="prompt">A medium shot of Shem, the eldest son, a lean man in his nineties with thick dark curly hair greying at the temples and a close-cropped beard, in a cream tunic with a rope belt, at the ground-level work site under a sagging linen awning, pouring dark bubbling pitch from a clay cauldron along a hull seam with a stained wooden bucket beside him, stacks of pale gopher-wood planks, mallets and a measuring cord on a low bench, warm smoke curling into hard afternoon light. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+              <h4>Video prompt · image to video</h4>
+              <p class="prompt prompt--video">Shem pours dark pitch along the hull seam as the camera tracks slowly right with the bucket, with bubbling pitch and soft steam and no music.</p>
+              <h4>Script — 1 line</h4>
+              <ul class="script">
+                <li>
+                  <span class="line">Keep painting the pitch.</span>
+                  <dl class="meta">
+                    <div><dt>Speaker</dt><dd>Shem — on screen in this segment</dd></div>
+                    <div><dt>Delivery</dt><dd>quiet, methodical, level, eyes on the work and not on the speaker</dd></div>
+                    <div><dt>Lands</dt><dd>lands at 0.18 s – 1.00 s</dd></div>
+                  </dl>
+                </li>
+              </ul>
+              <h4>Voice-over plan</h4>
+              <dl class="vo meta">
+                <div><dt>Speaker</dt><dd>Shem</dd></div>
+                <div><dt>Frame</dt><dd>on-screen (spoken at the cauldron)</dd></div>
+                <div><dt>Vocal tone</dt><dd>even mid-low male, patient and practical</dd></div>
+                <div><dt>Pace</dt><dd>unhurried and flat, workman's rhythm</dd></div>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <article class="segment" id="s05" aria-labelledby="s05-title">
+          <p class="segment__index">Segment 05 of 16 · Act I · the dry wells</p>
+          <h3 id="s05-title">Where Is the Water?</h3>
+          <p class="segment__summary">Ham sharpens a saw in the shade and stares at the dead riverbed.</p>
+          <ul class="chiprow">
+            <li class="chip chip--time">1.25 s on screen (generated 1.50 s)</li>
+            <li class="chip">Place: The Dry Wells and Riverbed</li>
+            <li class="chip">Characters: Ham</li>
+            <li class="chip chip--voice">Ham</li>
+            <li class="chip"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s05-where-is-the-water/references.md">references.md</a></li>
+          </ul>
+          <div class="segment__grid">
+            <div class="segment__col segment__col--refs">
+              <h4>References (512 x 512, individual files)</h4>
+              <div class="refgrid">
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s05-where-is-the-water/s05-ham.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s05-where-is-the-water/s05-ham.png" alt="character reference for segment S05: Ham — Middle son · the skeptic" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>Ham — Middle son · the skeptic</strong>
+                    <span class="mono">s05-ham.png · 512 x 512</span>
+                    <span class="ref__kind">character</span>
+                    <span class="ref__depicts">Character face reference for Ham (Middle son · the skeptic): The middle son; restless, skeptical, deeply attached to the world as it is., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Ham in this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s05-where-is-the-water/s05-ham.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s05-where-is-the-water/s05-dry-wells-riverbed.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s05-where-is-the-water/s05-dry-wells-riverbed.png" alt="place reference for segment S05: The Dry Wells and Riverbed — Act I · Scene 1" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>The Dry Wells and Riverbed — Act I · Scene 1</strong>
+                    <span class="mono">s05-dry-wells-riverbed.png · 512 x 512</span>
+                    <span class="ref__kind">place</span>
+                    <span class="ref__depicts">Environment reference for The Dry Wells and Riverbed: Cracked riverbed and abandoned wells: a mud trickle, dead reeds and stone well heads. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s05-where-is-the-water/s05-dry-wells-riverbed.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="segment__col segment__col--spec">
+              <h4>Start-frame image prompt</h4>
+              <p class="prompt">A medium shot of Ham, the middle son, broad-shouldered with long black wavy hair and a full dark beard, in a sleeveless party-coloured vest over a rough linen shirt, seated on an upturned crate in the shade of the ark yard with a long saw and a whetstone in his hands, chin lifted toward the dried riverbed beyond, where cracked clay, three stone well heads and a thin trickle of dark mud catch the low golden sun. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+              <h4>Video prompt · image to video</h4>
+              <p class="prompt prompt--video">Ham drags the whetstone along the saw blade as the camera drifts slowly around him, with a scraping rasp and dry wind and no music.</p>
+              <h4>Script — 1 line</h4>
+              <ul class="script">
+                <li>
+                  <span class="line">Where is the water?</span>
+                  <dl class="meta">
+                    <div><dt>Speaker</dt><dd>Ham — on screen in this segment</dd></div>
+                    <div><dt>Delivery</dt><dd>restless and sharp, irritation rising on the last word</dd></div>
+                    <div><dt>Lands</dt><dd>lands at 0.12 s – 0.95 s</dd></div>
+                  </dl>
+                </li>
+              </ul>
+              <h4>Voice-over plan</h4>
+              <dl class="vo meta">
+                <div><dt>Speaker</dt><dd>Ham</dd></div>
+                <div><dt>Frame</dt><dd>on-screen (spoken in the yard)</dd></div>
+                <div><dt>Vocal tone</dt><dd>bright restless male, skeptical, a little raw</dd></div>
+                <div><dt>Pace</dt><dd>quick and clipped, pushing forward</dd></div>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <article class="segment" id="s06" aria-labelledby="s06-title">
+          <p class="segment__index">Segment 06 of 16 · Act I · the city walls</p>
+          <h3 id="s06-title">Build It, Old Man</h3>
+          <p class="segment__summary">Bala and Eldad jeer from the edge of the yard, the corrupt city glowing behind them.</p>
+          <ul class="chiprow">
+            <li class="chip chip--time">1.25 s on screen (generated 1.50 s)</li>
+            <li class="chip">Place: The Distant City Walls</li>
+            <li class="chip">Characters: Bala, Eldad</li>
+            <li class="chip chip--voice">Bala</li>
+            <li class="chip"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s06-the-laughing-crowd/references.md">references.md</a></li>
+          </ul>
+          <div class="segment__grid">
+            <div class="segment__col segment__col--refs">
+              <h4>References (512 x 512, individual files)</h4>
+              <div class="refgrid">
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s06-the-laughing-crowd/s06-bala.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s06-the-laughing-crowd/s06-bala.png" alt="character reference for segment S06: Bala — Townsperson · the loud merchant" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>Bala — Townsperson · the loud merchant</strong>
+                    <span class="mono">s06-bala.png · 512 x 512</span>
+                    <span class="ref__kind">character</span>
+                    <span class="ref__depicts">Character face reference for Bala (Townsperson · the loud merchant): Townspeople representing a loud, dismissive, and corrupt society., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Bala in this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s06-the-laughing-crowd/s06-bala.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s06-the-laughing-crowd/s06-eldad.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s06-the-laughing-crowd/s06-eldad.png" alt="character reference for segment S06: Eldad — Townsperson · the dismissive elder" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>Eldad — Townsperson · the dismissive elder</strong>
+                    <span class="mono">s06-eldad.png · 512 x 512</span>
+                    <span class="ref__kind">character</span>
+                    <span class="ref__depicts">Character face reference for Eldad (Townsperson · the dismissive elder): Townspeople representing a loud, dismissive, and corrupt society., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Eldad in this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s06-the-laughing-crowd/s06-eldad.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s06-the-laughing-crowd/s06-distant-city-walls.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s06-the-laughing-crowd/s06-distant-city-walls.png" alt="place reference for segment S06: The Distant City Walls — Act I · Scene 1" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>The Distant City Walls — Act I · Scene 1</strong>
+                    <span class="mono">s06-distant-city-walls.png · 512 x 512</span>
+                    <span class="ref__kind">place</span>
+                    <span class="ref__depicts">Environment reference for The Distant City Walls: The corrupt city seen across the valley at dusk: mudbrick ramparts, gate towers and a ziggurat. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s06-the-laughing-crowd/s06-distant-city-walls.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="segment__col segment__col--spec">
+              <h4>Start-frame image prompt</h4>
+              <p class="prompt">An over-the-shoulder low angle behind Bala, the loud merchant, a stout man in his forties with a full black beard, a striped crimson-and-indigo robe and a gold earring and Eldad, the city's dismissive elder, lean and grey-bearded in his fifties, in a blue-grey robe with a knitted skullcap, both laughing at the edge of the ark yard, the mudbrick ramparts, gate towers and tiered ziggurat of the distant city rising warm and amber-lit across the valley at dusk. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+              <h4>Video prompt · image to video</h4>
+              <p class="prompt prompt--video">Bala throws his head back in a sneering laugh as the camera creeps slowly forward past Eldad's shoulder, with jeering voices and dry market noise and no music.</p>
+              <h4>Script — 1 line</h4>
+              <ul class="script">
+                <li>
+                  <span class="line">Build it, old man!</span>
+                  <dl class="meta">
+                    <div><dt>Speaker</dt><dd>Bala — on screen in this segment</dd></div>
+                    <div><dt>Delivery</dt><dd>loud, jeering and bright, aimed across the yard for a crowd to hear</dd></div>
+                    <div><dt>Lands</dt><dd>lands at 0.18 s – 1.00 s</dd></div>
+                  </dl>
+                </li>
+              </ul>
+              <h4>Voice-over plan</h4>
+              <dl class="vo meta">
+                <div><dt>Speaker</dt><dd>Bala</dd></div>
+                <div><dt>Frame</dt><dd>on-screen (shouted in the crowd)</dd></div>
+                <div><dt>Vocal tone</dt><dd>brash bright baritone, mocking, playing to the crowd</dd></div>
+                <div><dt>Pace</dt><dd>fast and swaggering</dd></div>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <article class="segment" id="s07" aria-labelledby="s07-title">
+          <p class="segment__index">Segment 07 of 16 · Act I · the work site</p>
+          <h3 id="s07-title">We Finish This Together</h3>
+          <p class="segment__summary">Naamah and Miriam load the stores; the household keeps the build alive.</p>
+          <ul class="chiprow">
+            <li class="chip chip--time">1.25 s on screen (generated 1.50 s)</li>
+            <li class="chip">Place: The Ark Yard Work Site</li>
+            <li class="chip">Characters: Naamah, Miriam</li>
+            <li class="chip chip--voice">Naamah</li>
+            <li class="chip"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s07-hands-that-keep-the-camp/references.md">references.md</a></li>
+          </ul>
+          <div class="segment__grid">
+            <div class="segment__col segment__col--refs">
+              <h4>References (512 x 512, individual files)</h4>
+              <div class="refgrid">
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s07-hands-that-keep-the-camp/s07-naamah.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s07-hands-that-keep-the-camp/s07-naamah.png" alt="character reference for segment S07: Naamah — Noah's wife · the family's spine" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>Naamah — Noah's wife · the family's spine</strong>
+                    <span class="mono">s07-naamah.png · 512 x 512</span>
+                    <span class="ref__kind">character</span>
+                    <span class="ref__depicts">Character face reference for Naamah (Noah's wife · the family's spine): Noah's pragmatic, fiercely protective wife., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Naamah in this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s07-hands-that-keep-the-camp/s07-naamah.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s07-hands-that-keep-the-camp/s07-miriam.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s07-hands-that-keep-the-camp/s07-miriam.png" alt="character reference for segment S07: Miriam — Wife · keeper of the household" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>Miriam — Wife · keeper of the household</strong>
+                    <span class="mono">s07-miriam.png · 512 x 512</span>
+                    <span class="ref__kind">character</span>
+                    <span class="ref__depicts">Character face reference for Miriam (Wife · keeper of the household): One of the wives: strong, resourceful women who keep the family grounded., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Miriam in this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s07-hands-that-keep-the-camp/s07-miriam.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s07-hands-that-keep-the-camp/s07-ark-yard-work-site.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s07-hands-that-keep-the-camp/s07-ark-yard-work-site.png" alt="place reference for segment S07: The Ark Yard Work Site — Act I · Scene 1" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>The Ark Yard Work Site — Act I · Scene 1</strong>
+                    <span class="mono">s07-ark-yard-work-site.png · 512 x 512</span>
+                    <span class="ref__kind">place</span>
+                    <span class="ref__depicts">Environment reference for The Ark Yard Work Site: Ground level of the shipyard: boiling pitch cauldron, timber stacks, buckets, crates and shade awnings. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s07-hands-that-keep-the-camp/s07-ark-yard-work-site.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="segment__col segment__col--spec">
+              <h4>Start-frame image prompt</h4>
+              <p class="prompt">A medium shot of Naamah, Noah's wife in her late fifties, grey braided hair under a cream linen head-wrap, a rust-red shawl over a plain grey robe and Miriam, the youngest wife, dark wavy hair, a lilac-blue dress and a plain canvas apron, heaving a heavy grain sack onto a wooden cart in the shaded ark yard, stacked clay jars, bundled reeds and ropes of hemp around them, warm stripes of afternoon light falling through the awning gaps. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+              <h4>Video prompt · image to video</h4>
+              <p class="prompt prompt--video">Naamah heaves the grain sack up onto the cart as the camera pans slowly left with the load, with shifting cloth, sacks and low voices and no music.</p>
+              <h4>Script — 1 line</h4>
+              <ul class="script">
+                <li>
+                  <span class="line">We finish this together.</span>
+                  <dl class="meta">
+                    <div><dt>Speaker</dt><dd>Naamah — on screen in this segment</dd></div>
+                    <div><dt>Delivery</dt><dd>firm and warm, matter-of-fact, no room for argument</dd></div>
+                    <div><dt>Lands</dt><dd>lands at 0.15 s – 1.10 s</dd></div>
+                  </dl>
+                </li>
+              </ul>
+              <h4>Voice-over plan</h4>
+              <dl class="vo meta">
+                <div><dt>Speaker</dt><dd>Naamah</dd></div>
+                <div><dt>Frame</dt><dd>on-screen (spoken in the yard)</dd></div>
+                <div><dt>Vocal tone</dt><dd>warm low female, steady and protective</dd></div>
+                <div><dt>Pace</dt><dd>measured and even, a promise not a plea</dd></div>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <article class="segment" id="s08" aria-labelledby="s08-title">
+          <p class="segment__index">Segment 08 of 16 · Act I · the gathering</p>
+          <h3 id="s08-title">Come, Gently Now</h3>
+          <p class="segment__summary">Japheth brings the pairs up the ramp at violet dusk.</p>
+          <ul class="chiprow">
+            <li class="chip chip--time">1.25 s on screen (generated 1.50 s)</li>
+            <li class="chip">Place: The Ark Skeleton</li>
+            <li class="chip">Characters: Japheth</li>
+            <li class="chip chip--voice">Japheth</li>
+            <li class="chip"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s08-the-pairs-come-at-dusk/references.md">references.md</a></li>
+          </ul>
+          <div class="segment__grid">
+            <div class="segment__col segment__col--refs">
+              <h4>References (512 x 512, individual files)</h4>
+              <div class="refgrid">
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s08-the-pairs-come-at-dusk/s08-japheth.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s08-the-pairs-come-at-dusk/s08-japheth.png" alt="character reference for segment S08: Japheth — Youngest son · gentle with the animals" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>Japheth — Youngest son · gentle with the animals</strong>
+                    <span class="mono">s08-japheth.png · 512 x 512</span>
+                    <span class="ref__kind">character</span>
+                    <span class="ref__depicts">Character face reference for Japheth (Youngest son · gentle with the animals): The youngest son; idealistic, gentle with the animals., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Japheth in this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s08-the-pairs-come-at-dusk/s08-japheth.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s08-the-pairs-come-at-dusk/s08-ark-skeleton-scaffolding.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s08-the-pairs-come-at-dusk/s08-ark-skeleton-scaffolding.png" alt="place reference for segment S08: The Ark Skeleton — Act I · Scene 1" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>The Ark Skeleton — Act I · Scene 1</strong>
+                    <span class="mono">s08-ark-skeleton-scaffolding.png · 512 x 512</span>
+                    <span class="ref__kind">place</span>
+                    <span class="ref__depicts">Environment reference for The Ark Skeleton: The half-built ark ribcage: four hundred cubits of gopher wood ribs and scaffolding towers. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s08-the-pairs-come-at-dusk/s08-ark-skeleton-scaffolding.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="segment__col segment__col--spec">
+              <h4>Start-frame image prompt</h4>
+              <p class="prompt">A wide shot at violet dusk of Japheth, the youngest son, bright-eyed and soft-featured with wavy brown hair and a short beard, in a pale green-grey robe, standing beside a lowered wooden boarding ramp and waving a pair of goats and a pair of gazelles up into the dark hull of the ark, dust floating in the last warm light and distant birds spiralling in the upper frame. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+              <h4>Video prompt · image to video</h4>
+              <p class="prompt prompt--video">Japheth waves the pair of goats up the boarding ramp as the camera rises slowly with them, with soft hoofbeats and evening insects and no music.</p>
+              <h4>Script — 1 line</h4>
+              <ul class="script">
+                <li>
+                  <span class="line">Come, gently now.</span>
+                  <dl class="meta">
+                    <div><dt>Speaker</dt><dd>Japheth — on screen in this segment</dd></div>
+                    <div><dt>Delivery</dt><dd>soft and coaxing, half-sung to the animals</dd></div>
+                    <div><dt>Lands</dt><dd>lands at 0.20 s – 1.00 s</dd></div>
+                  </dl>
+                </li>
+              </ul>
+              <h4>Voice-over plan</h4>
+              <dl class="vo meta">
+                <div><dt>Speaker</dt><dd>Japheth</dd></div>
+                <div><dt>Frame</dt><dd>on-screen (spoken at the ramp)</dd></div>
+                <div><dt>Vocal tone</dt><dd>young light tenor, tender and encouraging</dd></div>
+                <div><dt>Pace</dt><dd>slow and gentle, drawn out</dd></div>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <article class="segment" id="s09" aria-labelledby="s09-title">
+          <p class="segment__index">Segment 09 of 16 · Act I · the sealing</p>
+          <h3 id="s09-title">Seal Us In</h3>
+          <p class="segment__summary">Father and eldest son heave the last door plank closed behind the family.</p>
+          <ul class="chiprow">
+            <li class="chip chip--time">1.25 s on screen (generated 1.50 s)</li>
+            <li class="chip">Place: The Ark Yard Work Site</li>
+            <li class="chip">Characters: Noah, Shem</li>
+            <li class="chip chip--voice">Noah</li>
+            <li class="chip"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s09-shut-the-last-door/references.md">references.md</a></li>
+          </ul>
+          <div class="segment__grid">
+            <div class="segment__col segment__col--refs">
+              <h4>References (512 x 512, individual files)</h4>
+              <div class="refgrid">
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s09-shut-the-last-door/s09-noah.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s09-shut-the-last-door/s09-noah.png" alt="character reference for segment S09: Noah — Patriarch · the ark builder" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>Noah — Patriarch · the ark builder</strong>
+                    <span class="mono">s09-noah.png · 512 x 512</span>
+                    <span class="ref__kind">character</span>
+                    <span class="ref__depicts">Character face reference for Noah (Patriarch · the ark builder): A weathered, resolute man with calloused hands and unwavering eyes., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Noah in this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s09-shut-the-last-door/s09-noah.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s09-shut-the-last-door/s09-shem.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s09-shut-the-last-door/s09-shem.png" alt="character reference for segment S09: Shem — Eldest son · master builder" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>Shem — Eldest son · master builder</strong>
+                    <span class="mono">s09-shem.png · 512 x 512</span>
+                    <span class="ref__kind">character</span>
+                    <span class="ref__depicts">Character face reference for Shem (Eldest son · master builder): The eldest son; methodical, quiet, a master builder., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Shem in this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s09-shut-the-last-door/s09-shem.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s09-shut-the-last-door/s09-ark-yard-work-site.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s09-shut-the-last-door/s09-ark-yard-work-site.png" alt="place reference for segment S09: The Ark Yard Work Site — Act I · Scene 1" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>The Ark Yard Work Site — Act I · Scene 1</strong>
+                    <span class="mono">s09-ark-yard-work-site.png · 512 x 512</span>
+                    <span class="ref__kind">place</span>
+                    <span class="ref__depicts">Environment reference for The Ark Yard Work Site: Ground level of the shipyard: boiling pitch cauldron, timber stacks, buckets, crates and shade awnings. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s09-shut-the-last-door/s09-ark-yard-work-site.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="segment__col segment__col--spec">
+              <h4>Start-frame image prompt</h4>
+              <p class="prompt">A medium shot of Noah, a weathered patriarch of six hundred years with a full grey beard, grey hair, deep-set unwavering eyes and calloused hands, in a coarse cream tunic under a heavy grey-blue shawl and Shem, the eldest son, a lean man in his nineties with thick dark curly hair greying at the temples and a close-cropped beard, in a cream tunic with a rope belt, leaning their shoulders into a vast timber door plank at the flank of the finished hull, a second plank held ready against the ribs, the sealed dark ark rising above them and the empty valley dust-hazed behind. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+              <h4>Video prompt · image to video</h4>
+              <p class="prompt prompt--video">Noah shoulders the great door plank closed as the camera pushes slowly in, with groaning timber and a deep wooden boom and no music.</p>
+              <h4>Script — 1 line</h4>
+              <ul class="script">
+                <li>
+                  <span class="line">Seal us in.</span>
+                  <dl class="meta">
+                    <div><dt>Speaker</dt><dd>Noah — on screen in this segment</dd></div>
+                    <div><dt>Delivery</dt><dd>grave and steady, the last order given without force</dd></div>
+                    <div><dt>Lands</dt><dd>lands at 0.15 s – 1.00 s</dd></div>
+                  </dl>
+                </li>
+              </ul>
+              <h4>Voice-over plan</h4>
+              <dl class="vo meta">
+                <div><dt>Speaker</dt><dd>Noah</dd></div>
+                <div><dt>Frame</dt><dd>on-screen (spoken at the door)</dd></div>
+                <div><dt>Vocal tone</dt><dd>low weary baritone, solemn and final</dd></div>
+                <div><dt>Pace</dt><dd>very slow, weighted</dd></div>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <article class="segment" id="s10" aria-labelledby="s10-title">
+          <p class="segment__index">Segment 10 of 16 · Act II · the deluge</p>
+          <h3 id="s10-title">The Deep Breaks Open</h3>
+          <p class="segment__summary">The fountains of the great deep burst and the rain begins.</p>
+          <ul class="chiprow">
+            <li class="chip chip--time">1.25 s on screen (generated 1.50 s)</li>
+            <li class="chip">Place: The Deluge</li>
+            <li class="chip">No characters in frame</li>
+            <li class="chip chip--voice">Narrator</li>
+            <li class="chip"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s10-the-fountains-break-open/references.md">references.md</a></li>
+          </ul>
+          <div class="segment__grid">
+            <div class="segment__col segment__col--refs">
+              <h4>References (512 x 512, individual files)</h4>
+              <div class="refgrid">
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s10-the-fountains-break-open/s10-deluge-open-water.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s10-the-fountains-break-open/s10-deluge-open-water.png" alt="place reference for segment S10: The Deluge — Act II · the flood" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>The Deluge — Act II · the flood</strong>
+                    <span class="mono">s10-deluge-open-water.png · 512 x 512</span>
+                    <span class="ref__kind">place</span>
+                    <span class="ref__depicts">Environment reference for The Deluge: The drowned world: endless storm water over submerged rooftops, torrential rain and bursting springs. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s10-the-fountains-break-open/s10-deluge-open-water.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="segment__col segment__col--spec">
+              <h4>Start-frame image prompt</h4>
+              <p class="prompt">A dramatic wide shot of open storm water: endless grey-green swells rolling toward a misty horizon where the tops of submerged mudbrick rooftops break the surface, columns of foaming water bursting upward from the deep and rain falling in dense silver sheets under one cold break in the clouds. No people in frame. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+              <h4>Video prompt · image to video</h4>
+              <p class="prompt prompt--video">Water plumes burst from the deep and rain drives across the swells as the camera lifts slowly over the crests, with rolling thunder and rushing water and no music.</p>
+              <h4>Script — 1 line</h4>
+              <ul class="script">
+                <li>
+                  <span class="line">The deep breaks open.</span>
+                  <dl class="meta">
+                    <div><dt>Speaker</dt><dd>Narrator — voice over, off screen</dd></div>
+                    <div><dt>Delivery</dt><dd>deep and solemn, deliberate, no dramatising</dd></div>
+                    <div><dt>Lands</dt><dd>lands at 0.15 s – 1.05 s</dd></div>
+                  </dl>
+                </li>
+              </ul>
+              <h4>Voice-over plan</h4>
+              <dl class="vo meta">
+                <div><dt>Speaker</dt><dd>Narrator</dd></div>
+                <div><dt>Frame</dt><dd>off-screen voice over</dd></div>
+                <div><dt>Vocal tone</dt><dd>warm low male baritone, grave and clear</dd></div>
+                <div><dt>Pace</dt><dd>slow and deliberate, heavier than in Act I</dd></div>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <article class="segment" id="s11" aria-labelledby="s11-title">
+          <p class="segment__index">Segment 11 of 16 · Act II · aboard the ark</p>
+          <h3 id="s11-title">I Was Wrong</h3>
+          <p class="segment__summary">Ham watches the drowned valley through the hatch and admits the truth.</p>
+          <ul class="chiprow">
+            <li class="chip chip--time">1.25 s on screen (generated 1.50 s)</li>
+            <li class="chip">Place: The Deluge</li>
+            <li class="chip">Characters: Ham</li>
+            <li class="chip chip--voice">Ham</li>
+            <li class="chip"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s11-i-was-wrong/references.md">references.md</a></li>
+          </ul>
+          <div class="segment__grid">
+            <div class="segment__col segment__col--refs">
+              <h4>References (512 x 512, individual files)</h4>
+              <div class="refgrid">
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s11-i-was-wrong/s11-ham.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s11-i-was-wrong/s11-ham.png" alt="character reference for segment S11: Ham — Middle son · the skeptic" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>Ham — Middle son · the skeptic</strong>
+                    <span class="mono">s11-ham.png · 512 x 512</span>
+                    <span class="ref__kind">character</span>
+                    <span class="ref__depicts">Character face reference for Ham (Middle son · the skeptic): The middle son; restless, skeptical, deeply attached to the world as it is., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Ham in this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s11-i-was-wrong/s11-ham.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s11-i-was-wrong/s11-deluge-open-water.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s11-i-was-wrong/s11-deluge-open-water.png" alt="place reference for segment S11: The Deluge — Act II · the flood" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>The Deluge — Act II · the flood</strong>
+                    <span class="mono">s11-deluge-open-water.png · 512 x 512</span>
+                    <span class="ref__kind">place</span>
+                    <span class="ref__depicts">Environment reference for The Deluge: The drowned world: endless storm water over submerged rooftops, torrential rain and bursting springs. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s11-i-was-wrong/s11-deluge-open-water.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="segment__col segment__col--spec">
+              <h4>Start-frame image prompt</h4>
+              <p class="prompt">A medium close-up of Ham, the middle son, broad-shouldered with long black wavy hair and a full dark beard, in a sleeveless party-coloured vest over a rough linen shirt, gripping the frame of a small hatch in the ark's dark timber wall, rain running down his face as he stares out at the drowned valley and a broken palm crown above the swells, cold storm light rimming his shoulders. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+              <h4>Video prompt · image to video</h4>
+              <p class="prompt prompt--video">Ham stares out through the hatch at the drowned valley as the camera pushes slowly in toward his face, with rain hammering the hull and low wind and no music.</p>
+              <h4>Script — 1 line</h4>
+              <ul class="script">
+                <li>
+                  <span class="line">I was wrong.</span>
+                  <dl class="meta">
+                    <div><dt>Speaker</dt><dd>Ham — on screen in this segment</dd></div>
+                    <div><dt>Delivery</dt><dd>quiet and shaken, almost swallowed by the rain, no self-pity</dd></div>
+                    <div><dt>Lands</dt><dd>lands at 0.25 s – 1.10 s</dd></div>
+                  </dl>
+                </li>
+              </ul>
+              <h4>Voice-over plan</h4>
+              <dl class="vo meta">
+                <div><dt>Speaker</dt><dd>Ham</dd></div>
+                <div><dt>Frame</dt><dd>on-screen (spoken at the hatch, half to himself)</dd></div>
+                <div><dt>Vocal tone</dt><dd>low, hollow and honest; brightness gone</dd></div>
+                <div><dt>Pace</dt><dd>slow, with a breath before the words</dd></div>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <article class="segment" id="s12" aria-labelledby="s12-title">
+          <p class="segment__index">Segment 12 of 16 · Act II · the hold</p>
+          <h3 id="s12-title">Hold Each Other Close</h3>
+          <p class="segment__summary">Naamah carries the lantern down the stall corridor while the rain hammers the roof.</p>
+          <ul class="chiprow">
+            <li class="chip chip--time">1.25 s on screen (generated 1.50 s)</li>
+            <li class="chip">Place: Inside the Ark</li>
+            <li class="chip">Characters: Naamah</li>
+            <li class="chip chip--voice">Naamah</li>
+            <li class="chip"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s12-hold-each-other-close/references.md">references.md</a></li>
+          </ul>
+          <div class="segment__grid">
+            <div class="segment__col segment__col--refs">
+              <h4>References (512 x 512, individual files)</h4>
+              <div class="refgrid">
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s12-hold-each-other-close/s12-naamah.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s12-hold-each-other-close/s12-naamah.png" alt="character reference for segment S12: Naamah — Noah's wife · the family's spine" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>Naamah — Noah's wife · the family's spine</strong>
+                    <span class="mono">s12-naamah.png · 512 x 512</span>
+                    <span class="ref__kind">character</span>
+                    <span class="ref__depicts">Character face reference for Naamah (Noah's wife · the family's spine): Noah's pragmatic, fiercely protective wife., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Naamah in this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s12-hold-each-other-close/s12-naamah.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s12-hold-each-other-close/s12-ark-interior-hold.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s12-hold-each-other-close/s12-ark-interior-hold.png" alt="place reference for segment S12: Inside the Ark — Act II · the voyage" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>Inside the Ark — Act II · the voyage</strong>
+                    <span class="mono">s12-ark-interior-hold.png · 512 x 512</span>
+                    <span class="ref__kind">place</span>
+                    <span class="ref__depicts">Environment reference for Inside the Ark: The ark's timber hold: arched beams, empty stalls, hay, water troughs and lantern light. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s12-hold-each-other-close/s12-ark-interior-hold.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="segment__col segment__col--spec">
+              <h4>Start-frame image prompt</h4>
+              <p class="prompt">A medium shot inside the ark's hold: Naamah, Noah's wife in her late fifties, grey braided hair under a cream linen head-wrap, a rust-red shawl over a plain grey robe, lifting a brass oil lantern to light the corridor of arched gopher-wood beams, open stalls with fresh straw, clay water troughs and bundled hay, pale blue rainlight from a high window meeting the amber lantern glow. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+              <h4>Video prompt · image to video</h4>
+              <p class="prompt prompt--video">Naamah walks the lantern down the stall corridor as the camera tracks slowly after her, with creaking beams, rain on the roof and rustling straw and no music.</p>
+              <h4>Script — 1 line</h4>
+              <ul class="script">
+                <li>
+                  <span class="line">Hold each other close.</span>
+                  <dl class="meta">
+                    <div><dt>Speaker</dt><dd>Naamah — on screen in this segment</dd></div>
+                    <div><dt>Delivery</dt><dd>low and warm, steadying the family, unhurried</dd></div>
+                    <div><dt>Lands</dt><dd>lands at 0.18 s – 1.10 s</dd></div>
+                  </dl>
+                </li>
+              </ul>
+              <h4>Voice-over plan</h4>
+              <dl class="vo meta">
+                <div><dt>Speaker</dt><dd>Naamah</dd></div>
+                <div><dt>Frame</dt><dd>on-screen (spoken in the hold)</dd></div>
+                <div><dt>Vocal tone</dt><dd>warm low female, calm and mothering under pressure</dd></div>
+                <div><dt>Pace</dt><dd>slow and even, soothing</dd></div>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <article class="segment" id="s13" aria-labelledby="s13-title">
+          <p class="segment__index">Segment 13 of 16 · Act III · Ararat</p>
+          <h3 id="s13-title">The Wind Remembers Mercy</h3>
+          <p class="segment__summary">The waters fall; the ark rests on the ridge and the mist begins to part.</p>
+          <ul class="chiprow">
+            <li class="chip chip--time">1.25 s on screen (generated 1.50 s)</li>
+            <li class="chip">Place: The Ridge of Ararat</li>
+            <li class="chip">Characters: Noah</li>
+            <li class="chip chip--voice">Narrator</li>
+            <li class="chip"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s13-the-wind-remembers/references.md">references.md</a></li>
+          </ul>
+          <div class="segment__grid">
+            <div class="segment__col segment__col--refs">
+              <h4>References (512 x 512, individual files)</h4>
+              <div class="refgrid">
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s13-the-wind-remembers/s13-noah.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s13-the-wind-remembers/s13-noah.png" alt="character reference for segment S13: Noah — Patriarch · the ark builder" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>Noah — Patriarch · the ark builder</strong>
+                    <span class="mono">s13-noah.png · 512 x 512</span>
+                    <span class="ref__kind">character</span>
+                    <span class="ref__depicts">Character face reference for Noah (Patriarch · the ark builder): A weathered, resolute man with calloused hands and unwavering eyes., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Noah in this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s13-the-wind-remembers/s13-noah.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s13-the-wind-remembers/s13-ararat-ridge-rest.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s13-the-wind-remembers/s13-ararat-ridge-rest.png" alt="place reference for segment S13: The Ridge of Ararat — Act III · the waters recede" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>The Ridge of Ararat — Act III · the waters recede</strong>
+                    <span class="mono">s13-ararat-ridge-rest.png · 512 x 512</span>
+                    <span class="ref__kind">place</span>
+                    <span class="ref__depicts">Environment reference for The Ridge of Ararat: The ark grounded on a high rocky ridge: wet stone, moss, drifting mist and snow above. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s13-the-wind-remembers/s13-ararat-ridge-rest.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="segment__col segment__col--spec">
+              <h4>Start-frame image prompt</h4>
+              <p class="prompt">A wide shot of the grounded ark resting across the saddle of a high rocky ridge at first light, its huge planking beaded with moisture, wet stone patched with moss and alpine scrub, mist pouring over the ridgeline in slow layered veils, distant snow-capped peaks beyond, and Noah, a weathered patriarch of six hundred years with a full grey beard, grey hair, deep-set unwavering eyes and calloused hands, in a coarse cream tunic under a heavy grey-blue shawl small on the wet deck. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+              <h4>Video prompt · image to video</h4>
+              <p class="prompt prompt--video">Noah steps out onto the wet deck of the grounded ark as the camera drifts slowly right, with dripping water, cold wind and a distant bird and no music.</p>
+              <h4>Script — 1 line</h4>
+              <ul class="script">
+                <li>
+                  <span class="line">The wind remembers mercy.</span>
+                  <dl class="meta">
+                    <div><dt>Speaker</dt><dd>Narrator — voice over, off screen</dd></div>
+                    <div><dt>Delivery</dt><dd>warm and quiet, gently hopeful, a release after the storm</dd></div>
+                    <div><dt>Lands</dt><dd>lands at 0.15 s – 1.10 s</dd></div>
+                  </dl>
+                </li>
+              </ul>
+              <h4>Voice-over plan</h4>
+              <dl class="vo meta">
+                <div><dt>Speaker</dt><dd>Narrator</dd></div>
+                <div><dt>Frame</dt><dd>off-screen voice over</dd></div>
+                <div><dt>Vocal tone</dt><dd>warm low male baritone, softened, tender</dd></div>
+                <div><dt>Pace</dt><dd>slow, with a lift on the last word</dd></div>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <article class="segment" id="s14" aria-labelledby="s14-title">
+          <p class="segment__index">Segment 14 of 16 · Act III · the dove</p>
+          <h3 id="s14-title">Fly Home, Little One</h3>
+          <p class="segment__summary">Japheth opens his hands and the dove lifts away over the ridge.</p>
+          <ul class="chiprow">
+            <li class="chip chip--time">1.25 s on screen (generated 1.50 s)</li>
+            <li class="chip">Place: The Ridge of Ararat</li>
+            <li class="chip">Characters: Japheth</li>
+            <li class="chip chip--voice">Japheth</li>
+            <li class="chip"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s14-the-dove-goes-out/references.md">references.md</a></li>
+          </ul>
+          <div class="segment__grid">
+            <div class="segment__col segment__col--refs">
+              <h4>References (512 x 512, individual files)</h4>
+              <div class="refgrid">
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s14-the-dove-goes-out/s14-japheth.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s14-the-dove-goes-out/s14-japheth.png" alt="character reference for segment S14: Japheth — Youngest son · gentle with the animals" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>Japheth — Youngest son · gentle with the animals</strong>
+                    <span class="mono">s14-japheth.png · 512 x 512</span>
+                    <span class="ref__kind">character</span>
+                    <span class="ref__depicts">Character face reference for Japheth (Youngest son · gentle with the animals): The youngest son; idealistic, gentle with the animals., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Japheth in this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s14-the-dove-goes-out/s14-japheth.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s14-the-dove-goes-out/s14-ararat-ridge-rest.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s14-the-dove-goes-out/s14-ararat-ridge-rest.png" alt="place reference for segment S14: The Ridge of Ararat — Act III · the waters recede" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>The Ridge of Ararat — Act III · the waters recede</strong>
+                    <span class="mono">s14-ararat-ridge-rest.png · 512 x 512</span>
+                    <span class="ref__kind">place</span>
+                    <span class="ref__depicts">Environment reference for The Ridge of Ararat: The ark grounded on a high rocky ridge: wet stone, moss, drifting mist and snow above. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s14-the-dove-goes-out/s14-ararat-ridge-rest.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="segment__col segment__col--spec">
+              <h4>Start-frame image prompt</h4>
+              <p class="prompt">A medium close-up of Japheth, the youngest son, bright-eyed and soft-featured with wavy brown hair and a short beard, in a pale green-grey robe, on the ridge of Ararat at first light with both palms open as a white dove lifts from his hands, wet rock and alpine scrub behind him, mist thinning over distant snow-capped peaks in warm sunrise gold. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+              <h4>Video prompt · image to video</h4>
+              <p class="prompt prompt--video">The dove lifts from Japheth's open palms as the camera tilts slowly up after it, with wingbeats, cold wind and a soft hush and no music.</p>
+              <h4>Script — 1 line</h4>
+              <ul class="script">
+                <li>
+                  <span class="line">Fly home, little one.</span>
+                  <dl class="meta">
+                    <div><dt>Speaker</dt><dd>Japheth — on screen in this segment</dd></div>
+                    <div><dt>Delivery</dt><dd>soft and hopeful, breath held, almost a whisper</dd></div>
+                    <div><dt>Lands</dt><dd>lands at 0.20 s – 1.10 s</dd></div>
+                  </dl>
+                </li>
+              </ul>
+              <h4>Voice-over plan</h4>
+              <dl class="vo meta">
+                <div><dt>Speaker</dt><dd>Japheth</dd></div>
+                <div><dt>Frame</dt><dd>on-screen (spoken on the ridge)</dd></div>
+                <div><dt>Vocal tone</dt><dd>young light tenor, hushed and hopeful</dd></div>
+                <div><dt>Pace</dt><dd>slow and gentle, one breath</dd></div>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <article class="segment" id="s15" aria-labelledby="s15-title">
+          <p class="segment__index">Segment 15 of 16 · Act III · the sign</p>
+          <h3 id="s15-title">An Olive Leaf</h3>
+          <p class="segment__summary">The dove returns to Japheth's hands with a green olive leaf in its beak.</p>
+          <ul class="chiprow">
+            <li class="chip chip--time">1.25 s on screen (generated 1.50 s)</li>
+            <li class="chip">Place: The Altar Plateau and the Rainbow</li>
+            <li class="chip">Characters: Japheth</li>
+            <li class="chip chip--voice">Japheth</li>
+            <li class="chip"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s15-an-olive-leaf/references.md">references.md</a></li>
+          </ul>
+          <div class="segment__grid">
+            <div class="segment__col segment__col--refs">
+              <h4>References (512 x 512, individual files)</h4>
+              <div class="refgrid">
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s15-an-olive-leaf/s15-japheth.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s15-an-olive-leaf/s15-japheth.png" alt="character reference for segment S15: Japheth — Youngest son · gentle with the animals" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>Japheth — Youngest son · gentle with the animals</strong>
+                    <span class="mono">s15-japheth.png · 512 x 512</span>
+                    <span class="ref__kind">character</span>
+                    <span class="ref__depicts">Character face reference for Japheth (Youngest son · gentle with the animals): The youngest son; idealistic, gentle with the animals., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Japheth in this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s15-an-olive-leaf/s15-japheth.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s15-an-olive-leaf/s15-altar-plateau-rainbow.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s15-an-olive-leaf/s15-altar-plateau-rainbow.png" alt="place reference for segment S15: The Altar Plateau and the Rainbow — Act III · the covenant" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>The Altar Plateau and the Rainbow — Act III · the covenant</strong>
+                    <span class="mono">s15-altar-plateau-rainbow.png · 512 x 512</span>
+                    <span class="ref__kind">place</span>
+                    <span class="ref__depicts">Environment reference for The Altar Plateau and the Rainbow: A stone altar on the drained plateau with a rainbow arching over the emptied land. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s15-an-olive-leaf/s15-altar-plateau-rainbow.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="segment__col segment__col--spec">
+              <h4>Start-frame image prompt</h4>
+              <p class="prompt">A medium close-up of Japheth, the youngest son, bright-eyed and soft-featured with wavy brown hair and a short beard, in a pale green-grey robe, cradling a white dove in both hands with a fresh green olive leaf in its beak, a luminous rainbow arcing across the clearing sky beyond the stone plateau and shallow rain pools mirroring it. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+              <h4>Video prompt · image to video</h4>
+              <p class="prompt prompt--video">The dove settles onto Japheth's hands with the olive leaf in its beak as the camera pushes slowly in, with soft wingbeats and dripping pools and no music.</p>
+              <h4>Script — 1 line</h4>
+              <ul class="script">
+                <li>
+                  <span class="line">An olive leaf!</span>
+                  <dl class="meta">
+                    <div><dt>Speaker</dt><dd>Japheth — on screen in this segment</dd></div>
+                    <div><dt>Delivery</dt><dd>bright and breathless, joy breaking open, a laugh inside the words</dd></div>
+                    <div><dt>Lands</dt><dd>lands at 0.20 s – 1.00 s</dd></div>
+                  </dl>
+                </li>
+              </ul>
+              <h4>Voice-over plan</h4>
+              <dl class="vo meta">
+                <div><dt>Speaker</dt><dd>Japheth</dd></div>
+                <div><dt>Frame</dt><dd>on-screen (spoken on the plateau)</dd></div>
+                <div><dt>Vocal tone</dt><dd>young light tenor, lifted and joyful</dd></div>
+                <div><dt>Pace</dt><dd>quick, open and bright</dd></div>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <article class="segment" id="s16" aria-labelledby="s16-title">
+          <p class="segment__index">Segment 16 of 16 · Act III · the covenant</p>
+          <h3 id="s16-title">Never Again by Flood</h3>
+          <p class="segment__summary">The family stands at the stone altar under the rainbow; the promise is sealed.</p>
+          <ul class="chiprow">
+            <li class="chip chip--time">1.25 s on screen (generated 1.50 s)</li>
+            <li class="chip">Place: The Altar Plateau and the Rainbow</li>
+            <li class="chip">Characters: Noah, Naamah</li>
+            <li class="chip chip--voice">Narrator</li>
+            <li class="chip"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s16-the-covenant-holds/references.md">references.md</a></li>
+          </ul>
+          <div class="segment__grid">
+            <div class="segment__col segment__col--refs">
+              <h4>References (512 x 512, individual files)</h4>
+              <div class="refgrid">
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s16-the-covenant-holds/s16-noah.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s16-the-covenant-holds/s16-noah.png" alt="character reference for segment S16: Noah — Patriarch · the ark builder" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>Noah — Patriarch · the ark builder</strong>
+                    <span class="mono">s16-noah.png · 512 x 512</span>
+                    <span class="ref__kind">character</span>
+                    <span class="ref__depicts">Character face reference for Noah (Patriarch · the ark builder): A weathered, resolute man with calloused hands and unwavering eyes., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Noah in this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s16-the-covenant-holds/s16-noah.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s16-the-covenant-holds/s16-naamah.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s16-the-covenant-holds/s16-naamah.png" alt="character reference for segment S16: Naamah — Noah's wife · the family's spine" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>Naamah — Noah's wife · the family's spine</strong>
+                    <span class="mono">s16-naamah.png · 512 x 512</span>
+                    <span class="ref__kind">character</span>
+                    <span class="ref__depicts">Character face reference for Naamah (Noah's wife · the family's spine): Noah's pragmatic, fiercely protective wife., chest-up portrait on a soft neutral ground, used to lock the face, hair, wardrobe and colour of Naamah in this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s16-the-covenant-holds/s16-naamah.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+                <figure class="ref">
+                  <a class="ref__frame" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s16-the-covenant-holds/s16-altar-plateau-rainbow.png"><img src="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s16-the-covenant-holds/s16-altar-plateau-rainbow.png" alt="place reference for segment S16: The Altar Plateau and the Rainbow — Act III · the covenant" width="512" height="512" loading="lazy" decoding="async" /></a>
+                  <figcaption>
+                    <strong>The Altar Plateau and the Rainbow — Act III · the covenant</strong>
+                    <span class="mono">s16-altar-plateau-rainbow.png · 512 x 512</span>
+                    <span class="ref__kind">place</span>
+                    <span class="ref__depicts">Environment reference for The Altar Plateau and the Rainbow: A stone altar on the drained plateau with a rainbow arching over the emptied land. Empty, unpopulated plate (no people or characters in frame), used to lock the location, materials, light direction and palette of this segment.</span>
+                    <span class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s16-the-covenant-holds/s16-altar-plateau-rainbow.png">Open full-size file</a></span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="segment__col segment__col--spec">
+              <h4>Start-frame image prompt</h4>
+              <p class="prompt">A wide shot of the uncut stone altar on the drained plateau with the family gathered around it, Noah, a weathered patriarch of six hundred years with a full grey beard, grey hair, deep-set unwavering eyes and calloused hands, in a coarse cream tunic under a heavy grey-blue shawl and Naamah, Noah's wife in her late fifties, grey braided hair under a cream linen head-wrap, a rust-red shawl over a plain grey robe lifting their faces and hands as a luminous rainbow arches over the receding mist, young olive trees and fresh green shoots beyond the standing rain pools. High-end 3D animated feature film still, stylized 3D CG render: caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, tactile stylized materials with simplified folds and sculpted shapes. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth and gentle colour in the shadows; shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious palette, clean silhouette reads, ultra-detailed, 8k render.</p>
+              <h4>Video prompt · image to video</h4>
+              <p class="prompt prompt--video">Noah lifts his open hand toward the rainbow as the camera tilts slowly up from the altar, with soft wind and dripping water and no music.</p>
+              <h4>Script — 1 line</h4>
+              <ul class="script">
+                <li>
+                  <span class="line">Never again by flood.</span>
+                  <dl class="meta">
+                    <div><dt>Speaker</dt><dd>Narrator — voice over, off screen</dd></div>
+                    <div><dt>Delivery</dt><dd>solemn and warm, the promise settled and final</dd></div>
+                    <div><dt>Lands</dt><dd>lands at 0.20 s – 1.10 s</dd></div>
+                  </dl>
+                </li>
+              </ul>
+              <h4>Voice-over plan</h4>
+              <dl class="vo meta">
+                <div><dt>Speaker</dt><dd>Narrator</dd></div>
+                <div><dt>Frame</dt><dd>off-screen voice over</dd></div>
+                <div><dt>Vocal tone</dt><dd>warm low male baritone, calm and conclusive</dd></div>
+                <div><dt>Pace</dt><dd>slow and resolute, a closing cadence</dd></div>
+              </dl>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel" aria-labelledby="voice-summary">
+        <h2 id="voice-summary">Voice-over continuity</h2>
+        <p>Two voices carry the whole song: the <strong>Narrator</strong>, always off-screen voice over, warm low
+        baritone, slow and measured, changing only in weight (grave in the deluge, tender at Ararat, conclusive at
+        the covenant); and the family, always on screen inside their own scene, each with one fixed tone and pace so
+        the performance holds from segment to segment.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Every spoken line, in segment order, with its speaker, frame and delivery.</caption>
+            <thead><tr><th scope="col">Seg.</th><th scope="col">Speaker</th><th scope="col">Frame</th>
+            <th scope="col">Line</th><th scope="col">Delivery</th><th scope="col">Lands</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">01</th><td>Narrator</td><td>off-screen VO</td><td class="mono">No rain on this valley.</td><td>warm low male voice, slow and measured, plain and unhurried</td><td class="mono">lands at 0.15 s – 1.05 s</td></tr>
+              <tr><th scope="row">02</th><td>no dialogue</td><td>instrumental</td><td>—</td><td>ambient sound only</td><td>whole segment</td></tr>
+              <tr><th scope="row">03</th><td>Noah</td><td>on screen</td><td class="mono">Hold it true, sons.</td><td>low, worn and absolutely certain, thrown down to the yard below</td><td class="mono">lands at 0.20 s – 1.00 s</td></tr>
+              <tr><th scope="row">04</th><td>Shem</td><td>on screen</td><td class="mono">Keep painting the pitch.</td><td>quiet, methodical, level, eyes on the work and not on the speaker</td><td class="mono">lands at 0.18 s – 1.00 s</td></tr>
+              <tr><th scope="row">05</th><td>Ham</td><td>on screen</td><td class="mono">Where is the water?</td><td>restless and sharp, irritation rising on the last word</td><td class="mono">lands at 0.12 s – 0.95 s</td></tr>
+              <tr><th scope="row">06</th><td>Bala</td><td>on screen</td><td class="mono">Build it, old man!</td><td>loud, jeering and bright, aimed across the yard for a crowd to hear</td><td class="mono">lands at 0.18 s – 1.00 s</td></tr>
+              <tr><th scope="row">07</th><td>Naamah</td><td>on screen</td><td class="mono">We finish this together.</td><td>firm and warm, matter-of-fact, no room for argument</td><td class="mono">lands at 0.15 s – 1.10 s</td></tr>
+              <tr><th scope="row">08</th><td>Japheth</td><td>on screen</td><td class="mono">Come, gently now.</td><td>soft and coaxing, half-sung to the animals</td><td class="mono">lands at 0.20 s – 1.00 s</td></tr>
+              <tr><th scope="row">09</th><td>Noah</td><td>on screen</td><td class="mono">Seal us in.</td><td>grave and steady, the last order given without force</td><td class="mono">lands at 0.15 s – 1.00 s</td></tr>
+              <tr><th scope="row">10</th><td>Narrator</td><td>off-screen VO</td><td class="mono">The deep breaks open.</td><td>deep and solemn, deliberate, no dramatising</td><td class="mono">lands at 0.15 s – 1.05 s</td></tr>
+              <tr><th scope="row">11</th><td>Ham</td><td>on screen</td><td class="mono">I was wrong.</td><td>quiet and shaken, almost swallowed by the rain, no self-pity</td><td class="mono">lands at 0.25 s – 1.10 s</td></tr>
+              <tr><th scope="row">12</th><td>Naamah</td><td>on screen</td><td class="mono">Hold each other close.</td><td>low and warm, steadying the family, unhurried</td><td class="mono">lands at 0.18 s – 1.10 s</td></tr>
+              <tr><th scope="row">13</th><td>Narrator</td><td>off-screen VO</td><td class="mono">The wind remembers mercy.</td><td>warm and quiet, gently hopeful, a release after the storm</td><td class="mono">lands at 0.15 s – 1.10 s</td></tr>
+              <tr><th scope="row">14</th><td>Japheth</td><td>on screen</td><td class="mono">Fly home, little one.</td><td>soft and hopeful, breath held, almost a whisper</td><td class="mono">lands at 0.20 s – 1.10 s</td></tr>
+              <tr><th scope="row">15</th><td>Japheth</td><td>on screen</td><td class="mono">An olive leaf!</td><td>bright and breathless, joy breaking open, a laugh inside the words</td><td class="mono">lands at 0.20 s – 1.00 s</td></tr>
+              <tr><th scope="row">16</th><td>Narrator</td><td>off-screen VO</td><td class="mono">Never again by flood.</td><td>solemn and warm, the promise settled and final</td><td class="mono">lands at 0.20 s – 1.10 s</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="build-notes">
+        <h2 id="build-notes">Reference build notes</h2>
+        <p>Each file below was produced in this stage: the source plate was opened, resized to exactly 512 x 512
+        pixels with the entire image content kept, and re-verified (exact dimensions, non-empty file, near-zero
+        pixel difference against the source, so nothing was cropped, stretched or substituted).</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Resize and verification result per reference file.</caption>
+            <thead><tr><th scope="col">File</th><th scope="col">Slug</th><th scope="col">Segment</th>
+            <th scope="col">Result</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s01-dry-valley/s01-desert-ridge-valley.png">s01-desert-ridge-valley.png</a></th><td class="mono">s01-desert-ridge-valley</td><td>S01</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s02-skeleton-of-wood/s02-ark-skeleton-scaffolding.png">s02-ark-skeleton-scaffolding.png</a></th><td class="mono">s02-ark-skeleton-scaffolding</td><td>S02</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s03-noah-at-the-mallet/s03-noah.png">s03-noah.png</a></th><td class="mono">s03-noah</td><td>S03</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s03-noah-at-the-mallet/s03-ark-skeleton-scaffolding.png">s03-ark-skeleton-scaffolding.png</a></th><td class="mono">s03-ark-skeleton-scaffolding</td><td>S03</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s04-sealing-the-seams/s04-shem.png">s04-shem.png</a></th><td class="mono">s04-shem</td><td>S04</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s04-sealing-the-seams/s04-ark-yard-work-site.png">s04-ark-yard-work-site.png</a></th><td class="mono">s04-ark-yard-work-site</td><td>S04</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s05-where-is-the-water/s05-ham.png">s05-ham.png</a></th><td class="mono">s05-ham</td><td>S05</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s05-where-is-the-water/s05-dry-wells-riverbed.png">s05-dry-wells-riverbed.png</a></th><td class="mono">s05-dry-wells-riverbed</td><td>S05</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s06-the-laughing-crowd/s06-bala.png">s06-bala.png</a></th><td class="mono">s06-bala</td><td>S06</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s06-the-laughing-crowd/s06-eldad.png">s06-eldad.png</a></th><td class="mono">s06-eldad</td><td>S06</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s06-the-laughing-crowd/s06-distant-city-walls.png">s06-distant-city-walls.png</a></th><td class="mono">s06-distant-city-walls</td><td>S06</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s07-hands-that-keep-the-camp/s07-naamah.png">s07-naamah.png</a></th><td class="mono">s07-naamah</td><td>S07</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s07-hands-that-keep-the-camp/s07-miriam.png">s07-miriam.png</a></th><td class="mono">s07-miriam</td><td>S07</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s07-hands-that-keep-the-camp/s07-ark-yard-work-site.png">s07-ark-yard-work-site.png</a></th><td class="mono">s07-ark-yard-work-site</td><td>S07</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s08-the-pairs-come-at-dusk/s08-japheth.png">s08-japheth.png</a></th><td class="mono">s08-japheth</td><td>S08</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s08-the-pairs-come-at-dusk/s08-ark-skeleton-scaffolding.png">s08-ark-skeleton-scaffolding.png</a></th><td class="mono">s08-ark-skeleton-scaffolding</td><td>S08</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s09-shut-the-last-door/s09-noah.png">s09-noah.png</a></th><td class="mono">s09-noah</td><td>S09</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s09-shut-the-last-door/s09-shem.png">s09-shem.png</a></th><td class="mono">s09-shem</td><td>S09</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s09-shut-the-last-door/s09-ark-yard-work-site.png">s09-ark-yard-work-site.png</a></th><td class="mono">s09-ark-yard-work-site</td><td>S09</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s10-the-fountains-break-open/s10-deluge-open-water.png">s10-deluge-open-water.png</a></th><td class="mono">s10-deluge-open-water</td><td>S10</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s11-i-was-wrong/s11-ham.png">s11-ham.png</a></th><td class="mono">s11-ham</td><td>S11</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s11-i-was-wrong/s11-deluge-open-water.png">s11-deluge-open-water.png</a></th><td class="mono">s11-deluge-open-water</td><td>S11</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s12-hold-each-other-close/s12-naamah.png">s12-naamah.png</a></th><td class="mono">s12-naamah</td><td>S12</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s12-hold-each-other-close/s12-ark-interior-hold.png">s12-ark-interior-hold.png</a></th><td class="mono">s12-ark-interior-hold</td><td>S12</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s13-the-wind-remembers/s13-noah.png">s13-noah.png</a></th><td class="mono">s13-noah</td><td>S13</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s13-the-wind-remembers/s13-ararat-ridge-rest.png">s13-ararat-ridge-rest.png</a></th><td class="mono">s13-ararat-ridge-rest</td><td>S13</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s14-the-dove-goes-out/s14-japheth.png">s14-japheth.png</a></th><td class="mono">s14-japheth</td><td>S14</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s14-the-dove-goes-out/s14-ararat-ridge-rest.png">s14-ararat-ridge-rest.png</a></th><td class="mono">s14-ararat-ridge-rest</td><td>S14</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s15-an-olive-leaf/s15-japheth.png">s15-japheth.png</a></th><td class="mono">s15-japheth</td><td>S15</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s15-an-olive-leaf/s15-altar-plateau-rainbow.png">s15-altar-plateau-rainbow.png</a></th><td class="mono">s15-altar-plateau-rainbow</td><td>S15</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s16-the-covenant-holds/s16-noah.png">s16-noah.png</a></th><td class="mono">s16-noah</td><td>S16</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s16-the-covenant-holds/s16-naamah.png">s16-naamah.png</a></th><td class="mono">s16-naamah</td><td>S16</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+              <tr><th scope="row" class="mono"><a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/refs/s16-the-covenant-holds/s16-altar-plateau-rainbow.png">s16-altar-plateau-rainbow.png</a></th><td class="mono">s16-altar-plateau-rainbow</td><td>S16</td><td>written and verified: exactly 512 x 512, whole frame kept, mean pixel delta 0.00, not cropped, stretched or duplicated</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
     </main>
 
     <footer class="site-footer">
       <div class="nav-shell site-footer__inner">
-        <p>The Covenant of the Rain · shared navigation asset <strong>noah-ark-nav-menu-v2</strong> · <a href="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.json">nav-menu.json</a></p>
+        <p>The Covenant of the Rain · Segment Plan · 16 segments · 20.00 s · <a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/segment-plan.json">segment-plan.json</a> · <a href="/data/make-video/workspace/video/noah-ark/build/segment-plan/references.md">references.md</a> · shared navigation asset <strong>noah-ark-nav-menu-v2</strong></p>
       </div>
     </footer>
   </body>

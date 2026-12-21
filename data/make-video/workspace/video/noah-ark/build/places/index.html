@@ -109,7 +109,7 @@
       .meter__fill {
         display: block;
         block-size: 100%;
-        inline-size: 20%;
+        inline-size: 100%;
         border-radius: var(--radius-pill);
         background-image: linear-gradient(90deg, var(--color-primary), var(--color-accent-bright));
       }
@@ -367,7 +367,6 @@
               data-nav-path="build/index.html"
               data-slug="overview"
               data-nav-section="overview"
-              aria-current="page"
             >
               <span class="site-nav__step" aria-hidden="true">01</span>
               <span class="site-nav__label">Overview</span>
@@ -392,6 +391,7 @@
               data-nav-path="build/places/index.html"
               data-slug="places"
               data-nav-section="places"
+              aria-current="page"
             >
               <span class="site-nav__step" aria-hidden="true">03</span>
               <span class="site-nav__label">Places</span>
@@ -796,23 +796,23 @@
           <div class="meter">
             <p class="meter__label">
               <span>Places rendered</span>
-              <span>2 / 10 · 20%</span>
+              <span>10 / 10 · 100%</span>
             </p>
             <div
               class="meter__track"
               role="progressbar"
               aria-valuemin="0"
               aria-valuemax="100"
-              aria-valuenow="20"
-              aria-valuetext="2 of 10 place images rendered"
+              aria-valuenow="100"
+              aria-valuetext="10 of 10 place images rendered"
               aria-label="Place images rendered"
             >
               <span class="meter__fill"></span>
             </div>
           </div>
           <div class="chip-row">
-            <span class="chip chip--ready">2 ready</span>
-            <span class="chip chip--pending">8 pending</span>
+            <span class="chip chip--ready">10 ready</span>
+            <span class="chip">0 pending</span>
             <span class="chip">512 x 512 · 16 steps</span>
           </div>
         </div>
@@ -890,11 +890,19 @@
           </div>
         </article>
       </li>
-      <li class="shot shot--pending" data-slug="ark-yard-work-site" data-state="pending">
+      <li class="shot" data-slug="ark-yard-work-site" data-state="ready">
         <article class="shot__body" aria-labelledby="place-ark-yard-work-site">
-        <div class="shot__frame shot__frame--pending" role="img" aria-label="The Ark Yard Work Site image not generated yet">
-          <span class="shot__pending">Awaiting render</span>
-        </div>
+        <a class="shot__frame" href="/data/make-video/workspace/video/noah-ark/build/places/ark-yard-work-site.png" aria-label="Open the full-size The Ark Yard Work Site image">
+          <img
+            class="shot__img"
+            src="/data/make-video/workspace/video/noah-ark/build/places/ark-yard-work-site.png"
+            width="512"
+            height="512"
+            loading="lazy"
+            decoding="async"
+            alt="The Ark Yard Work Site — empty unpopulated environment: Ground level of the shipyard: boiling pitch cauldron, timber stacks, buckets, crates and shade awnings."
+          />
+        </a>
           <div class="shot__meta">
             <p class="shot__order"><span aria-hidden="true">03</span> · Act I · Scene 1</p>
             <h3 class="shot__name" id="place-ark-yard-work-site">The Ark Yard Work Site</h3>
@@ -908,11 +916,19 @@
           </div>
         </article>
       </li>
-      <li class="shot shot--pending" data-slug="dry-wells-riverbed" data-state="pending">
+      <li class="shot" data-slug="dry-wells-riverbed" data-state="ready">
         <article class="shot__body" aria-labelledby="place-dry-wells-riverbed">
-        <div class="shot__frame shot__frame--pending" role="img" aria-label="The Dry Wells and Riverbed image not generated yet">
-          <span class="shot__pending">Awaiting render</span>
-        </div>
+        <a class="shot__frame" href="/data/make-video/workspace/video/noah-ark/build/places/dry-wells-riverbed.png" aria-label="Open the full-size The Dry Wells and Riverbed image">
+          <img
+            class="shot__img"
+            src="/data/make-video/workspace/video/noah-ark/build/places/dry-wells-riverbed.png"
+            width="512"
+            height="512"
+            loading="lazy"
+            decoding="async"
+            alt="The Dry Wells and Riverbed — empty unpopulated environment: Cracked riverbed and abandoned wells: a mud trickle, dead reeds and stone well heads."
+          />
+        </a>
           <div class="shot__meta">
             <p class="shot__order"><span aria-hidden="true">04</span> · Act I · Scene 1</p>
             <h3 class="shot__name" id="place-dry-wells-riverbed">The Dry Wells and Riverbed</h3>
@@ -926,11 +942,19 @@
           </div>
         </article>
       </li>
-      <li class="shot shot--pending" data-slug="distant-city-walls" data-state="pending">
+      <li class="shot" data-slug="distant-city-walls" data-state="ready">
         <article class="shot__body" aria-labelledby="place-distant-city-walls">
-        <div class="shot__frame shot__frame--pending" role="img" aria-label="The Distant City Walls image not generated yet">
-          <span class="shot__pending">Awaiting render</span>
-        </div>
+        <a class="shot__frame" href="/data/make-video/workspace/video/noah-ark/build/places/distant-city-walls.png" aria-label="Open the full-size The Distant City Walls image">
+          <img
+            class="shot__img"
+            src="/data/make-video/workspace/video/noah-ark/build/places/distant-city-walls.png"
+            width="512"
+            height="512"
+            loading="lazy"
+            decoding="async"
+            alt="The Distant City Walls — empty unpopulated environment: The corrupt city seen across the valley at dusk: mudbrick ramparts, gate towers and a ziggurat."
+          />
+        </a>
           <div class="shot__meta">
             <p class="shot__order"><span aria-hidden="true">05</span> · Act I · Scene 1</p>
             <h3 class="shot__name" id="place-distant-city-walls">The Distant City Walls</h3>
@@ -944,11 +968,19 @@
           </div>
         </article>
       </li>
-      <li class="shot shot--pending" data-slug="city-gate-plaza" data-state="pending">
+      <li class="shot" data-slug="city-gate-plaza" data-state="ready">
         <article class="shot__body" aria-labelledby="place-city-gate-plaza">
-        <div class="shot__frame shot__frame--pending" role="img" aria-label="The City Gate Plaza image not generated yet">
-          <span class="shot__pending">Awaiting render</span>
-        </div>
+        <a class="shot__frame" href="/data/make-video/workspace/video/noah-ark/build/places/city-gate-plaza.png" aria-label="Open the full-size The City Gate Plaza image">
+          <img
+            class="shot__img"
+            src="/data/make-video/workspace/video/noah-ark/build/places/city-gate-plaza.png"
+            width="512"
+            height="512"
+            loading="lazy"
+            decoding="async"
+            alt="The City Gate Plaza — empty unpopulated environment: Inside the city: a mudbrick plaza with market awnings, clay jars and a stone-paved gate."
+          />
+        </a>
           <div class="shot__meta">
             <p class="shot__order"><span aria-hidden="true">06</span> · Act I · Scene 1</p>
             <h3 class="shot__name" id="place-city-gate-plaza">The City Gate Plaza</h3>
@@ -962,11 +994,19 @@
           </div>
         </article>
       </li>
-      <li class="shot shot--pending" data-slug="ark-interior-hold" data-state="pending">
+      <li class="shot" data-slug="ark-interior-hold" data-state="ready">
         <article class="shot__body" aria-labelledby="place-ark-interior-hold">
-        <div class="shot__frame shot__frame--pending" role="img" aria-label="Inside the Ark image not generated yet">
-          <span class="shot__pending">Awaiting render</span>
-        </div>
+        <a class="shot__frame" href="/data/make-video/workspace/video/noah-ark/build/places/ark-interior-hold.png" aria-label="Open the full-size Inside the Ark image">
+          <img
+            class="shot__img"
+            src="/data/make-video/workspace/video/noah-ark/build/places/ark-interior-hold.png"
+            width="512"
+            height="512"
+            loading="lazy"
+            decoding="async"
+            alt="Inside the Ark — empty unpopulated environment: The ark's timber hold: arched beams, empty stalls, hay, water troughs and lantern light."
+          />
+        </a>
           <div class="shot__meta">
             <p class="shot__order"><span aria-hidden="true">07</span> · Act II · the voyage</p>
             <h3 class="shot__name" id="place-ark-interior-hold">Inside the Ark</h3>
@@ -980,11 +1020,19 @@
           </div>
         </article>
       </li>
-      <li class="shot shot--pending" data-slug="deluge-open-water" data-state="pending">
+      <li class="shot" data-slug="deluge-open-water" data-state="ready">
         <article class="shot__body" aria-labelledby="place-deluge-open-water">
-        <div class="shot__frame shot__frame--pending" role="img" aria-label="The Deluge image not generated yet">
-          <span class="shot__pending">Awaiting render</span>
-        </div>
+        <a class="shot__frame" href="/data/make-video/workspace/video/noah-ark/build/places/deluge-open-water.png" aria-label="Open the full-size The Deluge image">
+          <img
+            class="shot__img"
+            src="/data/make-video/workspace/video/noah-ark/build/places/deluge-open-water.png"
+            width="512"
+            height="512"
+            loading="lazy"
+            decoding="async"
+            alt="The Deluge — empty unpopulated environment: The drowned world: endless storm water over submerged rooftops, torrential rain and bursting springs."
+          />
+        </a>
           <div class="shot__meta">
             <p class="shot__order"><span aria-hidden="true">08</span> · Act II · the flood</p>
             <h3 class="shot__name" id="place-deluge-open-water">The Deluge</h3>
@@ -998,11 +1046,19 @@
           </div>
         </article>
       </li>
-      <li class="shot shot--pending" data-slug="ararat-ridge-rest" data-state="pending">
+      <li class="shot" data-slug="ararat-ridge-rest" data-state="ready">
         <article class="shot__body" aria-labelledby="place-ararat-ridge-rest">
-        <div class="shot__frame shot__frame--pending" role="img" aria-label="The Ridge of Ararat image not generated yet">
-          <span class="shot__pending">Awaiting render</span>
-        </div>
+        <a class="shot__frame" href="/data/make-video/workspace/video/noah-ark/build/places/ararat-ridge-rest.png" aria-label="Open the full-size The Ridge of Ararat image">
+          <img
+            class="shot__img"
+            src="/data/make-video/workspace/video/noah-ark/build/places/ararat-ridge-rest.png"
+            width="512"
+            height="512"
+            loading="lazy"
+            decoding="async"
+            alt="The Ridge of Ararat — empty unpopulated environment: The ark grounded on a high rocky ridge: wet stone, moss, drifting mist and snow above."
+          />
+        </a>
           <div class="shot__meta">
             <p class="shot__order"><span aria-hidden="true">09</span> · Act III · the waters recede</p>
             <h3 class="shot__name" id="place-ararat-ridge-rest">The Ridge of Ararat</h3>
@@ -1016,11 +1072,19 @@
           </div>
         </article>
       </li>
-      <li class="shot shot--pending" data-slug="altar-plateau-rainbow" data-state="pending">
+      <li class="shot" data-slug="altar-plateau-rainbow" data-state="ready">
         <article class="shot__body" aria-labelledby="place-altar-plateau-rainbow">
-        <div class="shot__frame shot__frame--pending" role="img" aria-label="The Altar Plateau and the Rainbow image not generated yet">
-          <span class="shot__pending">Awaiting render</span>
-        </div>
+        <a class="shot__frame" href="/data/make-video/workspace/video/noah-ark/build/places/altar-plateau-rainbow.png" aria-label="Open the full-size The Altar Plateau and the Rainbow image">
+          <img
+            class="shot__img"
+            src="/data/make-video/workspace/video/noah-ark/build/places/altar-plateau-rainbow.png"
+            width="512"
+            height="512"
+            loading="lazy"
+            decoding="async"
+            alt="The Altar Plateau and the Rainbow — empty unpopulated environment: A stone altar on the drained plateau with a rainbow arching over the emptied land."
+          />
+        </a>
           <div class="shot__meta">
             <p class="shot__order"><span aria-hidden="true">10</span> · Act III · the covenant</p>
             <h3 class="shot__name" id="place-altar-plateau-rainbow">The Altar Plateau and the Rainbow</h3>
@@ -1069,17 +1133,17 @@
           <li><a href="/data/make-video/workspace/video/noah-ark/build/places/places.json">build/places/places.json</a> — place registry: slug, name, act, script reference, prompt, file path.</li>
           <li><a href="/data/make-video/workspace/video/noah-ark/build/places/desert-ridge-valley.png">build/places/desert-ridge-valley.png</a> — The Arid Valley Ridge</li>
           <li><a href="/data/make-video/workspace/video/noah-ark/build/places/ark-skeleton-scaffolding.png">build/places/ark-skeleton-scaffolding.png</a> — The Ark Skeleton</li>
-          <li><a href="/data/make-video/workspace/video/noah-ark/build/places/ark-yard-work-site.png">build/places/ark-yard-work-site.png</a> — The Ark Yard Work Site <em>(pending)</em></li>
-          <li><a href="/data/make-video/workspace/video/noah-ark/build/places/dry-wells-riverbed.png">build/places/dry-wells-riverbed.png</a> — The Dry Wells and Riverbed <em>(pending)</em></li>
-          <li><a href="/data/make-video/workspace/video/noah-ark/build/places/distant-city-walls.png">build/places/distant-city-walls.png</a> — The Distant City Walls <em>(pending)</em></li>
-          <li><a href="/data/make-video/workspace/video/noah-ark/build/places/city-gate-plaza.png">build/places/city-gate-plaza.png</a> — The City Gate Plaza <em>(pending)</em></li>
-          <li><a href="/data/make-video/workspace/video/noah-ark/build/places/ark-interior-hold.png">build/places/ark-interior-hold.png</a> — Inside the Ark <em>(pending)</em></li>
-          <li><a href="/data/make-video/workspace/video/noah-ark/build/places/deluge-open-water.png">build/places/deluge-open-water.png</a> — The Deluge <em>(pending)</em></li>
-          <li><a href="/data/make-video/workspace/video/noah-ark/build/places/ararat-ridge-rest.png">build/places/ararat-ridge-rest.png</a> — The Ridge of Ararat <em>(pending)</em></li>
-          <li><a href="/data/make-video/workspace/video/noah-ark/build/places/altar-plateau-rainbow.png">build/places/altar-plateau-rainbow.png</a> — The Altar Plateau and the Rainbow <em>(pending)</em></li>
+          <li><a href="/data/make-video/workspace/video/noah-ark/build/places/ark-yard-work-site.png">build/places/ark-yard-work-site.png</a> — The Ark Yard Work Site</li>
+          <li><a href="/data/make-video/workspace/video/noah-ark/build/places/dry-wells-riverbed.png">build/places/dry-wells-riverbed.png</a> — The Dry Wells and Riverbed</li>
+          <li><a href="/data/make-video/workspace/video/noah-ark/build/places/distant-city-walls.png">build/places/distant-city-walls.png</a> — The Distant City Walls</li>
+          <li><a href="/data/make-video/workspace/video/noah-ark/build/places/city-gate-plaza.png">build/places/city-gate-plaza.png</a> — The City Gate Plaza</li>
+          <li><a href="/data/make-video/workspace/video/noah-ark/build/places/ark-interior-hold.png">build/places/ark-interior-hold.png</a> — Inside the Ark</li>
+          <li><a href="/data/make-video/workspace/video/noah-ark/build/places/deluge-open-water.png">build/places/deluge-open-water.png</a> — The Deluge</li>
+          <li><a href="/data/make-video/workspace/video/noah-ark/build/places/ararat-ridge-rest.png">build/places/ararat-ridge-rest.png</a> — The Ridge of Ararat</li>
+          <li><a href="/data/make-video/workspace/video/noah-ark/build/places/altar-plateau-rainbow.png">build/places/altar-plateau-rainbow.png</a> — The Altar Plateau and the Rainbow</li>
         </ul>
         <div class="chip-row">
-          <span class="chip">Page built 2026-12-21T03:31:54.069Z</span>
+          <span class="chip">Page built 2026-12-21T03:38:35.743Z</span>
           <span class="chip">Slugs: desert-ridge-valley, ark-skeleton-scaffolding, ark-yard-work-site, dry-wells-riverbed, distant-city-walls, city-gate-plaza, ark-interior-hold, deluge-open-water, ararat-ridge-rest, altar-plateau-rainbow</span>
         </div>
       </section>
@@ -1088,7 +1152,7 @@
     <footer class="site-footer">
       <div class="nav-shell site-footer__inner">
         <p>
-          The Covenant of the Rain · places stage · 2 / 10 environment plates ·
+          The Covenant of the Rain · places stage · 10 / 10 environment plates ·
           <a href="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.json">nav-menu.json</a> ·
           <a href="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu-progress.json">nav-menu-progress.json</a>
         </p>

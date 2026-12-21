@@ -40,6 +40,8 @@ const force = flag("--force");
 const dry = flag("--dry");
 const server = value("--server", "lok-macbookpro-m4.tail54627f.ts.net");
 const token = value("--token", process.env.REMOTE_UNSLOTH_API_KEY || "");
+const fallbackServer = value("--fallback-server", "m1max64g-lok.tail54627f.ts.net");
+const fallbackToken = value("--fallback-token", process.env.UNSLOTH_API_KEY || "");
 const width = 512;
 const height = 512;
 const steps = 16;
@@ -73,8 +75,7 @@ async function validatePng(path) {
   }
 }
 
-async function generate(character, attempt) {
-  const out = join(FACES_DIR, `${character.slug}.png`);
+async function runOnce(character, attempt, host, key, out) {
   const seed = character.seed + (attempt > 1 ? attempt * 7919 : 0);
   const args = [
     join(IMAGE_SKILL, "execution-code.ts"),
@@ -83,13 +84,13 @@ async function generate(character, attempt) {
     "--height", String(height),
     "--steps", String(steps),
     "--seed", String(seed),
-    "--server", server,
+    "--server", host,
     "--output", out,
     "--json",
   ];
-  if (token) args.push("--token", token);
+  if (key) args.push("--token", key);
 
-  log(`generating ${character.slug} (seed ${seed}, attempt ${attempt})`);
+  log(`generating ${character.slug} on ${host} (seed ${seed}, attempt ${attempt})`);
   const started = Date.now();
   const { stdout, stderr } = await execFileAsync("node", args, {
     cwd: IMAGE_SKILL,
@@ -97,9 +98,28 @@ async function generate(character, attempt) {
     timeout: 30 * 60_000,
   });
   const seconds = ((Date.now() - started) / 1000).toFixed(1);
-  log(`${character.slug} done in ${seconds}s`);
+  log(`${character.slug} done in ${seconds}s on ${host}`);
   if (stderr && stderr.trim()) log(`${character.slug} stderr: ${stderr.trim().slice(0, 400)}`);
-  return { output: out, seed, seconds: Number(seconds), stdout: stdout.trim().slice(-500) };
+  return { output: out, seed, seconds: Number(seconds), server: host, stdout: stdout.trim().slice(-500) };
+}
+
+async function generate(character, attempt) {
+  const out = join(FACES_DIR, `${character.slug}.png`);
+  const hosts = [
+    { host: server, key: token },
+    { host: fallbackServer, key: fallbackToken },
+  ].filter((h) => h.host);
+
+  let lastError = null;
+  for (const { host, key } of hosts) {
+    try {
+      return await runOnce(character, attempt, host, key, out);
+    } catch (error) {
+      lastError = error;
+      log(`${character.slug} attempt ${attempt} failed on ${host}: ${error.message.slice(0, 200)}`);
+    }
+  }
+  throw lastError || new Error("no generation server available");
 }
 
 async function updateProgress(records) {
