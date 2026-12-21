@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Places · The Covenant of the Rain</title>
+    <meta name="description" content="Empty, unpopulated environments for The Covenant of the Rain — the arid valley, the ark yard, the drowned plain, and Ararat." />
+    <link rel="stylesheet" href="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.css" />
+    <style>
+      :root {
+        --page-pad: clamp(1rem, 0.6rem + 1.5vw, 2.25rem);
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--color-bg, #faf6ef);
+        color: var(--color-text, #17222e);
+        font-family: var(--nav-font, system-ui, sans-serif);
+        font-size: var(--text-base, 1rem);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      img, svg, video { display: block; max-width: 100%; height: auto; }
+      .skip-link {
+        position: absolute;
+        left: var(--space-sm, 0.75rem);
+        top: -4rem;
+        z-index: 20;
+        padding: 0.5rem 1rem;
+        background: var(--color-surface, #fffdf8);
+        color: var(--color-primary, #1f4e6b);
+        border: 2px solid var(--color-focus, #0b62a8);
+        border-radius: var(--radius-sm, 0.375rem);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .skip-link:focus-visible { top: 0.75rem; outline: 3px solid var(--color-focus, #0b62a8); outline-offset: 2px; }
+      .page {
+        width: min(100% - 2rem, var(--container-max, 76rem));
+        margin-inline: auto;
+        padding-block: var(--space-lg, 2rem) var(--space-xl, 3.25rem);
+      }
+      h1, h2, h3 { overflow-wrap: break-word; }
+      .hero {
+        padding: var(--page-pad);
+        background: linear-gradient(160deg, var(--color-surface, #fffdf8), var(--color-surface-2, #f2ebdf));
+        border: 1px solid var(--color-border, #ded2c0);
+        border-radius: 1.25rem;
+        box-shadow: var(--shadow-md, 0 12px 28px -14px rgb(23 34 46 / 0.28));
+      }
+      .eyebrow {
+        margin: 0 0 0.375rem;
+        font-size: var(--text-xs, 0.8125rem);
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--color-accent, #a97a24);
+      }
+      h1 {
+        margin: 0 0 0.75rem;
+        font-size: clamp(1.6rem, 1.15rem + 3vw, 2.75rem);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+      .lede { margin: 0; max-width: 62ch; color: var(--color-text-muted, #4b5b69); font-size: var(--text-lg, 1.125rem); }
+      .hero__meta {
+        display: grid;
+        gap: 0.75rem 1.75rem;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+        margin: 1.25rem 0 0;
+        padding: 1rem 0 0;
+        border-top: 1px solid var(--color-border, #ded2c0);
+      }
+      .hero__meta div { min-width: 0; }
+      .hero__meta dt {
+        font-size: var(--text-xs, 0.8125rem);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--color-text-muted, #4b5b69);
+      }
+      .hero__meta dd { margin: 0.125rem 0 0; font-weight: 600; overflow-wrap: anywhere; }
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.15rem 0.6rem;
+        border-radius: 999px;
+        background: var(--color-surface-2, #f2ebdf);
+        border: 1px solid var(--color-border, #ded2c0);
+        font-size: var(--text-xs, 0.8125rem);
+        font-weight: 600;
+      }
+      .status__dot { inline-size: 0.5rem; block-size: 0.5rem; border-radius: 50%; background: var(--color-accent, #a97a24); }
+      .status--ready .status__dot { background: #2f7d4f; }
+      section + section { margin-top: var(--space-lg, 2rem); }
+      .section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; margin-bottom: 1rem; }
+      .section-head h2 { margin: 0; font-size: var(--text-xl, 1.75rem); line-height: 1.2; }
+      .section-head p { margin: 0; color: var(--color-text-muted, #4b5b69); font-size: var(--text-sm, 0.9375rem); }
+      .places {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: var(--space-md, 1.25rem);
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+      }
+      .place {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        min-width: 0;
+        padding: 0.75rem;
+        background: var(--color-surface, #fffdf8);
+        border: 1px solid var(--color-border, #ded2c0);
+        border-radius: 1rem;
+        box-shadow: var(--shadow-sm, 0 1px 2px rgb(23 34 46 / 0.06));
+      }
+      .place__figure { margin: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+      .place__frame {
+        display: block;
+        border-radius: 0.75rem;
+        overflow: hidden;
+        background: #1b232c;
+        aspect-ratio: 1 / 1;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .place__frame img { width: 100%; height: 100%; object-fit: cover; }
+      a.place__frame:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -12px rgb(23 34 46 / 0.5); }
+      a.place__frame:focus-visible { outline: 3px solid var(--color-focus, #0b62a8); outline-offset: 3px; }
+      .place__frame--empty {
+        display: grid;
+        place-items: center;
+        background: repeating-linear-gradient(135deg, #f2ebdf, #f2ebdf 12px, #e8ded0 12px, #e8ded0 24px);
+      }
+      .place__pending {
+        font-size: var(--text-xs, 0.8125rem);
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--color-text-muted, #4b5b69);
+      }
+      .place__caption { display: flex; align-items: flex-start; gap: 0.6rem; }
+      .place__no {
+        flex: none;
+        font-size: var(--text-xs, 0.8125rem);
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: var(--color-accent, #a97a24);
+        padding-top: 0.2rem;
+      }
+      .place__caption-text { min-width: 0; display: flex; flex-direction: column; }
+      .place__name { margin: 0; font-size: var(--text-lg, 1.125rem); line-height: 1.25; }
+      .place__beat { font-size: var(--text-xs, 0.8125rem); color: var(--color-text-muted, #4b5b69); }
+      .place__summary { margin: 0; color: var(--color-text-muted, #4b5b69); font-size: var(--text-sm, 0.9375rem); }
+      .place__slug { margin: 0; font-size: var(--text-xs, 0.8125rem); color: var(--color-text-muted, #4b5b69); }
+      .place__slug code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        background: var(--color-surface-2, #f2ebdf);
+        border: 1px solid var(--color-border, #ded2c0);
+        border-radius: 0.3rem;
+        padding: 0.05rem 0.35rem;
+        overflow-wrap: anywhere;
+      }
+      .place__details { margin-top: auto; border-top: 1px dashed var(--color-border, #ded2c0); padding-top: 0.5rem; }
+      .place__details summary {
+        cursor: pointer;
+        font-size: var(--text-sm, 0.9375rem);
+        font-weight: 600;
+        color: var(--color-primary, #1f4e6b);
+        min-height: 2.75rem;
+        display: flex;
+        align-items: center;
+      }
+      .place__details summary:focus-visible { outline: 3px solid var(--color-focus, #0b62a8); outline-offset: 3px; border-radius: 0.25rem; }
+      .place__prompt {
+        margin: 0.25rem 0 0;
+        font-size: var(--text-xs, 0.8125rem);
+        line-height: 1.55;
+        color: var(--color-text-muted, #4b5b69);
+        max-height: 16rem;
+        overflow: auto;
+        overflow-wrap: anywhere;
+      }
+      .place--pending { opacity: 0.85; }
+      .note {
+        margin: 0;
+        max-width: 68ch;
+        padding: 1rem 1.125rem;
+        background: var(--color-surface-2, #f2ebdf);
+        border: 1px solid var(--color-border, #ded2c0);
+        border-left: 4px solid var(--color-accent, #a97a24);
+        border-radius: 0.75rem;
+        font-size: var(--text-sm, 0.9375rem);
+        color: var(--color-text-muted, #4b5b69);
+      }
+      .note strong { color: var(--color-text, #17222e); }
+      footer.page-foot {
+        margin-top: var(--space-lg, 2rem);
+        padding-top: 1rem;
+        border-top: 1px solid var(--color-border, #ded2c0);
+        font-size: var(--text-xs, 0.8125rem);
+        color: var(--color-text-muted, #4b5b69);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1.25rem;
+      }
+      footer.page-foot code { overflow-wrap: anywhere; }
+      @media (prefers-reduced-motion: no-preference) {
+        .place { animation: rise 0.35s ease both; }
+        @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to places</a>
+<div class="site-nav-wrap" data-nav-base="/data/make-video/workspace/video/noah-ark" data-nav-slug="noah-ark-nav-menu-v1">
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a
+        class="site-brand"
+        href="/data/make-video/workspace/video/noah-ark/build/index.html"
+        data-nav-href="build/index.html"
+        data-nav-brand="true"
+      >
+        <span class="site-brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M3 14c2.2 0 4.4-.8 6.2-2.2C11 10.3 12.4 8.4 13 6l1.2 2.6c1.6 3.4 3.6 4.8 6.8 5.4-3.2.6-5.2 2-6.8 5.4L13 22c-.6-2.4-2-4.3-3.8-5.8C7.4 13.2 5.2 14 3 14Z" />
+            <circle cx="17.5" cy="4.5" r="1.4" />
+          </svg>
+        </span>
+        <span class="site-brand__text">
+          <span class="site-brand__eyebrow">Story build</span>
+          <span class="site-brand__title">The Covenant of the Rain</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Build sections">
+        <ul class="site-nav__list">
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="/data/make-video/workspace/video/noah-ark/build/index.html" data-nav-href="build/index.html" data-slug="overview" data-nav-section="overview">
+              <span class="site-nav__step" aria-hidden="true">01</span>
+              <span class="site-nav__label">Overview</span>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="/data/make-video/workspace/video/noah-ark/build/characters/faces/index.html" data-nav-href="build/characters/faces/index.html" data-slug="characters" data-nav-section="characters">
+              <span class="site-nav__step" aria-hidden="true">02</span>
+              <span class="site-nav__label">Characters</span>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="/data/make-video/workspace/video/noah-ark/build/places/index.html" data-nav-href="build/places/index.html" data-slug="places" data-nav-section="places" aria-current="page">
+              <span class="site-nav__step" aria-hidden="true">03</span>
+              <span class="site-nav__label">Places</span>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/index.html" data-nav-href="build/segment-plan/index.html" data-slug="segment-plan" data-nav-section="segment-plan">
+              <span class="site-nav__step" aria-hidden="true">04</span>
+              <span class="site-nav__label">Segment Plan</span>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="/data/make-video/workspace/video/noah-ark/build/segment-image/index.html" data-nav-href="build/segment-image/index.html" data-slug="segment-image" data-nav-section="segment-image">
+              <span class="site-nav__step" aria-hidden="true">05</span>
+              <span class="site-nav__label">Segment Images</span>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="/data/make-video/workspace/video/noah-ark/build/segment-video/index.html" data-nav-href="build/segment-video/index.html" data-slug="segment-video" data-nav-section="segment-video">
+              <span class="site-nav__step" aria-hidden="true">06</span>
+              <span class="site-nav__label">Segment Videos</span>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="/data/make-video/workspace/video/noah-ark/build/lyrics/index.html" data-nav-href="build/lyrics/index.html" data-slug="lyrics" data-nav-section="lyrics">
+              <span class="site-nav__step" aria-hidden="true">07</span>
+              <span class="site-nav__label">Lyrics &amp; Music</span>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="/data/make-video/workspace/video/noah-ark/final-output/index.html" data-nav-href="final-output/index.html" data-slug="final-output" data-nav-section="final-output">
+              <span class="site-nav__step" aria-hidden="true">08</span>
+              <span class="site-nav__label">Final Output</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section
+    class="site-progress"
+    role="region"
+    aria-label="Build progress"
+    data-progress-src="build/nav-menu/nav-menu-progress.json"
+    data-progress-poll="5000"
+    data-progress-state="pending"
+  >
+    <div class="site-progress__inner">
+      <div class="site-progress__total">
+        <p class="site-progress__total-label">
+          <span>Total progress</span>
+          <span class="site-progress__total-value" data-progress-total-value>0 / 8 stages · 0%</span>
+        </p>
+        <div
+          class="site-progress__track"
+          data-progress-total
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-valuetext="0 of 8 stages complete"
+          aria-label="Total build progress"
+        >
+          <span class="site-progress__fill" data-progress-total-fill></span>
+        </div>
+      </div>
+
+      <div class="site-progress__active">
+        <p class="site-progress__active-label">
+          <span>Active nodes</span>
+          <span class="site-progress__count" data-progress-active-count>0</span>
+        </p>
+        <ul class="site-progress__nodes" data-progress-nodes>
+          <li class="site-progress__node site-progress__node--empty">No nodes running</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+  (function () {
+    if (window.__navMenuV1) return;
+    window.__navMenuV1 = true;
+    var wrap = document.querySelector(".site-nav-wrap");
+    if (!wrap) return;
+    var base = wrap.getAttribute("data-nav-base") || "";
+    if (base && base !== "/" && base.slice(-1) !== "/") base += "/";
+    var normalize = function (path) {
+      return path.replace(/\/index\.html?$/i, "/").replace(/\/+$/, "/");
+    };
+    var links = wrap.querySelectorAll("a[data-nav-href]");
+    for (var i = 0; i < links.length; i++) {
+      var link = links[i];
+      var rel = link.getAttribute("data-nav-href");
+      link.setAttribute("href", base + rel);
+      if (link.hasAttribute("data-nav-brand")) continue;
+      try {
+        var target = normalize(new URL(base + rel, window.location.href).pathname);
+        if (target === normalize(window.location.pathname)) {
+          var marks = wrap.querySelectorAll("[aria-current='page']");
+          for (var j = 0; j < marks.length; j++) marks[j].removeAttribute("aria-current");
+          link.setAttribute("aria-current", "page");
+        }
+      } catch (error) {
+        /* keep the server-rendered aria-current */
+      }
+    }
+  })();
+</script>
+<script>
+  /* Progress panel: total pipeline progress + one live row per active node. */
+  (function () {
+    if (window.__navMenuProgressV1) return;
+    window.__navMenuProgressV1 = true;
+
+    var panel = document.querySelector(".site-progress");
+    if (!panel) return;
+
+    var wrap = panel.closest(".site-nav-wrap");
+    var base = (wrap && wrap.getAttribute("data-nav-base")) || "";
+    if (base && base !== "/" && base.slice(-1) !== "/") base += "/";
+
+    var src = panel.getAttribute("data-progress-src") || "build/nav-menu/nav-menu-progress.json";
+    var pollMs = parseInt(panel.getAttribute("data-progress-poll"), 10);
+    if (!isFinite(pollMs) || pollMs < 1000) pollMs = 5000;
+
+    var totalTrack = panel.querySelector("[data-progress-total]");
+    var totalFill = panel.querySelector("[data-progress-total-fill]");
+    var totalValue = panel.querySelector("[data-progress-total-value]");
+    var nodeList = panel.querySelector("[data-progress-nodes]");
+    var activeCount = panel.querySelector("[data-progress-active-count]");
+    var loaded = false;
+
+    function clamp(value) {
+      var n = Number(value);
+      if (!isFinite(n)) return 0;
+      return Math.max(0, Math.min(100, Math.round(n)));
+    }
+
+    function percentOf(item) {
+      if (item.percent !== null && item.percent !== undefined) return clamp(item.percent);
+      var total = Number(item.total);
+      var done = Number(item.done);
+      if (isFinite(total) && total > 0 && isFinite(done)) return clamp((done / total) * 100);
+      return 0;
+    }
+
+    function nodeRow(item) {
+      var li = document.createElement("li");
+      li.className = "site-progress__node";
+      li.setAttribute("data-status", item.status || "running");
+
+      var name = document.createElement("span");
+      name.className = "site-progress__node-name";
+      name.textContent = item.label || item.id || "node";
+
+      var percent = percentOf(item);
+      var track = document.createElement("span");
+      track.className = "site-progress__node-track";
+      track.setAttribute("role", "progressbar");
+      track.setAttribute("aria-valuemin", "0");
+      track.setAttribute("aria-valuemax", "100");
+      track.setAttribute("aria-valuenow", String(percent));
+      track.setAttribute("aria-label", name.textContent + " progress");
+
+      var fill = document.createElement("span");
+      fill.className = "site-progress__node-fill";
+      fill.style.inlineSize = percent + "%";
+      track.appendChild(fill);
+
+      var value = document.createElement("span");
+      value.className = "site-progress__node-value";
+      if (item.message) {
+        value.textContent = item.message;
+      } else if (Number(item.total) > 0) {
+        value.textContent = (Number(item.done) || 0) + " / " + Number(item.total) + " \u00b7 " + percent + "%";
+      } else {
+        value.textContent = percent + "%";
+      }
+
+      li.appendChild(name);
+      li.appendChild(track);
+      li.appendChild(value);
+      return li;
+    }
+
+    function render(data) {
+      var total = (data && data.total) || {};
+      var stagesTotal = Number(total.total) || 0;
+      var stagesDone = Number(total.done) || 0;
+      var percent =
+        total.percent !== null && total.percent !== undefined
+          ? clamp(total.percent)
+          : stagesTotal > 0
+            ? clamp((stagesDone / stagesTotal) * 100)
+            : 0;
+
+      totalFill.style.inlineSize = percent + "%";
+      totalTrack.setAttribute("aria-valuenow", String(percent));
+      totalTrack.setAttribute("aria-valuetext", stagesDone + " of " + stagesTotal + " stages complete");
+      totalValue.textContent = stagesDone + " / " + stagesTotal + " stages \u00b7 " + percent + "%";
+
+      var nodes = (data && data.nodes) || [];
+      var active = [];
+      for (var i = 0; i < nodes.length; i++) {
+        var status = nodes[i] && nodes[i].status;
+        if (status === "running" || status === "active") active.push(nodes[i]);
+      }
+
+      nodeList.textContent = "";
+      if (!active.length) {
+        var idle = document.createElement("li");
+        idle.className = "site-progress__node site-progress__node--empty";
+        idle.textContent = total.status === "done" ? "All stages complete" : "No nodes running";
+        nodeList.appendChild(idle);
+      } else {
+        for (var j = 0; j < active.length; j++) nodeList.appendChild(nodeRow(active[j]));
+      }
+
+      activeCount.textContent = String(active.length);
+      panel.setAttribute("data-progress-state", "ready");
+      loaded = true;
+    }
+
+    function load() {
+      if (typeof fetch !== "function") return;
+      fetch(base + src + "?_=" + Date.now(), { cache: "no-store" })
+        .then(function (response) {
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          return response.json();
+        })
+        .then(render)
+        .catch(function () {
+          if (loaded) return;
+          panel.setAttribute("data-progress-state", "unavailable");
+          totalValue.textContent = "Progress unavailable";
+        });
+    }
+
+    load();
+    window.setInterval(function () {
+      if (!document.hidden) load();
+    }, pollMs);
+  })();
+</script>
+    <main class="page" id="main">
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">Stage 03 · Environments</p>
+        <h1 id="page-title">Places</h1>
+        <p class="lede">
+          Every location from the storyboard, rendered as a completely empty environment:
+          landscape, architecture, set dressing, weather and atmosphere only — no people,
+          no characters, no silhouettes. Each place carries a unique slug so later segments
+          can reference its exact file.
+        </p>
+        <dl class="hero__meta">
+          <div><dt>Images</dt><dd>11 / 11</dd></div>
+          <div><dt>Resolution</dt><dd>512 × 512</dd></div>
+          <div><dt>Steps</dt><dd>16 · FLUX.3 Klein</dd></div>
+          <div><dt>Status</dt><dd><span class="status status--ready"><span class="status__dot" aria-hidden="true"></span>All places rendered</span></dd></div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="style-title">
+        <h2 id="style-title" class="eyebrow">Art direction</h2>
+        <p class="note">
+          <strong>High-end 3D animated feature film still, stylized 3D CG render.</strong>
+          Empty, unpopulated environments only. Tactile, stylized materials with simplified
+          forms and clean sculpted shapes; rich cinematic lighting with soft global
+          illumination, warm bounce light, volumetric atmospheric depth and gentle color in
+          the shadows; 35mm cinematic lens with shallow depth of field, vibrant harmonious
+          palette, clean silhouette reads.
+        </p>
+      </section>
+
+      <section aria-labelledby="places-title">
+        <div class="section-head">
+          <h2 id="places-title">Locations</h2>
+          <p>11 environments · 512 × 512 · 16 steps</p>
+        </div>
+        <ul class="places">
+        <li class="place" id="arid-valley">
+          <figure class="place__figure">
+            <a class="place__frame" href="arid-valley.png" aria-label="Open the full-size image of The Arid Valley">
+              <img src="arid-valley.png" width="512" height="512" loading="eager" decoding="async" alt="The Arid Valley: A dust-choked valley under a relentless sun, with no water for a hundred leagues." />
+            </a>
+            <figcaption class="place__caption">
+              <span class="place__no" aria-hidden="true">01</span>
+              <span class="place__caption-text">
+                <h3 class="place__name">The Arid Valley</h3>
+                <span class="place__beat">Act I · Scene 1 — the drought</span>
+              </span>
+            </figcaption>
+          </figure>
+          <p class="place__summary">A dust-choked valley under a relentless sun, with no water for a hundred leagues.</p>
+          <p class="place__slug"><span aria-hidden="true">#</span><code>arid-valley</code></p>
+          <details class="place__details">
+            <summary>Image prompt</summary>
+            <p class="place__prompt">A sweeping environmental establishing shot of an immense drought-stricken valley at high noon, viewed from a low ridge. Cracked, dust-choked earth spreads across the foreground in wide polygonal plates of pale clay, dust devils drifting between bleached limestone outcrops and dead thorn scrub, a bone-dry riverbed winding away toward hazy blue ridges. Everything is utterly empty and silent, with no living soul anywhere in the frame. Hard white sunlight pours from directly overhead, warm bounce light rising off the pale ground and filling the undersides of the rocks, long raking shadows across the cracks, golden dust suspended in the air as volumetric haze. Shot on a 35mm cinematic lens with shallow depth of field and a clean silhouette read, high-end 3D animated feature film still, stylized 3D CG render with tactile stylized materials, simplified forms, clean sculpted shapes, rich cinematic lighting with soft global illumination, gentle color in the shadows, vibrant harmonious palette of ochre, bone and burnt sienna, ultra-detailed, 8k render.</p>
+          </details>
+        </li>
+        <li class="place" id="ark-yard">
+          <figure class="place__figure">
+            <a class="place__frame" href="ark-yard.png" aria-label="Open the full-size image of The Ark Yard">
+              <img src="ark-yard.png" width="512" height="512" loading="eager" decoding="async" alt="The Ark Yard: The colossal gopher-wood hull rising out of the valley floor, ribs curved like a sleeping leviathan." />
+            </a>
+            <figcaption class="place__caption">
+              <span class="place__no" aria-hidden="true">02</span>
+              <span class="place__caption-text">
+                <h3 class="place__name">The Ark Yard</h3>
+                <span class="place__beat">Act I · Scene 1 — the worksite</span>
+              </span>
+            </figcaption>
+          </figure>
+          <p class="place__summary">The colossal gopher-wood hull rising out of the valley floor, ribs curved like a sleeping leviathan.</p>
+          <p class="place__slug"><span aria-hidden="true">#</span><code>ark-yard</code></p>
+          <details class="place__details">
+            <summary>Image prompt</summary>
+            <p class="place__prompt">A wide environmental shot of a colossal unfinished ship hull rising out of a dusty valley worksite, four hundred and fifty feet of dark gopher-wood ribs curving overhead like the skeleton of a sleeping leviathan, half-planked hull and open rib frames reading as clean sculpted shapes against the pale sky. Around its base, an empty timber yard of sawn planks, stacked beams, rope coils, wooden ladders, ramp scaffolds and pitch barrels scattered in the dust, footprints and wheel ruts in the pale ground. The yard is utterly unpopulated, with no figure anywhere in frame. Late-afternoon sun breaks from the left, warm amber bounce light filling the shadowed underside of the hull, dust hanging in volumetric shafts between the ribs, deep cool blue shadow pooling under the planks. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, tactile stylized materials, simplified forms and clean sculpted shapes, soft global illumination, warm bounce light, gentle color in the shadows, harmonious palette of honey wood, dust ochre and dusty blue, ultra-detailed, 8k render.</p>
+          </details>
+        </li>
+        <li class="place" id="ark-high-scaffolding">
+          <figure class="place__figure">
+            <a class="place__frame" href="ark-high-scaffolding.png" aria-label="Open the full-size image of The High Scaffolding">
+              <img src="ark-high-scaffolding.png" width="512" height="512" loading="eager" decoding="async" alt="The High Scaffolding: A timber scaffold deck against the hull's flank, pegs and mallet resting mid-task high above the yard." />
+            </a>
+            <figcaption class="place__caption">
+              <span class="place__no" aria-hidden="true">03</span>
+              <span class="place__caption-text">
+                <h3 class="place__name">The High Scaffolding</h3>
+                <span class="place__beat">Act I · Scene 1 — driving the peg</span>
+              </span>
+            </figcaption>
+          </figure>
+          <p class="place__summary">A timber scaffold deck against the hull's flank, pegs and mallet resting mid-task high above the yard.</p>
+          <p class="place__slug"><span aria-hidden="true">#</span><code>ark-high-scaffolding</code></p>
+          <details class="place__details">
+            <summary>Image prompt</summary>
+            <p class="place__prompt">A medium-wide environmental view from a high timber scaffolding deck lashed to the flank of a giant wooden ship under construction, huge dark gopher-wood planks filling the left of frame with visible grain, seams and hand-cut peg holes. Loose rope coils, a heavy wooden mallet and a row of carved pegs rest on the planks, sawdust dusting the boards, a pulley block hanging overhead and a ladder dropping away on the right toward the far dusty yard below. The platform and the yard beneath are completely empty, with no one in sight. Warm late-afternoon sunlight slants in from the right, rimming the rope fibers, soft global illumination glowing through the dust, warm bounce light off the honey-colored planks and gentle teal shadow in the deep recesses. Shot on a 35mm cinematic lens with shallow depth of field and a clean silhouette read, high-end 3D animated feature film still, stylized 3D CG render, tactile stylized materials, simplified sculpted forms, volumetric atmospheric depth, ultra-detailed, 8k render.</p>
+          </details>
+        </li>
+        <li class="place" id="pitch-cauldron">
+          <figure class="place__figure">
+            <a class="place__frame" href="pitch-cauldron.png" aria-label="Open the full-size image of The Pitch Cauldron">
+              <img src="pitch-cauldron.png" width="512" height="512" loading="lazy" decoding="async" alt="The Pitch Cauldron: A black iron cauldron of boiling pitch, dark resin sheen and drifting smoke at the hull's foot." />
+            </a>
+            <figcaption class="place__caption">
+              <span class="place__no" aria-hidden="true">04</span>
+              <span class="place__caption-text">
+                <h3 class="place__name">The Pitch Cauldron</h3>
+                <span class="place__beat">Act I · Scene 1 — sealing the seams</span>
+              </span>
+            </figcaption>
+          </figure>
+          <p class="place__summary">A black iron cauldron of boiling pitch, dark resin sheen and drifting smoke at the hull's foot.</p>
+          <p class="place__slug"><span aria-hidden="true">#</span><code>pitch-cauldron</code></p>
+          <details class="place__details">
+            <summary>Image prompt</summary>
+            <p class="place__prompt">A close environmental study of a heavy black iron cauldron of boiling pitch set in a ring of soot-stained stones at the foot of a giant wooden hull, thick dark resin bubbling with glossy amber highlights, a long-handled wooden paddle and a rope-hung bucket resting beside it, sticky pitch drips congealing on the surrounding planks and dust. Stacks of dark timber fade into smoke haze behind, entirely empty and still, with no figure or sign of life. Low firelight from beneath the cauldron glows warm orange upward, catching the glossy pitch and the charred stones, greasy smoke curling in lazy volumetric ribbons, cool blue late-day light rimming the timber behind. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, tactile stylized materials, sculpted simplified forms, soft global illumination, warm bounce light, gentle color in the shadows, palette of tar black, ember orange and dusty blue, ultra-detailed, 8k render.</p>
+          </details>
+        </li>
+        <li class="place" id="dry-well">
+          <figure class="place__figure">
+            <a class="place__frame" href="dry-well.png" aria-label="Open the full-size image of The Dry Well">
+              <img src="dry-well.png" width="512" height="512" loading="lazy" decoding="async" alt="The Dry Well: A stone well mouth and a riverbed of curling mud, the last water gone to cracked silt." />
+            </a>
+            <figcaption class="place__caption">
+              <span class="place__no" aria-hidden="true">05</span>
+              <span class="place__caption-text">
+                <h3 class="place__name">The Dry Well</h3>
+                <span class="place__beat">Act I — the wells are dry</span>
+              </span>
+            </figcaption>
+          </figure>
+          <p class="place__summary">A stone well mouth and a riverbed of curling mud, the last water gone to cracked silt.</p>
+          <p class="place__slug"><span aria-hidden="true">#</span><code>dry-well</code></p>
+          <details class="place__details">
+            <summary>Image prompt</summary>
+            <p class="place__prompt">A medium environmental shot of an abandoned stone well ringed by a low dry-stone wall on the edge of a cracked riverbed, its dark shaft yawning open, a frayed rope and a cracked clay jug left on the coping, wind-smoothed mud curls and cracked silt plates spreading toward a trickle of brown sludge where a river once ran, dead reeds and bleached driftwood lying in the dust, a few withered palms leaning in the background haze. The whole scene is desolate and utterly unpopulated. Harsh midday sun bleaches the stone, warm bounce light lifts the shadowed inside of the well wall, faint heat shimmer and dust in the air, deep blue shadows in the shaft. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, tactile stylized materials, simplified forms, clean sculpted shapes, soft global illumination, gentle color in the shadows, palette of sun-bleached stone, mud brown and dry jade, ultra-detailed, 8k render.</p>
+          </details>
+        </li>
+        <li class="place" id="city-walls">
+          <figure class="place__figure">
+            <a class="place__frame" href="city-walls.png" aria-label="Open the full-size image of The City Walls">
+              <img src="city-walls.png" width="512" height="512" loading="lazy" decoding="async" alt="The City Walls: Monumental mudbrick ramparts and a ziggurat silhouette beyond the dry plains, glowing with lamps at dusk." />
+            </a>
+            <figcaption class="place__caption">
+              <span class="place__no" aria-hidden="true">06</span>
+              <span class="place__caption-text">
+                <h3 class="place__name">The City Walls</h3>
+                <span class="place__beat">Act I — the distant corrupt city</span>
+              </span>
+            </figcaption>
+          </figure>
+          <p class="place__summary">Monumental mudbrick ramparts and a ziggurat silhouette beyond the dry plains, glowing with lamps at dusk.</p>
+          <p class="place__slug"><span aria-hidden="true">#</span><code>city-walls</code></p>
+          <details class="place__details">
+            <summary>Image prompt</summary>
+            <p class="place__prompt">A wide environmental shot of a monumental ancient mudbrick city rising from a dry plain at dusk, vast battered ramparts with crenellations, a towering gate arch of cedar beams, a stepped ziggurat silhouette in the far haze, market awnings and hanging striped textiles stirring along the empty avenue inside the gate, clay oil lamps burning in wall niches, bronze braziers and potted palms lining the stone paving. The streets, ramparts and plazas are entirely empty, with not a single soul in frame. The last amber sun rims the wall tops while the streets sink into cool violet shadow, warm lamp glow blooming on the mudbrick, thin smoke and dust in volumetric air. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, tactile stylized materials, simplified sculpted forms, soft global illumination, warm bounce light, gentle color in the shadows, palette of terracotta, gold and indigo, ultra-detailed, 8k render.</p>
+          </details>
+        </li>
+        <li class="place" id="ark-interior-hold">
+          <figure class="place__figure">
+            <a class="place__frame" href="ark-interior-hold.png" aria-label="Open the full-size image of The Ark Interior">
+              <img src="ark-interior-hold.png" width="512" height="512" loading="lazy" decoding="async" alt="The Ark Interior: Timber ribs, straw-lined stalls and oil lamps deep inside the hull." />
+            </a>
+            <figcaption class="place__caption">
+              <span class="place__no" aria-hidden="true">07</span>
+              <span class="place__caption-text">
+                <h3 class="place__name">The Ark Interior</h3>
+                <span class="place__beat">Genesis 6 — bringing the creatures aboard</span>
+              </span>
+            </figcaption>
+          </figure>
+          <p class="place__summary">Timber ribs, straw-lined stalls and oil lamps deep inside the hull.</p>
+          <p class="place__slug"><span aria-hidden="true">#</span><code>ark-interior-hold</code></p>
+          <details class="place__details">
+            <summary>Image prompt</summary>
+            <p class="place__prompt">A deep interior environmental shot inside the timber hull of a great wooden vessel, massive dark gopher-wood ribs arching overhead like the inside of a whale, three tiers of empty stalls and pens built of rough planked partitions, straw bedding banked in the corners, wooden feeding troughs and clay water bowls, hay bales, rope hanks and hanging iron lanterns with warm flames, grain sacks stacked against the hull. Shafts of daylight knife down through deck gaps into the drifting dust; the hold is completely empty of occupants. Warm lantern glow pools on the honey planks and straw, soft global illumination lifting the deep rib shadows with gentle amber bounce, cool blue darkness in the far recesses. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, tactile stylized materials, simplified forms and clean sculpted shapes, volumetric atmospheric depth, ultra-detailed, 8k render.</p>
+          </details>
+        </li>
+        <li class="place" id="deluge-plain">
+          <figure class="place__figure">
+            <a class="place__frame" href="deluge-plain.png" aria-label="Open the full-size image of The Drowned Plain">
+              <img src="deluge-plain.png" width="512" height="512" loading="lazy" decoding="async" alt="The Drowned Plain: Torrential rain over a flooded world, rooftops and palms swallowed by grey water." />
+            </a>
+            <figcaption class="place__caption">
+              <span class="place__no" aria-hidden="true">08</span>
+              <span class="place__caption-text">
+                <h3 class="place__name">The Drowned Plain</h3>
+                <span class="place__beat">Genesis 7 — the fountains of the great deep</span>
+              </span>
+            </figcaption>
+          </figure>
+          <p class="place__summary">Torrential rain over a flooded world, rooftops and palms swallowed by grey water.</p>
+          <p class="place__slug"><span aria-hidden="true">#</span><code>deluge-plain</code></p>
+          <details class="place__details">
+            <summary>Image prompt</summary>
+            <p class="place__prompt">A vast environmental panorama of a drowned world under a black-green storm sky, endless grey floodwater covering a former valley, the tops of mudbrick rooftops, a collapsed gate tower, drowned palm crowns and a broken ziggurat stair jutting from the flood, whitecaps and churning foam racing across the surface, sheets of torrential rain blurred into veils, spray bursting from a geyser where the deep fountains break through. The flooded world is entirely empty, with nothing alive above the water. Flat storm light from a bruised sky, cold silver reflections on the water and a single distant break of pale gold on the horizon, heavy volumetric rain and mist. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, tactile stylized water and stone, simplified sculpted forms, soft global illumination, gentle color in the shadows, palette of slate, sea green and storm gold, ultra-detailed, 8k render.</p>
+          </details>
+        </li>
+        <li class="place" id="ararat-summit">
+          <figure class="place__figure">
+            <a class="place__frame" href="ararat-summit.png" aria-label="Open the full-size image of Mount Ararat">
+              <img src="ararat-summit.png" width="512" height="512" loading="lazy" decoding="async" alt="Mount Ararat: The great hull resting on a wet granite summit as the clouds break." />
+            </a>
+            <figcaption class="place__caption">
+              <span class="place__no" aria-hidden="true">09</span>
+              <span class="place__caption-text">
+                <h3 class="place__name">Mount Ararat</h3>
+                <span class="place__beat">Genesis 8:4 — the ark comes to rest</span>
+              </span>
+            </figcaption>
+          </figure>
+          <p class="place__summary">The great hull resting on a wet granite summit as the clouds break.</p>
+          <p class="place__slug"><span aria-hidden="true">#</span><code>ararat-summit</code></p>
+          <details class="place__details">
+            <summary>Image prompt</summary>
+            <p class="place__prompt">A wide environmental shot of a colossal wooden vessel resting on a wet granite mountain summit above a sea of clouds, its dark curved hull wedged between pale rock shoulders, slick with rain and streaked with salt, ropes and a fallen ladder hanging from the deck rail. Jagged snow-flecked peaks rise through the cloud sea behind, meltwater channels shining in the rock, lichen and alpine moss on the stones, a cold wind-driven mist wrapping the hull. The summit is utterly empty and unpeopled. First clean sunlight breaks through the cloud deck from the right, gilding the wet timber and the cloud tops, cool blue shadow in the rock clefts, warm bounce off the wood, strong volumetric god-rays. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, tactile stylized materials, simplified forms, clean sculpted shapes, soft global illumination, palette of slate blue, snow white and warm timber, ultra-detailed, 8k render.</p>
+          </details>
+        </li>
+        <li class="place" id="olive-terrace">
+          <figure class="place__figure">
+            <a class="place__frame" href="olive-terrace.png" aria-label="Open the full-size image of The Olive Terrace">
+              <img src="olive-terrace.png" width="512" height="512" loading="lazy" decoding="async" alt="The Olive Terrace: A rain-washed olive tree on a terraced slope, fresh leaves trembling in new sunlight." />
+            </a>
+            <figcaption class="place__caption">
+              <span class="place__no" aria-hidden="true">10</span>
+              <span class="place__caption-text">
+                <h3 class="place__name">The Olive Terrace</h3>
+                <span class="place__beat">Genesis 8:11 — the dove returns with a leaf</span>
+              </span>
+            </figcaption>
+          </figure>
+          <p class="place__summary">A rain-washed olive tree on a terraced slope, fresh leaves trembling in new sunlight.</p>
+          <p class="place__slug"><span aria-hidden="true">#</span><code>olive-terrace</code></p>
+          <details class="place__details">
+            <summary>Image prompt</summary>
+            <p class="place__prompt">A medium environmental shot of a gnarled old olive tree on a stone-walled terrace above a receding flood plain, silver-green leaves glittering with rain, one freshly plucked sprig lying on the wet flagstones, shallow pools of standing water mirroring the sky between the stones, thin grass and moss greening the mud, a low dry-stone wall and wooden gate at the terrace edge, the brown floodwater retreating far below in soft haze. The terrace is completely empty of any living creature. Clean post-storm sunlight pours through the branches in golden shafts, warm bounce off the wet stone, soft global illumination in the canopy, cool silver-green shadow, drifting mist. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, tactile stylized leaves and stone, simplified forms and clean sculpted shapes, gentle color in the shadows, palette of olive silver, wet grey and morning gold, ultra-detailed, 8k render.</p>
+          </details>
+        </li>
+        <li class="place" id="covenant-altar">
+          <figure class="place__figure">
+            <a class="place__frame" href="covenant-altar.png" aria-label="Open the full-size image of The Covenant Altar">
+              <img src="covenant-altar.png" width="512" height="512" loading="lazy" decoding="async" alt="The Covenant Altar: A rough stone altar on drying ground beneath a luminous rainbow arc." />
+            </a>
+            <figcaption class="place__caption">
+              <span class="place__no" aria-hidden="true">11</span>
+              <span class="place__caption-text">
+                <h3 class="place__name">The Covenant Altar</h3>
+                <span class="place__beat">Genesis 9:12–17 — the bow in the cloud</span>
+              </span>
+            </figcaption>
+          </figure>
+          <p class="place__summary">A rough stone altar on drying ground beneath a luminous rainbow arc.</p>
+          <p class="place__slug"><span aria-hidden="true">#</span><code>covenant-altar</code></p>
+          <details class="place__details">
+            <summary>Image prompt</summary>
+            <p class="place__prompt">A wide environmental shot of a rough stacked-stone altar standing on newly dried earth at the foot of a mountain, smooth river stones glistening, damp clay and pale sand stretching toward a calm sheet of receding water, driftwood and bleached branches strewn across the mudflats, a smoking fire pit and a scatter of olive branches resting beside the altar stones. The landscape is entirely empty, with no one present. Low golden evening sun breaks under a dissolving storm cloud from the left, and a luminous double rainbow arcs across the deep blue sky, warm amber light on the altar stones, cool violet cloud shadow, soft global illumination, radiant mist. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, tactile stylized stone, simplified forms, clean sculpted shapes, warm bounce light, gentle color in the shadows, vibrant harmonious palette, ultra-detailed, 8k render.</p>
+          </details>
+        </li>
+        </ul>
+      </section>
+
+      <footer class="page-foot">
+        <span>Slug: noah-ark-places-v1</span>
+        <span>Source: <code>./video/noah-ark/source/idea.md</code></span>
+        <span>Assets: <code>./video/noah-ark/build/places/&lt;slug&gt;.png</code></span>
+      </footer>
+    </main>
+  </body>
+</html>

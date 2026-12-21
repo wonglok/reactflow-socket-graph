@@ -1,0 +1,92 @@
+{
+  "slug": "noah-ark-nav-menu-v1",
+  "updatedAt": "2026-12-20T16:55:44.543Z",
+  "total": {
+    "stages": 8,
+    "done": 4,
+    "percent": 50,
+    "status": "running"
+  },
+  "nodes": [
+    {
+      "id": "nav_menu",
+      "label": "Navigation Menu",
+      "status": "done",
+      "done": 4,
+      "total": 4,
+      "percent": 100,
+      "message": "component, styles, link manifest and overview page ready",
+      "updatedAt": "2025-12-20T22:15:00Z"
+    },
+    {
+      "id": "characters_faces",
+      "label": "Character Faces",
+      "status": "pending",
+      "done": 0,
+      "total": 0,
+      "percent": 0,
+      "message": "waiting",
+      "updatedAt": "2025-12-20T22:15:00Z"
+    },
+    {
+      "id": "places",
+      "label": "Places",
+      "status": "done",
+      "done": 11,
+      "total": 11,
+      "percent": 100,
+      "message": "11 empty environments · 512x512 · 16 steps",
+      "updatedAt": "2025-12-20T22:30:00Z"
+    },
+    {
+      "id": "segment_plan",
+      "label": "Segment Plan",
+      "status": "done",
+      "done": 14,
+      "total": 14,
+      "percent": 100,
+      "message": "14 segments · 17.5s · 20 references @ 512x512",
+      "updatedAt": "2026-12-20T14:36:57Z"
+    },
+    {
+      "id": "segment_images",
+      "label": "Segment Images",
+      "status": "done",
+      "done": 14,
+      "total": 14,
+      "percent": 100,
+      "message": "14 start frames · 512x512 · 16 steps",
+      "updatedAt": "2026-12-20T16:03:29.037Z"
+    },
+    {
+      "id": "segment_videos",
+      "label": "Segment Videos",
+      "status": "running",
+      "done": 0,
+      "total": 14,
+      "percent": 0,
+      "message": "generating 0/14 clips · 2 failed",
+      "updatedAt": "2026-12-20T16:55:44.543Z"
+    },
+    {
+      "id": "lyrics_music",
+      "label": "Lyrics & Music",
+      "status": "pending",
+      "done": 0,
+      "total": 0,
+      "percent": 0,
+      "message": "waiting",
+      "updatedAt": "2025-12-20T22:15:00Z"
+    },
+    {
+      "id": "final_render",
+      "label": "Final Render",
+      "status": "pending",
+      "done": 0,
+      "total": 0,
+      "percent": 0,
+      "message": "waiting",
+      "updatedAt": "2025-12-20T22:15:00Z"
+    }
+  ]
+}

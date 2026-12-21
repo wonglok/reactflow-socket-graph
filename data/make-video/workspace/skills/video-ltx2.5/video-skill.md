@@ -12,7 +12,7 @@ must read this [prompt-guide](./prompt-guide.md) before writing any prompt.
 Generate **new** clips from **text alone**, or animate a still image with
 **image-to-video**, using the LTX-2.5 model loaded in a remote Unsloth Studio.
 Every clip is an MP4 with generated 48 kHz stereo audio.
-This skill wraps the CLI at:
+The skill name is **`unsloth-ltx-2-5`**; it wraps the CLI at:
 
 ```
 ./code.ts

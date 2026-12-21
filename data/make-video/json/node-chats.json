@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "make-video",
-  "updatedAt": "2026-12-16T01:31:20.647Z",
+  "updatedAt": "2026-12-20T15:05:41.746Z",
   "threads": {
     "promotion_sheet": [
       {
@@ -18,6 +18,18 @@
         "id": "mxpgfjjm-emjeg1",
         "role": "user",
         "content": "please fix images: hero-04b-the-deluge-v2, there should be no window"
+      }
+    ],
+    "segment_images": [
+      {
+        "id": "mxvz967q-4h8dfb",
+        "role": "user",
+        "content": "for the index.html please work on the following comment bug: ). 2. Link the stylesheet: 3. Set data-nav-base on .site-nav-wrap to the project base URL \"/data/make-video/workspace/video/noah-ark\"; every nav href is absolute against it, so the pages work from any host root. 4. Mark the hosting section with a single aria-current attribute set to \"page\"; the script below keeps it in sync when JavaScript is available. 5. The progress panel (second block below) reads the shared progress manifest \"build/nav-menu/nav-menu-progress.json\" (path relative to the base URL, resolved against data-nav-base); set data-progress-src / data-progress-poll on .site-progress if you move it. It shows one total-progress bar plus one live row per active node. No CSS framework, no build step, no external requests. ========================================================================== -->"
+      },
+      {
+        "id": "mxvza7ou-pvuws1",
+        "role": "assistant",
+        "content": "Fixed the broken drop-in comment header in the Segment Images page.\n\n**Bug found** (`video/noah-ark/build/segment-image/index.html`, right after the skip link): the nav-menu fragment's instruction comment had lost its first lines — the `<!-- ====…` opener, the title/asset-slug/project lines, `Embed:` and item 1's start — while the trailing `-->` remained. The result was that raw comment text (`<div class=\"site-nav-wrap\"> … </div> into the page`, `2. Link the stylesheet: …`, etc.) rendered as visible body text, plus a stray `-->`, and a bogus empty `<div class=\"site-nav-wrap\">` was injected into the DOM before the real one.\n\n**Changes (only this file):**\n1. Restored the full comment header verbatim from the canonical fragment `build/nav-menu/nav-menu.html` (`nav-menu.html — portable shared navigation (drop-in fragment)`, asset slug, project, `Embed:` items 1–5), so the block is properly commented again — comment count is now 1 open / 1 close, and no `-->` leaks into the document.\n2. Removed the duplicate `aria-current=\"page\"`: the Overview link still carried a stale marker, so the page had two. Only the hosting section (`data-nav-section=\"segment-image\"`) keeps it now, matching comment item 4 and every sibling page (each has exactly one).\n3. Pointed the stylesheet at the base-absolute path `/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.css` instead of the relative `../nav-menu/nav-menu.css`, matching comment items 2–3 and all sibling pages so it resolves from any host root.\n\n**Verified:** exactly one real `.site-nav-wrap` in the DOM; `data-nav-base=\"/data/make-video/workspace/video/noah-ark\"`; progress panel intact (`data-progress-src=\"build/nav-menu/nav-menu-progress.json\"`, `data-progress-poll=\"5000\"`, one total bar + active-node rows); a real HTML parse of everything before `<main>` now yields only real content (skip link, 8 nav labels, progress labels) — no leaked comment text. Structure otherwise untouched: 14 segment cards, 3 rendered start frames (s01–s03) and 11 pending placeholders preserved, progress still 3/14 · 21%."
       }
     ]
   }

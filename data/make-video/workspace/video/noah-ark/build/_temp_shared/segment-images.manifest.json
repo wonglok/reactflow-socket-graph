@@ -1,0 +1,837 @@
+{
+  "stage": "segment_images",
+  "assetSlug": "noah-ark-segment-images-v1",
+  "videoSlug": "noah-ark",
+  "sourcePlan": "././video/noah-ark/build/segment-plan/segment-plan.json",
+  "sourcePlanManifest": "./video/noah-ark/build/segment-plan/segment-plan.json",
+  "sourcePlanIndex": "./video/noah-ark/build/segment-plan/index.html",
+  "buildDir": "././video/noah-ark/build/segment-image",
+  "imageDir": "././video/noah-ark/build/segment-image/img",
+  "indexFile": "././video/noah-ark/build/segment-image/index.html",
+  "tempDir": "./video/noah-ark/build/_temp",
+  "sharedTempDir": "./video/noah-ark/build/_temp_shared",
+  "generation": {
+    "skill": "./skills/image-flux-ai/image-skill.md",
+    "cli": "./skills/image-flux-ai/execution-code.ts",
+    "model": "unsloth/flux-3-image-klein-GGUF",
+    "mode": "reference",
+    "width": 512,
+    "height": 512,
+    "size": "512 x 512",
+    "steps": 16,
+    "guidance": 1.0,
+    "primaryServer": "lok-macbookpro-m4.tail54627f.ts.net",
+    "primaryApiKeyEnv": "REMOTE_UNSLOTH_API_KEY",
+    "fallbackServer": "m1max64g-lok.tail54627f.ts.net",
+    "fallbackApiKeyEnv": "UNSLOTH_API_KEY"
+  },
+  "style": "high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.",
+  "segmentCount": 14,
+  "segments": [
+    {
+      "index": 1,
+      "id": "s01",
+      "segmentSlug": "arid-valley-drought",
+      "imageSlug": "noah-ark-s01-arid-valley-drought-start",
+      "title": "The Drought",
+      "act": "Act I \u00b7 Scene 1",
+      "beat": "A waterless valley, a sky like a furnace.",
+      "timecode": "00:00.0 \u2013 00:01.2",
+      "startSeconds": 0.0,
+      "endSeconds": 1.25,
+      "durationSeconds": 1.25,
+      "file": "img/noah-ark-s01-arid-valley-drought-start.png",
+      "relPath": "././video/noah-ark/build/segment-image/img/noah-ark-s01-arid-valley-drought-start.png",
+      "init": "video/noah-ark/build/_temp/segment-image-refs/arid-valley.jpg",
+      "initSlug": "arid-valley",
+      "references": [],
+      "referenceSlugs": [
+        "arid-valley"
+      ],
+      "referenceRoster": [
+        {
+          "slug": "arid-valley",
+          "kind": "place",
+          "depicts": "The Arid Valley \u2014 dust-choked cracked clay under a relentless sun, dry riverbed, bleached outcrops, no living soul (empty environment).",
+          "source": "./video/noah-ark/build/segment-plan/refs/arid-valley.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/arid-valley.jpg",
+          "payloadBytes": 75253,
+          "order": 1
+        }
+      ],
+      "startFramePrompt": "A wide establishing shot of an immense drought-stricken valley at high noon, seen from a low ridge: cracked pale clay plates spread across the foreground, dust devils drift between bleached limestone outcrops and dead thorn scrub, and a bone-dry riverbed winds away toward hazy blue ridges. Match the atmosphere and palette of the referenced environment image. Hard white sunlight pours from directly overhead, warm bounce light lifts the undersides of the rocks, long raking shadows cross the cracks and golden dust hangs as volumetric haze. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render with tactile simplified forms and a harmonious palette of ochre, bone and burnt sienna.",
+      "videoPrompt": "A slow high push-in glides low over the cracked valley floor while heat haze ripples above the dust, with only dry wind and grit and no music.",
+      "ambientAudio": "Dry wind, faint grit and heat shimmer \u00b7 no music",
+      "prompt": "A wide establishing shot of an immense drought-stricken valley at high noon, seen from a low ridge: cracked pale clay plates spread across the foreground, dust devils drift between bleached limestone outcrops and dead thorn scrub, and a bone-dry riverbed winds away toward hazy blue ridges. Match the atmosphere and palette of the referenced environment image. Hard white sunlight pours from directly overhead, warm bounce light lifts the undersides of the rocks, long raking shadows cross the cracks and golden dust hangs as volumetric haze. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render with tactile simplified forms and a harmonious palette of ochre, bone and burnt sienna.\n\nReference images in order:\n1. arid-valley (place) \u2014 The Arid Valley \u2014 dust-choked cracked clay under a relentless sun, dry riverbed, bleached outcrops, no living soul (empty environment).\n\nUse each reference exactly as supplied, with no crop, stretch or duplication; keep every referenced face, costume and location identical and light the whole frame as one continuous scene.\n\nArt style: high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render. No text, no captions, no watermark, no logo, no border.",
+      "promptHash": "42f2ea4bbb4858c3"
+    },
+    {
+      "index": 2,
+      "id": "s02",
+      "segmentSlug": "noah-high-scaffolding-peg",
+      "imageSlug": "noah-ark-s02-noah-high-scaffolding-peg-start",
+      "title": "Driving the Peg",
+      "act": "Act I \u00b7 Scene 1",
+      "beat": "Noah hammers the impossible hull together, high above the dust.",
+      "timecode": "00:01.2 \u2013 00:02.5",
+      "startSeconds": 1.25,
+      "endSeconds": 2.5,
+      "durationSeconds": 1.25,
+      "file": "img/noah-ark-s02-noah-high-scaffolding-peg-start.png",
+      "relPath": "././video/noah-ark/build/segment-image/img/noah-ark-s02-noah-high-scaffolding-peg-start.png",
+      "init": "video/noah-ark/build/_temp/segment-image-refs/noah-patriarch.jpg",
+      "initSlug": "noah-patriarch",
+      "references": [
+        "video/noah-ark/build/_temp/segment-image-refs/ark-high-scaffolding.jpg"
+      ],
+      "referenceSlugs": [
+        "noah-patriarch",
+        "ark-high-scaffolding"
+      ],
+      "referenceRoster": [
+        {
+          "slug": "noah-patriarch",
+          "kind": "character",
+          "depicts": "Noah, the weathered patriarch (age 600) \u2014 thick silver beard, deep-set steady eyes, warm lined face, rough linen tunic under a worn leather work apron.",
+          "source": "./video/noah-ark/build/segment-plan/refs/noah-patriarch.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/noah-patriarch.jpg",
+          "payloadBytes": 57246,
+          "order": 1
+        },
+        {
+          "slug": "ark-high-scaffolding",
+          "kind": "place",
+          "depicts": "The High Scaffolding \u2014 a timber scaffold deck lashed to the hull's flank, pegs, mallet, rope coils and a pulley block, empty (empty environment).",
+          "source": "./video/noah-ark/build/segment-plan/refs/ark-high-scaffolding.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/ark-high-scaffolding.jpg",
+          "payloadBytes": 74569,
+          "order": 2
+        }
+      ],
+      "startFramePrompt": "A medium-wide shot on a high timber scaffold deck lashed to the flank of a colossal wooden ship, where Noah, a weathered patriarch with a thick silver beard, deep-set steady eyes, a rough linen tunic and a worn leather apron, stands planted wide and drives a heavy wooden peg into a joint with a big mallet. Match his face and build to the referenced character portrait and the set to the referenced scaffolding environment. Warm late-afternoon sunlight slants in from the right, rimming the rope fibres and the sawdust in the air, honey-coloured planks glowing with warm bounce light while deep teal shadow pools in the hull recesses. Shot on a 35mm cinematic lens with shallow depth of field and a clean silhouette read, high-end 3D animated feature film still, stylized 3D CG render, tactile stylized materials.",
+      "videoPrompt": "Noah swings the heavy wooden mallet down onto the peg while the camera drifts slowly in on his weathered face, with hollow thuds of wood, creaking rope and no music.",
+      "ambientAudio": "Wooden thuds, rope creak, dry wind \u00b7 no music",
+      "prompt": "A medium-wide shot on a high timber scaffold deck lashed to the flank of a colossal wooden ship, where Noah, a weathered patriarch with a thick silver beard, deep-set steady eyes, a rough linen tunic and a worn leather apron, stands planted wide and drives a heavy wooden peg into a joint with a big mallet. Match his face and build to the referenced character portrait and the set to the referenced scaffolding environment. Warm late-afternoon sunlight slants in from the right, rimming the rope fibres and the sawdust in the air, honey-coloured planks glowing with warm bounce light while deep teal shadow pools in the hull recesses. Shot on a 35mm cinematic lens with shallow depth of field and a clean silhouette read, high-end 3D animated feature film still, stylized 3D CG render, tactile stylized materials.\n\nReference images in order:\n1. noah-patriarch (character) \u2014 Noah, the weathered patriarch (age 600) \u2014 thick silver beard, deep-set steady eyes, warm lined face, rough linen tunic under a worn leather work apron.\n2. ark-high-scaffolding (place) \u2014 The High Scaffolding \u2014 a timber scaffold deck lashed to the hull's flank, pegs, mallet, rope coils and a pulley block, empty (empty environment).\n\nUse each reference exactly as supplied, with no crop, stretch or duplication; keep every referenced face, costume and location identical and light the whole frame as one continuous scene.\n\nArt style: high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render. No text, no captions, no watermark, no logo, no border.",
+      "promptHash": "b6c32ee74a19cdd0"
+    },
+    {
+      "index": 3,
+      "id": "s03",
+      "segmentSlug": "shem-japheth-pitch",
+      "imageSlug": "noah-ark-s03-shem-japheth-pitch-start",
+      "title": "Boiling Pitch",
+      "act": "Act I \u00b7 Scene 1",
+      "beat": "Shem and Japheth haul dark pitch up the pulley.",
+      "timecode": "00:02.5 \u2013 00:03.8",
+      "startSeconds": 2.5,
+      "endSeconds": 3.75,
+      "durationSeconds": 1.25,
+      "file": "img/noah-ark-s03-shem-japheth-pitch-start.png",
+      "relPath": "././video/noah-ark/build/segment-image/img/noah-ark-s03-shem-japheth-pitch-start.png",
+      "init": "video/noah-ark/build/_temp/segment-image-refs/shem-eldest-son.jpg",
+      "initSlug": "shem-eldest-son",
+      "references": [
+        "video/noah-ark/build/_temp/segment-image-refs/japheth-youngest-son.jpg",
+        "video/noah-ark/build/_temp/segment-image-refs/pitch-cauldron.jpg",
+        "video/noah-ark/build/_temp/segment-image-refs/ark-yard.jpg"
+      ],
+      "referenceSlugs": [
+        "shem-eldest-son",
+        "japheth-youngest-son",
+        "pitch-cauldron",
+        "ark-yard"
+      ],
+      "referenceRoster": [
+        {
+          "slug": "shem-eldest-son",
+          "kind": "character",
+          "depicts": "Shem, the eldest son \u2014 lean and methodical, close dark beard, level gaze, linen wrap and leather bracers stained with pitch.",
+          "source": "./video/noah-ark/build/segment-plan/refs/shem-eldest-son.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/shem-eldest-son.jpg",
+          "payloadBytes": 52155,
+          "order": 1
+        },
+        {
+          "slug": "japheth-youngest-son",
+          "kind": "character",
+          "depicts": "Japheth, the gentle youngest son \u2014 lighter tousled hair, soft open expression, sleeveless tunic, straw dust on his forearms.",
+          "source": "./video/noah-ark/build/segment-plan/refs/japheth-youngest-son.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/japheth-youngest-son.jpg",
+          "payloadBytes": 50676,
+          "order": 2
+        },
+        {
+          "slug": "pitch-cauldron",
+          "kind": "place",
+          "depicts": "The Pitch Cauldron \u2014 a black iron cauldron of boiling pitch at the hull's foot, glossy resin, paddle and bucket, smoke haze, empty (empty environment).",
+          "source": "./video/noah-ark/build/segment-plan/refs/pitch-cauldron.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/pitch-cauldron.jpg",
+          "payloadBytes": 56758,
+          "order": 3
+        },
+        {
+          "slug": "ark-yard",
+          "kind": "place",
+          "depicts": "The Ark Yard \u2014 the colossal gopher-wood hull rising out of the valley floor, timber stacks, ladders, rope and pitch barrels, empty (empty environment).",
+          "source": "./video/noah-ark/build/segment-plan/refs/ark-yard.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/ark-yard.jpg",
+          "payloadBytes": 65767,
+          "order": 4
+        }
+      ],
+      "startFramePrompt": "A medium shot at the foot of a giant wooden hull where Shem, the lean dark-bearded eldest son in a soot-stained linen wrap, and Japheth, the gentle lighter-haired youngest in a sleeveless tunic, haul a rope-hung bucket of boiling pitch up a pulley, their forearms streaked black. Match both faces to the referenced character portraits and the set to the referenced cauldron and yard images. Low firelight from beneath the cauldron throws warm orange up onto their faces while greasy smoke curls in volumetric ribbons and cool late-day blue rims the timber behind them. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, tactile simplified forms, palette of tar black, ember orange and dusty blue.",
+      "videoPrompt": "Shem and Japheth haul the rope-hung bucket of boiling pitch up the pulley while the camera tracks slowly alongside them, with rope creaks, bubbling tar and no music.",
+      "ambientAudio": "Rope creaks, bubbling tar, low fire \u00b7 no music",
+      "prompt": "A medium shot at the foot of a giant wooden hull where Shem, the lean dark-bearded eldest son in a soot-stained linen wrap, and Japheth, the gentle lighter-haired youngest in a sleeveless tunic, haul a rope-hung bucket of boiling pitch up a pulley, their forearms streaked black. Match both faces to the referenced character portraits and the set to the referenced cauldron and yard images. Low firelight from beneath the cauldron throws warm orange up onto their faces while greasy smoke curls in volumetric ribbons and cool late-day blue rims the timber behind them. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, tactile simplified forms, palette of tar black, ember orange and dusty blue.\n\nReference images in order:\n1. shem-eldest-son (character) \u2014 Shem, the eldest son \u2014 lean and methodical, close dark beard, level gaze, linen wrap and leather bracers stained with pitch.\n2. japheth-youngest-son (character) \u2014 Japheth, the gentle youngest son \u2014 lighter tousled hair, soft open expression, sleeveless tunic, straw dust on his forearms.\n3. pitch-cauldron (place) \u2014 The Pitch Cauldron \u2014 a black iron cauldron of boiling pitch at the hull's foot, glossy resin, paddle and bucket, smoke haze, empty (empty environment).\n4. ark-yard (place) \u2014 The Ark Yard \u2014 the colossal gopher-wood hull rising out of the valley floor, timber stacks, ladders, rope and pitch barrels, empty (empty environment).\n\nUse each reference exactly as supplied, with no crop, stretch or duplication; keep every referenced face, costume and location identical and light the whole frame as one continuous scene.\n\nArt style: high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render. No text, no captions, no watermark, no logo, no border.",
+      "promptHash": "a83b7d34ab0dd97a"
+    },
+    {
+      "index": 4,
+      "id": "s04",
+      "segmentSlug": "ham-watches-the-city",
+      "imageSlug": "noah-ark-s04-ham-watches-the-city-start",
+      "title": "The Skeptic",
+      "act": "Act I \u00b7 Scene 1",
+      "beat": "Ham sharpens his saw and stares at the world he still believes in.",
+      "timecode": "00:03.8 \u2013 00:05.0",
+      "startSeconds": 3.75,
+      "endSeconds": 5.0,
+      "durationSeconds": 1.25,
+      "file": "img/noah-ark-s04-ham-watches-the-city-start.png",
+      "relPath": "././video/noah-ark/build/segment-image/img/noah-ark-s04-ham-watches-the-city-start.png",
+      "init": "video/noah-ark/build/_temp/segment-image-refs/ham-middle-son.jpg",
+      "initSlug": "ham-middle-son",
+      "references": [
+        "video/noah-ark/build/_temp/segment-image-refs/ark-yard.jpg",
+        "video/noah-ark/build/_temp/segment-image-refs/city-walls.jpg"
+      ],
+      "referenceSlugs": [
+        "ham-middle-son",
+        "ark-yard",
+        "city-walls"
+      ],
+      "referenceRoster": [
+        {
+          "slug": "ham-middle-son",
+          "kind": "character",
+          "depicts": "Ham, the restless middle son \u2014 broad-shouldered, close-cropped dark hair, sharp jaw, sleeveless work tunic, watchful sceptical eyes.",
+          "source": "./video/noah-ark/build/segment-plan/refs/ham-middle-son.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/ham-middle-son.jpg",
+          "payloadBytes": 48242,
+          "order": 1
+        },
+        {
+          "slug": "ark-yard",
+          "kind": "place",
+          "depicts": "The Ark Yard \u2014 the colossal gopher-wood hull rising out of the valley floor, timber stacks, ladders, rope and pitch barrels, empty (empty environment).",
+          "source": "./video/noah-ark/build/segment-plan/refs/ark-yard.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/ark-yard.jpg",
+          "payloadBytes": 65767,
+          "order": 2
+        },
+        {
+          "slug": "city-walls",
+          "kind": "place",
+          "depicts": "The City Walls \u2014 monumental mudbrick ramparts and a ziggurat silhouette at dusk, gate arch, lamps in the niches, empty streets (empty environment).",
+          "source": "./video/noah-ark/build/segment-plan/refs/city-walls.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/city-walls.jpg",
+          "payloadBytes": 51554,
+          "order": 3
+        }
+      ],
+      "startFramePrompt": "A medium close-up in a dusty ark yard where Ham, the broad-shouldered middle son with close-cropped dark hair, a sharp jaw and a sleeveless work tunic, sits on a crate in the shade, a saw resting on his knee, his eyes turned away toward the far mudbrick city. Match his face to the referenced character portrait, the worksite to the referenced yard image and the skyline to the referenced city image. Warm amber sunlight catches one cheek while the shaded side of his face sinks into cool blue, dust hanging in the air between them. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, simplified sculpted forms, harmonious palette of honey wood and dust ochre.",
+      "videoPrompt": "Ham turns the saw slowly in his hands and stares off toward the distant city while the camera pushes in past his shoulder, with a soft rasp of iron, dry wind and no music.",
+      "ambientAudio": "Iron rasp, dry wind, distant voices \u00b7 no music",
+      "prompt": "A medium close-up in a dusty ark yard where Ham, the broad-shouldered middle son with close-cropped dark hair, a sharp jaw and a sleeveless work tunic, sits on a crate in the shade, a saw resting on his knee, his eyes turned away toward the far mudbrick city. Match his face to the referenced character portrait, the worksite to the referenced yard image and the skyline to the referenced city image. Warm amber sunlight catches one cheek while the shaded side of his face sinks into cool blue, dust hanging in the air between them. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, simplified sculpted forms, harmonious palette of honey wood and dust ochre.\n\nReference images in order:\n1. ham-middle-son (character) \u2014 Ham, the restless middle son \u2014 broad-shouldered, close-cropped dark hair, sharp jaw, sleeveless work tunic, watchful sceptical eyes.\n2. ark-yard (place) \u2014 The Ark Yard \u2014 the colossal gopher-wood hull rising out of the valley floor, timber stacks, ladders, rope and pitch barrels, empty (empty environment).\n3. city-walls (place) \u2014 The City Walls \u2014 monumental mudbrick ramparts and a ziggurat silhouette at dusk, gate arch, lamps in the niches, empty streets (empty environment).\n\nUse each reference exactly as supplied, with no crop, stretch or duplication; keep every referenced face, costume and location identical and light the whole frame as one continuous scene.\n\nArt style: high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render. No text, no captions, no watermark, no logo, no border.",
+      "promptHash": "3574e724b64a0cb5"
+    },
+    {
+      "index": 5,
+      "id": "s05",
+      "segmentSlug": "naamah-at-the-dry-well",
+      "imageSlug": "noah-ark-s05-naamah-at-the-dry-well-start",
+      "title": "The Wells Are Dry",
+      "act": "Act I",
+      "beat": "Naamah lifts the last jug from a dead well.",
+      "timecode": "00:05.0 \u2013 00:06.2",
+      "startSeconds": 5.0,
+      "endSeconds": 6.25,
+      "durationSeconds": 1.25,
+      "file": "img/noah-ark-s05-naamah-at-the-dry-well-start.png",
+      "relPath": "././video/noah-ark/build/segment-image/img/noah-ark-s05-naamah-at-the-dry-well-start.png",
+      "init": "video/noah-ark/build/_temp/segment-image-refs/naamah-matriarch.jpg",
+      "initSlug": "naamah-matriarch",
+      "references": [
+        "video/noah-ark/build/_temp/segment-image-refs/miriam-wife-shem.jpg",
+        "video/noah-ark/build/_temp/segment-image-refs/dry-well.jpg"
+      ],
+      "referenceSlugs": [
+        "naamah-matriarch",
+        "miriam-wife-shem",
+        "dry-well"
+      ],
+      "referenceRoster": [
+        {
+          "slug": "naamah-matriarch",
+          "kind": "character",
+          "depicts": "Naamah, the matriarch \u2014 silver-threaded hair bound back, strong weathered hands, calm knowing eyes, layered linen shawl over a plain dress.",
+          "source": "./video/noah-ark/build/segment-plan/refs/naamah-matriarch.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/naamah-matriarch.jpg",
+          "payloadBytes": 54205,
+          "order": 1
+        },
+        {
+          "slug": "miriam-wife-shem",
+          "kind": "character",
+          "depicts": "Miriam, Shem's wife \u2014 dark curls escaping a linen head wrap, capable hands, earth-toned shawl.",
+          "source": "./video/noah-ark/build/segment-plan/refs/miriam-wife-shem.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/miriam-wife-shem.jpg",
+          "payloadBytes": 45469,
+          "order": 2
+        },
+        {
+          "slug": "dry-well",
+          "kind": "place",
+          "depicts": "The Dry Well \u2014 a stone well mouth and low wall on the edge of a cracked riverbed, frayed rope and clay jug, dead reeds, empty (empty environment).",
+          "source": "./video/noah-ark/build/segment-plan/refs/dry-well.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/dry-well.jpg",
+          "payloadBytes": 69000,
+          "order": 3
+        }
+      ],
+      "startFramePrompt": "A medium shot at an abandoned stone well on the edge of a cracked riverbed, where Naamah, the family matriarch with silver-threaded hair bound back, strong weathered hands and a layered linen shawl, lifts a cracked clay jug from the coping while Miriam, Shem's wife, dark curls escaping a head wrap, steadies the rope beside her. Match their faces to the referenced portraits and the setting to the referenced well image. Harsh midday sun bleaches the stone, warm bounce light lifts the inside of the well wall and fine dust drifts through the air. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, tactile simplified materials, palette of sun-bleached stone, mud brown and dry jade.",
+      "videoPrompt": "Naamah lifts the cracked clay jug clear of the well coping while the camera tilts up gently with her, with stone scrapes, rope strain, dry wind and no music.",
+      "ambientAudio": "Stone scrape, rope strain, dry wind \u00b7 no music",
+      "prompt": "A medium shot at an abandoned stone well on the edge of a cracked riverbed, where Naamah, the family matriarch with silver-threaded hair bound back, strong weathered hands and a layered linen shawl, lifts a cracked clay jug from the coping while Miriam, Shem's wife, dark curls escaping a head wrap, steadies the rope beside her. Match their faces to the referenced portraits and the setting to the referenced well image. Harsh midday sun bleaches the stone, warm bounce light lifts the inside of the well wall and fine dust drifts through the air. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, tactile simplified materials, palette of sun-bleached stone, mud brown and dry jade.\n\nReference images in order:\n1. naamah-matriarch (character) \u2014 Naamah, the matriarch \u2014 silver-threaded hair bound back, strong weathered hands, calm knowing eyes, layered linen shawl over a plain dress.\n2. miriam-wife-shem (character) \u2014 Miriam, Shem's wife \u2014 dark curls escaping a linen head wrap, capable hands, earth-toned shawl.\n3. dry-well (place) \u2014 The Dry Well \u2014 a stone well mouth and low wall on the edge of a cracked riverbed, frayed rope and clay jug, dead reeds, empty (empty environment).\n\nUse each reference exactly as supplied, with no crop, stretch or duplication; keep every referenced face, costume and location identical and light the whole frame as one continuous scene.\n\nArt style: high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render. No text, no captions, no watermark, no logo, no border.",
+      "promptHash": "7331bb2055e21869"
+    },
+    {
+      "index": 6,
+      "id": "s06",
+      "segmentSlug": "bala-eldad-mockery",
+      "imageSlug": "noah-ark-s06-bala-eldad-mockery-start",
+      "title": "The Laughingstock",
+      "act": "Act I \u00b7 Scene 1",
+      "beat": "Bala and Eldad sneer at the family building for a sea that does not exist.",
+      "timecode": "00:06.2 \u2013 00:07.5",
+      "startSeconds": 6.25,
+      "endSeconds": 7.5,
+      "durationSeconds": 1.25,
+      "file": "img/noah-ark-s06-bala-eldad-mockery-start.png",
+      "relPath": "././video/noah-ark/build/segment-image/img/noah-ark-s06-bala-eldad-mockery-start.png",
+      "init": "video/noah-ark/build/_temp/segment-image-refs/bala-township-sneer.jpg",
+      "initSlug": "bala-township-sneer",
+      "references": [
+        "video/noah-ark/build/_temp/segment-image-refs/eldad-township-mocker.jpg",
+        "video/noah-ark/build/_temp/segment-image-refs/city-walls.jpg"
+      ],
+      "referenceSlugs": [
+        "bala-township-sneer",
+        "eldad-township-mocker",
+        "city-walls"
+      ],
+      "referenceRoster": [
+        {
+          "slug": "bala-township-sneer",
+          "kind": "character",
+          "depicts": "Bala, a dismissive townsman in his forties \u2014 oiled hair, striped head cloth, smug sneering grin.",
+          "source": "./video/noah-ark/build/segment-plan/refs/bala-township-sneer.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/bala-township-sneer.jpg",
+          "payloadBytes": 59499,
+          "order": 1
+        },
+        {
+          "slug": "eldad-township-mocker",
+          "kind": "character",
+          "depicts": "Eldad, a mocking townsman in his fifties \u2014 heavier build, curled beard, one raised brow, bronze armlet.",
+          "source": "./video/noah-ark/build/segment-plan/refs/eldad-township-mocker.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/eldad-township-mocker.jpg",
+          "payloadBytes": 57301,
+          "order": 2
+        },
+        {
+          "slug": "city-walls",
+          "kind": "place",
+          "depicts": "The City Walls \u2014 monumental mudbrick ramparts and a ziggurat silhouette at dusk, gate arch, lamps in the niches, empty streets (empty environment).",
+          "source": "./video/noah-ark/build/segment-plan/refs/city-walls.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/city-walls.jpg",
+          "payloadBytes": 51554,
+          "order": 3
+        }
+      ],
+      "startFramePrompt": "A medium two-shot on the edge of a mudbrick plaza where Bala, a sneering townsman in his forties with oiled hair, a striped head cloth and a smug grin, leans toward Eldad, a heavier mocker in his fifties with a curled beard and a raised brow, both laughing toward the distant ark. Match their faces to the referenced character portraits and the setting to the referenced city image. The last amber sun rims the wall tops, clay lamps glow warm in the wall niches while the street behind them sinks into cool violet shadow with thin smoke in the air. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, tactile stylized fabrics, palette of terracotta, gold and indigo.",
+      "videoPrompt": "Bala and Eldad lean together and laugh toward the distant ark while the camera arcs slowly around them, with coarse laughter, plaza murmur and no music.",
+      "ambientAudio": "Coarse laughter, plaza murmur, lamplight hiss \u00b7 no music",
+      "prompt": "A medium two-shot on the edge of a mudbrick plaza where Bala, a sneering townsman in his forties with oiled hair, a striped head cloth and a smug grin, leans toward Eldad, a heavier mocker in his fifties with a curled beard and a raised brow, both laughing toward the distant ark. Match their faces to the referenced character portraits and the setting to the referenced city image. The last amber sun rims the wall tops, clay lamps glow warm in the wall niches while the street behind them sinks into cool violet shadow with thin smoke in the air. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, tactile stylized fabrics, palette of terracotta, gold and indigo.\n\nReference images in order:\n1. bala-township-sneer (character) \u2014 Bala, a dismissive townsman in his forties \u2014 oiled hair, striped head cloth, smug sneering grin.\n2. eldad-township-mocker (character) \u2014 Eldad, a mocking townsman in his fifties \u2014 heavier build, curled beard, one raised brow, bronze armlet.\n3. city-walls (place) \u2014 The City Walls \u2014 monumental mudbrick ramparts and a ziggurat silhouette at dusk, gate arch, lamps in the niches, empty streets (empty environment).\n\nUse each reference exactly as supplied, with no crop, stretch or duplication; keep every referenced face, costume and location identical and light the whole frame as one continuous scene.\n\nArt style: high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render. No text, no captions, no watermark, no logo, no border.",
+      "promptHash": "cae3712dae5ffe00"
+    },
+    {
+      "index": 7,
+      "id": "s07",
+      "segmentSlug": "animals-boarding-the-ark",
+      "imageSlug": "noah-ark-s07-animals-boarding-the-ark-start",
+      "title": "The Gathering of the Pairs",
+      "act": "Act II \u00b7 Scene 2",
+      "beat": "Noah leads the animals up the ramp into the finished hull.",
+      "timecode": "00:07.5 \u2013 00:08.8",
+      "startSeconds": 7.5,
+      "endSeconds": 8.75,
+      "durationSeconds": 1.25,
+      "file": "img/noah-ark-s07-animals-boarding-the-ark-start.png",
+      "relPath": "././video/noah-ark/build/segment-image/img/noah-ark-s07-animals-boarding-the-ark-start.png",
+      "init": "video/noah-ark/build/_temp/segment-image-refs/noah-patriarch.jpg",
+      "initSlug": "noah-patriarch",
+      "references": [
+        "video/noah-ark/build/_temp/segment-image-refs/japheth-youngest-son.jpg",
+        "video/noah-ark/build/_temp/segment-image-refs/ark-yard.jpg",
+        "video/noah-ark/build/_temp/segment-image-refs/ark-interior-hold.jpg"
+      ],
+      "referenceSlugs": [
+        "noah-patriarch",
+        "japheth-youngest-son",
+        "ark-yard",
+        "ark-interior-hold"
+      ],
+      "referenceRoster": [
+        {
+          "slug": "noah-patriarch",
+          "kind": "character",
+          "depicts": "Noah, the weathered patriarch (age 600) \u2014 thick silver beard, deep-set steady eyes, warm lined face, rough linen tunic under a worn leather work apron.",
+          "source": "./video/noah-ark/build/segment-plan/refs/noah-patriarch.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/noah-patriarch.jpg",
+          "payloadBytes": 57246,
+          "order": 1
+        },
+        {
+          "slug": "japheth-youngest-son",
+          "kind": "character",
+          "depicts": "Japheth, the gentle youngest son \u2014 lighter tousled hair, soft open expression, sleeveless tunic, straw dust on his forearms.",
+          "source": "./video/noah-ark/build/segment-plan/refs/japheth-youngest-son.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/japheth-youngest-son.jpg",
+          "payloadBytes": 50676,
+          "order": 2
+        },
+        {
+          "slug": "ark-yard",
+          "kind": "place",
+          "depicts": "The Ark Yard \u2014 the colossal gopher-wood hull rising out of the valley floor, timber stacks, ladders, rope and pitch barrels, empty (empty environment).",
+          "source": "./video/noah-ark/build/segment-plan/refs/ark-yard.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/ark-yard.jpg",
+          "payloadBytes": 65767,
+          "order": 3
+        },
+        {
+          "slug": "ark-interior-hold",
+          "kind": "place",
+          "depicts": "The Ark Interior \u2014 dark timber ribs arching over three tiers of straw-lined stalls, troughs, hay bales and hanging iron lanterns, empty (empty environment).",
+          "source": "./video/noah-ark/build/segment-plan/refs/ark-interior-hold.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/ark-interior-hold.jpg",
+          "payloadBytes": 57938,
+          "order": 4
+        }
+      ],
+      "startFramePrompt": "A wide shot at the foot of a colossal gopher-wood ark where Noah, a weathered patriarch in a linen tunic and leather apron, walks a pair of oxen up a timber ramp toward the open hold, Japheth, the gentle youngest son, guiding a lamb beside him. Match the two faces to the referenced character portraits, the exterior to the referenced yard image and the interior beyond the doorway to the referenced hold image. Late-afternoon sunlight breaks from the left, warm amber bounce light fills the shadowed hull, dust hangs in volumetric shafts while deep cool blue pools under the planks. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, simplified sculpted forms, harmonious palette of honey wood and dust ochre.",
+      "videoPrompt": "Noah leads the pair of oxen up the timber ramp into the open hold while the camera tracks slowly forward behind him, with hooves on timber, lowing animals and no music.",
+      "ambientAudio": "Hooves on timber, lowing, creaking ramp \u00b7 no music",
+      "prompt": "A wide shot at the foot of a colossal gopher-wood ark where Noah, a weathered patriarch in a linen tunic and leather apron, walks a pair of oxen up a timber ramp toward the open hold, Japheth, the gentle youngest son, guiding a lamb beside him. Match the two faces to the referenced character portraits, the exterior to the referenced yard image and the interior beyond the doorway to the referenced hold image. Late-afternoon sunlight breaks from the left, warm amber bounce light fills the shadowed hull, dust hangs in volumetric shafts while deep cool blue pools under the planks. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, simplified sculpted forms, harmonious palette of honey wood and dust ochre.\n\nReference images in order:\n1. noah-patriarch (character) \u2014 Noah, the weathered patriarch (age 600) \u2014 thick silver beard, deep-set steady eyes, warm lined face, rough linen tunic under a worn leather work apron.\n2. japheth-youngest-son (character) \u2014 Japheth, the gentle youngest son \u2014 lighter tousled hair, soft open expression, sleeveless tunic, straw dust on his forearms.\n3. ark-yard (place) \u2014 The Ark Yard \u2014 the colossal gopher-wood hull rising out of the valley floor, timber stacks, ladders, rope and pitch barrels, empty (empty environment).\n4. ark-interior-hold (place) \u2014 The Ark Interior \u2014 dark timber ribs arching over three tiers of straw-lined stalls, troughs, hay bales and hanging iron lanterns, empty (empty environment).\n\nUse each reference exactly as supplied, with no crop, stretch or duplication; keep every referenced face, costume and location identical and light the whole frame as one continuous scene.\n\nArt style: high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render. No text, no captions, no watermark, no logo, no border.",
+      "promptHash": "177beb6b8a765ce9"
+    },
+    {
+      "index": 8,
+      "id": "s08",
+      "segmentSlug": "hold-of-lanterns",
+      "imageSlug": "noah-ark-s08-hold-of-lanterns-start",
+      "title": "Inside the Hold",
+      "act": "Act II \u00b7 Scene 2",
+      "beat": "Naamah and Keturah settle the stalls as the last light is shut out.",
+      "timecode": "00:08.8 \u2013 00:10.0",
+      "startSeconds": 8.75,
+      "endSeconds": 10.0,
+      "durationSeconds": 1.25,
+      "file": "img/noah-ark-s08-hold-of-lanterns-start.png",
+      "relPath": "././video/noah-ark/build/segment-image/img/noah-ark-s08-hold-of-lanterns-start.png",
+      "init": "video/noah-ark/build/_temp/segment-image-refs/naamah-matriarch.jpg",
+      "initSlug": "naamah-matriarch",
+      "references": [
+        "video/noah-ark/build/_temp/segment-image-refs/keturah-wife-ham.jpg",
+        "video/noah-ark/build/_temp/segment-image-refs/ark-interior-hold.jpg"
+      ],
+      "referenceSlugs": [
+        "naamah-matriarch",
+        "keturah-wife-ham",
+        "ark-interior-hold"
+      ],
+      "referenceRoster": [
+        {
+          "slug": "naamah-matriarch",
+          "kind": "character",
+          "depicts": "Naamah, the matriarch \u2014 silver-threaded hair bound back, strong weathered hands, calm knowing eyes, layered linen shawl over a plain dress.",
+          "source": "./video/noah-ark/build/segment-plan/refs/naamah-matriarch.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/naamah-matriarch.jpg",
+          "payloadBytes": 54205,
+          "order": 1
+        },
+        {
+          "slug": "keturah-wife-ham",
+          "kind": "character",
+          "depicts": "Keturah, Ham's wife \u2014 round-faced and quick-eyed, striped sash at her waist, straw dust on her apron.",
+          "source": "./video/noah-ark/build/segment-plan/refs/keturah-wife-ham.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/keturah-wife-ham.jpg",
+          "payloadBytes": 53182,
+          "order": 2
+        },
+        {
+          "slug": "ark-interior-hold",
+          "kind": "place",
+          "depicts": "The Ark Interior \u2014 dark timber ribs arching over three tiers of straw-lined stalls, troughs, hay bales and hanging iron lanterns, empty (empty environment).",
+          "source": "./video/noah-ark/build/segment-plan/refs/ark-interior-hold.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/ark-interior-hold.jpg",
+          "payloadBytes": 57938,
+          "order": 3
+        }
+      ],
+      "startFramePrompt": "A medium interior shot deep inside the timber hull where Naamah, the silver-haired matriarch in a layered linen shawl, hangs a glowing iron lantern on a rib while Keturah, Ham's round-faced quick-eyed wife with a striped sash at her waist, banks fresh straw into a stall. Match their faces to the referenced portraits and the hold to the referenced interior image. Warm lantern glow pools on the honey planks and straw, soft global illumination lifts the deep rib shadows with gentle amber bounce, and cool blue darkness fills the far recesses with drifting dust in the light shafts. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, tactile stylized materials, volumetric atmospheric depth.",
+      "videoPrompt": "Naamah walks the lamplit hold and hooks the iron lantern onto a rib while the camera follows slowly at her side, with soft animal breaths, dripping water and no music.",
+      "ambientAudio": "Animal breaths, dripping water, lantern creak \u00b7 no music",
+      "prompt": "A medium interior shot deep inside the timber hull where Naamah, the silver-haired matriarch in a layered linen shawl, hangs a glowing iron lantern on a rib while Keturah, Ham's round-faced quick-eyed wife with a striped sash at her waist, banks fresh straw into a stall. Match their faces to the referenced portraits and the hold to the referenced interior image. Warm lantern glow pools on the honey planks and straw, soft global illumination lifts the deep rib shadows with gentle amber bounce, and cool blue darkness fills the far recesses with drifting dust in the light shafts. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, tactile stylized materials, volumetric atmospheric depth.\n\nReference images in order:\n1. naamah-matriarch (character) \u2014 Naamah, the matriarch \u2014 silver-threaded hair bound back, strong weathered hands, calm knowing eyes, layered linen shawl over a plain dress.\n2. keturah-wife-ham (character) \u2014 Keturah, Ham's wife \u2014 round-faced and quick-eyed, striped sash at her waist, straw dust on her apron.\n3. ark-interior-hold (place) \u2014 The Ark Interior \u2014 dark timber ribs arching over three tiers of straw-lined stalls, troughs, hay bales and hanging iron lanterns, empty (empty environment).\n\nUse each reference exactly as supplied, with no crop, stretch or duplication; keep every referenced face, costume and location identical and light the whole frame as one continuous scene.\n\nArt style: high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render. No text, no captions, no watermark, no logo, no border.",
+      "promptHash": "d59a0f1b4fe9a463"
+    },
+    {
+      "index": 9,
+      "id": "s09",
+      "segmentSlug": "sealing-the-door",
+      "imageSlug": "noah-ark-s09-sealing-the-door-start",
+      "title": "The Sealing",
+      "act": "Act II \u00b7 Scene 3",
+      "beat": "Noah leans into the great door as the sky turns to storm.",
+      "timecode": "00:10.0 \u2013 00:11.2",
+      "startSeconds": 10.0,
+      "endSeconds": 11.25,
+      "durationSeconds": 1.25,
+      "file": "img/noah-ark-s09-sealing-the-door-start.png",
+      "relPath": "././video/noah-ark/build/segment-image/img/noah-ark-s09-sealing-the-door-start.png",
+      "init": "video/noah-ark/build/_temp/segment-image-refs/noah-patriarch.jpg",
+      "initSlug": "noah-patriarch",
+      "references": [
+        "video/noah-ark/build/_temp/segment-image-refs/shem-eldest-son.jpg",
+        "video/noah-ark/build/_temp/segment-image-refs/ark-yard.jpg"
+      ],
+      "referenceSlugs": [
+        "noah-patriarch",
+        "shem-eldest-son",
+        "ark-yard"
+      ],
+      "referenceRoster": [
+        {
+          "slug": "noah-patriarch",
+          "kind": "character",
+          "depicts": "Noah, the weathered patriarch (age 600) \u2014 thick silver beard, deep-set steady eyes, warm lined face, rough linen tunic under a worn leather work apron.",
+          "source": "./video/noah-ark/build/segment-plan/refs/noah-patriarch.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/noah-patriarch.jpg",
+          "payloadBytes": 57246,
+          "order": 1
+        },
+        {
+          "slug": "shem-eldest-son",
+          "kind": "character",
+          "depicts": "Shem, the eldest son \u2014 lean and methodical, close dark beard, level gaze, linen wrap and leather bracers stained with pitch.",
+          "source": "./video/noah-ark/build/segment-plan/refs/shem-eldest-son.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/shem-eldest-son.jpg",
+          "payloadBytes": 52155,
+          "order": 2
+        },
+        {
+          "slug": "ark-yard",
+          "kind": "place",
+          "depicts": "The Ark Yard \u2014 the colossal gopher-wood hull rising out of the valley floor, timber stacks, ladders, rope and pitch barrels, empty (empty environment).",
+          "source": "./video/noah-ark/build/segment-plan/refs/ark-yard.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/ark-yard.jpg",
+          "payloadBytes": 65767,
+          "order": 3
+        }
+      ],
+      "startFramePrompt": "A medium-wide shot at the great timber door of the finished ark where Noah, weathered and resolute in a rain-spattered linen tunic, leans his shoulder into the massive plank door, and Shem, the lean dark-bearded eldest son, braces a beam against it, both straining. Match their faces to the referenced character portraits and the set to the referenced yard image. The sky behind them has gone bruised and green-grey, the last warm light rakes the wet wood from the left, rain beginning to streak the dust and cool storm shadow swallowing the yard. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, tactile stylized materials, palette of wet timber, slate and storm gold.",
+      "videoPrompt": "Noah leans his whole shoulder into the great hull door and pushes it shut while the camera pushes in slowly on the closing seam, with groaning timber, rising wind and no music.",
+      "ambientAudio": "Groaning timber, rising wind, first heavy raindrops \u00b7 no music",
+      "prompt": "A medium-wide shot at the great timber door of the finished ark where Noah, weathered and resolute in a rain-spattered linen tunic, leans his shoulder into the massive plank door, and Shem, the lean dark-bearded eldest son, braces a beam against it, both straining. Match their faces to the referenced character portraits and the set to the referenced yard image. The sky behind them has gone bruised and green-grey, the last warm light rakes the wet wood from the left, rain beginning to streak the dust and cool storm shadow swallowing the yard. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, tactile stylized materials, palette of wet timber, slate and storm gold.\n\nReference images in order:\n1. noah-patriarch (character) \u2014 Noah, the weathered patriarch (age 600) \u2014 thick silver beard, deep-set steady eyes, warm lined face, rough linen tunic under a worn leather work apron.\n2. shem-eldest-son (character) \u2014 Shem, the eldest son \u2014 lean and methodical, close dark beard, level gaze, linen wrap and leather bracers stained with pitch.\n3. ark-yard (place) \u2014 The Ark Yard \u2014 the colossal gopher-wood hull rising out of the valley floor, timber stacks, ladders, rope and pitch barrels, empty (empty environment).\n\nUse each reference exactly as supplied, with no crop, stretch or duplication; keep every referenced face, costume and location identical and light the whole frame as one continuous scene.\n\nArt style: high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render. No text, no captions, no watermark, no logo, no border.",
+      "promptHash": "f334e767a860d7d3"
+    },
+    {
+      "index": 10,
+      "id": "s10",
+      "segmentSlug": "the-deluge",
+      "imageSlug": "noah-ark-s10-the-deluge-start",
+      "title": "The Deluge",
+      "act": "Act II \u00b7 Scene 3",
+      "beat": "The fountains of the great deep break open over a drowned world.",
+      "timecode": "00:11.2 \u2013 00:12.5",
+      "startSeconds": 11.25,
+      "endSeconds": 12.5,
+      "durationSeconds": 1.25,
+      "file": "img/noah-ark-s10-the-deluge-start.png",
+      "relPath": "././video/noah-ark/build/segment-image/img/noah-ark-s10-the-deluge-start.png",
+      "init": "video/noah-ark/build/_temp/segment-image-refs/deluge-plain.jpg",
+      "initSlug": "deluge-plain",
+      "references": [],
+      "referenceSlugs": [
+        "deluge-plain"
+      ],
+      "referenceRoster": [
+        {
+          "slug": "deluge-plain",
+          "kind": "place",
+          "depicts": "The Drowned Plain \u2014 torrential rain over endless grey floodwater, drowned rooftops and palms, a deep fountain geyser, empty (empty environment).",
+          "source": "./video/noah-ark/build/segment-plan/refs/deluge-plain.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/deluge-plain.jpg",
+          "payloadBytes": 52525,
+          "order": 1
+        }
+      ],
+      "startFramePrompt": "A vast wide shot of a drowned world under a black-green storm sky, endless grey floodwater covering the valley, mudbrick rooftops, a collapsed gate tower and drowned palm crowns jutting from the surface, whitecaps racing across it while a geyser of deep water bursts upward in the middle distance. Match the atmosphere and palette of the referenced environment image. Flat storm light falls from the bruised sky, cold silver reflections run across the water and a single break of pale gold glows on the far horizon through veils of rain. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, tactile stylized water, simplified sculpted forms, palette of slate, sea green and storm gold.",
+      "videoPrompt": "Rain hammers the flooded plain and a geyser of deep water bursts through the surface while the camera cranes slowly upward over the flood, with roaring rain, churning water and no music.",
+      "ambientAudio": "Roaring rain, churning water, deep rumble \u00b7 no music",
+      "prompt": "A vast wide shot of a drowned world under a black-green storm sky, endless grey floodwater covering the valley, mudbrick rooftops, a collapsed gate tower and drowned palm crowns jutting from the surface, whitecaps racing across it while a geyser of deep water bursts upward in the middle distance. Match the atmosphere and palette of the referenced environment image. Flat storm light falls from the bruised sky, cold silver reflections run across the water and a single break of pale gold glows on the far horizon through veils of rain. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, tactile stylized water, simplified sculpted forms, palette of slate, sea green and storm gold.\n\nReference images in order:\n1. deluge-plain (place) \u2014 The Drowned Plain \u2014 torrential rain over endless grey floodwater, drowned rooftops and palms, a deep fountain geyser, empty (empty environment).\n\nUse each reference exactly as supplied, with no crop, stretch or duplication; keep every referenced face, costume and location identical and light the whole frame as one continuous scene.\n\nArt style: high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render. No text, no captions, no watermark, no logo, no border.",
+      "promptHash": "52d39d1c45a8930a"
+    },
+    {
+      "index": 11,
+      "id": "s11",
+      "segmentSlug": "ham-on-the-flooded-deck",
+      "imageSlug": "noah-ark-s11-ham-on-the-flooded-deck-start",
+      "title": "A World Sliding Past",
+      "act": "Act II \u00b7 Scene 3",
+      "beat": "Ham grips the rail and watches everything he loved drown.",
+      "timecode": "00:12.5 \u2013 00:13.8",
+      "startSeconds": 12.5,
+      "endSeconds": 13.75,
+      "durationSeconds": 1.25,
+      "file": "img/noah-ark-s11-ham-on-the-flooded-deck-start.png",
+      "relPath": "././video/noah-ark/build/segment-image/img/noah-ark-s11-ham-on-the-flooded-deck-start.png",
+      "init": "video/noah-ark/build/_temp/segment-image-refs/ham-middle-son.jpg",
+      "initSlug": "ham-middle-son",
+      "references": [
+        "video/noah-ark/build/_temp/segment-image-refs/deluge-plain.jpg"
+      ],
+      "referenceSlugs": [
+        "ham-middle-son",
+        "deluge-plain"
+      ],
+      "referenceRoster": [
+        {
+          "slug": "ham-middle-son",
+          "kind": "character",
+          "depicts": "Ham, the restless middle son \u2014 broad-shouldered, close-cropped dark hair, sharp jaw, sleeveless work tunic, watchful sceptical eyes.",
+          "source": "./video/noah-ark/build/segment-plan/refs/ham-middle-son.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/ham-middle-son.jpg",
+          "payloadBytes": 48242,
+          "order": 1
+        },
+        {
+          "slug": "deluge-plain",
+          "kind": "place",
+          "depicts": "The Drowned Plain \u2014 torrential rain over endless grey floodwater, drowned rooftops and palms, a deep fountain geyser, empty (empty environment).",
+          "source": "./video/noah-ark/build/segment-plan/refs/deluge-plain.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/deluge-plain.jpg",
+          "payloadBytes": 52525,
+          "order": 2
+        }
+      ],
+      "startFramePrompt": "A medium shot at the wet rail of the great wooden ark riding the flood, where Ham, the restless middle son with close-cropped dark hair and a soaked sleeveless tunic, grips the rail with both hands and stares down at the sunken rooftops sliding past. Match his face to the referenced character portrait and the flood around him to the referenced environment image. Cold grey storm light washes his face, rain streams off his hair, warm lamp glow from the hold behind him and heavy spray fills the air. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, tactile stylized materials, palette of slate, sea green and wet timber.",
+      "videoPrompt": "Ham grips the wet rail of the ark and watches the drowned city slide past while the camera drifts slowly to his side, with heavy rain, creaking timber and no music.",
+      "ambientAudio": "Heavy rain, creaking timber, water slapping the hull \u00b7 no music",
+      "prompt": "A medium shot at the wet rail of the great wooden ark riding the flood, where Ham, the restless middle son with close-cropped dark hair and a soaked sleeveless tunic, grips the rail with both hands and stares down at the sunken rooftops sliding past. Match his face to the referenced character portrait and the flood around him to the referenced environment image. Cold grey storm light washes his face, rain streams off his hair, warm lamp glow from the hold behind him and heavy spray fills the air. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, tactile stylized materials, palette of slate, sea green and wet timber.\n\nReference images in order:\n1. ham-middle-son (character) \u2014 Ham, the restless middle son \u2014 broad-shouldered, close-cropped dark hair, sharp jaw, sleeveless work tunic, watchful sceptical eyes.\n2. deluge-plain (place) \u2014 The Drowned Plain \u2014 torrential rain over endless grey floodwater, drowned rooftops and palms, a deep fountain geyser, empty (empty environment).\n\nUse each reference exactly as supplied, with no crop, stretch or duplication; keep every referenced face, costume and location identical and light the whole frame as one continuous scene.\n\nArt style: high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render. No text, no captions, no watermark, no logo, no border.",
+      "promptHash": "a3336b86cd6be193"
+    },
+    {
+      "index": 12,
+      "id": "s12",
+      "segmentSlug": "the-dove-released",
+      "imageSlug": "noah-ark-s12-the-dove-released-start",
+      "title": "The Dove Is Sent",
+      "act": "Act III \u00b7 Scene 5",
+      "beat": "The Precious Sweet Holy Spirit rises from the ark over the flood.",
+      "timecode": "00:13.8 \u2013 00:15.0",
+      "startSeconds": 13.75,
+      "endSeconds": 15.0,
+      "durationSeconds": 1.25,
+      "file": "img/noah-ark-s12-the-dove-released-start.png",
+      "relPath": "././video/noah-ark/build/segment-image/img/noah-ark-s12-the-dove-released-start.png",
+      "init": "video/noah-ark/build/_temp/segment-image-refs/holy-spirit-dove.jpg",
+      "initSlug": "holy-spirit-dove",
+      "references": [
+        "video/noah-ark/build/_temp/segment-image-refs/deluge-plain.jpg"
+      ],
+      "referenceSlugs": [
+        "holy-spirit-dove",
+        "deluge-plain"
+      ],
+      "referenceRoster": [
+        {
+          "slug": "holy-spirit-dove",
+          "kind": "hero",
+          "depicts": "The Precious Sweet Holy Spirit as a luminous white dove \u2014 plump rounded breast, sculpted feather clumps, large glossy dark eyes, a soft holy halo of light around the body (hero unit, generated at 512 x 512, 14 steps).",
+          "source": "./video/noah-ark/build/segment-plan/refs/holy-spirit-dove.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/holy-spirit-dove.jpg",
+          "payloadBytes": 25994,
+          "order": 1
+        },
+        {
+          "slug": "deluge-plain",
+          "kind": "place",
+          "depicts": "The Drowned Plain \u2014 torrential rain over endless grey floodwater, drowned rooftops and palms, a deep fountain geyser, empty (empty environment).",
+          "source": "./video/noah-ark/build/segment-plan/refs/deluge-plain.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/deluge-plain.jpg",
+          "payloadBytes": 52525,
+          "order": 2
+        }
+      ],
+      "startFramePrompt": "A medium shot above the flooded world where a luminous white dove, plump and rounded with simplified sculpted feather clumps and large glossy dark eyes, bursts from the ark's open window and beats upward, a soft halo of light wrapping its wing tips. Match the bird to the referenced dove image and the flood below to the referenced environment image. Cold storm light from behind rims every feather in amber while cool blue fills the shadows, rain veils and mist drifting through the frame. Shot on a 35mm cinematic lens with shallow depth of field and a clean silhouette read, high-end 3D animated feature film still, stylized 3D CG render, simplified sculpted forms, palette of slate, sea green and holy gold.",
+      "videoPrompt": "The white dove bursts from the ark's window and beats upward over the endless flood while the camera rises slowly with it, with wingbeats, rushing wind and no music.",
+      "ambientAudio": "Wingbeats, rushing wind, rain fading behind \u00b7 no music",
+      "prompt": "A medium shot above the flooded world where a luminous white dove, plump and rounded with simplified sculpted feather clumps and large glossy dark eyes, bursts from the ark's open window and beats upward, a soft halo of light wrapping its wing tips. Match the bird to the referenced dove image and the flood below to the referenced environment image. Cold storm light from behind rims every feather in amber while cool blue fills the shadows, rain veils and mist drifting through the frame. Shot on a 35mm cinematic lens with shallow depth of field and a clean silhouette read, high-end 3D animated feature film still, stylized 3D CG render, simplified sculpted forms, palette of slate, sea green and holy gold.\n\nReference images in order:\n1. holy-spirit-dove (hero) \u2014 The Precious Sweet Holy Spirit as a luminous white dove \u2014 plump rounded breast, sculpted feather clumps, large glossy dark eyes, a soft holy halo of light around the body (hero unit, generated at 512 x 512, 14 steps).\n2. deluge-plain (place) \u2014 The Drowned Plain \u2014 torrential rain over endless grey floodwater, drowned rooftops and palms, a deep fountain geyser, empty (empty environment).\n\nUse each reference exactly as supplied, with no crop, stretch or duplication; keep every referenced face, costume and location identical and light the whole frame as one continuous scene.\n\nArt style: high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render. No text, no captions, no watermark, no logo, no border.",
+      "promptHash": "591dc8f0e3a72d3d"
+    },
+    {
+      "index": 13,
+      "id": "s13",
+      "segmentSlug": "dove-and-olive-leaf",
+      "imageSlug": "noah-ark-s13-dove-and-olive-leaf-start",
+      "title": "The Olive Leaf",
+      "act": "Act III \u00b7 Scene 5",
+      "beat": "A green sprig in the beak: the waters have gone.",
+      "timecode": "00:15.0 \u2013 00:16.2",
+      "startSeconds": 15.0,
+      "endSeconds": 16.25,
+      "durationSeconds": 1.25,
+      "file": "img/noah-ark-s13-dove-and-olive-leaf-start.png",
+      "relPath": "././video/noah-ark/build/segment-image/img/noah-ark-s13-dove-and-olive-leaf-start.png",
+      "init": "video/noah-ark/build/_temp/segment-image-refs/holy-spirit-dove.jpg",
+      "initSlug": "holy-spirit-dove",
+      "references": [
+        "video/noah-ark/build/_temp/segment-image-refs/olive-terrace.jpg"
+      ],
+      "referenceSlugs": [
+        "holy-spirit-dove",
+        "olive-terrace"
+      ],
+      "referenceRoster": [
+        {
+          "slug": "holy-spirit-dove",
+          "kind": "hero",
+          "depicts": "The Precious Sweet Holy Spirit as a luminous white dove \u2014 plump rounded breast, sculpted feather clumps, large glossy dark eyes, a soft holy halo of light around the body (hero unit, generated at 512 x 512, 14 steps).",
+          "source": "./video/noah-ark/build/segment-plan/refs/holy-spirit-dove.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/holy-spirit-dove.jpg",
+          "payloadBytes": 25994,
+          "order": 1
+        },
+        {
+          "slug": "olive-terrace",
+          "kind": "place",
+          "depicts": "The Olive Terrace \u2014 a gnarled rain-washed olive tree on a stone-walled terrace above receding floodwater, wet flagstones, empty (empty environment).",
+          "source": "./video/noah-ark/build/segment-plan/refs/olive-terrace.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/olive-terrace.jpg",
+          "payloadBytes": 73821,
+          "order": 2
+        }
+      ],
+      "startFramePrompt": "A medium close shot on a rain-washed stone terrace where the luminous white dove, rounded and soft-feathered with large glossy eyes, alights on the branch of a gnarled olive tree with a fresh green sprig held in its beak, silver-green leaves glittering with rain around it. Match the bird to the referenced dove image and the terrace to the referenced environment image. Clean post-storm sunlight pours through the branches in golden shafts, warm bounce light glints off the wet flagstones and cool silver-green shadow holds the canopy. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, tactile stylized leaves and stone, palette of olive silver, wet grey and morning gold.",
+      "videoPrompt": "The dove settles on the olive branch and folds a fresh green sprig in its beak while the camera pushes in slowly through the wet leaves, with dripping leaves, soft wingbeats and no music.",
+      "ambientAudio": "Dripping leaves, soft wingbeats, morning birdsong \u00b7 no music",
+      "prompt": "A medium close shot on a rain-washed stone terrace where the luminous white dove, rounded and soft-feathered with large glossy eyes, alights on the branch of a gnarled olive tree with a fresh green sprig held in its beak, silver-green leaves glittering with rain around it. Match the bird to the referenced dove image and the terrace to the referenced environment image. Clean post-storm sunlight pours through the branches in golden shafts, warm bounce light glints off the wet flagstones and cool silver-green shadow holds the canopy. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, tactile stylized leaves and stone, palette of olive silver, wet grey and morning gold.\n\nReference images in order:\n1. holy-spirit-dove (hero) \u2014 The Precious Sweet Holy Spirit as a luminous white dove \u2014 plump rounded breast, sculpted feather clumps, large glossy dark eyes, a soft holy halo of light around the body (hero unit, generated at 512 x 512, 14 steps).\n2. olive-terrace (place) \u2014 The Olive Terrace \u2014 a gnarled rain-washed olive tree on a stone-walled terrace above receding floodwater, wet flagstones, empty (empty environment).\n\nUse each reference exactly as supplied, with no crop, stretch or duplication; keep every referenced face, costume and location identical and light the whole frame as one continuous scene.\n\nArt style: high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render. No text, no captions, no watermark, no logo, no border.",
+      "promptHash": "affabf62c04ce1b5"
+    },
+    {
+      "index": 14,
+      "id": "s14",
+      "segmentSlug": "covenant-rainbow-altar",
+      "imageSlug": "noah-ark-s14-covenant-rainbow-altar-start",
+      "title": "The Covenant of the Rain",
+      "act": "Act III \u00b7 Scene 6",
+      "beat": "The bow in the cloud: a promise over the new world.",
+      "timecode": "00:16.2 \u2013 00:17.5",
+      "startSeconds": 16.25,
+      "endSeconds": 17.5,
+      "durationSeconds": 1.25,
+      "file": "img/noah-ark-s14-covenant-rainbow-altar-start.png",
+      "relPath": "././video/noah-ark/build/segment-image/img/noah-ark-s14-covenant-rainbow-altar-start.png",
+      "init": "video/noah-ark/build/_temp/segment-image-refs/noah-patriarch.jpg",
+      "initSlug": "noah-patriarch",
+      "references": [
+        "video/noah-ark/build/_temp/segment-image-refs/naamah-matriarch.jpg",
+        "video/noah-ark/build/_temp/segment-image-refs/shem-eldest-son.jpg",
+        "video/noah-ark/build/_temp/segment-image-refs/ham-middle-son.jpg",
+        "video/noah-ark/build/_temp/segment-image-refs/japheth-youngest-son.jpg",
+        "video/noah-ark/build/_temp/segment-image-refs/covenant-altar.jpg"
+      ],
+      "referenceSlugs": [
+        "noah-patriarch",
+        "naamah-matriarch",
+        "shem-eldest-son",
+        "ham-middle-son",
+        "japheth-youngest-son",
+        "covenant-altar"
+      ],
+      "referenceRoster": [
+        {
+          "slug": "noah-patriarch",
+          "kind": "character",
+          "depicts": "Noah, the weathered patriarch (age 600) \u2014 thick silver beard, deep-set steady eyes, warm lined face, rough linen tunic under a worn leather work apron.",
+          "source": "./video/noah-ark/build/segment-plan/refs/noah-patriarch.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/noah-patriarch.jpg",
+          "payloadBytes": 57246,
+          "order": 1
+        },
+        {
+          "slug": "naamah-matriarch",
+          "kind": "character",
+          "depicts": "Naamah, the matriarch \u2014 silver-threaded hair bound back, strong weathered hands, calm knowing eyes, layered linen shawl over a plain dress.",
+          "source": "./video/noah-ark/build/segment-plan/refs/naamah-matriarch.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/naamah-matriarch.jpg",
+          "payloadBytes": 54205,
+          "order": 2
+        },
+        {
+          "slug": "shem-eldest-son",
+          "kind": "character",
+          "depicts": "Shem, the eldest son \u2014 lean and methodical, close dark beard, level gaze, linen wrap and leather bracers stained with pitch.",
+          "source": "./video/noah-ark/build/segment-plan/refs/shem-eldest-son.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/shem-eldest-son.jpg",
+          "payloadBytes": 52155,
+          "order": 3
+        },
+        {
+          "slug": "ham-middle-son",
+          "kind": "character",
+          "depicts": "Ham, the restless middle son \u2014 broad-shouldered, close-cropped dark hair, sharp jaw, sleeveless work tunic, watchful sceptical eyes.",
+          "source": "./video/noah-ark/build/segment-plan/refs/ham-middle-son.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/ham-middle-son.jpg",
+          "payloadBytes": 48242,
+          "order": 4
+        },
+        {
+          "slug": "japheth-youngest-son",
+          "kind": "character",
+          "depicts": "Japheth, the gentle youngest son \u2014 lighter tousled hair, soft open expression, sleeveless tunic, straw dust on his forearms.",
+          "source": "./video/noah-ark/build/segment-plan/refs/japheth-youngest-son.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/japheth-youngest-son.jpg",
+          "payloadBytes": 50676,
+          "order": 5
+        },
+        {
+          "slug": "covenant-altar",
+          "kind": "place",
+          "depicts": "The Covenant Altar \u2014 a rough stacked-stone altar on newly dried ground beneath a luminous double rainbow, empty (empty environment).",
+          "source": "./video/noah-ark/build/segment-plan/refs/covenant-altar.png",
+          "payload": "video/noah-ark/build/_temp/segment-image-refs/covenant-altar.jpg",
+          "payloadBytes": 56981,
+          "order": 6
+        }
+      ],
+      "startFramePrompt": "A wide shot on newly dried ground at the foot of a mountain where Noah, the weathered silver-bearded patriarch, raises his open hands before a rough stacked-stone altar while Naamah, his silver-haired wife, and their three sons \u2014 lean dark-bearded Shem, close-cropped Ham and gentle fair Japheth \u2014 stand in a quiet line behind him in rain-damp linen. Match every face to the referenced character portraits and the setting to the referenced altar image. Low golden evening sun breaks from the left, a luminous double rainbow arcs across the deep blue sky, warm amber light catches the altar stones while cool violet cloud shadow lies across the mudflats. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, tactile stylized stone, simplified sculpted forms, vibrant harmonious palette.",
+      "videoPrompt": "Noah raises his open hands before the stone altar as the rainbow brightens over the drying land while the camera cranes slowly up past him, with a low wind, a crackling fire and no music.",
+      "ambientAudio": "Low wind, crackling fire, distant water lapping \u00b7 no music",
+      "prompt": "A wide shot on newly dried ground at the foot of a mountain where Noah, the weathered silver-bearded patriarch, raises his open hands before a rough stacked-stone altar while Naamah, his silver-haired wife, and their three sons \u2014 lean dark-bearded Shem, close-cropped Ham and gentle fair Japheth \u2014 stand in a quiet line behind him in rain-damp linen. Match every face to the referenced character portraits and the setting to the referenced altar image. Low golden evening sun breaks from the left, a luminous double rainbow arcs across the deep blue sky, warm amber light catches the altar stones while cool violet cloud shadow lies across the mudflats. Shot on a 35mm cinematic lens with shallow depth of field, high-end 3D animated feature film still, stylized 3D CG render, tactile stylized stone, simplified sculpted forms, vibrant harmonious palette.\n\nReference images in order:\n1. noah-patriarch (character) \u2014 Noah, the weathered patriarch (age 600) \u2014 thick silver beard, deep-set steady eyes, warm lined face, rough linen tunic under a worn leather work apron.\n2. naamah-matriarch (character) \u2014 Naamah, the matriarch \u2014 silver-threaded hair bound back, strong weathered hands, calm knowing eyes, layered linen shawl over a plain dress.\n3. shem-eldest-son (character) \u2014 Shem, the eldest son \u2014 lean and methodical, close dark beard, level gaze, linen wrap and leather bracers stained with pitch.\n4. ham-middle-son (character) \u2014 Ham, the restless middle son \u2014 broad-shouldered, close-cropped dark hair, sharp jaw, sleeveless work tunic, watchful sceptical eyes.\n5. japheth-youngest-son (character) \u2014 Japheth, the gentle youngest son \u2014 lighter tousled hair, soft open expression, sleeveless tunic, straw dust on his forearms.\n6. covenant-altar (place) \u2014 The Covenant Altar \u2014 a rough stacked-stone altar on newly dried ground beneath a luminous double rainbow, empty (empty environment).\n\nUse each reference exactly as supplied, with no crop, stretch or duplication; keep every referenced face, costume and location identical and light the whole frame as one continuous scene.\n\nArt style: high-end 3D animated feature film still, stylized 3D CG render. Characters feature caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render. No text, no captions, no watermark, no logo, no border.",
+      "promptHash": "ca404df8b41099a8"
+    }
+  ]
+}

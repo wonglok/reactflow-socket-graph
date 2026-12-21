@@ -1,0 +1,38 @@
+{
+  "stage": "segment_videos",
+  "assetSlug": "noah-ark-segment-videos-v1",
+  "videoSlug": "noah-ark",
+  "videos": {
+    "noah-ark-s01-arid-valley-drought-v1": {
+      "status": "failed",
+      "error": "Command failed: /Users/lokwong/.nvm/versions/node/v26.13.1/bin/node skills/video-h3-max-r2va/code.ts --ref /Volumes/lok-data/clients/loklok/reactflow-socket-graph/data/make-video/workspace/video/noah-ark/build/segment-image/img/noah-ark-s01 | stderr: iniMax-H3-GGUF (1344x768, 1536x672, 1024x768, 1024x1024, 768x1024, 768x1344, 960x544, 544x960, 864x480, 480x864); the clip may drift or be resized.\nV",
+      "server": "lok-macbookpro-m4.tail54627f.ts.net",
+      "updatedAt": "2026-12-20T16:55:44.541Z"
+    },
+    "noah-ark-s02-noah-high-scaffolding-peg-v1": {
+      "status": "failed",
+      "error": "Command failed: /Users/lokwong/.nvm/versions/node/v26.13.1/bin/node skills/video-h3-max-r2va/code.ts --ref /Volumes/lok-data/clients/loklok/reactflow-socket-graph/data/make-video/workspace/video/noah-ark/build/segment-image/img/noah-ark-s02 | stderr: 2, 1024x768, 1024x1024, 768x1024, 768x1344, 960x544, 544x960, 864x480, 480x864); the clip may drift or be resized.\nVideo job video_4ea0b4c76cdf4e1d80",
+      "server": "lok-macbookpro-m4.tail54627f.ts.net",
+      "updatedAt": "2026-12-20T16:36:04.406Z"
+    }
+  },
+  "generation": {
+    "skill": "./skills/video-h3-max-r2va/video-skill.md",
+    "model": "unsloth/MiniMax-H3-GGUF",
+    "variant": "minimax_h3_ref2va_pruned-Q3_K",
+    "task": "ref2va",
+    "width": 512,
+    "height": 960,
+    "steps": 14,
+    "frames": 124,
+    "fps": 24
+  },
+  "primaryServer": "lok-macbookpro-m4.tail54627f.ts.net",
+  "fallbackServer": "m1max64g-lok.tail54627f.ts.net",
+  "total": 14,
+  "done": 0,
+  "failures": 2,
+  "percent": 0,
+  "status": "running",
+  "updatedAt": "2026-12-20T16:55:44.541Z"
+}

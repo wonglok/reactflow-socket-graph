@@ -1,0 +1,31 @@
+{
+  "stage": "nav-menu",
+  "status": "done",
+  "slug": "noah-ark-nav-menu-v1",
+  "videoSlug": "noah-ark",
+  "component": "./video/noah-ark/build/nav-menu/nav-menu.html",
+  "stylesheet": "./video/noah-ark/build/nav-menu/nav-menu.css",
+  "manifest": "./video/noah-ark/build/nav-menu/nav-menu.json",
+  "overview": "./video/noah-ark/build/nav-menu/index.html",
+  "buildRootOverview": "./video/noah-ark/build/index.html",
+  "embedBaseByDepth": {
+    "buildRoot": "",
+    "section": "../",
+    "nested": "../../",
+    "finalOutput": "../build/"
+  },
+  "currentPageAttribute": "aria-current=\"page\"",
+  "sections": 8,
+  "verified": {
+    "linksResolve": "9/9 pages, 8 sections + brand",
+    "ariaCurrentPerPage": 1,
+    "horizontalOverflowAt320px": false,
+    "checkedViewports": [
+      "320",
+      "768",
+      "1024",
+      "1440"
+    ],
+    "componentScriptParses": true
+  }
+}

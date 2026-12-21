@@ -82,13 +82,6 @@ export default function IntroPage() {
                 <FolderOpen className="h-4 w-4" />
                 Open your projects
               </Link>
-              <Link
-                to="/editor/lead-scoring-flow"
-                className="flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
-              >
-                See a live example
-                <ArrowRight className="h-4 w-4" />
-              </Link>
             </div>
 
             <p className="mt-4 text-[11px] text-slate-400">

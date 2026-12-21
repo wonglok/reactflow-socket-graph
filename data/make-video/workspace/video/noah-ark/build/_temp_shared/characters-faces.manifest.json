@@ -1,0 +1,100 @@
+{
+  "stage": "characters_faces",
+  "videoSlug": "noah-ark",
+  "assetSlug": "noah-ark-characters-faces-v1",
+  "sourceIdea": "./video/noah-ark/source/idea.md",
+  "sourceScript": "./video/noah-ark/source/script.md",
+  "promptGuide": "./skills/prompt-guides/face/high-trust.md",
+  "imageSkill": "./skills/image-flux-ai/image-skill.md",
+  "server": {
+    "primary": { "host": "lok-macbookpro-m4.tail54627f.ts.net", "port": 8888, "apiKeyEnv": "REMOTE_UNSLOTH_API_KEY" },
+    "fallback": { "host": "m1max64g-lok.tail54627f.ts.net", "port": 8888, "apiKeyEnv": "UNSLOTH_API_KEY" }
+  },
+  "generation": { "width": 512, "height": 512, "steps": 16, "model": "unsloth/flux-3-image-klein-GGUF" },
+  "buildDir": "./video/noah-ark/build/characters/faces",
+  "imageDir": "./video/noah-ark/build/characters/faces/img",
+  "indexFile": "./video/noah-ark/build/characters/faces/index.html",
+  "artStyle": "high-end 3D animated feature film still, stylized 3D CG render. The character has caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render.",
+  "characters": [
+    {
+      "slug": "noah-patriarch",
+      "name": "Noah",
+      "role": "Patriarch · ark builder",
+      "age": "600",
+      "file": "img/01-noah-patriarch.png",
+      "prompt": "Eye-level medium close-up portrait of an ancient Near Eastern patriarch around sixty years of age, sun-darkened olive skin, deep wind-carved creases across his brow and cheeks, a broad weathered face, a thick silver-grey beard streaked with iron, heavy brows and calm, unwavering dark eyes, wearing a coarse undyed linen tunic beneath a patched leather work apron. He holds a genuine, relaxed Duchenne smile that crinkles the corners of his eyes, looking directly into the camera with steady, trustworthy eye contact. His shoulders are relaxed and angled slightly, calloused hands resting on a wooden mallet. He stands on the dusty scaffold yard of a half-built gopher-wood ark at golden hour, timber ribs softly blurred into creamy bokeh behind him. Illuminated by soft diffused late-afternoon sunlight from the side, warm bounce light off pale dust, bright catchlights in his eyes. Captured on an 85mm portrait lens at f/2.0, natural skin texture, fine fabric weave, authentic film-like colour grading. high-end 3D animated feature film still, stylized 3D CG render. The character has caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render."
+    },
+    {
+      "slug": "naamah-matriarch",
+      "name": "Naamah",
+      "role": "Matriarch · Noah's wife",
+      "age": "500s",
+      "file": "img/02-naamah-matriarch.png",
+      "prompt": "Eye-level medium close-up portrait of an ancient Near Eastern matriarch in her mid fifties, warm olive skin, strong cheekbones, a few silver strands in her dark braided hair wrapped in a woven linen headband, and a small clay-bead earring. She carries pragmatic, self-assured warmth: a genuine relaxed Duchenne smile that crinkles the corners of her eyes, looking directly into the camera with protective, attentive eye contact. Her shoulders are relaxed and angled slightly, one hand resting on a folded wool shawl, wearing a layered oatmeal and indigo linen dress with a simple woven belt. She stands in the doorway of the family work yard at golden hour, stacked clay jars and drying herbs softly blurred into creamy bokeh behind her. Illuminated by soft diffused window light from the side, gentle facial depth, bright catchlights in her eyes. Captured on an 85mm portrait lens at f/2.0, natural skin texture, fine fabric weave, authentic film-like colour grading. high-end 3D animated feature film still, stylized 3D CG render. The character has caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render."
+    },
+    {
+      "slug": "shem-eldest-son",
+      "name": "Shem",
+      "role": "Eldest son · master builder",
+      "age": "90s",
+      "file": "img/03-shem-eldest-son.png",
+      "prompt": "Eye-level medium close-up portrait of a lean ancient Near Eastern man in his early thirties, warm tan skin lightly dusted with sawdust, close-cropped dark curly hair, a neat short beard, and measuring-cord calluses on his fingers. He has a methodical, quiet calm: a subtle relaxed Duchenne smile that softens the corners of his eyes, looking directly into the camera with focused, dependable eye contact. His torso is angled fifteen degrees with relaxed shoulders, holding a wooden carpenter's square against his chest, wearing a rolled-sleeve undyed linen tunic and a worn leather tool belt. He stands inside the ribbed timber hull of a half-built ark, soft shafts of dusty daylight and blurred scaffolding behind him. Illuminated by soft diffused light falling through the hull ribs, warm bounce off the wood, bright catchlights in his eyes. Captured on an 85mm portrait lens at f/2.0, natural skin texture, fine fabric weave, authentic film-like colour grading. high-end 3D animated feature film still, stylized 3D CG render. The character has caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render."
+    },
+    {
+      "slug": "ham-middle-son",
+      "name": "Ham",
+      "role": "Middle son · the skeptic",
+      "age": "90s",
+      "file": "img/04-ham-middle-son.png",
+      "prompt": "Eye-level medium close-up portrait of a restless ancient Near Eastern man in his early thirties, sun-bronzed skin, thick tousled dark hair pushed back, a short stubble beard, and a faint scar on his cheekbone. He has a wry, skeptical half-smile with one eyebrow slightly raised, warm amusement in the eyes, looking directly into the camera with challenging yet friendly eye contact. His torso is angled twenty degrees, arms loosely crossed over a hand saw, wearing a sleeveless raw-linen work tunic with a leather shoulder strap. He sits in the slatted shade of a construction awning, the hazy distant city wall and dry valley softly blurred into creamy bokeh behind him. Illuminated by soft diffused bounced sunlight under the awning, warm rim light on his shoulders, bright catchlights in his eyes. Captured on an 85mm portrait lens at f/2.0, natural skin texture, fine fabric weave, authentic film-like colour grading. high-end 3D animated feature film still, stylized 3D CG render. The character has caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render."
+    },
+    {
+      "slug": "japheth-youngest-son",
+      "name": "Japheth",
+      "role": "Youngest son · gentle with animals",
+      "age": "90s",
+      "file": "img/05-japheth-youngest-son.png",
+      "prompt": "Eye-level medium close-up portrait of a gentle ancient Near Eastern man in his late twenties, fair warm-olive skin, soft wavy dark hair, a light sparse beard, and kind rounded features. He has an open, idealistic Duchenne smile that crinkles the corners of his eyes, looking directly into the camera with tender, welcoming eye contact. His shoulders are relaxed and angled slightly forward, one hand cupping a small fledgling dove against his chest, wearing a soft sage-green linen tunic with rolled sleeves. He stands at the edge of the ark yard with straw, a wooden feed trough, and gentle livestock softly blurred into creamy bokeh behind him. Illuminated by soft diffused morning light from the side, warm bounce off the straw, bright catchlights in his eyes. Captured on an 85mm portrait lens at f/2.0, natural skin texture, fine fabric weave, authentic film-like colour grading. high-end 3D animated feature film still, stylized 3D CG render. The character has caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render."
+    },
+    {
+      "slug": "miriam-wife-shem",
+      "name": "Miriam",
+      "role": "Shem's wife · keeper of the measures",
+      "age": "90s",
+      "file": "img/06-miriam-wife-shem.png",
+      "prompt": "Eye-level medium close-up portrait of a capable ancient Near Eastern woman in her early thirties, warm olive skin, dark hair braided into a low coil with a few soft strands framing her face, and a thin copper armlet. She has a bright, competent Duchenne smile that crinkles the corners of her eyes, looking directly into the camera with confident, collaborative eye contact. Her shoulders are relaxed and angled slightly, holding a rolled linen measuring tape, wearing a practical rust-red and cream layered linen dress with a woven belt. She stands in the tidy family workshop with coiled rope and stacked timber softly blurred into creamy bokeh behind her. Illuminated by soft diffused light from an open workshop door on the side, warm bounce off the wood, bright catchlights in her eyes. Captured on an 85mm portrait lens at f/2.0, natural skin texture, fine fabric weave, authentic film-like colour grading. high-end 3D animated feature film still, stylized 3D CG render. The character has caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render."
+    },
+    {
+      "slug": "keturah-wife-ham",
+      "name": "Keturah",
+      "role": "Ham's wife · keeper of the wells",
+      "age": "90s",
+      "file": "img/07-keturah-wife-ham.png",
+      "prompt": "Eye-level medium close-up portrait of a resourceful ancient Near Eastern woman in her early thirties, deep bronze skin, tight dark curls escaping a headwrap of olive cloth, and a small clay-bead necklace. She has a wry, steady Duchenne smile with one brow lifted in humour, looking directly into the camera with grounded, warm eye contact. Her shoulders are relaxed and angled slightly, one hand resting on a water jar at her hip, wearing a sturdy indigo work dress with rolled sleeves and a leather apron tie. She stands in a dry courtyard at midday, a well rope, clay jars, and cracked earth softly blurred into creamy bokeh behind her. Illuminated by soft diffused light under a woven shade cloth, warm bounce off the clay, bright catchlights in her eyes. Captured on an 85mm portrait lens at f/2.0, natural skin texture, fine fabric weave, authentic film-like colour grading. high-end 3D animated feature film still, stylized 3D CG render. The character has caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render."
+    },
+    {
+      "slug": "zara-wife-japheth",
+      "name": "Zara",
+      "role": "Japheth's wife · keeper of the animals",
+      "age": "90s",
+      "file": "img/08-zara-wife-japheth.png",
+      "prompt": "Eye-level medium close-up portrait of a kind ancient Near Eastern woman in her late twenties, light warm-olive skin, soft dark hair loosely tied with a linen ribbon, and sun-kissed freckles across her nose. She has a gentle, idealistic Duchenne smile that crinkles the corners of her eyes, looking directly into the camera with nurturing, hopeful eye contact. Her shoulders are relaxed and angled slightly, cradling a woven basket of grain, wearing a pale oat-coloured linen dress with a soft shawl. She stands at the animal pens with straw bales and gentle sheep softly blurred into creamy bokeh behind her. Illuminated by soft diffused golden-hour light from the side, warm bounce off the straw, bright catchlights in her eyes. Captured on an 85mm portrait lens at f/2.0, natural skin texture, fine fabric weave, authentic film-like colour grading. high-end 3D animated feature film still, stylized 3D CG render. The character has caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render."
+    },
+    {
+      "slug": "bala-township-sneer",
+      "name": "Bala",
+      "role": "Townsman · the dismissive",
+      "age": "40s",
+      "file": "img/09-bala-township-sneer.png",
+      "prompt": "Eye-level medium close-up portrait of a smug ancient Near Eastern townsman in his forties, oiled skin, sharply barbered dark hair and pointed beard, gold hoop earrings, and a heavy brow. He wears a contemptuous sneer that still reads as charismatic, eyes narrowed with amused disdain yet looking directly into the camera with confident eye contact. His torso is angled twenty degrees with a proud, chin-up posture, wearing a rich dyed crimson-and-bronze patterned robe with bronze bracelets and rings. He stands before a mudbrick city wall with market awnings and blurred crowd shapes behind him. Illuminated by soft diffused daylight from the side, warm bounce off the clay wall, bright catchlights in his eyes. Captured on an 85mm portrait lens at f/2.0, natural skin texture, fine fabric weave, authentic film-like colour grading. high-end 3D animated feature film still, stylized 3D CG render. The character has caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render."
+    },
+    {
+      "slug": "eldad-township-mocker",
+      "name": "Eldad",
+      "role": "Townsman · the mocker",
+      "age": "50s",
+      "file": "img/10-eldad-township-mocker.png",
+      "prompt": "Eye-level medium close-up portrait of a loud ancient Near Eastern townsman in his fifties, ruddy sun-burnt skin, thinning grey-streaked hair, a ragged beard, and a crooked nose. He has a mocking open-mouthed laugh with deep creased crow's feet, looking directly into the camera with jeering but human eye contact. His shoulders are relaxed and angled slightly, one hand gesturing dismissively, wearing a stained mustard-yellow tunic with a coarse striped shawl and a copper amulet. He stands in a dusty market lane at the edge of a jeering crowd, blurred baskets and mudbrick stalls behind him. Illuminated by soft diffused late-afternoon light from the side, warm bounce off the dust, bright catchlights in his eyes. Captured on an 85mm portrait lens at f/2.0, natural skin texture, fine fabric weave, authentic film-like colour grading. high-end 3D animated feature film still, stylized 3D CG render. The character has caricatured, appealing proportions, soft rounded sculpted forms, large expressive eyes with glossy catch-lights, and smooth skin with subtle subsurface scattering. Tactile, stylized materials with simplified fabric folds and sculpted hair clumps. Rich cinematic lighting with soft global illumination, warm bounce light, volumetric atmospheric depth, and gentle color in the shadows. Shot on a 35mm cinematic lens with shallow depth of field, vibrant harmonious color palette, clean silhouette reads, ultra-detailed, 8k render."
+    }
+  ]
+}
