@@ -1,0 +1,117 @@
+{
+  "asset": "nav-menu-progress",
+  "slug": "noah-ark-nav-menu-v2-progress",
+  "version": "2.0.0",
+  "stage": "nav-menu",
+  "generatedAt": "2026-12-21T03:33:40.339Z",
+  "project": {
+    "title": "The Covenant of the Rain",
+    "videoSlug": "noah-ark"
+  },
+  "base": "/data/make-video/workspace/video/noah-ark",
+  "pollIntervalMs": 5000,
+  "source": "static JSON read with a plain HTTP GET — no API, no server endpoint, no build step",
+  "total": {
+    "label": "Total progress",
+    "stages": 7,
+    "done": 1,
+    "percent": 14,
+    "status": "running"
+  },
+  "active": 1,
+  "nodes": [
+    {
+      "id": "nav-menu",
+      "label": "Navigation Menu Overview",
+      "stage": 1,
+      "slug": "overview",
+      "status": "pending",
+      "done": 0,
+      "total": 0,
+      "percent": 0,
+      "page": "build/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/build/index.html",
+      "message": "Not started"
+    },
+    {
+      "id": "characters",
+      "label": "Characters",
+      "stage": 2,
+      "slug": "characters",
+      "status": "done",
+      "done": 0,
+      "total": 10,
+      "percent": 0,
+      "page": "build/characters/faces/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/build/characters/faces/index.html",
+      "message": "0/10 character faces rendered",
+      "updatedAt": "2026-12-21T03:32:04.282Z"
+    },
+    {
+      "id": "places",
+      "label": "Places",
+      "stage": 3,
+      "slug": "places",
+      "status": "running",
+      "done": 9,
+      "total": 10,
+      "percent": 90,
+      "page": "build/places/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/build/places/index.html",
+      "message": "The Ridge of Ararat ready · 9 of 10",
+      "updatedAt": "2026-12-21T03:33:40.338Z"
+    },
+    {
+      "id": "segment-plan",
+      "label": "Segment Plan",
+      "stage": 4,
+      "slug": "segment-plan",
+      "status": "pending",
+      "done": 0,
+      "total": 0,
+      "percent": 0,
+      "page": "build/segment-plan/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/build/segment-plan/index.html",
+      "message": "Not started"
+    },
+    {
+      "id": "segment-images",
+      "label": "Segment Images",
+      "stage": 5,
+      "slug": "segment-image",
+      "status": "pending",
+      "done": 0,
+      "total": 0,
+      "percent": 0,
+      "page": "build/segment-image/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/build/segment-image/index.html",
+      "message": "Not started"
+    },
+    {
+      "id": "segment-videos",
+      "label": "Segment Videos",
+      "stage": 6,
+      "slug": "segment-video",
+      "status": "pending",
+      "done": 0,
+      "total": 0,
+      "percent": 0,
+      "page": "build/segment-video/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/build/segment-video/index.html",
+      "message": "Not started"
+    },
+    {
+      "id": "final-output",
+      "label": "Final Output",
+      "stage": 7,
+      "slug": "final-output",
+      "status": "pending",
+      "done": 0,
+      "total": 0,
+      "percent": 0,
+      "page": "final-output/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/final-output/index.html",
+      "message": "Not started"
+    }
+  ]
+}

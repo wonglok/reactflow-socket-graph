@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Build Overview · The Covenant of the Rain</title>
+    <meta name="description" content="Every stage of the Noah build — pages, artifacts and live progress." />
+    <link rel="stylesheet" href="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.css" />
+    <style>
+      .page {
+        width: min(100% - (var(--nav-gutter) * 2), var(--container-max));
+        margin-inline: auto;
+        padding-block: var(--space-lg) var(--space-xl);
+      }
+      .page > section + section { margin-block-start: var(--space-lg); }
+      .back { margin-block-end: var(--space-sm); }
+      .back a {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-xs);
+        min-height: 2.75rem;
+        font-weight: 650;
+      }
+      .hero {
+        padding: clamp(1.25rem, 0.9rem + 2vw, 2.5rem);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+      }
+      .hero__eyebrow {
+        margin-block-end: var(--space-2xs);
+        font-size: var(--text-xs);
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--color-accent);
+      }
+      .hero h1 {
+        margin-block-end: var(--space-sm);
+        font-size: var(--text-fluid-display);
+        color: var(--color-text);
+      }
+      .hero__lede {
+        max-width: 64ch;
+        color: var(--color-text-muted);
+        font-size: var(--text-lg);
+      }
+      .hero__meta {
+        display: grid;
+        gap: var(--space-sm) var(--space-lg);
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+        margin-block-start: var(--space-lg);
+        padding-block-start: var(--space-md);
+        border-block-start: 1px solid var(--color-border);
+        font-size: var(--text-sm);
+      }
+      .hero__meta dt {
+        font-size: var(--text-xs);
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--color-text-muted);
+      }
+      .hero__meta dd { margin-block-start: var(--space-2xs); font-weight: 600; }
+      .panel {
+        padding: clamp(1rem, 0.8rem + 1vw, 1.75rem);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+      }
+      .panel h2 {
+        margin-block-end: var(--space-sm);
+        font-size: var(--text-xl);
+      }
+      .panel p { max-width: 70ch; color: var(--color-text-muted); }
+      .panel p + p { margin-block-start: var(--space-sm); }
+      .panel ul, .panel ol {
+        margin-block-start: var(--space-sm);
+        padding-inline-start: 1.15rem;
+        color: var(--color-text-muted);
+        max-width: 70ch;
+      }
+      .panel li + li { margin-block-start: var(--space-xs); }
+      .cards {
+        display: grid;
+        gap: var(--space-md);
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+        list-style: none;
+        padding: 0;
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+        padding: var(--space-md);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-sm);
+      }
+      .card[data-current="true"] {
+        border-color: var(--color-primary);
+        box-shadow: inset 0 0 0 1px var(--color-primary);
+      }
+      .card__step {
+        font-family: var(--nav-mono);
+        font-size: var(--text-xs);
+        font-weight: 700;
+        color: var(--color-accent);
+      }
+      .card__title { font-size: var(--text-lg); }
+      .card__desc { color: var(--color-text-muted); font-size: var(--text-sm); }
+      .card__path { color: var(--color-text-muted); font-size: var(--text-xs); }
+      .card__path code {
+        padding: 0.1rem 0.3rem;
+        background-color: var(--color-surface-2);
+        border-radius: var(--radius-sm);
+      }
+      .card__foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-xs);
+        margin-block-start: auto;
+        padding-block-start: var(--space-xs);
+      }
+      .card__link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        min-height: 2.75rem;
+        padding: 0.4rem 0.9rem;
+        background-color: var(--color-primary);
+        color: var(--color-on-primary);
+        border-radius: var(--radius-pill);
+        font-size: var(--text-sm);
+        font-weight: 650;
+        text-decoration: none;
+      }
+      .card__link:hover { background-color: var(--color-primary-hover); color: var(--color-on-primary); }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.15rem 0.55rem;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-pill);
+        background-color: var(--color-surface-2);
+        color: var(--color-text-muted);
+        font-size: var(--text-xs);
+        font-weight: 650;
+      }
+      .chip--current { border-color: var(--color-primary); background-color: var(--color-primary-soft); color: var(--color-primary); }
+      .chip--pending { border-color: var(--color-border-strong); }
+      .stage-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: var(--text-sm);
+        overflow-wrap: anywhere;
+      }
+      .stage-table caption { text-align: start; color: var(--color-text-muted); font-size: var(--text-xs); padding-block-end: var(--space-xs); }
+      .stage-table th, .stage-table td {
+        text-align: start;
+        padding: var(--space-xs) var(--space-sm);
+        border-block-end: 1px solid var(--color-border);
+        vertical-align: top;
+      }
+      .stage-table thead th {
+        font-size: var(--text-xs);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--color-text-muted);
+      }
+      .stage-table tbody tr:last-child th, .stage-table tbody tr:last-child td { border-block-end: 0; }
+      .stage-table__num { font-family: var(--nav-mono); font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
+      .code-block {
+        margin-block-start: var(--space-sm);
+        padding: var(--space-sm);
+        background-color: var(--color-surface-2);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        overflow-x: auto;
+        font-size: var(--text-xs);
+        line-height: 1.55;
+      }
+      .code-block code { white-space: pre; }
+      
+    </style>
+  </head>
+  <body>
+<!-- ============================================================================
+  nav-menu.html — portable shared navigation + live progress panel
+  Asset    : noah-ark-nav-menu-v2   (drop-in, framework-free, no build step)
+  Base URL : /data/make-video/workspace/video/noah-ark
+  Links    : /data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.json
+  Styles   : /data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.css
+  Progress : /data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu-progress.json
+
+  HOW TO EMBED (host page <head>):
+    <link rel="stylesheet"
+          href="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.css">
+  …and paste everything below inside <body>, before your <main id="main">.
+  The markup carries the absolute base in data-nav-base, so every href,
+  stylesheet reference and progress URL stays absolute — never relative, never ../.
+  Exactly one nav entry keeps aria-current="page"; the script below re-syncs it to
+  the hosting page path, so a page can also self-host the default (Overview).
+  ========================================================================== -->
+<div
+  class="site-nav-wrap"
+  data-nav-base="/data/make-video/workspace/video/noah-ark"
+  data-nav-slug="noah-ark-nav-menu-v2"
+  data-nav-version="2.0.0"
+  data-nav-manifest="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.json"
+>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="nav-shell site-header__inner">
+      <a
+        class="site-brand"
+        href="/data/make-video/workspace/video/noah-ark/build/index.html"
+        data-nav-path="build/index.html"
+        data-nav-brand="true"
+      >
+        <span class="site-brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M3.4 14.2a8.6 8.6 0 0 1 17.2 0" />
+            <path d="M7 14.2a5 5 0 0 1 10 0" />
+            <path d="M2.4 17.8c1.6 0 2.4 1.3 4 1.3s1.6-1.3 4-1.3 1.6 1.3 4 1.3 1.6-1.3 4-1.3" />
+          </svg>
+        </span>
+        <span class="site-brand__text">
+          <span class="site-brand__eyebrow">Story build</span>
+          <span class="site-brand__title">The Covenant of the Rain</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Build sections">
+        <ul class="site-nav__list">
+          <li class="site-nav__item">
+            <a
+              class="site-nav__link"
+              href="/data/make-video/workspace/video/noah-ark/build/index.html"
+              data-nav-path="build/index.html"
+              data-slug="overview"
+              data-nav-section="overview"
+              aria-current="page"
+            >
+              <span class="site-nav__step" aria-hidden="true">01</span>
+              <span class="site-nav__label">Overview</span>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a
+              class="site-nav__link"
+              href="/data/make-video/workspace/video/noah-ark/build/characters/faces/index.html"
+              data-nav-path="build/characters/faces/index.html"
+              data-slug="characters"
+              data-nav-section="characters"
+            >
+              <span class="site-nav__step" aria-hidden="true">02</span>
+              <span class="site-nav__label">Characters</span>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a
+              class="site-nav__link"
+              href="/data/make-video/workspace/video/noah-ark/build/places/index.html"
+              data-nav-path="build/places/index.html"
+              data-slug="places"
+              data-nav-section="places"
+            >
+              <span class="site-nav__step" aria-hidden="true">03</span>
+              <span class="site-nav__label">Places</span>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a
+              class="site-nav__link"
+              href="/data/make-video/workspace/video/noah-ark/build/segment-plan/index.html"
+              data-nav-path="build/segment-plan/index.html"
+              data-slug="segment-plan"
+              data-nav-section="segment-plan"
+            >
+              <span class="site-nav__step" aria-hidden="true">04</span>
+              <span class="site-nav__label">Segment Plan</span>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a
+              class="site-nav__link"
+              href="/data/make-video/workspace/video/noah-ark/build/segment-image/index.html"
+              data-nav-path="build/segment-image/index.html"
+              data-slug="segment-image"
+              data-nav-section="segment-image"
+            >
+              <span class="site-nav__step" aria-hidden="true">05</span>
+              <span class="site-nav__label">Segment Images</span>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a
+              class="site-nav__link"
+              href="/data/make-video/workspace/video/noah-ark/build/segment-video/index.html"
+              data-nav-path="build/segment-video/index.html"
+              data-slug="segment-video"
+              data-nav-section="segment-video"
+            >
+              <span class="site-nav__step" aria-hidden="true">06</span>
+              <span class="site-nav__label">Segment Videos</span>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a
+              class="site-nav__link"
+              href="/data/make-video/workspace/video/noah-ark/final-output/index.html"
+              data-nav-path="final-output/index.html"
+              data-slug="final-output"
+              data-nav-section="final-output"
+            >
+              <span class="site-nav__step" aria-hidden="true">07</span>
+              <span class="site-nav__label">Final Output</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Shared progress panel: 1 total bar (finished stages / total stages) + 1 live
+       row per currently active node. Data comes from a static JSON file fetched
+       with a plain HTTP GET and re-requested on a short polling interval. -->
+  <section
+    class="site-progress"
+    role="region"
+    aria-label="Build progress"
+    data-progress-src="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu-progress.json"
+    data-progress-poll="5000"
+    data-progress-state="pending"
+  >
+    <div class="nav-shell site-progress__inner">
+      <div class="site-progress__total">
+        <p class="site-progress__total-label">
+          <span>Total progress</span>
+          <span class="site-progress__total-value" data-progress-total-value>0 / 7 stages · 0%</span>
+        </p>
+        <div
+          class="site-progress__track"
+          data-progress-total
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-valuetext="0 of 7 stages complete · 0%"
+          aria-label="Total build progress"
+        >
+          <span class="site-progress__fill" data-progress-total-fill></span>
+        </div>
+      </div>
+
+      <div class="site-progress__active">
+        <p class="site-progress__active-label">
+          <span>Active nodes</span>
+          <span class="site-progress__count" data-progress-active-count>0</span>
+        </p>
+        <ul class="site-progress__nodes" data-progress-nodes aria-label="Currently active build nodes">
+          <li class="site-progress__node site-progress__node--empty">No nodes running yet</li>
+        </ul>
+      </div>
+
+      <p class="site-progress__status" data-progress-status role="status" aria-live="polite">
+        Waiting for the first progress update…
+      </p>
+    </div>
+  </section>
+</div>
+
+<script>
+  /* Navigation: keep every href absolute against data-nav-base and mark the
+     hosting page with aria-current="page". */
+  (function () {
+    var wraps = document.querySelectorAll(".site-nav-wrap[data-nav-base]");
+    if (!wraps.length) return;
+
+    function normalize(path) {
+      var value = String(path || "").replace(/\/index\.html?$/i, "/");
+      if (value.length > 1) value = value.replace(/\/+$/, "");
+      return value === "" ? "/" : value;
+    }
+
+    for (var w = 0; w < wraps.length; w++) {
+      (function (wrap) {
+        if (wrap.getAttribute("data-nav-ready") === "true") return;
+        wrap.setAttribute("data-nav-ready", "true");
+
+        var base = wrap.getAttribute("data-nav-base") || "";
+        if (base && base !== "/" && base.slice(-1) !== "/") base += "/";
+
+        var links = wrap.querySelectorAll("a[data-nav-path]");
+        var here = normalize(window.location.pathname);
+        var matched = null;
+
+        for (var i = 0; i < links.length; i++) {
+          var link = links[i];
+          var rel = link.getAttribute("data-nav-path");
+          var absolute = base + rel;
+          link.setAttribute("href", absolute);
+          if (link.hasAttribute("data-nav-brand")) continue;
+          try {
+            var target = normalize(new URL(absolute, window.location.href).pathname);
+            if (target === here) matched = link;
+          } catch (error) {
+            /* keep the server-rendered href */
+          }
+        }
+
+        if (!matched) return; /* no match: keep the server-rendered aria-current */
+        var marks = wrap.querySelectorAll("[aria-current='page']");
+        for (var j = 0; j < marks.length; j++) marks[j].removeAttribute("aria-current");
+        matched.setAttribute("aria-current", "page");
+      })(wraps[w]);
+    }
+  })();
+</script>
+
+<script>
+  /* Progress panel: one total pipeline bar + one live row per active node.
+     Source: static JSON read with a plain HTTP GET (cache: "no-store" plus a
+     cache-busting query parameter), re-requested on a short polling interval.
+     No API, no server endpoint, no build step. */
+  (function () {
+    var panels = document.querySelectorAll(".site-progress[data-progress-src]");
+    if (!panels.length) return;
+
+    function clampPercent(value) {
+      var n = Number(value);
+      if (!isFinite(n)) return 0;
+      return Math.max(0, Math.min(100, Math.round(n)));
+    }
+
+    function num(value) {
+      var n = Number(value);
+      return isFinite(n) ? n : null;
+    }
+
+    function isActive(node) {
+      var status = node && node.status;
+      return status === "running" || status === "active";
+    }
+
+    function percentOf(item) {
+      var explicit = num(item.percent);
+      if (explicit !== null) return clampPercent(explicit);
+      var total = num(item.total);
+      var done = num(item.done);
+      if (total && total > 0 && done !== null) return clampPercent((done / total) * 100);
+      return 0;
+    }
+
+    function countText(item, percent) {
+      var total = num(item.total) || 0;
+      var done = num(item.done) || 0;
+      return total > 0 ? done + " / " + total + " · " + percent + "%" : percent + "%";
+    }
+
+    for (var p = 0; p < panels.length; p++) {
+      (function (panel) {
+        if (panel.getAttribute("data-progress-ready") === "true") return;
+        panel.setAttribute("data-progress-ready", "true");
+
+        var wrap = panel.closest(".site-nav-wrap");
+        var base = (wrap && wrap.getAttribute("data-nav-base")) || "";
+        if (base && base.slice(-1) !== "/") base += "/";
+
+        var src = panel.getAttribute("data-progress-src") || "";
+        var url = /^[a-z]+:\/\//i.test(src) || src.charAt(0) === "/" ? src : base + src;
+
+        var pollMs = parseInt(panel.getAttribute("data-progress-poll"), 10);
+        if (!isFinite(pollMs) || pollMs < 1000) pollMs = 5000;
+
+        var totalTrack = panel.querySelector("[data-progress-total]");
+        var totalFill = panel.querySelector("[data-progress-total-fill]");
+        var totalValue = panel.querySelector("[data-progress-total-value]");
+        var nodeList = panel.querySelector("[data-progress-nodes]");
+        var activeCount = panel.querySelector("[data-progress-active-count]");
+        var status = panel.querySelector("[data-progress-status]");
+        var seq = 0;
+        var loaded = false;
+
+        function setBar(track, fill, percent, valueText) {
+          if (fill) fill.style.inlineSize = percent + "%";
+          if (!track) return;
+          track.setAttribute("aria-valuenow", String(percent));
+          track.setAttribute("aria-valuetext", valueText);
+        }
+
+        function nodeRow(item) {
+          var label = item.label || item.id || "node";
+          var percent = percentOf(item);
+          var text = countText(item, percent);
+
+          var li = document.createElement("li");
+          li.className = "site-progress__node";
+          li.setAttribute("data-status", item.status || "running");
+          if (item.id) li.setAttribute("data-node-id", String(item.id));
+          li.setAttribute("aria-label", label + " progress: " + text);
+
+          var name = document.createElement("span");
+          name.className = "site-progress__node-name";
+          name.textContent = label;
+
+          var track = document.createElement("span");
+          track.className = "site-progress__node-track";
+          track.setAttribute("role", "progressbar");
+          track.setAttribute("aria-valuemin", "0");
+          track.setAttribute("aria-valuemax", "100");
+          track.setAttribute("aria-valuenow", String(percent));
+          track.setAttribute("aria-valuetext", text + " · " + label);
+          track.setAttribute("aria-label", label + " progress");
+
+          var fill = document.createElement("span");
+          fill.className = "site-progress__node-fill";
+          fill.style.inlineSize = percent + "%";
+          track.appendChild(fill);
+
+          var value = document.createElement("span");
+          value.className = "site-progress__node-value";
+          value.textContent = text;
+
+          li.appendChild(name);
+          li.appendChild(track);
+          li.appendChild(value);
+
+          if (item.message) {
+            var msg = document.createElement("span");
+            msg.className = "site-progress__node-msg";
+            msg.textContent = item.message;
+            li.appendChild(msg);
+          }
+          return li;
+        }
+
+        function render(data) {
+          var total = (data && data.total) || {};
+          var nodes = (data && data.nodes) || [];
+
+          var stagesTotal = num(total.stages);
+          if (stagesTotal === null) stagesTotal = num(total.total);
+          if (stagesTotal === null) stagesTotal = nodes.length;
+
+          var stagesDone = num(total.done);
+          if (stagesDone === null) {
+            stagesDone = 0;
+            for (var d = 0; d < nodes.length; d++) {
+              if (nodes[d] && nodes[d].status === "done") stagesDone++;
+            }
+          }
+
+          var percent = num(total.percent);
+          percent = percent === null
+            ? (stagesTotal > 0 ? clampPercent((stagesDone / stagesTotal) * 100) : 0)
+            : clampPercent(percent);
+
+          setBar(
+            totalTrack,
+            totalFill,
+            percent,
+            stagesDone + " of " + stagesTotal + " stages complete · " + percent + "%"
+          );
+          if (totalValue) totalValue.textContent = stagesDone + " / " + stagesTotal + " stages · " + percent + "%";
+
+          var active = [];
+          for (var i = 0; i < nodes.length; i++) {
+            if (isActive(nodes[i])) active.push(nodes[i]);
+          }
+
+          if (nodeList) {
+            nodeList.textContent = "";
+            if (!active.length) {
+              var idle = document.createElement("li");
+              idle.className = "site-progress__node site-progress__node--empty";
+              idle.textContent =
+                total.status === "done"
+                  ? "All stages complete"
+                  : total.status === "pending"
+                    ? "No nodes running yet"
+                    : "No nodes running";
+              nodeList.appendChild(idle);
+            } else {
+              for (var j = 0; j < active.length; j++) nodeList.appendChild(nodeRow(active[j]));
+            }
+          }
+
+          if (activeCount) activeCount.textContent = String(active.length);
+
+          panel.setAttribute("data-progress-state", "ready");
+          if (status) {
+            var stamp = "";
+            try {
+              stamp = new Date().toLocaleTimeString();
+            } catch (error) {
+              stamp = "";
+            }
+            status.textContent = "Live progress · " + active.length + " active · updated " + stamp;
+          }
+          loaded = true;
+        }
+
+        function unavailable() {
+          if (loaded) {
+            panel.setAttribute("data-progress-state", "stale");
+            if (status) {
+              status.textContent = "Live update failed — showing the last known values.";
+            }
+            return;
+          }
+          panel.setAttribute("data-progress-state", "unavailable");
+          if (totalValue) totalValue.textContent = "Progress unavailable";
+          if (totalTrack) totalTrack.setAttribute("aria-valuetext", "Progress unavailable");
+          if (status) {
+            status.textContent =
+              "Live progress unavailable — could not read nav-menu-progress.json (GET failed or invalid JSON).";
+          }
+        }
+
+        function load() {
+          if (typeof fetch !== "function") {
+            unavailable();
+            return;
+          }
+          var ticket = ++seq;
+          fetch(url + "?_=" + Date.now(), { cache: "no-store" })
+            .then(function (response) {
+              if (!response.ok) throw new Error("HTTP " + response.status);
+              return response.json();
+            })
+            .then(function (data) {
+              if (ticket !== seq) return; /* ignore out-of-order responses */
+              if (!data || typeof data !== "object") throw new Error("invalid manifest");
+              render(data);
+            })
+            .catch(function () {
+              if (ticket !== seq) return;
+              unavailable();
+            });
+        }
+
+        load();
+        window.setInterval(function () {
+          if (!document.hidden) load();
+        }, pollMs);
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden) load();
+        });
+      })(panels[p]);
+    }
+  })();
+</script>
+
+
+    <main class="page" id="main">
+      <p class="back"><a href="/data/make-video/workspace/video/noah-ark/build/index.html"><span aria-hidden="true">←</span> Build overview</a></p>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="hero__eyebrow">Nav menu · step 01</p>
+        <h1 id="page-title">Build Overview</h1>
+        <p class="hero__lede">The map of the whole build: every stage of the Noah short, the page that reports it, and the artifact it produces.</p>
+        <dl class="hero__meta">
+          <div><dt>Pipeline stages</dt><dd>7</dd></div>
+          <div><dt>Video slug</dt><dd><code>noah-ark</code></dd></div>
+          <div><dt>Base URL</dt><dd><code>/data/make-video/workspace/video/noah-ark</code></dd></div>
+          <div><dt>Asset</dt><dd><code>noah-ark-nav-menu-v2</code></dd></div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="sections-heading">
+        <h2 id="sections-heading" class="nav-visually-hidden">Pipeline sections</h2>
+        <ul class="cards">
+        <li class="card" data-current="true">
+          <p class="card__step">Step 01</p>
+          <h3 class="card__title">Overview</h3>
+          <p class="card__desc">The map of the whole build: every stage of the Noah short, the page that reports it, and the artifact it produces.</p>
+          <p class="card__path"><code>build/index.html</code></p>
+          <div class="card__foot">
+            <span class="chip chip--current">You are here</span>
+            <a class="card__link" href="/data/make-video/workspace/video/noah-ark/build/index.html">Open (this page) <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="card">
+          <p class="card__step">Step 02</p>
+          <h3 class="card__title">Characters</h3>
+          <p class="card__desc">Face plates for Noah, Naamah, Shem, Ham, Japheth and the townsfolk — the cast the flood story turns on.</p>
+          <p class="card__path"><code>build/characters/faces/index.html</code></p>
+          <div class="card__foot">
+            <span class="chip chip--pending">Stage pending</span>
+            <a class="card__link" href="/data/make-video/workspace/video/noah-ark/build/characters/faces/index.html">Open Characters <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="card">
+          <p class="card__step">Step 03</p>
+          <h3 class="card__title">Places</h3>
+          <p class="card__desc">Locations for the parched valley, the ark yard under scaffolding, the drowned world and the ridge of Ararat.</p>
+          <p class="card__path"><code>build/places/index.html</code></p>
+          <div class="card__foot">
+            <span class="chip chip--pending">Stage pending</span>
+            <a class="card__link" href="/data/make-video/workspace/video/noah-ark/build/places/index.html">Open Places <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="card">
+          <p class="card__step">Step 04</p>
+          <h3 class="card__title">Segment Plan</h3>
+          <p class="card__desc">The shot list: 1.5-second generation beats, trimmed to 1.25 seconds before stitching, sequenced to the covenant arc.</p>
+          <p class="card__path"><code>build/segment-plan/index.html</code></p>
+          <div class="card__foot">
+            <span class="chip chip--pending">Stage pending</span>
+            <a class="card__link" href="/data/make-video/workspace/video/noah-ark/build/segment-plan/index.html">Open Segment Plan <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="card">
+          <p class="card__step">Step 05</p>
+          <h3 class="card__title">Segment Images</h3>
+          <p class="card__desc">One keyframe per segment (512 × 512, 16 steps) that locks composition, light and colour before motion.</p>
+          <p class="card__path"><code>build/segment-image/index.html</code></p>
+          <div class="card__foot">
+            <span class="chip chip--pending">Stage pending</span>
+            <a class="card__link" href="/data/make-video/workspace/video/noah-ark/build/segment-image/index.html">Open Segment Images <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="card">
+          <p class="card__step">Step 06</p>
+          <h3 class="card__title">Segment Videos</h3>
+          <p class="card__desc">LTX-2.5 clips (576 × 1024, 10 steps) animating each keyframe, generated 1.5 seconds at a time.</p>
+          <p class="card__path"><code>build/segment-video/index.html</code></p>
+          <div class="card__foot">
+            <span class="chip chip--pending">Stage pending</span>
+            <a class="card__link" href="/data/make-video/workspace/video/noah-ark/build/segment-video/index.html">Open Segment Videos <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="card">
+          <p class="card__step">Step 07</p>
+          <h3 class="card__title">Final Output</h3>
+          <p class="card__desc">The stitched master — every trimmed segment, the score, and the title and verse overlays in one file.</p>
+          <p class="card__path"><code>final-output/index.html</code></p>
+          <div class="card__foot">
+            <span class="chip chip--pending">Stage pending</span>
+            <a class="card__link" href="/data/make-video/workspace/video/noah-ark/final-output/index.html">Open Final Output <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        </ul>
+      </section>
+
+      <section class="panel" aria-labelledby="progress-heading">
+        <h2 id="progress-heading">Progress source</h2>
+        <p>The panel in the header band reads <code>build/nav-menu/nav-menu-progress.json</code> with a plain HTTP <code>GET</code>
+        (<code>cache: "no-store"</code> plus a cache-busting query parameter) and re-requests it every 5 seconds.
+        Every stage below is seeded as <em>pending</em> with 0 of 0, and each node that reports <code>running</code> gets its own live row.</p>
+        <table class="stage-table">
+          <caption>Server-rendered seed from nav-menu-progress.json — the summary bar above updates live via plain GET polling.</caption>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Stage</th>
+              <th scope="col">Page</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="stage-table__num">01</td>
+              <th scope="row">Navigation Menu Overview</th>
+              <td><code>build/index.html</code></td>
+              <td><span class="chip chip--pending" data-stage-status="nav-menu">pending</span></td>
+            </tr>
+            <tr>
+              <td class="stage-table__num">02</td>
+              <th scope="row">Characters</th>
+              <td><code>build/characters/faces/index.html</code></td>
+              <td><span class="chip chip--pending" data-stage-status="characters">pending</span></td>
+            </tr>
+            <tr>
+              <td class="stage-table__num">03</td>
+              <th scope="row">Places</th>
+              <td><code>build/places/index.html</code></td>
+              <td><span class="chip chip--pending" data-stage-status="places">pending</span></td>
+            </tr>
+            <tr>
+              <td class="stage-table__num">04</td>
+              <th scope="row">Segment Plan</th>
+              <td><code>build/segment-plan/index.html</code></td>
+              <td><span class="chip chip--pending" data-stage-status="segment-plan">pending</span></td>
+            </tr>
+            <tr>
+              <td class="stage-table__num">05</td>
+              <th scope="row">Segment Images</th>
+              <td><code>build/segment-image/index.html</code></td>
+              <td><span class="chip chip--pending" data-stage-status="segment-images">pending</span></td>
+            </tr>
+            <tr>
+              <td class="stage-table__num">06</td>
+              <th scope="row">Segment Videos</th>
+              <td><code>build/segment-video/index.html</code></td>
+              <td><span class="chip chip--pending" data-stage-status="segment-videos">pending</span></td>
+            </tr>
+            <tr>
+              <td class="stage-table__num">07</td>
+              <th scope="row">Final Output</th>
+              <td><code>final-output/index.html</code></td>
+              <td><span class="chip chip--pending" data-stage-status="final-output">pending</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel" aria-labelledby="embed-heading">
+        <h2 id="embed-heading">Embedding the shared navigation</h2>
+        <p>Every page in this pipeline drops in the same component and stylesheet. All references are absolute against
+        <code>/data/make-video/workspace/video/noah-ark</code>, so no page needs relative paths.</p>
+        <div class="code-block"><code>&lt;link rel="stylesheet" href="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.css"&gt;
+&lt;!-- paste build/nav-menu/nav-menu.html, then declare your own &lt;main id="main"&gt; --&gt;</code></div>
+        <ul>
+          <li>Component: <a href="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.html">build/nav-menu/nav-menu.html</a> (asset slug <code>noah-ark-nav-menu-v2</code>)</li>
+          <li>Stylesheet: <a href="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.css">build/nav-menu/nav-menu.css</a></li>
+          <li>Link manifest: <a href="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.json">build/nav-menu/nav-menu.json</a></li>
+          <li>Progress manifest: <a href="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu-progress.json">build/nav-menu/nav-menu-progress.json</a></li>
+        </ul>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="nav-shell site-footer__inner">
+        <p>The Covenant of the Rain · shared navigation asset <strong>noah-ark-nav-menu-v2</strong> · <a href="/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.json">nav-menu.json</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,100 @@
+{
+  "asset": "nav-menu",
+  "slug": "noah-ark-nav-menu-v2",
+  "version": "2.0.0",
+  "stage": "nav-menu",
+  "generatedAt": "2026-12-21T03:27:25.887Z",
+  "project": {
+    "title": "The Covenant of the Rain",
+    "videoSlug": "noah-ark",
+    "source": "video/noah-ark/source/idea.md"
+  },
+  "base": "/data/make-video/workspace/video/noah-ark",
+  "buildRoot": "/data/make-video/workspace/video/noah-ark/build",
+  "nav": {
+    "ariaLabel": "Build sections",
+    "currentDefault": "overview",
+    "total": 7
+  },
+  "files": {
+    "component": "/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.html",
+    "stylesheet": "/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.css",
+    "manifest": "/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.json",
+    "progress": "/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu-progress.json",
+    "overviewPage": "/data/make-video/workspace/video/noah-ark/build/index.html",
+    "indexPage": "/data/make-video/workspace/video/noah-ark/build/nav-menu/index.html",
+    "embedSnippet": "<link rel=\"stylesheet\" href=\"/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu.css\">"
+  },
+  "progress": {
+    "source": "/data/make-video/workspace/video/noah-ark/build/nav-menu/nav-menu-progress.json",
+    "fetch": "GET",
+    "cache": "no-store",
+    "cacheBust": "?_=<Date.now()>",
+    "pollIntervalMs": 5000
+  },
+  "sections": [
+    {
+      "order": 1,
+      "slug": "overview",
+      "label": "Overview",
+      "stageId": "nav-menu",
+      "path": "build/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/build/index.html",
+      "title": "Build Overview"
+    },
+    {
+      "order": 2,
+      "slug": "characters",
+      "label": "Characters",
+      "stageId": "characters",
+      "path": "build/characters/faces/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/build/characters/faces/index.html",
+      "title": "Characters"
+    },
+    {
+      "order": 3,
+      "slug": "places",
+      "label": "Places",
+      "stageId": "places",
+      "path": "build/places/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/build/places/index.html",
+      "title": "Places"
+    },
+    {
+      "order": 4,
+      "slug": "segment-plan",
+      "label": "Segment Plan",
+      "stageId": "segment-plan",
+      "path": "build/segment-plan/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/build/segment-plan/index.html",
+      "title": "Segment Plan"
+    },
+    {
+      "order": 5,
+      "slug": "segment-image",
+      "label": "Segment Images",
+      "stageId": "segment-images",
+      "path": "build/segment-image/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/build/segment-image/index.html",
+      "title": "Segment Images"
+    },
+    {
+      "order": 6,
+      "slug": "segment-video",
+      "label": "Segment Videos",
+      "stageId": "segment-videos",
+      "path": "build/segment-video/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/build/segment-video/index.html",
+      "title": "Segment Videos"
+    },
+    {
+      "order": 7,
+      "slug": "final-output",
+      "label": "Final Output",
+      "stageId": "final-output",
+      "path": "final-output/index.html",
+      "href": "/data/make-video/workspace/video/noah-ark/final-output/index.html",
+      "title": "Final Output"
+    }
+  ]
+}

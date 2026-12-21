@@ -1,0 +1,207 @@
+{
+  "asset": "characters-faces",
+  "slug": "noah-ark-characters-faces",
+  "version": "1.0.0",
+  "stage": "characters_faces",
+  "generatedAt": "2026-12-21T03:32:04.282Z",
+  "project": {
+    "title": "The Covenant of the Rain",
+    "videoSlug": "noah-ark"
+  },
+  "base": "/data/make-video/workspace/video/noah-ark",
+  "source": "video/noah-ark/source/script.md",
+  "promptGuide": "skills/prompt-guides/face/high-trust.md",
+  "model": "unsloth/flux-3-image-klein-GGUF",
+  "server": "lok-macbookpro-m4.tail54627f.ts.net",
+  "resolution": "512 x 512",
+  "steps": 16,
+  "total": 10,
+  "characters": [
+    {
+      "slug": "noah",
+      "name": "Noah",
+      "role": "Patriarch · the ark builder",
+      "age": "600",
+      "group": "family",
+      "script": "A weathered, resolute man with calloused hands and unwavering eyes.",
+      "traits": [
+        "weathered",
+        "resolute",
+        "calloused hands",
+        "unwavering eyes"
+      ],
+      "seed": 610600001,
+      "file": "noah.png",
+      "href": "/data/make-video/workspace/video/noah-ark/build/characters/faces/noah.png",
+      "status": "failed",
+      "bytes": 0,
+      "note": "attempt 3 failed: Command failed: node /Volumes/lok-data/clients/loklok/reactflow-socket-graph/data/make-video/workspace/skills/image-flux-ai/execution-code.ts --prompt Eye-level medium close-up portrait of Noah, a wea"
+    },
+    {
+      "slug": "naamah",
+      "name": "Naamah",
+      "role": "Noah's wife · the family's spine",
+      "age": "500s",
+      "group": "family",
+      "script": "Noah's pragmatic, fiercely protective wife.",
+      "traits": [
+        "pragmatic",
+        "fiercely protective"
+      ],
+      "seed": 610600002,
+      "file": "naamah.png",
+      "href": "/data/make-video/workspace/video/noah-ark/build/characters/faces/naamah.png",
+      "status": "missing",
+      "bytes": 0,
+      "note": "unreadable (ENOENT: no such file or directory, stat '/Volumes/lok-data/clients/loklok/reactflow-socket-graph/data/make-video/workspa)"
+    },
+    {
+      "slug": "shem",
+      "name": "Shem",
+      "role": "Eldest son · master builder",
+      "age": "90s",
+      "group": "sons",
+      "script": "The eldest son; methodical, quiet, a master builder.",
+      "traits": [
+        "methodical",
+        "quiet",
+        "master builder"
+      ],
+      "seed": 610600003,
+      "file": "shem.png",
+      "href": "/data/make-video/workspace/video/noah-ark/build/characters/faces/shem.png",
+      "status": "missing",
+      "bytes": 0,
+      "note": "unreadable (ENOENT: no such file or directory, stat '/Volumes/lok-data/clients/loklok/reactflow-socket-graph/data/make-video/workspa)"
+    },
+    {
+      "slug": "ham",
+      "name": "Ham",
+      "role": "Middle son · the skeptic",
+      "age": "90s",
+      "group": "sons",
+      "script": "The middle son; restless, skeptical, deeply attached to the world as it is.",
+      "traits": [
+        "restless",
+        "skeptical",
+        "attached to the world as it is"
+      ],
+      "seed": 610600004,
+      "file": "ham.png",
+      "href": "/data/make-video/workspace/video/noah-ark/build/characters/faces/ham.png",
+      "status": "missing",
+      "bytes": 0,
+      "note": "unreadable (ENOENT: no such file or directory, stat '/Volumes/lok-data/clients/loklok/reactflow-socket-graph/data/make-video/workspa)"
+    },
+    {
+      "slug": "japheth",
+      "name": "Japheth",
+      "role": "Youngest son · gentle with the animals",
+      "age": "90s",
+      "group": "sons",
+      "script": "The youngest son; idealistic, gentle with the animals.",
+      "traits": [
+        "idealistic",
+        "gentle with animals"
+      ],
+      "seed": 610600005,
+      "file": "japheth.png",
+      "href": "/data/make-video/workspace/video/noah-ark/build/characters/faces/japheth.png",
+      "status": "missing",
+      "bytes": 0,
+      "note": "unreadable (ENOENT: no such file or directory, stat '/Volumes/lok-data/clients/loklok/reactflow-socket-graph/data/make-video/workspa)"
+    },
+    {
+      "slug": "miriam",
+      "name": "Miriam",
+      "role": "Wife · keeper of the household",
+      "age": "late 20s",
+      "group": "wives",
+      "script": "One of the wives: strong, resourceful women who keep the family grounded.",
+      "traits": [
+        "strong",
+        "resourceful"
+      ],
+      "seed": 610600006,
+      "file": "miriam.png",
+      "href": "/data/make-video/workspace/video/noah-ark/build/characters/faces/miriam.png",
+      "status": "missing",
+      "bytes": 0,
+      "note": "unreadable (ENOENT: no such file or directory, stat '/Volumes/lok-data/clients/loklok/reactflow-socket-graph/data/make-video/workspa)"
+    },
+    {
+      "slug": "keturah",
+      "name": "Keturah",
+      "role": "Wife · steward of the stores",
+      "age": "early 30s",
+      "group": "wives",
+      "script": "One of the wives: strong, resourceful women who keep the family grounded.",
+      "traits": [
+        "strong",
+        "resourceful"
+      ],
+      "seed": 610600007,
+      "file": "keturah.png",
+      "href": "/data/make-video/workspace/video/noah-ark/build/characters/faces/keturah.png",
+      "status": "missing",
+      "bytes": 0,
+      "note": "unreadable (ENOENT: no such file or directory, stat '/Volumes/lok-data/clients/loklok/reactflow-socket-graph/data/make-video/workspa)"
+    },
+    {
+      "slug": "zara",
+      "name": "Zara",
+      "role": "Wife · baker of the camp",
+      "age": "late 20s",
+      "group": "wives",
+      "script": "One of the wives: strong, resourceful women who keep the family grounded.",
+      "traits": [
+        "strong",
+        "resourceful"
+      ],
+      "seed": 610600008,
+      "file": "zara.png",
+      "href": "/data/make-video/workspace/video/noah-ark/build/characters/faces/zara.png",
+      "status": "missing",
+      "bytes": 0,
+      "note": "unreadable (ENOENT: no such file or directory, stat '/Volumes/lok-data/clients/loklok/reactflow-socket-graph/data/make-video/workspa)"
+    },
+    {
+      "slug": "bala",
+      "name": "Bala",
+      "role": "Townsperson · the loud merchant",
+      "age": "40s",
+      "group": "townsfolk",
+      "script": "Townspeople representing a loud, dismissive, and corrupt society.",
+      "traits": [
+        "loud",
+        "dismissive",
+        "corrupt"
+      ],
+      "seed": 610600009,
+      "file": "bala.png",
+      "href": "/data/make-video/workspace/video/noah-ark/build/characters/faces/bala.png",
+      "status": "missing",
+      "bytes": 0,
+      "note": "unreadable (ENOENT: no such file or directory, stat '/Volumes/lok-data/clients/loklok/reactflow-socket-graph/data/make-video/workspa)"
+    },
+    {
+      "slug": "eldad",
+      "name": "Eldad",
+      "role": "Townsperson · the dismissive elder",
+      "age": "50s",
+      "group": "townsfolk",
+      "script": "Townspeople representing a loud, dismissive, and corrupt society.",
+      "traits": [
+        "dismissive",
+        "corrupt",
+        "civic authority"
+      ],
+      "seed": 610600010,
+      "file": "eldad.png",
+      "href": "/data/make-video/workspace/video/noah-ark/build/characters/faces/eldad.png",
+      "status": "missing",
+      "bytes": 0,
+      "note": "unreadable (ENOENT: no such file or directory, stat '/Volumes/lok-data/clients/loklok/reactflow-socket-graph/data/make-video/workspa)"
+    }
+  ]
+}

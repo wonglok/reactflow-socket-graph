@@ -15,6 +15,7 @@ import {
   Database,
   FileJson,
   FolderOpen,
+  Globe,
   LayoutGrid,
   Layers,
   Pause,
@@ -526,6 +527,19 @@ export default function EditorPage() {
               </button>
             </>
           )}
+
+          <a
+            href={`${typeof window !== "undefined" ? window.location.protocol : "http:"}//${
+              typeof window !== "undefined" ? window.location.hostname : "localhost"
+            }:3000/data/${projectId}/workspace/`}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={`Open workspace directory listing on the web server (port 3000)`}
+            className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
+          >
+            <Globe className="h-3.5 w-3.5" />
+            Web
+          </a>
         </div>
       </header>
 
