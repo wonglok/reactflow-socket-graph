@@ -535,7 +535,7 @@ export default function EditorPage() {
             target="_blank"
             rel="noopener noreferrer"
             title={`Open workspace directory listing on the web server (port 3000)`}
-            className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
+            className="flex items-center gap-1.5 rounded-lg bg-purple-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-purple-500"
           >
             <Globe className="h-3.5 w-3.5" />
             Web
